@@ -1,5 +1,5 @@
 # 001 Engineering baseline, Requirements
-**Status:** approved (v1.3 aprovada pela Duda em 2026-11-15)   **Version:** 1.3   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-15
+**Status:** approved (v1.3 aprovada pela Duda em 2026-11-15)   **Version:** 1.4   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-15
 
 ## Changes since first draft
 ### Versão 1.3 (a pedido da Duda; aplica só L-001, L-002, L-003, L-004, L-005, L-007, L-008 e L-012 do `design.md`)
@@ -31,6 +31,8 @@ Esta spec nasceu da divisão da antiga `001-foundation-and-design-system` (a out
 5. **Requisitos compostos separados:** o antigo FR-017 virou FR-001 a FR-003 e o antigo FR-012 virou FR-007 a FR-012.
 6. **IDs:** os `D-` e `Q-` são locais a esta spec; as decisões da visão aparecem como `V-D-NNN` e as perguntas do plano como `P-Q-NNN`.
 7. **Orçamento de tempo** passou a ser meta a confirmar no design, com a condição de medição declarada (a medição de 638 s da auditoria rodou junto com outros comandos e a causa nunca foi investigada).
+
+**Nota v1.4 (2026-11-22, review-geral G-3):** escopo do FR-015: o guarda automático cobre `src/content`, `src/i18n`, `src/data`, `src/components`, `src/terminal` e `src/pages` (design, TD-005); as demais pastas de `src/` seguem a mesma regra por revisão. Nenhum requisito mudou.
 
 ## Overview
 A base de engenharia é o que garante que o resto do site seja construído sobre chão firme: um único comando que diz se está tudo certo, uma suíte de testes sem falhas e rápida, regras de dados que recusam conteúdo errado antes de ir ao ar, e a garantia de que nenhum texto fica sem tradução. Vem antes de tudo porque não depende da identidade visual e porque todas as outras specs a usam. Serve à Duda, que adiciona conteúdo e precisa saber que nada quebrou.
