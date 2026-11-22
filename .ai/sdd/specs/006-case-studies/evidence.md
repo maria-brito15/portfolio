@@ -85,3 +85,11 @@ Um bloco por tarefa (conventions.md). `.status` não é tocado por quem implemen
 - Exit code: 0; 0
 - Summary: 12 testes (6 por idioma, com o caso real): selo/`h1`/resumo do dado; `dl` do escopo (3 `dt`, 3 `dd`) antes do primeiro `h2` do `article`; índice com 14 âncoras e os rótulos atuais, depois do escopo e antes do artigo; todo `href="#x"` tem `id="x"` no artigo e as âncoras do outro idioma não existem; hierarquia `h1 > h2 > h3` sem salto, 1 `h1`, 15 `h2`, 3 `h3`; 14 seções nomeadas pelo `h2`, 3 tabelas no artigo, a de decisões na seção `decisions`. verify OK em 171,7 s (dentro de 180 s, mas perto: suíte 70,4 s com a máquina disputada).
 - Verdict: PASS
+
+### T4.5 Destaque da seção escolhida
+- Claim: `src/hooks/useCurrentSection.ts` lê `location.hash` ao montar e em `hashchange` (por `useSyncExternalStore`; no servidor e na hidratação devolve vazio) e devolve o id; `CaseIndex` marca `aria-current="location"` na âncora cujo `id` do idioma é igual ao hash (comparação de texto, nunca injeção). Sem `IntersectionObserver` nem rastreio de rolagem. Hash inexistente ou de outro idioma não destaca (EC-06, EC-07). A regra CSS de `[aria-current]` nasce na T4.7 e é conferida lá com `state.test.ts` (esta tarefa não afirma o CSS, G-08).
+- Command: `npx vitest run src/hooks/useCurrentSection.test.tsx src/components/case`; `git grep -n IntersectionObserver -- src/hooks/useCurrentSection.ts src/components/case`; `npm run verify`
+- Exit code: 0; 1 (sem ocorrência); 0
+- Summary: 7 testes novos: sem hash nada; hash inicial; `hashchange` troca a âncora (sempre uma só); `#xyz` nada; `#contexto` em EN nada e `#context` destaca "Context and Scope"; `#%` e `#<img onerror>` não quebram, não destacam e não criam elemento; `aria-current` é o sinal (e some ao limpar o hash). verify OK em 79,7 s (1902 testes).
+- Observação a confirmar: o roteador da 002 (`scrollToHash` em `src/router.tsx`) rola com `behavior: 'smooth'` depois de uma mudança de hash, sem checar `prefers-reduced-motion`; isso é da casca (spec 002), não desta spec, mas toca o EC-11 ("rolagem sem animação"). A T4.7 não usa `scroll-behavior: smooth` em CSS. Não alterei o roteador.
+- Verdict: PASS
