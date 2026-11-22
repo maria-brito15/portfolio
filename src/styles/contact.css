@@ -1,0 +1,33 @@
+/* Contato (spec 007, T2.4 em diante): canais diretos e nota de resposta. O formulário (T2.5 e T2.6) usa
+   as regras de `.contact-form` de `sections.css` e acrescenta as suas aqui. */
+.channels {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+.channels .clink {
+  gap: 0.6rem;
+}
+.channel-name {
+  font-weight: 600;
+}
+.channel-addr {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+.reply-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+@media (max-width: 600px) {
+  .channels {
+    gap: 0.6rem;
+  }
+}

@@ -6,6 +6,7 @@ import NotFound from './pages/NotFound';
 import {
   Academics,
   CaseStudy,
+  Contact,
   GithubPage,
   PersonalBooks,
   PersonalFilms,
@@ -33,8 +34,9 @@ function Page({ id }: { id?: string }) {
     case 'sobre':
     case 'habilidades':
     case 'experiencias':
-    case 'contato':
       return <SectionPage routeId={id} />;
+    case 'contato':
+      return <Contact />;
     case 'projetos':
       return <Projects />;
     case 'projeto':

@@ -13,6 +13,7 @@ vi.mock('../pages/lazyPages', async () => ({
   CaseStudy: (await import('../pages/CaseStudy')).default,
   Resume: (await import('../pages/Resume')).default,
   Academics: (await import('../pages/Academics')).default,
+  Contact: (await import('../pages/Contact')).default,
   SectionPage: (await import('../pages/SectionPage')).default,
   Projects: (await import('../pages/Projects')).default,
   ProjectDetail: (await import('../pages/ProjectDetail')).default,

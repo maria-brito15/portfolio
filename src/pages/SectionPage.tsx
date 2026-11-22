@@ -5,7 +5,6 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import About from '../sections/portfolio/About';
 import Skills from '../sections/portfolio/Skills';
 import Experience from '../sections/portfolio/Experience';
-import Contact from '../sections/portfolio/Contact';
 
 // As antigas seções da home viraram páginas próprias, cada uma dentro da
 // conteúdo do `main`. `key` é a chave do conteúdo em src/data/portfolio.tsx.
@@ -13,7 +12,6 @@ const SECTIONS: Record<string, (c: PortfolioContent) => ReactNode> = {
   sobre: (c) => <About content={c.about} />,
   habilidades: (c) => <Skills content={c.skills} />,
   experiencias: (c) => <Experience content={c.experience} />,
-  contato: (c) => <Contact content={c.contact} />,
 };
 
 export default function SectionPage({ routeId }: { routeId: string }) {

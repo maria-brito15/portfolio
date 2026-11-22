@@ -118,3 +118,16 @@ Exit code:  0 ; 0
 Summary:    20 arquivos / 176 testes passam (Academics.test.tsx 17, academicYears.test.ts 6, academicsText.test.ts 3, DocPages.test.tsx 8); eslint e tsc limpos; verify exit 0 em 89,6 s (formatação 5,4, lint 18,7, tipos 16,6, testes 42,9, geração 4,9); chunk Academics 2,86 kB gzip
 Verdict:    PASS
 ```
+
+## T2.4 `Contact.tsx` e canais (FR-007; remove a `Contact` antiga)
+**Entregue:** `src/pages/Contact.tsx` (título, frase de abertura, `ContactChannels`, nota "Respondo por e-mail", formulário); `src/components/ContactChannels.tsx` (e-mail `mailto:` simples, LinkedIn e GitHub com `rel="noopener noreferrer"`, sem emoji, sem `servicesEmail`); `src/styles/contact.css` (novo); `contact` registrada em `lazyPages.ts`, `App.tsx`, `src/test/setup.ts` (mock das páginas) e em `scripts/prerender.ts` (`LAZY_SOURCE.contato`); `SectionPage.tsx` sem a entrada `contato` (as de `sobre`, `habilidades` e `experiencias` ficam para a T3.1); **removido** `src/sections/portfolio/Contact.tsx`; título, rótulo e frase de abertura migrados sem alteração de `portfolio.tsx` para `contactText.ts`.
+**Desvios (recomendação adotada, a confirmar):**
+- A tarefa manda "espaço reservado sem lógica" no lugar do formulário até a T2.5. Mantive o `ContactForm` atual funcionando na página (a reescrita é a T2.5): trocar um formulário que funciona por um espaço vazio entre dois commits seria regressão sem ganho.
+- Título: o "?" de "Vamos conversar?" ficou fora do itálico (`<em>conversar</em>?`), porque a paridade PT/EN exige as mesmas chaves não vazias; as palavras são as mesmas.
+```
+Claim:      /contato tem três canais com os endereços do conteúdo, mailto: sem parâmetros, rel nos externos, sem servicesEmail nem emoji, um <h1>, em PT e EN; Services e ContactLinks sem diff; nada mais importa a Contact antiga
+Command:    npx vitest run src/pages/Contact.test.tsx src/pages/Workspace.test.tsx src/i18n ; git diff --quiet src/pages/Services.tsx src/components/ContactLinks.tsx ; git grep -n "sections/portfolio/Contact" -- src ; npm run verify
+Exit code:  0 ; 0 ; 1 (sem resultado, esperado) ; 0
+Summary:    9 arquivos / 58 testes passam (Contact.test.tsx 7, ContactForm.test.tsx segue verde via /contato); diff de Services.tsx e ContactLinks.tsx vazio; busca da Contact antiga sem resultado; verify exit 0 em 102 s (formatação 6,9, lint 22,3, tipos 12,9, testes 51,9, geração 6,8)
+Verdict:    PASS (com os dois desvios acima)
+```

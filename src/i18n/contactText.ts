@@ -9,6 +9,12 @@ const { name, message } = CONTACT_LIMITS;
 
 export const contactText = {
   pt: {
+    // Rótulo e título de `/contato`: o texto que o site já mostrava (`contact.label` e `contact.title` de
+    // `src/data/portfolio.tsx`), migrado sem alteração de palavras. O destaque (`<em>`) é a parte do meio; o "?" fica fora do itálico nos dois idiomas.
+    label: 'Contato',
+    titlePre: 'Vamos ',
+    titleEm: 'conversar',
+    titlePost: '?',
     // Frase de abertura de `/contato`: texto de interface que o site já mostrava (`contact.text` de
     // `src/data/portfolio.tsx`), migrado sem alteração (design v1.2, G-02c).
     intro:
@@ -51,6 +57,10 @@ export const contactText = {
     },
   },
   en: {
+    label: 'Contact',
+    titlePre: "Let's ",
+    titleEm: 'talk',
+    titlePost: '?',
     intro:
       "If you've got an opportunity, a collaboration, or a project that seems like a fit, reach out.",
     channelsTitle: 'Direct channels',
