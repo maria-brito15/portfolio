@@ -35,3 +35,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0; 1 (sem ocorrência); 0
 - Summary: 25 testes verdes; tsc limpo; grep sem ocorrência (usei grep -r porque o git grep só vê arquivos rastreados).
 - Verdict: PASS
+
+### T1.5 Capa tipográfica e tons
+- Claim: coverTone/coverInitial e Cover implementam TD-008; alias --cover-1..6 só com tokens; --text sobre os 6 tons passa 4,5:1 nos dois temas; imagem externa nunca vira src.
+- Command: npx vitest run src/catalog/cover.test.ts src/components/catalog/Cover.test.tsx src/styles/contrast.test.ts src/styles/styles.test.ts src/styles/state.test.ts; npx tsc --noEmit
+- Exit code: 0; 0
+- Summary: 43 testes verdes (contrast.test.ts ganhou o teste dos alias e catalog.css entrou na varredura de pares; styles.test.ts segue verde: sem hex nem gradient).
+- Verdict: PASS

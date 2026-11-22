@@ -167,7 +167,14 @@ describe('contraste dos tokens (FR-007, TD-003)', () => {
 
   it('nenhuma regra do CSS usa um par fora da matriz', () => {
     const dir = join(process.cwd(), 'src', 'styles');
-    const files = ['base.css', 'ui.css', 'sections.css', 'services.css', 'shell.css'];
+    const files = [
+      'base.css',
+      'ui.css',
+      'sections.css',
+      'services.css',
+      'shell.css',
+      'catalog.css',
+    ];
     const everyPair = (fg: string, bg: string) =>
       (['light', 'dark'] as const).some((theme) =>
         ALLOWED[theme].some(([f, b]) => f === fg && b === bg),
@@ -177,6 +184,40 @@ describe('contraste dos tokens (FR-007, TD-003)', () => {
       for (const [fg, bg] of pairsInCss(readFileSync(join(dir, file), 'utf8'))) {
         expect(everyPair(fg, bg), `${file}: --${fg} sobre --${bg}`).toBe(true);
       }
+    }
+  });
+
+  // Spec 005 (TD-008): os alias `--cover-N` do catalog.css apontam para um tom do tema certo, e o
+  // texto da capa é sempre --text com pelo menos 4,5:1.
+  it('capas do catálogo: cada --cover-N aponta para um tom do tema e o --text passa 4,5:1', () => {
+    const catalog = readFileSync(join(process.cwd(), 'src/styles/catalog.css'), 'utf8');
+    const covers = (block: string) =>
+      Object.fromEntries(
+        [...block.matchAll(/--(cover-\d):\s*var\(--([\w-]+)\)/g)].map(([, name, tone]) => [
+          name,
+          tone,
+        ]),
+      );
+    const blockAfter = (selector: string) =>
+      catalog.slice(catalog.indexOf(selector)).match(/\{([\s\S]*?)\}/)?.[1] ?? '';
+    const lightCovers = covers(blockAfter(':root {'));
+    const darkCovers = covers(blockAfter("[data-theme='dark'] {"));
+    const systemDark = covers(blockAfter(':root:not([data-theme]) {'));
+
+    expect(Object.keys(lightCovers)).toHaveLength(6);
+    expect(darkCovers).toEqual(systemDark);
+
+    for (const tone of Object.values(lightCovers)) {
+      expect(PASTELS).toContain(tone);
+      expect(ratio(light['text'], light[tone]), `claro: --text sobre --${tone}`).toBeGreaterThan(
+        4.5,
+      );
+    }
+    for (const tone of Object.values(darkCovers)) {
+      expect(DARK_TONES).toContain(tone);
+      expect(ratio(dark['text'], dark[tone]), `escuro: --text sobre --${tone}`).toBeGreaterThan(
+        4.5,
+      );
     }
   });
 

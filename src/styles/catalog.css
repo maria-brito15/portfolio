@@ -1,0 +1,78 @@
+/* Catálogo de projetos (spec 005). Só tokens da 002: nenhuma cor literal, sem degradê. É importado
+   pelo módulo da página (não por main.tsx), então o Vite o emite no chunk da página. */
+
+/* Tons de capa (TD-008): seis no claro (pastéis); no escuro os quatro tons escuros, com os índices
+   5 e 6 reaproveitando o 1 e o 2. O texto sobre a capa é sempre --text (matriz de contrast.test.ts). */
+:root {
+  --cover-1: var(--tone-peach);
+  --cover-2: var(--tone-lilac);
+  --cover-3: var(--tone-mint);
+  --cover-4: var(--tone-lemon);
+  --cover-5: var(--tone-sky);
+  --cover-6: var(--tone-pink);
+}
+[data-theme='dark'] {
+  --cover-1: var(--tone-dark-1);
+  --cover-2: var(--tone-dark-2);
+  --cover-3: var(--tone-dark-3);
+  --cover-4: var(--tone-dark-4);
+  --cover-5: var(--tone-dark-1);
+  --cover-6: var(--tone-dark-2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --cover-1: var(--tone-dark-1);
+    --cover-2: var(--tone-dark-2);
+    --cover-3: var(--tone-dark-3);
+    --cover-4: var(--tone-dark-4);
+    --cover-5: var(--tone-dark-1);
+    --cover-6: var(--tone-dark-2);
+  }
+}
+
+.cover {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--divider);
+  overflow: hidden;
+}
+.cover--block {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-3);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-chrome);
+  overflow-wrap: anywhere;
+}
+.cover--block[data-tone='1'] {
+  background: var(--cover-1);
+}
+.cover--block[data-tone='2'] {
+  background: var(--cover-2);
+}
+.cover--block[data-tone='3'] {
+  background: var(--cover-3);
+}
+.cover--block[data-tone='4'] {
+  background: var(--cover-4);
+}
+.cover--block[data-tone='5'] {
+  background: var(--cover-5);
+}
+.cover--block[data-tone='6'] {
+  background: var(--cover-6);
+}
+.cover__initial {
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.cover--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
