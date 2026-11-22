@@ -28,6 +28,8 @@ const ESSENTIAL: Record<string, string> = {
   'en/404.html': page(),
   'terminal.html': page({ bare: true }),
   'en/terminal.html': page({ bare: true }),
+  'projetos.html': page(),
+  'en/projects.html': page(),
 };
 
 const made: string[] = [];
@@ -49,6 +51,18 @@ afterAll(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true 
 describe('checkDist', () => {
   it('um dist completo não tem problema', () => {
     expect(checkDist(dist(ESSENTIAL))).toEqual([]);
+  });
+
+  it('o detalhe de projeto tem par nos dois idiomas', () => {
+    const ok = dist({
+      ...ESSENTIAL,
+      'projetos/a.html': page({ alt: ['/en/projects/a'] }),
+      'en/projects/a.html': page({ alt: ['/projetos/a'] }),
+    });
+    const lonely = dist({ ...ESSENTIAL, 'projetos/b.html': page() });
+
+    expect(checkDist(ok)).toEqual([]);
+    expect(checkDist(lonely).join(' | ')).toContain('en/projects/b.html: falta o par');
   });
 
   it('acusa página sem <h1>, com dois <h1> ou sem <main>', () => {

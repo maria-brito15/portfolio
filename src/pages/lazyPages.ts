@@ -10,6 +10,8 @@ export const CaseStudy = lazy(() => import('./CaseStudy'));
 export const Resume = lazy(() => import('./Resume'));
 export const Academics = lazy(() => import('./Academics'));
 export const SectionPage = lazy(() => import('./SectionPage'));
+export const Projects = lazy(() => import('./Projects'));
+export const ProjectDetail = lazy(() => import('./ProjectDetail'));
 export const GithubPage = lazy(() => import('./GithubPage'));
 export const TerminalPage = lazy(() => import('./TerminalPage'));
 export const PersonalHub = lazy(() => import('./personal/PersonalHub'));

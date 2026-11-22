@@ -37,7 +37,8 @@ export function outputFileFor(path: string): string {
 const LAZY_SOURCE: Record<string, string> = {
   sobre: 'src/pages/SectionPage.tsx',
   habilidades: 'src/pages/SectionPage.tsx',
-  projetos: 'src/pages/SectionPage.tsx',
+  projetos: 'src/pages/Projects.tsx',
+  projeto: 'src/pages/ProjectDetail.tsx',
   experiencias: 'src/pages/SectionPage.tsx',
   contato: 'src/pages/SectionPage.tsx',
   curriculo: 'src/pages/Resume.tsx',
@@ -181,7 +182,7 @@ export async function prerenderSite({
       : {};
     const entry = await loadEntry(root, define);
 
-    for (const { path, routeId } of prerenderPaths(prova)) {
+    for (const { path, routeId } of prerenderPaths(prova, { projectPages: true })) {
       const isError = routeId === undefined;
       const rendered = await entry.renderRoute(path);
 

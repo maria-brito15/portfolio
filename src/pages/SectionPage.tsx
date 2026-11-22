@@ -4,7 +4,6 @@ import { portfolio, type PortfolioContent } from '../data/portfolio';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import About from '../sections/portfolio/About';
 import Skills from '../sections/portfolio/Skills';
-import Projects from '../sections/portfolio/Projects';
 import Experience from '../sections/portfolio/Experience';
 import Contact from '../sections/portfolio/Contact';
 
@@ -13,7 +12,6 @@ import Contact from '../sections/portfolio/Contact';
 const SECTIONS: Record<string, (c: PortfolioContent) => ReactNode> = {
   sobre: (c) => <About content={c.about} />,
   habilidades: (c) => <Skills content={c.skills} />,
-  projetos: (c) => <Projects content={c.projects} />,
   experiencias: (c) => <Experience content={c.experience} />,
   contato: (c) => <Contact content={c.contact} />,
 };

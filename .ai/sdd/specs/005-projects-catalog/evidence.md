@@ -99,3 +99,38 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Summary: scripts/projectPrerender.test.ts novo (lista, tabela do projectMeta, hreflang recíproco, serveDist válido/inexistente/maiúscula). O `seoHead` lê o conteúdo pelo adaptador `catalogProjects()` (único leitor permitido, importers.test intacto); projectView.test passou a listar os 3 imports de conteúdo permitidos. Testes antigos que percorriam todas as rotas passaram a pular a rota-padrão. verify OK em 156,6 s (suíte 78,2 s).
 - Decisão: `prerenderPaths` só inclui as páginas de projeto com `{ projectPages: true }`; a T4.4 liga a opção quando a página existir (hoje a rota-padrão cairia na 404 sem `<h1>` de projeto). JSON-LD do detalhe fica para a spec 010.
 - Verdict: PASS
+
+### T4.1 Página do catálogo /projetos
+- Claim: `src/pages/Projects.tsx` (chunk lazy) renderiza h1, `h2` por ano com a nota de ordem indeterminada do grupo, `<ul>` de cartões (`h3` com o único link esticado, capa `aria-hidden`, estrelas e nota, data, stack, frase só se existe, "Estudo de caso" derivado de `caseStudy`) e o `RubricExplainer`; grade 4/2/1 em `catalog.css` (só tokens); o HTML do servidor traz os 6 cartões. A introdução (T3.3) fica ausente: é texto da Duda.
+- Command: npx vitest run src/pages/Projects.test.tsx; npx tsc --noEmit; npx eslint src --max-warnings 0
+- Exit code: 0; 0; 0
+- Summary: 12 testes (6 cartões, ano decrescente, "sem nota" nos 6, rubrica, EN com /en/projects/<id>, renderToString com `?stack=` traz os 6).
+- Verdict: PASS (introdução pendente da Duda)
+
+### T4.2 Filtros
+- Claim: `Filters.tsx` com um `role="group"` por filtro, botões `aria-pressed` de 44 px com ✓ e peso/sublinhado; "Limpar filtros" só com filtro; `role="status"` com a contagem; vazio com botão; foco do "Limpar" vai ao `h2` Resultados (`tabindex="-1"`); `html:not(.js)` esconde a seção. O estado é a query do endereço lida por `useSyncExternalStore` (servidor e hidratação: vazio; depois, `location.search`), sem setState em efeito (a regra `react-hooks/set-state-in-effect` reprovou a 1ª versão); reescrita canônica por `replaceState(history.state, ...)`, sem `navigate`.
+- Command: npx vitest run src/pages/Projects.test.tsx src/catalog src/styles
+- Exit code: 0
+- Summary: alternar, limpar + foco, leitura do endereço, `history.state` preservado, `?stack=xyz` reescrito limpo, `<img onerror>` nunca no DOM, OU dentro do grupo, E entre grupos (stack × tipo) com vazio e "0 de 6". Mudança em relação à tarefa: a leitura é por `useSyncExternalStore`, não `useEffect` (mesmo efeito, passa o lint). `state.test.ts` já cobre `[aria-pressed='true']` mudar mais que cor.
+- Verdict: PASS
+
+### T4.3 Detalhe /projetos/<id>
+- Claim: `ProjectDetail.tsx` com trilha, h1, capa, linha "ano · papel · estado" só com o que existe, estrelas, frase, etiquetas, ações (demo `https`, repo `https`, estudo de caso no idioma da página; `rel="noopener noreferrer"`, sem `target`), Ficha técnica (`dl`, linha vazia some), Sobre (`parseRich`), Versões e Imagens só se existem, Nota por critério; slug desconhecido mostra a 404 do idioma.
+- Command: npx vitest run src/pages/ProjectDetail.test.tsx
+- Exit code: 0
+- Summary: 8 testes (completo, mínimo, demo http recusada, parcial 2 de 4, caso, imagens com alt/width/height, rota EN com título, slug desconhecido). Sem bloco "Moldado por".
+- Verdict: PASS
+
+### T4.4 Integração
+- Claim: rotas `projetos` e `projeto` apontam para as páginas novas (`lazyPages.ts`, `App.tsx`, `LAZY_SOURCE`, mock de teste); o pré-render liga `projectPages`; `checkDist` exige `projetos.html` e `en/projects.html` e o par de cada detalhe; o sitemap lista os 6 detalhes.
+- Command: npm run verify; node scripts/checkDist.mjs dist; npm run build:prova && node scripts/measureBundle.mjs dist-prova
+- Exit code: 0; 0; 0
+- Summary: verify OK em 162,2 s (suíte 76,4 s); checkDist OK, 52 páginas (6 detalhes × 2 idiomas + 2 listas); medição: JS 98,1 KB gzip (antes 98,25), CSS 13,5 KB. Testes antigos de App.test.tsx (timeline, link do caso) atualizados para o catálogo novo.
+- Verdict: PASS
+
+### T4.5 Remoção do código antigo
+- Claim: removidos `src/sections/portfolio/{Projects,Projects.test,ProjectCard,ProjectMedia}`, a chave `projetos` de `SectionPage.tsx`, o bloco `projects` de `portfolio.tsx` (PT e EN), `timeline` de `ui.ts` (PT e EN) e as regras `.timeline*`, `.project-actions` e `.date-note` de `sections.css`/`ui.css`. `ImageGallery`/`Lightbox` ficam (Services usa). Ficam `src/data/projects.tsx`, `public/cases/**` (10 arquivos antes e depois) e `CaseStudy.tsx`.
+- Command: git grep -n -E "sections/portfolio/(Projects|ProjectCard|ProjectMedia)" -- src; git ls-files public/cases | wc -l; npm run verify
+- Exit code: 1 (sem ocorrência); 0 (10); 0
+- Summary: nenhuma referência às peças antigas. Regras `.proj-card`/`.featured-card`/`.ecoshop-*` de `sections.css` não foram removidas por não estarem na lista da tarefa; `git grep` não acha uso delas em TSX (candidatas a limpeza, a confirmar).
+- Verdict: PASS com ressalva (CSS órfão restante)

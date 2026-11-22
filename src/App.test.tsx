@@ -63,18 +63,21 @@ describe('página inicial', () => {
     expect(screen.queryAllByRole('heading', { level: 2, name: /Experiências/ })).toHaveLength(0);
   });
 
-  it('lista os projetos na timeline sem repetir nenhum', () => {
+  it('lista os 6 projetos do catálogo sem repetir nenhum', () => {
     renderApp('/projetos');
 
-    const timeline = screen.getByRole('list', { name: /Linha do tempo/ });
-    const names = within(timeline)
-      .getAllByRole('heading', { level: 2 })
-      .map((h) => h.textContent);
+    const names = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
 
-    expect(names.slice(0, 3)).toEqual(['Planoriza', 'EcoShop', 'Portfólio']);
-    expect(names).toHaveLength(4);
-    expect(within(timeline).getByText('ShortURL')).toBeInTheDocument();
-    expect(within(timeline).getByText('File Name Standardizer')).toBeInTheDocument();
+    expect(new Set(names).size).toBe(6);
+    expect(names).toEqual(
+      expect.arrayContaining([
+        'Planoriza',
+        'EcoShop',
+        'Portfólio',
+        'ShortURL',
+        'File Name Standardizer',
+      ]),
+    );
   });
 
   it('troca de idioma, mantém na página e persiste a escolha', async () => {
@@ -120,7 +123,9 @@ describe('navegação', () => {
     const user = userEvent.setup();
 
     renderApp('/projetos');
-    await user.click(screen.getByRole('link', { name: /Ler o Estudo de Caso/ }));
+    await user.click(screen.getByRole('link', { name: 'WhatsApp Dispatcher' }));
+    expect(window.location.pathname).toBe('/projetos/whatsapp-dispatcher');
+    await user.click(screen.getByRole('link', { name: 'Ler o estudo de caso' }));
     expect(window.location.pathname).toBe('/estudos-de-caso/whatsapp-dispatcher');
     expect(
       screen.getByRole('heading', { level: 1, name: 'WhatsApp Dispatcher' }),

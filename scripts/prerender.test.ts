@@ -4,6 +4,7 @@
 // Roda no projeto `unit` (Node, sem jsdom nem o setup.ts que troca `lazyPages`).
 import { bootSource } from '../src/boot/boot';
 import { assembleDocument, renderRoute, type RenderedRoute } from '../src/entry-server';
+import { projects } from '../src/content/projects.content';
 import { routes } from '../src/data/routes';
 
 // O que o `vite build` entrega em `dist/index.html`: boot, marcadores do SEO, CSS e script do site.
@@ -118,6 +119,39 @@ describe('pré-render de cada rota × idioma (FR-028)', () => {
 
       expect(doc.includes('data-shell="bare"'), path).toBe(id === 'terminal');
     }
+  });
+
+  it.each(projects.flatMap((p) => [`/projetos/${p.id}`, `/en/projects/${p.id}`]))(
+    '%s (detalhe): ficha completa no HTML, um h1, lang, título e hreflang recíproco com o id',
+    async (path) => {
+      const { page, doc } = await build(path);
+      const id = path.split('/').pop()!;
+      const en = path.startsWith('/en');
+      const project = projects.find((p) => p.id === id)!;
+      const base = 'https://mariabdev.netlify.app';
+
+      expect(page.routeId).toBe('projeto');
+      expect(page.status).toBe(200);
+      expect(count(doc, /<h1[ >]/g)).toBe(1);
+      expect(doc).toContain(`<h1 id="projeto-titulo">${project.name[en ? 'en' : 'pt']}</h1>`);
+      expect(doc).toContain(en ? 'Technical sheet' : 'Ficha técnica');
+      expect(doc).toMatch(new RegExp(`<html lang="${en ? 'en' : 'pt-BR'}"`));
+      expect(doc).toContain(
+        `<title>${project.name[en ? 'en' : 'pt']}: ${en ? 'project' : 'projeto'} | Duda Brito</title>`,
+      );
+      expect(alternates(doc)).toEqual([
+        ['pt-BR', `${base}/projetos/${id}`],
+        ['en', `${base}/en/projects/${id}`],
+        ['x-default', `${base}/projetos/${id}`],
+      ]);
+    },
+  );
+
+  it('o catálogo sai com um cartão por projeto, sem JavaScript', async () => {
+    const { doc } = await build('/projetos');
+
+    expect(count(doc, /class="pcard"/g)).toBe(projects.length);
+    expect(doc).toContain('Como a nota é calculada');
   });
 
   it('o script de boot vem antes do CSS e do script do site, e é síncrono', async () => {

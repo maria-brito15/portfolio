@@ -154,7 +154,7 @@ describe('prerenderSite (com entrada falsa)', () => {
       loadEntry: async () => entry(() => '<main><h1>ok</h1></main>'),
     });
 
-    expect(written).toHaveLength(prerenderPaths().length);
+    expect(written).toHaveLength(prerenderPaths(false, { projectPages: true }).length);
     expect(written).toContain('index.html');
     expect(written).toContain('en.html');
     expect(written).toContain('404.html');

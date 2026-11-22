@@ -1,0 +1,45 @@
+import { dateText } from '../../catalog/order';
+import type { CatalogProject } from '../../catalog/projectView';
+import type { CatalogText } from '../../i18n/catalogText';
+import { equivalentPath, routeById } from '../../data/routes';
+import { Link } from '../../router';
+import type { Lang } from '../../types';
+import Cover from './Cover';
+import Stars from './Stars';
+
+// Cartão do catálogo (spec 005, TD-012). O nome é o único link e é esticado por `::after` sobre o
+// cartão; o resto é texto. A capa é decorativa (o nome já está no link).
+interface ProjectCardProps {
+  project: CatalogProject;
+  lang: Lang;
+  text: CatalogText;
+}
+
+export default function ProjectCard({ project, lang, text }: ProjectCardProps) {
+  const route = routeById('projeto');
+  const labels = { unrated: text.unrated, partial: text.partial, rated: text.rated };
+  const name = project.name[lang];
+
+  return (
+    <li className="pcard">
+      <Cover name={name} index={project.index} badge={project.badge?.[lang]} />
+      <div className="pcard__body">
+        <h3 className="pcard__name">
+          <Link
+            to={route ? equivalentPath(route, lang, project.id) : '/projetos'}
+            className="pcard__link"
+          >
+            {name}
+          </Link>
+        </h3>
+        <div className="pcard__meta">
+          <Stars score={project.score} lang={lang} labels={labels} />
+          <span className="pcard__date">{dateText(project, lang)}</span>
+        </div>
+        <p className="pcard__stack">{project.stack.map((tag) => tag.label[lang]).join(' · ')}</p>
+        {project.summary && <p className="pcard__summary">{project.summary[lang]}</p>}
+        {project.caseStudy && <p className="pcard__case">{text.caseStudy}</p>}
+      </div>
+    </li>
+  );
+}

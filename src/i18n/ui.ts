@@ -78,13 +78,7 @@ export const ui = {
       repoCount: (n: number) => `${n} ${n === 1 ? 'repo' : 'repos'}`,
     },
     footer: 'Feito por Duda Brito · BH · 2026',
-    timeline: {
-      label: 'Linha do tempo dos projetos, do mais antigo ao mais recente',
-      orderUndetermined: (year: number) => `ordem entre os projetos de ${year} indeterminada`,
-      github: 'Ver no GitHub →',
-      readCase: 'Ler o Estudo de Caso →',
-      screenshot: (name: string, i: number, n: number) => `${name} — captura de tela ${i} de ${n}`,
-    },
+
     lightbox: {
       dialog: 'Galeria de imagens',
       open: (alt: string) => `Ampliar imagem: ${alt}`,
@@ -303,13 +297,7 @@ export const ui = {
       repoCount: (n: number) => `${n} ${n === 1 ? 'repo' : 'repos'}`,
     },
     footer: 'Made by Duda Brito · BH · 2026',
-    timeline: {
-      label: 'Project timeline, from oldest to newest',
-      orderUndetermined: (year: number) => `order among ${year} projects undetermined`,
-      github: 'View on GitHub →',
-      readCase: 'Read the Case Study →',
-      screenshot: (name: string, i: number, n: number) => `${name} — screenshot ${i} of ${n}`,
-    },
+
     lightbox: {
       dialog: 'Image gallery',
       open: (alt: string) => `Enlarge image: ${alt}`,

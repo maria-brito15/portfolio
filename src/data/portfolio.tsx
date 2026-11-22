@@ -115,17 +115,6 @@ export const portfolio = {
         ],
       ],
     },
-    projects: {
-      divider: 'projetos',
-      label: 'Trabalhos',
-      title: (
-        <>
-          Projetos em <em>destaque</em>
-        </>
-      ),
-      intro:
-        'Nem todo projeto aqui nasceu com o mesmo propósito. Alguns eu fiz pra estudar arquitetura e confiabilidade de verdade; outros só pra resolver um problema chato do dia a dia. Separei por essa diferença.',
-    },
     experience: {
       divider: 'experiências',
       label: 'Além da sala de aula',
@@ -259,17 +248,6 @@ export const portfolio = {
           'Specification-Driven Development · AI-augmented engineering · human + AI agent workflows · traceable architectural decisions',
         ],
       ],
-    },
-    projects: {
-      divider: 'projects',
-      label: 'Work',
-      title: (
-        <>
-          Featured <em>projects</em>
-        </>
-      ),
-      intro:
-        "The projects here didn't all start with the same purpose. Some I built to really dig into architecture and reliability; others just to fix some annoying everyday problem. I've split them along that line.",
     },
     experience: {
       divider: 'experience',

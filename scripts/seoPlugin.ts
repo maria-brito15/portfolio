@@ -16,7 +16,7 @@ import { routes } from '../src/data/routes';
 import { SITE_URL, absoluteUrl } from '../src/data/seo';
 import { headBlock } from '../src/data/seoDocument';
 import { isDraft } from '../src/data/routeStatus';
-import { prerenderSite } from './prerender';
+import { prerenderSite, projectPagePaths } from './prerender';
 
 const HEAD = /<!-- seo:head -->[\s\S]*?<!-- \/seo:head -->/;
 
@@ -63,7 +63,13 @@ export function seoPlugin({ prova = false }: SeoPluginOptions = {}): Plugin {
       // Páginas em construção não entram no sitemap (o HTML delas sai com noindex).
       const urls = routes
         .filter((r) => !isDraft(r.id) && !r.prova && !r.pattern)
-        .map((r) => `  <url><loc>${absoluteUrl(r.path)}</loc></url>`);
+        .map((r) => `  <url><loc>${absoluteUrl(r.path)}</loc></url>`)
+        // Uma página por projeto (spec 005), lida do conteúdo.
+        .concat(
+          projectPagePaths()
+            .filter(({ path }) => !path.startsWith('/en/'))
+            .map(({ path }) => `  <url><loc>${absoluteUrl(path)}</loc></url>`),
+        );
 
       write(
         'sitemap.xml',

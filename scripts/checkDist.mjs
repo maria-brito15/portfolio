@@ -13,6 +13,8 @@ const REQUIRED = [
   'en/404.html',
   'terminal.html',
   'en/terminal.html',
+  'projetos.html',
+  'en/projects.html',
 ];
 const BARE_FILES = new Set(['terminal.html', 'en/terminal.html']);
 
@@ -61,6 +63,18 @@ export function checkDist(dist) {
 
   for (const required of REQUIRED)
     if (!files.includes(required)) problems.push(`${required}: não foi gerado`);
+  // Detalhe de projeto (spec 005): cada `projetos/<id>.html` tem o par `en/projects/<id>.html`.
+  const detail = (folder) =>
+    files.filter((f) => f.startsWith(`${folder}/`)).map((f) => f.slice(folder.length + 1));
+  const ptDetail = detail('projetos');
+  const enDetail = detail('en/projects');
+
+  for (const name of ptDetail)
+    if (!enDetail.includes(name))
+      problems.push(`en/projects/${name}: falta o par de projetos/${name}`);
+  for (const name of enDetail)
+    if (!ptDetail.includes(name))
+      problems.push(`projetos/${name}: falta o par de en/projects/${name}`);
   for (const leftover of ['.vite']) {
     if (existsSync(join(dist, leftover))) problems.push(`dist/${leftover}: sobrou do build`);
   }

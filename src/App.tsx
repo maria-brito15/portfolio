@@ -13,6 +13,8 @@ import {
   PersonalMusic,
   PersonalTheater,
   Resume,
+  ProjectDetail,
+  Projects,
   SectionPage,
   Services,
   TerminalPage,
@@ -30,10 +32,13 @@ function Page({ id }: { id?: string }) {
       return <Home />;
     case 'sobre':
     case 'habilidades':
-    case 'projetos':
     case 'experiencias':
     case 'contato':
       return <SectionPage routeId={id} />;
+    case 'projetos':
+      return <Projects />;
+    case 'projeto':
+      return <ProjectDetail />;
     case 'curriculo':
       return <Resume />;
     case 'academico':
