@@ -134,3 +134,17 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 1 (sem ocorrência); 0 (10); 0
 - Summary: nenhuma referência às peças antigas. Regras `.proj-card`/`.featured-card`/`.ecoshop-*` de `sections.css` não foram removidas por não estarem na lista da tarefa; `git grep` não acha uso delas em TSX (candidatas a limpeza, a confirmar).
 - Verdict: PASS com ressalva (CSS órfão restante)
+
+### T5.1 e2e do catálogo e do detalhe (ESCRITO, NÃO EXECUTADO)
+- Claim: `e2e/catalog.e2e.ts` (projeto `shell`, sobre `dist-prova`) cobre, nos 2 temas × 2 idiomas: só teclado (chip, ✓, limpar, foco no `h2` Resultados), chip de 44 px com anel de foco, troca de idioma no detalhe levando ao mesmo projeto, voltar preservando `?stack=`, axe (wcag2a/aa, 21a/aa) em `/projetos` e `/projetos/ecoshop` e EN, console sem aviso (com `?stack=` válido e malicioso), query maliciosa fora do DOM, mesma origem e sem rolagem horizontal em 390 px.
+- Command: npx playwright test e2e/catalog.e2e.ts --project=shell (NEGADO pelo modo automático; não rodou); npx tsc --noEmit; npx eslint e2e playwright.config.ts --max-warnings 0
+- Exit code: não executado; 0; 0
+- Summary: o arquivo compila e passa no lint, mas nenhum teste de navegador rodou. A Duda precisa rodar `npm run prova` (ou `npx playwright test e2e/catalog.e2e.ts --project=shell`) com o `dist-prova` pronto.
+- Verdict: PENDENTE (execução na máquina da Duda)
+
+### T5.2 Medição por página (parcial)
+- Claim: `measureBundle.mjs` ganhou `--pages`, `--max-js` e `--max-css` (`parseArgs`, página pedida inexistente vira problema); o script `prova` do `package.json` mede as 4 páginas do catálogo com 110 KB de JS e 20 KB de CSS. Nenhum limite foi editado.
+- Command: npx vitest run scripts/measureBundle.test.ts; node scripts/measureBundle.mjs dist-prova --pages projetos.html,projetos/ecoshop.html,en/projects.html,en/projects/ecoshop.html --max-js 110000 --max-css 20000
+- Exit code: 0; 0
+- Summary: 10 testes verdes (passa no limite novo, reprova no antigo, argumentos inválidos). Medido: JS 107,0 KB (lista) e 106,3 KB (detalhe) gzip, CSS 15,3 KB; entrada 98,1 KB. Dentro de 110 KB. NÃO feitos: limites por chunk (página ≤ 8 KB, compartilhado ≤ 6 KB, `catalog.css` ≤ 4 KB), `--pages` em `lighthouseRun.mjs`/`inpRun.mjs`, roteiro de INP e CLS com `?stack=react` (precisam de Chrome, negado).
+- Verdict: PARCIAL

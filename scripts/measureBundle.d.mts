@@ -11,4 +11,16 @@ export function judge(
   results: { page: string; js: number; css: number }[],
   limits?: { js: number; css: number },
 ): string[];
-export function measureBundle(dir: string): { results: Measure[]; problems: string[] };
+export interface MeasureOptions {
+  pages?: string[];
+  limits?: { js: number; css: number };
+}
+export function parseArgs(argv: string[]): {
+  dir: string;
+  pages: string[];
+  limits: { js: number; css: number };
+};
+export function measureBundle(
+  dir: string,
+  options?: MeasureOptions,
+): { results: Measure[]; problems: string[] };

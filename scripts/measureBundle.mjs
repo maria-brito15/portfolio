@@ -1,7 +1,9 @@
 // Mede o gzip do JavaScript e do CSS que o HTML da `/_prova` referencia (spec 002, T5.3, TD-019):
 // `<script src>`, `<link rel="modulepreload">` e `<link rel="stylesheet">`, sem repetir arquivo.
 // Falha (exit 1) se o JS passar de 100 KB ou o CSS de 20 KB (KB = 1000 bytes, como o `vite build`).
-// Uso: `node scripts/measureBundle.mjs dist-prova`.
+// Uso: `node scripts/measureBundle.mjs dist-prova [--pages a.html,b.html] [--max-js N] [--max-css N]`
+// (spec 005, T5.2: `--pages` mede as páginas do catálogo; os limites, em bytes, só se passam
+// explicitamente, nunca são editados em silêncio).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -55,19 +57,50 @@ export function judge(results, limits = LIMITS) {
   return problems;
 }
 
-export function measureBundle(dir) {
-  const results = PAGES.filter((p) => existsSync(join(dir, p))).map((p) => measureHtml(dir, p));
+/** Lê `--pages`, `--max-js` e `--max-css` depois do diretório. Valor inválido lança. */
+export function parseArgs(argv) {
+  const [dir = 'dist-prova', ...rest] = argv;
+  const options = { dir, pages: PAGES, limits: { ...LIMITS } };
 
-  if (results.length === 0) throw new Error(`${dir}: sem _prova.html (rode npm run build:prova)`);
+  for (let i = 0; i < rest.length; i += 2) {
+    const flag = rest[i];
+    const value = rest[i + 1];
 
-  return { results, problems: judge(results) };
+    if (value === undefined) throw new Error(`${flag}: falta o valor`);
+    if (flag === '--pages') options.pages = value.split(',').filter(Boolean);
+    else if (flag === '--max-js' || flag === '--max-css') {
+      const number = Number(value);
+
+      if (!Number.isInteger(number) || number <= 0)
+        throw new Error(`${flag}: ${value} não é um número de bytes`);
+      options.limits[flag === '--max-js' ? 'js' : 'css'] = number;
+    } else throw new Error(`argumento desconhecido: ${flag}`);
+  }
+
+  return options;
+}
+
+export function measureBundle(dir, { pages = PAGES, limits = LIMITS } = {}) {
+  const results = pages.filter((p) => existsSync(join(dir, p))).map((p) => measureHtml(dir, p));
+
+  if (results.length === 0) throw new Error(`${dir}: sem ${pages.join(', ')} (rode o build)`);
+
+  const missing = pages.filter((p) => !existsSync(join(dir, p)));
+
+  return {
+    results,
+    problems: [
+      ...missing.map((p) => `${p}: página pedida não existe em ${dir}`),
+      ...judge(results, limits),
+    ],
+  };
 }
 
 const isMain = Boolean(process.argv[1]) && pathToFileURL(process.argv[1]).href === import.meta.url;
 
 if (isMain) {
-  const dir = process.argv[2] ?? 'dist-prova';
-  const { results, problems } = measureBundle(dir);
+  const { dir, pages, limits } = parseArgs(process.argv.slice(2));
+  const { results, problems } = measureBundle(dir, { pages, limits });
 
   for (const r of results) {
     console.log(
@@ -78,7 +111,7 @@ if (isMain) {
   console.log(
     problems.length
       ? 'measureBundle: ESTOUROU a meta (parar e propor à Duda, sem editar a meta)'
-      : `measureBundle: OK (limites JS ${LIMITS.js / 1000} KB, CSS ${LIMITS.css / 1000} KB)`,
+      : `measureBundle: OK (limites JS ${limits.js / 1000} KB, CSS ${limits.css / 1000} KB)`,
   );
   process.exit(problems.length ? 1 : 0);
 }

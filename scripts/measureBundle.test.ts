@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { judge, LIMITS, measureBundle, referencedAssets } from './measureBundle.mjs';
+import { judge, LIMITS, measureBundle, parseArgs, referencedAssets } from './measureBundle.mjs';
 
 const HTML = `<html><head>
 <script id="boot">inline()</script>
@@ -84,5 +84,63 @@ describe('measureBundle', () => {
 
   it('as metas são as da spec: 100 KB de JS e 20 KB de CSS', () => {
     expect(LIMITS).toEqual({ js: 100_000, css: 20_000 });
+  });
+});
+
+describe('--pages, --max-js e --max-css (spec 005, T5.2)', () => {
+  it('parseArgs lê a lista de páginas e os limites em bytes; o padrão não muda', () => {
+    expect(parseArgs([])).toEqual({
+      dir: 'dist-prova',
+      pages: ['_prova.html', 'en/_prova.html'],
+      limits: LIMITS,
+    });
+    expect(
+      parseArgs([
+        'dist',
+        '--pages',
+        'projetos.html,en/projects.html',
+        '--max-js',
+        '110000',
+        '--max-css',
+        '20000',
+      ]),
+    ).toEqual({
+      dir: 'dist',
+      pages: ['projetos.html', 'en/projects.html'],
+      limits: { js: 110_000, css: 20_000 },
+    });
+  });
+
+  it('parseArgs recusa número inválido, valor faltando e flag desconhecida', () => {
+    expect(() => parseArgs(['d', '--max-js', 'x'])).toThrow(/bytes/);
+    expect(() => parseArgs(['d', '--max-js', '-5'])).toThrow(/bytes/);
+    expect(() => parseArgs(['d', '--max-css'])).toThrow(/falta o valor/);
+    expect(() => parseArgs(['d', '--foo', '1'])).toThrow(/desconhecido/);
+  });
+
+  it('mede a página pedida e julga com o limite pedido (passa no limite novo, reprova no antigo)', () => {
+    const root = mkdtempSync(join(tmpdir(), 'measure-pages-'));
+    const big = noisy(14_000);
+
+    made.push(root);
+    write(root, 'projetos.html', '<script type="module" src="/static/p.js"></script>');
+    write(root, 'static/p.js', big);
+
+    const size = gzipSync(big).length;
+    const roomy = { limits: { js: size + 10, css: 20_000 }, pages: ['projetos.html'] };
+    const tight = { limits: { js: size - 1, css: 20_000 }, pages: ['projetos.html'] };
+
+    expect(measureBundle(root, roomy).problems).toEqual([]);
+    expect(measureBundle(root, tight).problems.join(' ')).toContain('projetos.html: JS');
+  });
+
+  it('página pedida que não existe vira problema, não silêncio', () => {
+    const root = mkdtempSync(join(tmpdir(), 'measure-miss-'));
+
+    made.push(root);
+    write(root, 'a.html', '<p>x</p>');
+    expect(measureBundle(root, { pages: ['a.html', 'b.html'] }).problems.join(' ')).toContain(
+      'b.html: página pedida não existe',
+    );
   });
 });
