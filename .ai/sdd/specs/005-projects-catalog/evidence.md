@@ -70,3 +70,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0; 0; 1 (sem ocorrência)
 - Summary: 20 testes verdes (3 arquivos de src/components/catalog); 4 e 5 critérios; parcial 2 de 4; barra aria-hidden.
 - Verdict: PASS
+
+### Fase 1: verify
+- Claim: Fase 1 (T1.1 a T1.9) fechada com verify verde.
+- Command: npm run verify
+- Exit code: 0 (a 1ª execução falhou no lint em cover.ts e contrast.test.ts; corrigido e repetido)
+- Summary: verify OK em 123,4 s (orçamento 180 s): prettier 12,4 s, eslint 30,5 s, tsc 24,3 s, vitest 46,8 s, build 9,4 s.
+- Verdict: PASS

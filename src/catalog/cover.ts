@@ -19,10 +19,8 @@ export function coverInitial(name: string): string {
     if (ALPHANUMERIC.test(char)) return char.toLocaleUpperCase();
   }
 
-  const first = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
-    .segment(name)
-    [Symbol.iterator]()
-    .next();
+  const segments = new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(name);
+  const first = segments[Symbol.iterator]().next();
 
   return first.done ? '' : first.value.segment;
 }

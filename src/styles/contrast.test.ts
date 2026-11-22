@@ -213,6 +213,7 @@ describe('contraste dos tokens (FR-007, TD-003)', () => {
         4.5,
       );
     }
+
     for (const tone of Object.values(darkCovers)) {
       expect(DARK_TONES).toContain(tone);
       expect(ratio(dark['text'], dark[tone]), `escuro: --text sobre --${tone}`).toBeGreaterThan(
