@@ -1,6 +1,7 @@
 # 009 Terminal, Tasks
-**Status:** draft (ver `.status`) · **Versão:** 1.0 · **Autor:** Claude (arquiteto, rascunho para a Duda) · **Data:** 2026-11-19
-**Entrada:** `requirements.md` v1.0 (aprovada), `design.md` (aprovado em 2026-11-19, com a seção "Decisões da Duda (2026-11-19)": DQ-001 a DQ-010 aceitas), modelos `specs/001` e `specs/002` (`tasks.md`).
+**Status:** ver `.status` (fonte de verdade) · **Versão:** 1.1 · **Autor:** Claude (arquiteto, rascunho para a Duda) · **Data:** 2026-11-19
+**Entrada:** `requirements.md` v1.0 (aprovada), `design.md` v0.2 (aprovado em 2026-11-19, com a seção "Decisões da Duda (2026-11-19)": DQ-001 a DQ-010 aceitas), modelos `specs/001` e `specs/002` (`tasks.md`).
+**Nota v1.1 (2026-11-22, revisão geral G-01 a G-14):** gate da 003 reescrito (implementada, T6.1 fechada); varreduras de resíduo alcançáveis (excluem `removed.test.ts`); T3.3 inclui `sections.ts`; T2.3 com a ordem ler, mostrar, gravar; T1.4, T2.4, T5.1 e T5.2 com os textos EN, o teste de `.next`, o cenário de idioma na 404 e a medição de LCP, CLS e Lighthouse; Q-T1 e Q-T2 respondidas por recomendação. Sem requisito novo; 17 tarefas e 50 h inalteradas.
 **Estimativa total:** 17 tarefas, **50 h** (1 a 4 h cada), em 6 fases (0 a 5). A "Ação da Duda" (fora da contagem) está no fim.
 
 ## Como ler
@@ -25,8 +26,8 @@
 - **`src/App.test.tsx` tem diff não commitado de outra tarefa** (2 linhas, em 2026-11-19). Antes de editar esse arquivo, o implementador roda `git diff src/App.test.tsx`, registra o resultado na evidência e **não sobrescreve** o diff alheio (se precisar de teste novo, cria arquivo próprio). Tarefas afetadas: T3.2, T3.3, T4.1.
 
 ## Dependência da spec 003 (conteúdo)
-A 003 está em `design:approved`; ainda não há conteúdo em `src/content/`. Tudo o que lê conteúdo ou remove arquivos que a 003 substitui depende dela:
-- **Bloqueadas até a 003 fechar** (`.status` da 003 em `implementation:done` ou posterior; a T0.1 confere): **T1.3, T1.4, T2.2, T3.1, T3.2, T3.3, T4.1, T5.1, T5.2, T5.3**.
+A 003 está **implementada** (conteúdo migrado e registrado em `src/content/`; T6.1 fechada em `003/evidence.md`). O gate aceita esse estado real, sem exigir `implementation:done` nem `review:done`. Ordem entre specs: 007, 008, 009. Tudo o que lê conteúdo ou remove arquivos que a 003 substitui depende dela (hoje atendida):
+- **Dependem da 003 implementada** (liberadas desde 2026-11-22; a T0.1 confere que `src/content/registry.ts` lista os arquivos e que `003/evidence.md` tem a T6.1 em PASS): **T1.3, T1.4, T2.2, T3.1, T3.2, T3.3, T4.1, T5.1, T5.2, T5.3**.
 - **Sem dependência de conteúdo** (podem começar antes, ver pergunta Q-T1): **T0.1, T0.2, T1.1, T1.2, T2.1, T2.3, T2.4**.
 - Se o design/implementação da 003 renomear módulos, só `sources.ts` muda (TD-008). Os campos exatos do resumo de `curriculo` e `academico` são fixados na T1.3, a partir do design da 003, e voltam para o `design.md` desta spec (tabela "Saída de cada comando") para a Duda ver.
 
@@ -118,7 +119,7 @@ Arquivos novos com sufixo `.next` onde o nome colide com o antigo (`commands.ts`
 - **Requisito:** FR-004, FR-005, FR-006, NFR-002 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T1.1, T1.2, T1.3
 - **Trabalho:** `src/terminal/commands.next.ts` (renomeado na T3.1): tabela de `ajuda`, `ls` (rotas com `menu: true` por `order`, `desc` da rota), `whoami` (link para `/curriculo`), `projetos`, `curriculo`, `academico`, `contato`, `home` (`{ navigate }` para `pathInLang('/', lang)`), com `routeId` nos de página; `runCommand(input, lang)` puro: `fold` do 1º token, nomes PT e EN valem nos dois idiomas, argumento extra gera `uso: <nome>` + "digite ajuda", desconhecido gera "<texto>: comando não encontrado. Digite “ajuda”." + `Quis dizer` quando houver, vazio devolve nada. Sem apelidos, sem `fetch`, sem `eval`.
 - **Testes:** `src/terminal/commands.test.ts` (V-04, V-17): cada comando em PT e EN, com maiúscula e sem acento; saída não vazia nos dois idiomas; `projetos xyz` dá `uso:`; `trilhas` não sugere nada; `<img onerror=...>`, `javascript:` e `{{7*7}}` saem como texto; nenhum `fetch` no módulo (varredura). `src/terminal/removed.test.ts` (V-05): o conjunto de comandos é exatamente os oito; `neofetch`, `fortunes`, `agora`, `setup`, `cd`, `tema`, `idioma`, `trilhas`, `personas`, `jogos`, `assistente` respondem como desconhecidos; todo `routeId` existe na tabela (`routeById`) e o `href` da saída é `pathInLang(route.path, lang)`.
-- **Critérios de aceitação:** cada comando de página tem rota equivalente; `ls` não escreve caminho nenhum à mão; o `removed.test.ts` da varredura de `neofetch|fortune|Matrix|BootSequence` em `src/` fica para a T3.1 (o código antigo ainda existe).
+- **Critérios de aceitação:** cada comando de página tem rota equivalente; `ls` não escreve caminho nenhum à mão; a varredura de resíduo de produção (`neofetch|fortune|BootSequence`, fora de `removed.test.ts`) fica para a T3.1 (o código antigo ainda existe). O texto de desconhecido e de `uso:` sai por idioma (PT: "Digite “ajuda”", EN: "Type “help”"; G-03) e o teste confere a frase de cada idioma.
 - **Arquivos prováveis:** `src/terminal/commands.next.ts`, `src/terminal/commands.test.ts`, `src/terminal/removed.test.ts`
 - **Verificação:** `npx vitest run src/terminal/commands.test.ts src/terminal/removed.test.ts src/terminal/equivalence.test.ts` (exit 0); `npm run verify` (exit 0).
 
@@ -143,15 +144,15 @@ Arquivos novos com sufixo `.next` onde o nome colide com o antigo (`commands.ts`
 
 ### T2.3 `hint.ts`: dica de primeira visita (TD-012)
 - **Requisito:** FR-013 · **Prioridade:** P1 · **Estimativa:** 1 h · **Dependências:** T0.1
-- **Trabalho:** `src/terminal/hint.ts`: leitura/escrita de `localStorage['portfolio-terminal-hint']` em `try/catch`, `useSyncExternalStore` com snapshot de servidor "não vista"; a marca é gravada **ao abrir** o terminal (DQ-008).
-- **Testes:** `src/terminal/hint.test.ts` (V-14): 1ª visita mostra, 2ª não; com `localStorage` que lança erro mostra em toda visita e não lança.
+- **Trabalho:** `src/terminal/hint.ts`: leitura/escrita de `localStorage['portfolio-terminal-hint']` em `try/catch`, `useSyncExternalStore` com snapshot de servidor "não vista"; a marca é gravada **ao abrir** o terminal (DQ-008), no `useEffect` de abertura, direto em `localStorage` e **sem notificar o store** (a dica da visita atual não some); abrir o terminal pela 404 **não grava** a marca (G-10).
+- **Testes:** `src/terminal/hint.test.ts` (V-14): 1ª visita mostra, 2ª não; com `localStorage` que lança erro mostra em toda visita e não lança; a dica continua visível depois da gravação na mesma visita; a 404 não grava a marca.
 - **Critérios de aceitação:** nada mais usa armazenamento no terminal.
 - **Arquivos prováveis:** `src/terminal/hint.ts`, `src/terminal/hint.test.ts`
 - **Verificação:** `npx vitest run src/terminal/hint.test.ts` (exit 0); `npm run verify` (exit 0).
 
 ### T2.4 `TerminalPage.next.tsx` e o HTML pré-renderizado (TD-009)
 - **Requisito:** FR-001, FR-002, FR-009, FR-013, NFR-003 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T2.3, T1.2 (o `Terminal` monta depois da hidratação; usa um marcador até a T2.2)
-- **Trabalho:** `main` da variante `bare` com `a` "Sair do terminal" (primeiro item), `h1` "Terminal", dica (escondida com `hidden` após a hidratação se já vista, sem mudar a altura), seção do terminal só no cliente (`useSyncExternalStore`, snapshot de servidor `false`), `nav aria-label="Páginas"` com a lista "Prefere sem terminal?" (um link por rota de menu, lida da tabela) sempre visível, e `<noscript>` "O terminal precisa de JavaScript. Use as páginas acima". Conferir que o `prerender` emite o `<noscript>`; se não, fallback do TD-009 (parágrafo `hidden` revelado só sem JS por CSS).
+- **Trabalho:** `main` da variante `bare` com `a` "Sair do terminal" (primeiro item), `h1` "Terminal", dica (escondida com `hidden` após a hidratação se já vista, sem mudar a altura), seção do terminal só no cliente (`useSyncExternalStore`, snapshot de servidor `false`), `nav aria-label="Páginas"` com a lista "Prefere sem terminal?" (um link por rota de menu, lida da tabela) sempre visível, e `<noscript>` "O terminal precisa de JavaScript. Use as páginas acima". Antes da T3.1 a rota ainda é a página antiga: o teste **importa `TerminalPage.next.tsx` direto** e a renderiza no servidor; depois da T3.1 o mesmo teste lê o HTML real (G-04). O teste confere também o `hreflang` recíproco de `/terminal` e `/en/terminal` (G-09). Conferir que o `prerender` emite o `<noscript>`; se não, fallback do TD-009 (parágrafo `hidden` revelado só sem JS por CSS).
 - **Testes:** `scripts/prerenderTerminal.test.ts` (V-10): HTML de `/terminal` e `/en/terminal` tem um `h1`, "Sair do terminal" primeiro, a lista de rotas do menu como links, a mensagem sem JavaScript, e **não** tem o formulário.
 - **Critérios de aceitação:** sem divergência de hidratação (nenhum aviso no teste de hidratação existente da 002); `/terminal` segue fora do menu.
 - **Arquivos prováveis:** `src/pages/TerminalPage.next.tsx`, `scripts/prerenderTerminal.test.ts`
@@ -163,7 +164,7 @@ Arquivos novos com sufixo `.next` onde o nome colide com o antigo (`commands.ts`
 ### T3.1 Trocar o terminal e remover `src/terminal/` antigo (TD-001)
 - **Requisito:** FR-005, FR-010, FR-011 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T2.2, T2.4, T1.4, **003 fechada**
 - **Trabalho:** renomear `*.next.*` para os nomes finais (`commands.ts`, `Terminal.tsx`, `TerminalOutput.tsx`, `useTerminal.ts`, `TerminalPage.tsx`, `terminal.css`, testes) e **remover** (lista aprovada, DQ-010): `src/terminal/extras/` inteira (com `ascii.test.ts`, `Boot.test.tsx`, `extras.test.tsx`, `personal.test.tsx`, `phase3.test.tsx`), `commands.tsx`, `TerminalSession.tsx`, `sessionContext.ts`, `outputs.tsx`, `views.tsx`, `sectionViews.tsx`, `sectionsHelpers.ts`, `pageIndex.tsx`, `catalog.ts`, `CommandInput.tsx`, e os testes `deadCode.test.ts`, `redirect.test.tsx`, `sections.index.test.tsx`, `sections.nav.test.tsx`, `sections.pagesA.test.tsx`, `sections.pagesB.test.tsx`, `Terminal.test.tsx` (antigo). **Fica:** `Prompt.tsx`, `src/utils/suggest.ts`, `suggestRoutes.ts`, `shortcuts.ts`, `sections.ts`, `lazyPages.ts`. Antes de apagar cada arquivo, confirmar por `git grep` que nenhum arquivo que fica o importa; `tsc` pega o resto.
-- **Testes:** acrescentar ao `removed.test.ts` a varredura: nenhum arquivo de `src/` contém `neofetch`, `fortune`, `Matrix`, `BootSequence`; `src/styles/styles.test.ts` e `removed.test.ts` (V-11): CSS do terminal sem `animation`/`transition` fora de movimento reduzido e nenhum timer de digitação no código.
+- **Testes:** acrescentar ao `removed.test.ts` a varredura: nenhum arquivo de **produção** de `src/` (fora do próprio `removed.test.ts`, que lista os nomes como dado) contém `neofetch`, `fortune` ou `BootSequence`; `src/styles/styles.test.ts` e `removed.test.ts` (V-11): CSS do terminal sem `animation`/`transition` fora de movimento reduzido e nenhum timer de digitação no código.
 - **Critérios de aceitação:** `/terminal` funciona com o terminal novo; nenhum arquivo `*.next.*` sobra em `src/terminal`; a lista de arquivos removidos vai para o `evidence.md`.
 - **Arquivos prováveis:** `src/terminal/*`, `src/pages/TerminalPage.tsx`, `src/styles/terminal.css`
 - **Verificação:** `git ls-files "src/terminal/*.next.*" "src/**/*.next.*"` (vazio); `npx vitest run src/terminal src/styles` (exit 0); `npm run verify` (exit 0).
@@ -174,15 +175,15 @@ Arquivos novos com sufixo `.next` onde o nome colide com o antigo (`commands.ts`
 - **Testes:** os arquivos ajustados passam; `src/i18n` (paridade) verde.
 - **Critérios de aceitação:** nenhum resíduo dos nomes removidos; só o que o terminal antigo usava é apagado.
 - **Arquivos prováveis:** os listados acima.
-- **Verificação:** `git grep -n -i -E "TerminalProvider|RunButton|CommandCatalog|fortunes" -- src e2e` (exit 1, sem saída); `npx vitest run src/components src/pages src/i18n src/appImports.test.ts` (exit 0); `npm run verify` (exit 0).
+- **Verificação:** `git grep -n -i -E "TerminalProvider|RunButton|CommandCatalog|fortunes" -- src e2e ':!src/terminal/removed.test.ts'` (exit 1, sem saída); `npx vitest run src/components src/pages src/i18n src/appImports.test.ts` (exit 0); `npm run verify` (exit 0).
 
 ### T3.3 Limpar `routes.ts` e `main.tsx`, sem `?cmd=` (TD-013, DQ-006)
 - **Requisito:** FR-001, FR-011 · **Prioridade:** P0 · **Estimativa:** 2 h · **Dependências:** T3.1, T0.2
-- **Trabalho:** em `src/data/routes.ts` remover `terminalUrl` e o campo `command` das rotas; simplificar `legacyCommandTarget` para levar `/?cmd=…` a `/terminal` sem query (o uso em `src/router.tsx` fica); em `src/main.tsx` remover `import './styles/terminal.css'` (o `Terminal` importa o CSS). Ajustar `src/data/routes.test.ts`. **Nenhum texto da spec 002 muda.** Regra do diff de `src/App.test.tsx` se for tocado.
+- **Trabalho:** em `src/data/routes.ts` remover `terminalUrl` e o campo `command` das rotas, e em `src/data/sections.ts` (que lê `route.command`, G-06) o uso desse campo, sem mais nada; simplificar `legacyCommandTarget` para levar `/?cmd=…` a `/terminal` sem query (o uso em `src/router.tsx` fica); em `src/main.tsx` remover `import './styles/terminal.css'` (o `Terminal` importa o CSS). Ajustar `src/data/routes.test.ts`. **Nenhum texto da spec 002 muda.** Regra do diff de `src/App.test.tsx` se for tocado.
 - **Testes:** `src/data/routes.test.ts` (V-01): `terminal` é `bare`, fora do menu, não aparece em `ls` nem na navegação, `/en/terminal` existe; teste de que `/?cmd=ajuda` leva a `/terminal`.
 - **Critérios de aceitação:** nenhuma rota carrega `command`; a 404 mantém o estilo (T0.2); build verde.
-- **Arquivos prováveis:** `src/data/routes.ts`, `src/data/routes.test.ts`, `src/router.tsx`, `src/main.tsx`
-- **Verificação:** `git grep -n -E "terminalUrl|command:" -- src/data/routes.ts src/router.tsx` (exit 1); `npx vitest run src/data/routes.test.ts` (exit 0); `npm run verify` (exit 0).
+- **Arquivos prováveis:** `src/data/routes.ts`, `src/data/routes.test.ts`, `src/data/sections.ts`, `src/router.tsx`, `src/main.tsx`
+- **Verificação:** `git grep -n -E "terminalUrl|command:|\.command\b" -- src/data/routes.ts src/data/sections.ts src/router.tsx` (exit 1); `npx vitest run src/data/routes.test.ts` (exit 0); `npm run verify` (exit 0).
 
 ---
 
@@ -202,13 +203,13 @@ Arquivos novos com sufixo `.next` onde o nome colide com o antigo (`commands.ts`
 - **Requisito:** FR-001, FR-002, FR-003, FR-007, FR-012, NFR-001, NFR-003 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T3.3, T4.1
 - **Trabalho:** e2e novo (sem alterar `scripts/inpRun.mjs`): só teclado da abertura até `home`, foco visível, Tab e Shift+Tab saem do campo (foco nunca preso); axe sem violação em `/terminal` e `/en/terminal`, claro e escuro, com saída longa e com erro; contraste ≥ 4,5:1; 404 (abrir, oito comandos, fechar, `home`); INP ≤ 200 ms em `ajuda` e `projetos` (`PerformanceObserver` de `event`).
 - **Testes:** o próprio e2e (V-08, V-13, V-16, V-18).
-- **Critérios de aceitação:** todos os grupos (`-g axe`, `-g 404`, `-g INP`) verdes; capturas no padrão do `e2e/shots`, se a 002 já o usa.
+- **Critérios de aceitação:** o cenário da 404 inclui "com o terminal aberto, trocar o idioma pelo seletor da casca: as entradas se redesenham, o terminal continua aberto, o foco não se perde" (G-08) e a ordem de foco da 404 ("Fechar o terminal" primeiro dentro do terminal, G-02); todos os grupos (`-g axe`, `-g 404`, `-g INP`) verdes; capturas no padrão do `e2e/shots`, se a 002 já o usa.
 - **Arquivos prováveis:** `e2e/terminal.e2e.ts`, `playwright.config.*` (só se faltar projeto)
 - **Verificação:** `npx playwright test e2e/terminal.e2e.ts` (exit 0); `npx playwright test e2e/terminal.e2e.ts -g axe`; `-g 404`; `-g INP` (exit 0 cada). Se o Chrome não puder rodar na máquina, a tarefa fica `PENDENTE` (como a medição da 002), não `PASS`.
 
 ### T5.2 Orçamento de JS e CSS do terminal (TD-011, DQ-005) **[003]**
 - **Requisito:** NFR-001 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T3.3, T4.1, T0.1
-- **Trabalho:** estender `scripts/measureBundle.mjs` (com teste em `scripts/measureBundle.test.ts`) para medir, em gzip, o chunk do terminal (sem React nem chunks compartilhados), o CSS do terminal e o lançador da 404; checar que `main.tsx` não importa `terminal.css`. Comparar com a linha de base da T0.1.
+- **Trabalho:** (G-11) incluir `/terminal`, `/en/terminal` e a 404 na lista de páginas do `npm run prova` (flag criada na 005/T5.2; se a 009 vier antes, estender aqui, dentro das 3 h) e registrar no `evidence.md` LCP ≤ 2,5 s, CLS ≤ 0,1 (inclui os 44 px reservados do lançador) e Lighthouse ≥ 95 em acessibilidade, SEO e boas práticas, depois da T3.1. Estender `scripts/measureBundle.mjs` (com teste em `scripts/measureBundle.test.ts`) para medir, em gzip, o chunk do terminal (sem React nem chunks compartilhados), o CSS do terminal e o lançador da 404; checar que `main.tsx` não importa `terminal.css`. Comparar com a linha de base da T0.1.
 - **Testes:** `scripts/measureBundle.test.ts` cobre a nova checagem (limite excedido reprova; dentro passa).
 - **Critérios de aceitação:** (V-15) JS do 1º acesso ≤ 100 KB **e sem aumento medido** contra a linha de base; chunk do terminal ≤ 10 KB; CSS ≤ 3 KB; lançador ≤ 1 KB. **Se não couber: parar e levar à Duda; não editar o número.**
 - **Arquivos prováveis:** `scripts/measureBundle.mjs`, `scripts/measureBundle.test.ts`
@@ -220,7 +221,7 @@ Arquivos novos com sufixo `.next` onde o nome colide com o antigo (`commands.ts`
 - **Testes:** os já existentes; nenhum novo.
 - **Critérios de aceitação:** nenhum resíduo; `verify` exit 0 nos tempos; evidência manual registrada ou pendência explícita.
 - **Arquivos prováveis:** `.ai/sdd/specs/009-terminal/evidence.md`, `.ai/sdd/INDEX.md`
-- **Verificação:** `git grep -n -i -E "neofetch|fortune|BootSequence|TerminalProvider|RunButton|CommandCatalog|terminalUrl" -- src e2e` (exit 1, sem saída); `npm run verify` (exit 0).
+- **Verificação:** `git grep -n -i -E "neofetch|fortune|BootSequence|TerminalProvider|RunButton|CommandCatalog|terminalUrl" -- src e2e ':!src/terminal/removed.test.ts'` (exit 1, sem saída); `npm run verify` (exit 0).
 
 ---
 
@@ -231,12 +232,12 @@ Arquivos novos com sufixo `.next` onde o nome colide com o antigo (`commands.ts`
 4. Responder as perguntas abertas abaixo.
 
 ## Perguntas abertas
-- **Q-T1:** o design (TD-008) diz que nenhuma tarefa começa antes da 003. Este `tasks.md` libera T0.1, T0.2, T1.1, T1.2, T2.1, T2.3 e T2.4 (sem conteúdo) para adiantar, e bloqueia as demais. Serve, ou prefere tudo só depois da 003?
-- **Q-T2:** os campos exatos de `curriculo` e `academico` são fixados na T1.3 e voltam ao `design.md`. A Duda quer revisar essa alteração antes do código, ou basta o registro na evidência?
+- **Q-T1 (respondida por recomendação, a confirmar):** o design (TD-008) diz que nenhuma tarefa começa antes da 003; com a 003 implementada, todas as tarefas estão liberadas. Antes: este `tasks.md` liberava T0.1, T0.2, T1.1, T1.2, T2.1, T2.3 e T2.4 (sem conteúdo) para adiantar, e bloqueia as demais. Serve, ou prefere tudo só depois da 003?
+- **Q-T2 (respondida por recomendação, a confirmar):** os campos exatos de `curriculo` e `academico` são fixados na T1.3 e voltam ao `design.md` como nota de versão; basta o registro na evidência, e a Duda revê no fechamento.
 
 ## Confirm before building
 Antes de qualquer tarefa de implementação, o implementador restata com as próprias palavras e espera o **OK explícito da Duda**:
 1. **FRs (resumo):** terminal em `/terminal` e `/en/terminal` sem casca e fora do menu, "Sair" primeiro, oito comandos sem argumento, saída em região ao vivo educada, Tab e setas, conteúdo só da 003, sem JavaScript uma lista de páginas e mensagem, terminal sob demanda na 404, dica de primeira visita, remoção do código antigo.
 2. **Restrições:** branch `rebuild/sdd`, nenhum `git push`, nada na `main`; remoção só nas tarefas e só depois da 003; diff alheio de `src/App.test.tsx` conferido antes de editar; `NotFound.tsx` e o texto da 002 intocados; orçamento 10 KB JS, 3 KB CSS, 1 KB lançador não editado em silêncio.
-3. **Perguntas abertas:** Q-T1 e Q-T2.
+3. **Perguntas abertas:** nenhuma; Q-T1 e Q-T2 foram respondidas por recomendação (a confirmar).
 Nada de código antes de `tasks:approved`.

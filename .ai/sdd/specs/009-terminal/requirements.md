@@ -1,5 +1,7 @@
 # 009 Terminal, Requirements
-**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.0   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.1   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+
+**Nota v1.1 (2026-11-22, G-02, G-07, G-12):** FR-002 vale para `/terminal`; na 404 a ordem é a do FR-012 (casca primeiro e, dentro do terminal, "Fechar o terminal"); o teste de código morto sai com o código e é substituído por `removed.test.ts`, `tsc` e `eslint`; Q-001 a Q-005 estão respondidas. Nenhum requisito novo.
 
 ## Overview
 O terminal é um diferencial para quem é técnico: uma forma alternativa de navegar o portfólio por comandos. Fica em `/terminal`, **fora do menu principal** (V-D-004), numa variante sem casca (spec 002, FR-041), e nunca é a única forma de ver uma informação. Esta spec o faz funcionar na casca nova, acessível, e sem comandos de funcionalidade removida.
@@ -134,7 +136,7 @@ A 404 é da spec 002, aprovada, e não pode mudar em silêncio. O requisito do 4
 ## Risks
 | Risk | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- |
-| Código antigo do terminal acoplado a módulos removidos | Alta | Médio | FR-011; teste de código morto já existe |
+| Código antigo do terminal acoplado a módulos removidos | Alta | Médio | FR-011; `removed.test.ts` (inventário), `tsc` e `eslint` do `verify` e `git grep` antes de apagar cada arquivo (o `deadCode.test.ts` antigo sai com o código; exportação órfã futura não é detectada automaticamente) |
 | Conjunto de comandos cresce sem fim | Média | Baixo | Q-001 fecha a lista |
 | Terminal vira única fonte de algo | Baixa | Alto | FR-006 |
 
@@ -150,4 +152,4 @@ A 404 é da spec 002, aprovada, e não pode mudar em silêncio. O requisito do 4
 | `trilhas` | desconhecido (removido) |
 
 ## Confirm before building
-Responda Q-001 a Q-004 antes de aprovar; restate os FRs antes do design.
+Q-001 a Q-005 estão respondidas (ver acima); restate os FRs antes do design.
