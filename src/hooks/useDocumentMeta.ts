@@ -9,20 +9,20 @@ const JSON_LD_ID = 'ld-json';
 // que gera o HTML estático no build; aqui só se corrige o que já veio da rota. O módulo
 // (~10 kB) é carregado sob demanda: o HTML de cada rota já nasce com o <head> certo, então a
 // primeira pintura não depende dele.
-export function useDocumentMeta(routeId: string) {
+export function useDocumentMeta(routeId: string, slug?: string) {
   const { lang } = useLanguage();
 
   useEffect(() => {
     let live = true;
 
     import('../data/seoHead').then(({ headTags, jsonLdFor, tagSelector }) => {
-      if (live) apply(routeId, lang, headTags, jsonLdFor, tagSelector);
+      if (live) apply(routeId, lang, slug, headTags, jsonLdFor, tagSelector);
     });
 
     return () => {
       live = false;
     };
-  }, [routeId, lang]);
+  }, [routeId, lang, slug]);
 }
 
 type Seo = typeof import('../data/seoHead');
@@ -30,11 +30,12 @@ type Seo = typeof import('../data/seoHead');
 function apply(
   routeId: string,
   lang: Lang,
+  slug: string | undefined,
   headTags: Seo['headTags'],
   jsonLdFor: Seo['jsonLdFor'],
   tagSelector: Seo['tagSelector'],
 ) {
-  const { title, tags } = headTags(routeId, lang);
+  const { title, tags } = headTags(routeId, lang, slug);
 
   document.title = title;
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';

@@ -143,7 +143,7 @@ describe('tags do <head>', () => {
   it('canonical absoluto, sem barra final (exceto a home), e og:url igual a ele', () => {
     expect(find(headTags('home', 'pt').tags, 'canonical')?.attrs.href).toBe(`${SITE_URL}/`);
 
-    for (const r of routes.filter((r) => r.id !== 'home')) {
+    for (const r of routes.filter((r) => r.id !== 'home' && !r.pattern)) {
       const { tags } = headTags(r.id, 'pt');
       const canonical = find(tags, 'canonical')?.attrs.href;
 
@@ -234,7 +234,7 @@ describe('JSON-LD', () => {
   it('toda página, exceto a home, tem BreadcrumbList terminando na própria URL', () => {
     expect(ofType('home', 'BreadcrumbList')).toBeUndefined();
 
-    for (const r of routes.filter((r) => r.id !== 'home')) {
+    for (const r of routes.filter((r) => r.id !== 'home' && !r.pattern)) {
       const items = (ofType(r.id, 'BreadcrumbList')?.itemListElement ?? []) as {
         position: number;
         item: string;

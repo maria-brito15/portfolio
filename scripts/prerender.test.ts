@@ -17,7 +17,7 @@ const TEMPLATE = [
 ].join('\n');
 
 const PATHS = routes
-  .filter((route) => !route.prova)
+  .filter((route) => !route.prova && !route.pattern)
   .flatMap((route) => [
     {
       id: route.id,

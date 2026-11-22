@@ -12,8 +12,8 @@ const renderTag = ({ tag, attrs }: HeadTag) =>
     .map(([key, value]) => `${key}="${escapeHtml(value)}"`)
     .join(' ')} />`;
 
-export function headBlock(routeId: string, lang: Lang): string {
-  const { title, tags } = headTags(routeId, lang);
+export function headBlock(routeId: string, lang: Lang, slug?: string): string {
+  const { title, tags } = headTags(routeId, lang, slug);
   const graph = jsonLdFor(routeId, lang);
   // `<` escapado: nada dentro do JSON pode fechar a tag <script>.
   const json = graph ? JSON.stringify(graph).replace(/</g, '\u003c') : '';

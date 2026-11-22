@@ -7,7 +7,8 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { build, type InlineConfig } from 'vite';
-import { allRoutes } from '../src/data/routes';
+import { projects } from '../src/content/projects.content';
+import { allRoutes, equivalentPath, routeById } from '../src/data/routes';
 import type { AssembleInput, RenderedRoute } from '../src/entry-server';
 
 export interface EntryServer {
@@ -91,8 +92,26 @@ export function assertRendered(path: string, html: string) {
   if (!/<h1[ >]/.test(html)) throw new Error(`pré-render de ${path}: sem <h1>`);
 }
 
-/** Todos os endereços a gerar: cada rota (de verdade) nos dois idiomas e a 404 nos dois. */
-export function prerenderPaths(prova = false): { path: string; routeId?: string }[] {
+/** Uma página de projeto por id × idioma, lida do conteúdo: projeto novo cria a página sem editar a tabela. */
+export function projectPagePaths(): { path: string; routeId: string }[] {
+  const route = routeById('projeto');
+
+  if (!route) return [];
+
+  return projects.flatMap(({ id }) => [
+    { path: equivalentPath(route, 'pt', id), routeId: route.id },
+    { path: equivalentPath(route, 'en', id), routeId: route.id },
+  ]);
+}
+
+/**
+ * Todos os endereços a gerar: cada rota (de verdade) nos dois idiomas e a 404 nos dois. As páginas de
+ * projeto entram só com `projectPages` (a T4.4 da spec 005 liga, quando a página existe).
+ */
+export function prerenderPaths(
+  prova = false,
+  { projectPages = false }: { projectPages?: boolean } = {},
+): { path: string; routeId?: string }[] {
   return [
     ...allRoutes
       // A rota-padrão não é uma página concreta (spec 005): é expandida por conteúdo (T2.2).
@@ -101,6 +120,7 @@ export function prerenderPaths(prova = false): { path: string; routeId?: string 
         { path: route.path, routeId: route.id },
         { path: route.enPath, routeId: route.id },
       ]),
+    ...(projectPages ? projectPagePaths() : []),
     { path: '/404' },
     { path: '/en/404' },
   ];

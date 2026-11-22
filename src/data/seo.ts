@@ -43,4 +43,12 @@ export const metaFor = (id: string, lang: Lang): PageMeta => {
   return { title: route.title[lang], description: route.description[lang] };
 };
 
+// Meta do detalhe de um projeto (spec 005, TD-013): título "Nome: projeto | Duda Brito"; descrição =
+// a frase (`summary`) do idioma. Sem frase (a Duda ainda não escreveu), vale a descrição da rota-padrão,
+// nunca um texto inventado.
+export const projectMeta = (name: string, lang: Lang, summary?: string): PageMeta => ({
+  title: `${name}: ${lang === 'pt' ? 'projeto' : 'project'} | ${SITE_NAME}`,
+  description: summary && summary.trim() !== '' ? summary : metaFor('projeto', lang).description,
+});
+
 export const absoluteUrl = (path: string) => `${SITE_URL}${normalizePath(path)}`;

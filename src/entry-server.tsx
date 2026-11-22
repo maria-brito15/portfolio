@@ -12,13 +12,15 @@ import { ThemeProvider } from './hooks/useTheme';
 import { RouterProvider } from './router';
 import { NOT_FOUND_ID } from './data/seo';
 import { escapeHtml, headBlock } from './data/seoDocument';
-import { findPageByPath, langOfPath } from './data/routes';
+import { findPageByPath, langOfPath, slugFromPath } from './data/routes';
 import type { Lang } from './types';
 
 export interface RenderedRoute {
   /** Id da rota na tabela; `notFound` para um endereço que não existe. */
   routeId: string;
   lang: Lang;
+  /** Slug da rota-padrão (`ecoshop` em `/projetos/ecoshop`); ausente nas demais. */
+  slug?: string;
   /** `404` só para a página de erro; as demais, `200`. */
   status: 200 | 404;
   /** A rota é "sem casca" (hoje só o terminal): o `<html>` leva `data-shell="bare"`. */
@@ -47,6 +49,7 @@ export async function renderRoute(path: string): Promise<RenderedRoute> {
   return {
     routeId: route?.id ?? NOT_FOUND_ID,
     lang,
+    ...(route?.pattern ? { slug: slugFromPath(path) } : {}),
     status: route ? 200 : 404,
     bare: Boolean(route?.bare),
     html: await new Response(prelude).text(),
@@ -75,7 +78,7 @@ export function assembleDocument({
   preload = [],
   styles = [],
 }: AssembleInput): string {
-  const { routeId, lang, bare, html } = rendered;
+  const { routeId, lang, slug, bare, html } = rendered;
 
   if (!template.includes(ROOT)) throw new Error('o template não tem <div id="root"></div>');
 
@@ -87,7 +90,7 @@ export function assembleDocument({
 
   return template
     .replace(/<html[^>]*>/, `<html ${attrs}>`)
-    .replace(HEAD, () => [headBlock(routeId, lang), ...links].join('\n    '))
+    .replace(HEAD, () => [headBlock(routeId, lang, slug), ...links].join('\n    '))
     .replace(BODY, '')
     .replace(ROOT, () => `<div id="root">${html}</div>`);
 }

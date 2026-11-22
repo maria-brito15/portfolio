@@ -3,8 +3,8 @@
 // em `404.html` (ou `en/404.html` sob `/en/`) com status 404, e os cabeçalhos de `for = "/*"` do
 // `netlify.toml` vão em toda resposta. Uso: `node scripts/serveDist.mjs dist-prova 5197`.
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize, resolve, sep } from 'node:path';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { basename, dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const TYPES = {
@@ -59,7 +59,12 @@ export function globalHeaders(toml) {
   return headers;
 }
 
-const isFile = (path) => existsSync(path) && statSync(path).isFile();
+// Arquivo de verdade, com a caixa exata: a Netlify (Linux) distingue `Ecoshop` de `ecoshop`, e o disco
+// do Windows não, então confere o nome na pasta.
+const isFile = (path) =>
+  existsSync(path) &&
+  statSync(path).isFile() &&
+  readdirSync(dirname(path)).includes(basename(path));
 
 /** Arquivo do disco para um endereço, como a Netlify resolve: exato, `.html`, `index.html`. */
 export function resolveFile(root, pathname) {

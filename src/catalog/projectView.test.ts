@@ -113,6 +113,12 @@ describe('joinCatalog', () => {
       (m) => m[1],
     );
 
-    expect(imports).toEqual(['./score']);
+    // Só dados (os arquivos de conteúdo importam apenas tipos) e a conta da nota; nada de zod nem de schema.
+    expect(imports).toEqual([
+      '../content/projectCatalog.content',
+      '../content/projects.content',
+      '../content/rubric.content',
+      './score',
+    ]);
   });
 });

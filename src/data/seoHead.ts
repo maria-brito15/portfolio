@@ -3,8 +3,9 @@
 // `routeStatus.ts` para o `noindex`; `seo.ts` (título, descrição, constantes) não o importa.
 import type { Lang } from '../types';
 import { profile } from './profile';
+import { catalogProjects } from '../catalog/projectView';
 import { projects } from './projects';
-import { routeById, type Route } from './routes';
+import { equivalentPath, routeById, type Route } from './routes';
 import { isDraft } from './routeStatus';
 import {
   FULL_NAME,
@@ -14,6 +15,8 @@ import {
   SITE_URL,
   absoluteUrl,
   metaFor,
+  projectMeta,
+  type PageMeta,
 } from './seo';
 
 // Descritores das tags do <head>. O build as escreve como HTML; o navegador as
@@ -25,18 +28,34 @@ export interface HeadTag {
 
 const LOCALES: Record<Lang, string> = { pt: 'pt_BR', en: 'en_US' };
 
-export function headTags(routeId: string, lang: Lang): { title: string; tags: HeadTag[] } {
-  const { title, description } = metaFor(routeId, lang);
+// Título e descrição da página. No detalhe de um projeto (rota-padrão + slug) saem do conteúdo; um
+// slug que não existe cai no meta da rota-padrão.
+function pageMeta(routeId: string, lang: Lang, slug?: string): PageMeta {
+  const project = routeId === 'projeto' ? catalogProjects().find((p) => p.id === slug) : undefined;
+
+  if (!project) return metaFor(routeId, lang);
+
+  return projectMeta(project.name[lang], lang, project.summary?.[lang]);
+}
+
+export function headTags(
+  routeId: string,
+  lang: Lang,
+  slug?: string,
+): { title: string; tags: HeadTag[] } {
+  const { title, description } = pageMeta(routeId, lang, slug);
   const route = routeById(routeId);
   // Cada idioma tem o próprio endereço (TD-007): o canonical e o og:url são os da página no idioma.
-  const url = absoluteUrl(lang === 'en' ? (route?.enPath ?? '/en') : (route?.path ?? '/'));
+  // Na rota-padrão o slug se mantém (hreflang recíproco); a query do catálogo nunca entra aqui.
+  const pathOf = (r: Route, l: Lang) => equivalentPath(r, l, slug);
+  const url = absoluteUrl(route ? pathOf(route, lang) : lang === 'en' ? '/en' : '/');
   // A 404 e a rota de prova não têm página equivalente: sem canonical e sem hreflang (TD-013).
   const alternates: HeadTag[] =
     route && !route.prova && routeId !== NOT_FOUND_ID
       ? [
-          ['pt-BR', route.path],
-          ['en', route.enPath],
-          ['x-default', route.path],
+          ['pt-BR', pathOf(route, 'pt')],
+          ['en', pathOf(route, 'en')],
+          ['x-default', pathOf(route, 'pt')],
         ].map(([hreflang, path]) => ({
           tag: 'link' as const,
           attrs: { rel: 'alternate', hreflang, href: absoluteUrl(path) },
@@ -204,7 +223,8 @@ function breadcrumb(route: Route, lang: Lang) {
 export function jsonLdFor(routeId: string, lang: Lang) {
   const route = routeById(routeId);
 
-  if (!route) return null;
+  // O JSON-LD do detalhe de um projeto fica para a spec 010.
+  if (!route || route.pattern) return null;
   routeId = route.id;
 
   const { title, description } = metaFor(routeId, lang);

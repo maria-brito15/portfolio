@@ -91,3 +91,11 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0; 0; 0
 - Summary: 28 arquivos, 363 testes verdes; validateAll sem problema. As tarefas seguem pendentes de conteúdo da Duda (descrições, 6 frases, notas); preencher o campo basta, sem mudar código.
 - Verdict: PASS com ressalva (aprovação textual da Duda ainda não registrada)
+
+### T2.2 Pré-render por projeto, projectMeta e servidor de teste
+- Claim: `projectPagePaths()` expande a rota-padrão em id × idioma lendo `projects.content.ts` (12 endereços, nenhum extra); `projectMeta(nome, lang, summary?)` dá "Nome: projeto | Duda Brito" / "Name: project | Duda Brito" e, sem frase, a descrição da rota-padrão (nada inventado); `headTags(routeId, lang, slug)` e `useDocumentMeta(routeId, slug)` geram canonical e hreflang recíprocos com o slug; `serveDist` serve `projetos/<id>` e `en/projects/<id>`, 404 para id desconhecido e para maiúscula (checa a caixa no disco, que no Windows não distingue).
+- Command: npx vitest run scripts src/data src/catalog src/content; npx tsc --noEmit; npx eslint src scripts --max-warnings 0; npm run verify
+- Exit code: 0; 0; 0; 0
+- Summary: scripts/projectPrerender.test.ts novo (lista, tabela do projectMeta, hreflang recíproco, serveDist válido/inexistente/maiúscula). O `seoHead` lê o conteúdo pelo adaptador `catalogProjects()` (único leitor permitido, importers.test intacto); projectView.test passou a listar os 3 imports de conteúdo permitidos. Testes antigos que percorriam todas as rotas passaram a pular a rota-padrão. verify OK em 156,6 s (suíte 78,2 s).
+- Decisão: `prerenderPaths` só inclui as páginas de projeto com `{ projectPages: true }`; a T4.4 liga a opção quando a página existir (hoje a rota-padrão cairia na 404 sem `<h1>` de projeto). JSON-LD do detalhe fica para a spec 010.
+- Verdict: PASS

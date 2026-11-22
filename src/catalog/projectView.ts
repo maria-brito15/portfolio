@@ -7,6 +7,9 @@ import type { ContentCatalogEntry } from '../content/schema/projectCatalog';
 import type { ContentProject, ContentProjectVersion } from '../content/schema/project';
 import type { ContentRubric } from '../content/schema/rubric';
 import type { ContentImage } from '../content/schema/image';
+import { projectCatalog } from '../content/projectCatalog.content';
+import { projects } from '../content/projects.content';
+import { rubric } from '../content/rubric.content';
 import { projectScore, type ProjectScore } from './score';
 
 export interface CatalogProject {
@@ -71,3 +74,7 @@ export function joinCatalog(
 /** Texto de um campo localizado opcional no idioma da página; ausente continua ausente. */
 export const textOf = (value: Localized | undefined, lang: Lang): string | undefined =>
   value?.[lang];
+
+/** O catálogo real: o conteúdo da 003 junto com a entrada e a rubrica da 005. */
+export const catalogProjects = (): CatalogProject[] =>
+  joinCatalog(projects, projectCatalog, rubric);
