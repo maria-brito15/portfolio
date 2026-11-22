@@ -1,5 +1,7 @@
 # 003 Content migration, Requirements
-**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.0   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.1   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+
+**Nota v1.1 (2026-11-22):** caixas de aceitação e de Success Metrics marcadas como cumpridas conforme `evidence.md` (T6.1) e `review.md` (G-03); nenhum requisito mudou.
 
 ## Overview
 O conteúdo existente do site (projetos, experiências, acadêmico, currículo, habilidades, canais de contato e a página "agora") é o único ativo insubstituível (auditoria §4). Esta spec o move, **sem alterar um fato**, para arquivos de conteúdo tipados e validados pelas primitivas da spec 001, nos dois idiomas. Serve à Duda (uma fonte única, validada) e a todas as specs de página, que leem daqui em vez de guardar texto.
@@ -22,20 +24,20 @@ O conteúdo existente do site (projetos, experiências, acadêmico, currículo, 
 ### US-001: Conteúdo no lugar certo
 **As a** Duda, **I want to** editar um projeto, uma experiência ou uma disciplina num só arquivo tipado, **so that** a mudança apareça em toda página e termos inválidos sejam recusados.
 **Acceptance criteria:**
-- [ ] Cada tipo de conteúdo tem um arquivo de conteúdo registrado e validado.
-- [ ] Um dado inválido (data com mês 13, texto sem EN, link malformado, etiqueta repetida) quebra a verificação com arquivo, campo e motivo (herda 001, FR-012).
+- [x] Cada tipo de conteúdo tem um arquivo de conteúdo registrado e validado.
+- [x] Um dado inválido (data com mês 13, texto sem EN, link malformado, etiqueta repetida) quebra a verificação com arquivo, campo e motivo (herda 001, FR-012).
 
 ### US-002: Nada se perdeu e nada foi inventado
 **As a** Duda, **I want to** confirmar que a migração não mudou nem acrescentou fato, **so that** o site continue verdadeiro.
 **Acceptance criteria:**
-- [ ] Uma conferência item a item (antigo × novo) cobre 100% dos itens migrados e termina sem diferença de fato.
-- [ ] Um dado que hoje não existe (mês sem confirmação, carga horária, capa) permanece ausente, nunca preenchido.
+- [x] Uma conferência item a item (antigo × novo) cobre 100% dos itens migrados e termina sem diferença de fato.
+- [x] Um dado que hoje não existe (mês sem confirmação, carga horária, capa) permanece ausente, nunca preenchido.
 
 ### US-003: Contar tudo igual nos dois idiomas
 **As a** entrevistador que lê em inglês, **I want to** ver o mesmo conteúdo que em português, **so that** eu não receba uma versão pela metade.
 **Acceptance criteria:**
-- [ ] Todo item migrado tem PT e EN não vazios.
-- [ ] Remover o EN de um item faz a verificação falhar nomeando o item e o idioma.
+- [x] Todo item migrado tem PT e EN não vazios.
+- [x] Remover o EN de um item faz a verificação falhar nomeando o item e o idioma.
 
 ## Functional Requirements
 ### FR-001: Projetos como conteúdo (Must Have) — US-001
@@ -140,11 +142,11 @@ Serviços ficou **fora** (decisão de 2026-11-19, ver 007 Q-003) e não migra. R
 **A:** É válida (001); a página decide como exibe (FR-007).
 
 ## Success Metrics
-- [ ] 100% dos itens de projetos, experiências, acadêmico, currículo, habilidades e contato estão em conteúdo registrado e validado.
-- [ ] O teste de equivalência passa e cobre todos os itens.
-- [ ] A verificação completa passa e a validação do conteúdo real custa ≤ 5 s.
-- [ ] Zero marcador `[...]` e zero dado inventado no conteúdo migrado.
-- [ ] Paridade PT/EN testada para todos os itens.
+- [x] 100% dos itens de projetos, experiências, acadêmico, currículo, habilidades e contato estão em conteúdo registrado e validado.
+- [x] O teste de equivalência passa e cobre todos os itens.
+- [x] A verificação completa passa e a validação do conteúdo real custa ≤ 5 s.
+- [x] Zero marcador `[...]` e zero dado inventado no conteúdo migrado.
+- [x] Paridade PT/EN testada para todos os itens.
 
 ## Risks
 | Risk | Likelihood | Impact | Mitigation |

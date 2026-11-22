@@ -1,5 +1,6 @@
 # 003 Content migration, Tasks
-**Status:** draft (ver `.status`) · **Versão:** 0.1 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Status:** ver `.status` (fonte de verdade: `tasks:approved`) · **Versão:** 1.1 · **Autor:** Claude · **Data:** 2026-11-19
+**Nota v1.1 (2026-11-22):** cabeçalho corrigido (dizia "draft, 0.1" mesmo aprovado); T6.1/V-14 corrigida: só `/setup` é rascunho, `/agora` já estava publicado (review G-01, G-02). T6.2 executada (ver `evidence.md`).
 **Entrada:** `requirements.md` v1.0 + emendas anotadas de 2026-11-19 (FR-003 "hoje 7"; nota na Q-001), `design.md` (aprovado em 2026-11-19; §14 registra as respostas D1 a D6 da Duda)
 **Estimativa total:** 19 tarefas, **49 h** (1 a 4 h cada), em 6 fases. A "Ação da Duda" (fora da contagem) está no fim.
 
@@ -252,12 +253,12 @@ Em cada tarefa: (1) criar o `*.content.ts` copiando os textos como estão; (2) r
 ## Fase 6: Fechamento
 
 ### T6.1 Verificação completa e comparação com a linha de base
-- **Requisito:** FR-007 (rota continua rascunho), FR-008, NFR-001, NFR-002, Success Metrics · **Prioridade:** P0 · **Estimativa:** 2 h · **Dependências:** T5.1, T5.2, T5.3
+- **Requisito:** FR-007 (a lista de setup vazia mantém `/setup` como rascunho; `/agora` já é publicado), FR-008, NFR-001, NFR-002, Success Metrics · **Prioridade:** P0 · **Estimativa:** 2 h · **Dependências:** T5.1, T5.2, T5.3
 - **Trabalho:** nenhum código de produção (só correção de teste se algo falhar, com a causa registrada).
   - `npm run verify` e comparação das etapas 4 e 5 com a linha de base da T1.1 (esperado: < 5 s somando validação e os testes novos; suíte ≤ 90 s, verify ≤ 180 s).
   - `npx vite build` e comparação dos chunks com a T1.1: **mesmos arquivos, mesmo tamanho** (nenhuma página importa o conteúdo novo).
   - `git hash-object` dos 8 módulos antigos igual ao da T1.1 (não foram alterados).
-  - V-14: `npx vitest run src/data/routes.test.ts src/data/seo.test.ts` verdes sem mudança; `/agora` e `/setup` continuam rascunho.
+  - V-14: `npx vitest run src/data/routes.test.ts src/data/seo.test.ts` verdes sem mudança; `/setup` continua rascunho (lista vazia) e `/agora` continua publicado (1 item); a 003 não muda o estado de nenhum dos dois.
   - Conferência dos Success Metrics do requirements (checklist em `evidence.md`): 100% dos itens registrados, equivalência cobre todos, zero `[...]`, paridade testada.
   - Fechar a lista de pendências para a Duda (ver "Ação da Duda").
 - **Testes:** os existentes; o teste de equivalência completo.

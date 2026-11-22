@@ -1,5 +1,6 @@
 # 003 Content migration, Design
-**Status:** draft (ver `.status`) · **Versão:** 0.1 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Status:** ver `.status` (fonte de verdade: `design:approved` e seguintes) · **Versão:** 1.1 · **Autor:** Claude · **Data:** 2026-11-19
+**Nota v1.1 (2026-11-22):** cabeçalho corrigido (G-02); §6.5 e V-15 alinhados à regra real de `withNoPlaceholders` (`TODO` só em maiúsculas, achado na T5.2; G-04); `__migration__/` foi apagado na T6.2.
 **Entrada:** `requirements.md` v1.0 (aprovada em 2026-11-19) · **Base:** schemas e validador da spec 001 (`src/content/schema/*`, `scripts/contentValidator.ts`, `src/content/registry.ts`)
 
 ## 1. Executive Summary
@@ -188,7 +189,7 @@ Por que ao vivo e não um instantâneo (TD-009): não existe uma terceira cópia
 O validador da 001 já falha para `*.content.ts` sem registro e para registro sem arquivo (V-13 reaproveita; nada novo no validador).
 
 ### 6.5 Sem texto de exemplo (FR-012, TD-011)
-`withNoPlaceholders(schema)` embrulha cada schema raiz: percorre todo texto do dado e acusa, com o caminho, quando casa um destes: colchetes com texto (`/\[[^\]]+\]/`), `lorem ipsum`, `TODO`, `TBD`, `FIXME`. É regra da camada de dados: roda no teste (etapa 4) e no `contentGuard` (etapa 5) pelo mesmo `validateAll`. A varredura do conteúdo atual não achou nenhum desses padrões (os `[...]` encontrados em `src/data` são sintaxe de lista, não texto).
+`withNoPlaceholders(schema)` embrulha cada schema raiz: percorre todo texto do dado e acusa, com o caminho, quando casa um destes: colchetes com texto (`/\[[^\]]+\]/`), `lorem ipsum`, `TODO`, `TBD`, `FIXME` (`TODO` só em maiúsculas, porque "todo" é palavra comum em português; os outros valem em qualquer caixa). É regra da camada de dados: roda no teste (etapa 4) e no `contentGuard` (etapa 5) pelo mesmo `validateAll`. A varredura do conteúdo atual não achou nenhum desses padrões (os `[...]` encontrados em `src/data` são sintaxe de lista, não texto).
 
 ### 6.6 Medição do NFR-001
 1. **Custo de validação (≤ 5 s).** `src/content/contentCost.test.ts` mede, com `performance.now()`, `await import('./registry')` (carrega os 8 arquivos e todos os schemas) **mais** `validateAll(registry, …)` com o conteúdo real, e falha se passar de **5000 ms**. A estimativa é de centenas de ms (poucas centenas de textos). O único limite que falha é 5 s (o do requisito); acima de 1 s o teste só imprime um aviso, para o registro de evidência. O teste isola módulos por arquivo (vmThreads), então o import é frio, o pior caso.
@@ -258,7 +259,7 @@ Atenção ao fechamento: o gabarito vivo só existe enquanto os módulos antigos
 | V-12 | `rich.ts`: `parseRich`/`plainText`; `**` desbalanceado, aninhado, vazio e tag HTML falham no schema | `src/content/rich.test.ts`, `schema/rich.test.ts` |
 | V-13 | Registro: os 8 arquivos estão registrados; um arquivo sem registro falha | `src/content/registry.test.ts` (conteúdo real) |
 | V-14 | Rascunho preservado: `uses` sem itens e `now` com 1 item; `routes.test.ts` e `seo.test.ts` seguem verdes sem mudança | `npx vitest run src/data/routes.test.ts src/data/seo.test.ts` |
-| V-15 | `withNoPlaceholders`: `[x]`, `lorem ipsum`, `TODO` falham com o caminho; texto normal passa; o conteúdo real passa | `schema/placeholder.test.ts` |
+| V-15 | `withNoPlaceholders`: `[x]`, `lorem ipsum`, `TODO` falham com o caminho; "todo" minúsculo e texto normal passam; o conteúdo real passa | `schema/placeholder.test.ts` |
 | V-16 | NFR-001: validação real <= 5 s | `npx vitest run src/content/contentCost.test.ts` |
 | V-17 | Nenhum importador de `registry`/`schema` no código do site; `references.test.ts` (ids entre arquivos; mesmo id de etiqueta, mesmo rótulo) | `npx vitest run src/content/references.test.ts src/content/importers.test.ts` |
 | V-18 | Segredos e geral | `npm run verify` (exit 0) |
