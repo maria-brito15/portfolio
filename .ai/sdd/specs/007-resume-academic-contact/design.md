@@ -1,5 +1,6 @@
 # 007 Resume, academic and contact, Design
-**Status:** approved (`design:approved` pela Duda em 2026-11-19; ver `.status`)   **Version:** 1.1 (emendas de 2026-11-19 em "Decisões da Duda", no fim)   **Author:** Claude   **Date:** 2026-11-19
+**Status:** approved (`design:approved` pela Duda em 2026-11-19; ver `.status`)   **Version:** 1.2 (emendas de 2026-11-19 em "Decisões da Duda"; revisão de 2026-11-22 em "Recomendações adotadas")   **Author:** Claude   **Date:** 2026-11-19
+**Nota v1.2 (2026-11-22, revisão geral G-02 a G-07, G-09):** Data Model alinhado ao contrato real da 003 (foto, reconhecimentos, formação, frase de abertura); TD-007 sem a classe `js` (usa `data-ready`); `ContactLinks` fica para Serviços e nasce `ContactChannels`; ordem 007, 008, 009 e 301 registrados. Nenhum requisito novo.
 **Base:** `requirements.md` v1.0 (aprovado em 2026-11-19), steering aprovado, specs 001 (primitivas, FR-016), 002 (casca, pré-render, tokens) e 003 (conteúdo).
 **Mockups lidos:** `Curriculo.dc.html`, `Academico.dc.html`, `Contato.dc.html`.
 
@@ -59,9 +60,9 @@ src/pages/Contact.tsx  ── ContactLinks (canais) + ContactForm
 **Conteúdo (da 003, só leitura).** A 007 precisa destes campos; se o design da 003 não os oferecer, a divergência volta para a 003 (D-A):
 | Campo | Uso | Regra |
 | --- | --- | --- |
-| perfil: nome, cargo/linha de apresentação, local, e-mail, GitHub, LinkedIn, foto opcional | cabeçalho do currículo, canais | links no formato da 001 (FR-010); foto com `alt` PT/EN, largura e altura (001, FR-009); foto ausente = nada renderizado |
+| perfil: `resume.name`, `headline`, `location`; `contact.email`, `github`, `linkedin`; `contact.photo` (**obrigatória** no conteúdo real; o componente aceita ausência) | cabeçalho do currículo, canais | links no formato da 001 (FR-010); foto com `alt` PT/EN, largura e altura (001, FR-009); no conteúdo real a foto sempre existe; sem foto (fixture) = nada renderizado |
 | texto "sobre" (PT/EN) | seção 1 do currículo | parágrafos tipados, sem JSX livre |
-| projetos em destaque (referência por id), experiências, competências (ano de início ou ausência), formação e idiomas, reconhecimentos | seções do currículo | competência sem ano mostra só o nome (003, FR-005) |
+| projetos em destaque (`resume.featuredProjects[]`, referência por id), experiências, competências (ano de início ou ausência), **formação** (`academics.programs`) e **idiomas** (`resume.languages`), **reconhecimentos** (`resume.featuredProjects[].award`, os que existem) | seções do currículo | competência sem ano mostra só o nome (003, FR-005); `ResumeSchema` não tem campos `formacao` nem `reconhecimentos`, vêm destas fontes |
 | acadêmico: formações, marcos da linha do tempo, atividades por ano, semestres `{ id, label, program, inProgress?, courses[{ name, hours?, modality?, grade? }] }` | `/academico` | `hours`, `modality`, `grade` opcionais; a ausência permanece ausência |
 **E-mail de serviços (`servicesEmail`):** não é lido por nenhuma das três páginas (Q-002).
 
@@ -79,7 +80,7 @@ Ordem (mockup, e FR-001): cabeçalho (nome, linha de apresentação, local, e-ma
 Formação (cartões, estado em texto: "cursado até 2026", "em andamento · previsão 2029"), linha do tempo (lista ordenada), "O que fiz em cada ano" (lista por ano com o tipo em texto), "Disciplinas e notas": uma `<table>` por semestre com `<caption>` (semestre · curso), colunas Disciplina, Horas, Modalidade, Nota, linha de média abaixo. As colunas Horas e Modalidade **sempre aparecem** e mostram "—" quando ausentes (Q-001; o comportamento antigo `courseColumnsVisible`, que escondia a coluna vazia, sai). Semestre `inProgress`: selo "em andamento" (texto, não só cor), sem média; sem disciplinas, a nota de rodapé do mockup ("Nenhuma disciplina concluída ainda neste semestre") vem como texto de interface.
 
 ### Contato (`/contato`)
-Título, frase de abertura (conteúdo da 003), canais diretos (lista de links: e-mail com `mailto:` simples, LinkedIn e GitHub com `rel="noopener noreferrer"`), nota "Respondo por e-mail", e o formulário.
+Título, frase de abertura (**texto de interface** migrado de `portfolio.tsx` para `ui.ts`, sem campo novo na 003; ver "Recomendações adotadas"), canais diretos (lista de links: e-mail com `mailto:` simples, LinkedIn e GitHub com `rel="noopener noreferrer"`), nota "Respondo por e-mail", e o formulário.
 
 **Formulário** (`<form noValidate>`; a validação nativa do navegador é desligada para o erro ser o do site, com ícone e texto):
 | Campo | Controle | Regras |
@@ -186,7 +187,7 @@ O `mailto:` nas mensagens de falha é sem parâmetros (001, L-003: `?subject=` e
 **Rationale:** US-002/FR-003; o currículo continua uma só fonte.
 
 ### TD-007: Recolher e expandir
-**Decision:** componente `ExpandableText` (novo, substitui o `ExperienceCard` embutido). O servidor renderiza a descrição longa (acima de um limite fixo definido como constante) **com** a classe `clamped` e o botão no HTML; o CSS só aplica o recorte e mostra o botão sob `.js` (classe posta pelo boot da 002 antes da primeira pintura). Sem JavaScript: texto inteiro, sem botão. Com JavaScript: o botão tem `aria-expanded`, `aria-controls` e rótulo "Mostrar mais/menos" (PT/EN) e é um `<button>` nativo (Enter/Espaço). O texto completo continua na árvore de acessibilidade (o recorte é visual), então o botão anuncia o estado sem esconder conteúdo.
+**Decision:** componente `ExpandableText` (novo, substitui o `ExperienceCard` embutido). O servidor renderiza a descrição longa (acima de um limite fixo definido como constante) **com** a classe `clamped` e o botão no HTML; o CSS só aplica o recorte e mostra o botão sob `[data-ready]` (posto pelo componente em `useEffect`, depois da hidratação, como na TD-002; **não** a classe `js` do boot, que existe antes de o pacote carregar e deixaria o texto recortado com botão inerte se o pacote falhasse). Sem JavaScript, ou com o pacote falho: texto inteiro, sem botão. Com JavaScript: o botão tem `aria-expanded`, `aria-controls` e rótulo "Mostrar mais/menos" (PT/EN) e é um `<button>` nativo (Enter/Espaço). O texto completo continua na árvore de acessibilidade (o recorte é visual), então o botão anuncia o estado sem esconder conteúdo.
 **Alternatives:** `<details>`/`<summary>` (anuncia sozinho e funciona sem JavaScript, mas o conteúdo fechado não é impresso de forma confiável entre navegadores e o recorte parcial de três linhas não existe); estado só em React (sem JS a lista fica recolhida e sem botão: viola FR-002); abrir tudo antes de imprimir por `beforeprint` (depende de JS; a CSS de TD-006 já resolve).
 **Rationale:** FR-002 e o princípio 2, sem divergência de hidratação e sem CLS.
 
@@ -218,7 +219,8 @@ Regra: a 007 apaga o que **só** ela usava; o que ainda tem importador fora dela
 | `src/pages/DocPages.test.tsx` (partes de currículo e acadêmico), testes de `Resume`/`Academics` antigos | **reescritos** | o código que testavam muda |
 | `src/sections/portfolio/Contact.tsx`, `src/sections/portfolio/About.tsx` | **removidos** | substituídos por `src/pages/Contact.tsx` e pela seção "sobre" do currículo; só `SectionPage` os importa |
 | `src/pages/SectionPage.tsx` (entradas `sobre` e `contato`) | **ajustado** | as outras entradas (`habilidades`, `projetos`, `experiencias`) são das specs 004/005 |
-| `src/components/ContactForm.tsx`, `ContactForm.test.tsx`, `ContactLinks.tsx` | **reescritos no lugar** | `ContactLinks` perde os emojis e deixa de importar `profile`; `Services.tsx` também o importa e **fica** (Serviços fora, Q-003) |
+| `src/components/ContactForm.tsx`, `ContactForm.test.tsx` | **reescritos no lugar** | formulário novo (TD-001 a TD-005) |
+| `src/components/ContactLinks.tsx` | **fica como está** | `Services.tsx` (intocável) o chama com `servicesEmail`; a `/contato` usa o novo `ContactChannels.tsx` (G-04) |
 | `src/utils/validateContact.ts` (+ teste), `src/services/emailService.ts` (+ teste) | **ajustados no lugar** | constante de limites, import dinâmico |
 | `src/utils/academics.ts`: `courseColumnsVisible`, `yearProgress` | **removidos** | TD-008 |
 | `src/utils/academics.ts`: `summarizeSemester`, `activitiesByYear`, `academicTimeline.ts` | **ficam** | o terminal (`sectionViews`, `views`) ainda os usa; saem com a spec 009 |
@@ -230,7 +232,7 @@ Regra: a 007 apaga o que **só** ela usava; o que ainda tem importador fora dela
 | `src/pages/Services.tsx`, `services.tsx`, `services.css`, rota `servicos` | **não tocados** | Serviços fora; pendência da Duda (Q-003) |
 | `src/pages/InfoPages.tsx` | **reescrito no lugar** *(emenda 2026-11-19, TD-011)*: lê `src/content/now.content.ts` e `uses.content.ts` | decisão D4 da 003 |
 | `src/components/InfoBodies.tsx`, `src/data/now.ts`, `src/data/uses.ts` | **ficam** até a 009 *(emenda)* | o terminal (`sectionViews`) e `routeStatus.ts` ainda os leem; a 009 apaga |
-**Arquivos novos:** `src/pages/Contact.tsx`, `src/components/ExpandableText.tsx`, `src/styles/print.css`, `src/styles/contact.css`, `.env.prova` (IDs de teste, TD em Verification), testes e e2e listados abaixo.
+**Arquivos novos:** `src/pages/Contact.tsx`, `src/components/ContactChannels.tsx`, `src/components/ExpandableText.tsx`, `src/styles/print.css`, `src/styles/contact.css`, `.env.prova` (IDs de teste, TD em Verification), testes e e2e listados abaixo.
 
 ## Verification Strategy
 O vitest roda com `css: false`: o que depende de CSS (ocultar, imprimir, recorte) é provado no e2e sobre o build pré-renderizado, como a 002 fez.
@@ -290,6 +292,17 @@ A Duda aceitou as recomendações do design nas perguntas abaixo. Cada linha val
 | Q-D5 (TD-004) | Mínimo 10, máximo 5000 | confirma `CONTACT_LIMITS` |
 | Q-D6 (TD-005) | Armadilha preenchida mostra a confirmação normal e esvazia | confirma a TD-005 |
 | D4 da 003 | A 007 reescreve as páginas `/agora` e `/setup` (FR-015, Should, emenda do requirements) | TD-011 |
+
+## Recomendações adotadas, a confirmar (v1.2, revisão geral de 2026-11-22)
+Onde faltava decisão da Duda, vale a recomendação do relatório até ela confirmar; nenhum requisito novo.
+- **G-02a (foto):** `contact.photo` é obrigatório no conteúdo real (003), então a foto do "sobre" é **sempre** renderizada, com `alt` PT/EN, largura e altura. "Foto opcional" vale para o **componente** (aceita ausência) e o teste "sem foto, nenhum `<img>`" usa fixture; o conteúdo real não fica sem foto.
+- **G-02b (seção 6 e formação):** não há campos `reconhecimentos` nem `formacao` no `ResumeSchema`. **Reconhecimentos** = `resume.featuredProjects[].award` (os que existem; seção só se houver ao menos um). **Formação** = `academics.programs` (instituição, grau, anos) e **idiomas** = `resume.languages`. Nada é digitado na página.
+- **G-02c (frase de abertura de `/contato`):** o `ContactSchema` não tem esse campo e a 007 não cria um. A frase é o **texto de interface** que o site já mostra hoje em `/contato` (`contact.text` de `src/data/portfolio.tsx`), migrado sem alteração para `ui.ts` (PT e EN). Se a Duda quiser outra, ela escreve.
+- **G-03 (TD-007):** o recorte e o botão de `ExpandableText` ligam por `data-ready` (posto em `useEffect`, depois da hidratação), **não** pela classe `js` do `<html>`; é o mesmo critério da TD-002. Com o pacote falho, o texto fica inteiro e sem botão.
+- **G-04 (`ContactLinks` x `Services.tsx`):** `ContactLinks.tsx` **não é reescrito**; `Services.tsx` (intocável) segue chamando-o com `servicesEmail`. A 007 cria o componente novo `ContactChannels.tsx` (sem emoji, lê o contato da 003, sem `servicesEmail`) só para `/contato`. Depois que a `Contact.tsx` antiga sair, `ContactLinks` fica só com `Services` (a spec de Serviços decide o destino).
+- **G-05 (ordem com a 009):** ordem das specs: **007 → 008 → 009**. A T3.1 da 007 faz `git grep` das entradas removidas; se o terminal (`sectionViews`, `command`) ou a paleta as usar, a 007 faz **só o ajuste mínimo** (trocar o destino para `/curriculo`) e registra no `evidence.md`; a 009 depois remove o resto. Não há exceção à regra "009 intocável" além desse ajuste mínimo.
+- **G-06/G-07 (301 e `serveDist`):** os seis 301 de `/experiencias`, `/habilidades` e `/sobre` (e EN) são **decisão de design derivada de FR-006 e FR-013 e da Q-D1**, sem FR próprio. Se `serveDist` não honrar `netlify.toml`, estender só isso fica **dentro** das 4 h da T3.1; se estourar, parar e avisar a Duda (risco registrado).
+- **G-09 (arquivos comuns com a 008):** `netlify.toml` (007 acrescenta 301; 008 T5.1 remove `[functions]`), modo `prova` do `vite.config.ts` e `npm run prova` (007 T1.5/T5.4; 008 T6.1), `checkDist.mjs`: a 007 fecha primeiro e a 008 parte do estado dela. O gate da 003 é "implementada, T6.1 fechada" (ver tasks, Readiness Check); a 002 não precisa estar `review:done`.
 
 ## Confirm before building
 Aprovar este design (`design:approved`) só pela Duda, depois de responder Q-D1 a Q-D6 e de a 003 ter design aprovado (D-A). Nenhuma tarefa nem código antes disso.

@@ -1,5 +1,7 @@
 # 007 Resume, academic and contact, Requirements
-**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.1 (emenda 2026-11-19: FR-015)   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.2 (emenda 2026-11-19: FR-015; nota de 2026-11-22)   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+
+**Nota v1.2 (2026-11-22, G-08):** o `.status` é a fonte de verdade da aprovação (`tasks:approved`), e a emenda FR-015 foi aceita junto com ele. Os redirecionamentos 301 de `/experiencias` e `/habilidades` são decisão de design (Q-D1, FR-006/FR-013), sem FR próprio. Nenhum requisito mudou.
 
 ## Overview
 Currículo, acadêmico e contato são as páginas curtas que RH e professores procuram primeiro. Esta spec as entrega com o conteúdo atual (migrado na 003), legíveis em tela e em papel, e com um formulário de contato que recusa e-mail inválido. Cobre "sobre" dentro do currículo.
