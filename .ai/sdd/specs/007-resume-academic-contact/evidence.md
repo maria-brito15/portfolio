@@ -79,3 +79,13 @@ Exit code:  0 ; 0 ; 0 ; 0 ; 0
 Summary:    5 arquivos / 56 testes passam; build:prova exit 0 e `prova-service-id` aparece em dist-prova/static/SectionPage-*.js (formulário configurado); checkDist dist-prova "OK (54 páginas)"; verify exit 0 em 113 s (formatação 5,8, lint 19,8, tipos 24,0, testes 52,3, geração 9,9) com o aviso "[plugin portfolio-email-env] formulário de contato sem envio: faltam VITE_EMAILJS_SERVICE_ID, …" na saída do build; checkDist dist "OK (52 páginas)" (nenhum valor de prova no publicado)
 Verdict:    PASS
 ```
+
+## T2.1 `ExpandableText` (TD-007)
+**Entregue:** `src/components/ExpandableText.tsx` (texto inteiro, classe `clamped` e botão no HTML do servidor; `[data-ready]` no contêiner pelo hook novo `src/hooks/useHydrated.ts`, que usa `useSyncExternalStore` com snapshot de servidor `false`, porque a regra `react-hooks/set-state-in-effect` do lint proíbe `setState` direto no `useEffect`; mesmo efeito do design: `data-ready` só depois da hidratação e nunca a classe `js`); regras `.xt[data-ready] …` em `resume.css` (recorte e botão só sob `[data-ready]`; a regra de impressão antiga foi ajustada para o mesmo seletor, senão perderia por especificidade); rótulos PT/EN em `src/i18n/resumeText.ts`; o componente ainda não é usado (a troca é a T2.2).
+```
+Claim:      recolhido por padrão, alterna por Enter e Espaço com aria-expanded/aria-controls coerentes; texto curto sem botão; texto completo sempre no DOM; rótulos PT e EN; HTML do servidor traz texto inteiro, classe e botão sem data-ready; o CSS só recorta e só mostra o botão sob [data-ready]
+Command:    npx vitest run src/components/ExpandableText.test.tsx src/i18n scripts/parity.test.ts ; npm run verify
+Exit code:  0 ; 0
+Summary:    8 arquivos / 55 testes passam (8 do ExpandableText); verify exit 0 em 124,8 s (formatação 10,0, lint 31,9, tipos 25,5, testes 49,4, geração 6,1). Observação: o e2e do comportamento visual sem JavaScript é a T5.2 (ESCRITO, NÃO EXECUTADO quando chegar lá)
+Verdict:    PASS
+```

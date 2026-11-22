@@ -548,11 +548,20 @@
   font-size: 0.92rem;
   color: var(--text-2);
 }
-.xp-desc.clamped {
+/* Recolher e expandir (spec 007, TD-007): o servidor entrega o texto inteiro, a classe e o botão no
+   HTML; o recorte e o botão só valem depois da hidratação (`[data-ready]`, posto pelo componente em
+   useEffect). Sem JavaScript, ou com o pacote falho, o texto fica inteiro e sem botão. */
+.xt[data-ready] .xp-desc.clamped {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+.xt .xp-more {
+  display: none;
+}
+.xt[data-ready] .xp-more {
+  display: inline-block;
 }
 .xp-more {
   margin: 0.3rem 0 0 calc(0.9rem + 2ch);
@@ -622,7 +631,7 @@
   }
 }
 @media print {
-  .xp-desc.clamped {
+  .xt[data-ready] .xp-desc.clamped {
     display: block;
     -webkit-line-clamp: unset;
     overflow: visible;
