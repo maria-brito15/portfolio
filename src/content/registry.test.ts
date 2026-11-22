@@ -16,11 +16,13 @@ const EXPECTED = [
   'src/content/contact.content.ts',
   'src/content/now.content.ts',
   'src/content/uses.content.ts',
+  'src/content/rubric.content.ts',
+  'src/content/projectCatalog.content.ts',
 ];
 
 describe('registro de conteúdo', () => {
-  it('tem 9 entradas: credits e os 8 arquivos migrados, cada uma com o caminho certo', () => {
-    expect(registry).toHaveLength(9);
+  it('tem 11 entradas: credits, os 8 migrados e os 2 do catálogo (spec 005), cada uma com o caminho certo', () => {
+    expect(registry).toHaveLength(11);
     expect(registry.map((entry) => entry.file).sort()).toEqual([...EXPECTED].sort());
   });
 

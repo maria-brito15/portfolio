@@ -84,3 +84,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0; 0; 0; 0; 0
 - Summary: Teste de runtime do seletor de idioma: /projetos/ecoshop <-> /en/projects/ecoshop. Duas edições necessárias em testes da 002 (loop de equivalentPath e contagem de arquivos do pré-render pulam a rota-padrão), sem mudar asserção de comportamento. A 1ª medição deu +0,97 KB (bloco catalog dentro de ui.ts): movido para catalogText.ts, registrado no design v0.5. verify completo no fim da Fase 2.
 - Verdict: PASS com ressalva (textos do catálogo em catalogText.ts em vez de ui.ts, a confirmar pela Duda)
+
+### T3.1 e T3.2 Conteúdo da rubrica e do catálogo (omitido conforme a spec)
+- Claim: rubric.content.ts traz os 4 critérios (ids e nomes PT/EN do mockup e do design, aceitos na Q-001) e a regra com {n}; projectCatalog.content.ts tem 6 entradas só com `id`. Descrições de critério, frases (`summary`), papel, equipe, estado, demo e `scores` ficam AUSENTES: só a Duda fornece (spec: o que ela não passa fica ausente). Registrados em registry.ts; contentCost.test.ts passou de 9 para 11 entradas.
+- Command: npx vitest run src/content; npx tsc --noEmit; npx eslint src/content --max-warnings 0
+- Exit code: 0; 0; 0
+- Summary: 28 arquivos, 363 testes verdes; validateAll sem problema. As tarefas seguem pendentes de conteúdo da Duda (descrições, 6 frases, notas); preencher o campo basta, sem mudar código.
+- Verdict: PASS com ressalva (aprovação textual da Duda ainda não registrada)

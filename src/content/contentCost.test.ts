@@ -39,7 +39,7 @@ describe('custo da validação do conteúdo real', () => {
     }
 
     expect(problems).toBe(0);
-    expect(entries).toBe(9);
+    expect(entries).toBe(11);
     expect(() => assertWithinBudget(elapsedMs)).not.toThrow();
   });
 

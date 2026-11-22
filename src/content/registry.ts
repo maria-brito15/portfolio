@@ -7,15 +7,19 @@ import { academics } from './academics.content';
 import { contact } from './contact.content';
 import { experienceGroups } from './experiences.content';
 import { now } from './now.content';
+import { projectCatalog } from './projectCatalog.content';
 import { projects } from './projects.content';
 import { resume } from './resume.content';
+import { rubric } from './rubric.content';
 import { CreditsSchema } from './schema/credits';
 import { AcademicsSchema } from './schema/academics';
 import { ContactSchema } from './schema/contact';
 import { ExperienceGroupsSchema } from './schema/experience';
 import { NowSchema, UsesSchema } from './schema/now';
 import { ProjectsSchema } from './schema/project';
+import { makeProjectCatalogSchema } from './schema/projectCatalog';
 import { ResumeSchema } from './schema/resume';
+import { RubricSchema } from './schema/rubric';
 import { SkillGroupsSchema } from './schema/skills';
 import { skillGroups } from './skills.content';
 import { uses } from './uses.content';
@@ -41,4 +45,15 @@ export const registry: RegistryEntry[] = [
   { file: 'src/content/contact.content.ts', schema: ContactSchema, data: contact },
   { file: 'src/content/now.content.ts', schema: NowSchema, data: now },
   { file: 'src/content/uses.content.ts', schema: UsesSchema, data: uses },
+  // Spec 005: a rubrica e a entrada do catálogo. A fábrica recebe os ids lidos dos outros arquivos,
+  // então a regra "entre arquivos" fica no dado.
+  { file: 'src/content/rubric.content.ts', schema: RubricSchema, data: rubric },
+  {
+    file: 'src/content/projectCatalog.content.ts',
+    schema: makeProjectCatalogSchema({
+      projectIds: projects.map((project) => project.id),
+      criteriaIds: rubric.criteria.map((criterion) => criterion.id),
+    }),
+    data: projectCatalog,
+  },
 ];
