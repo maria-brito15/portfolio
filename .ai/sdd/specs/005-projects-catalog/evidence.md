@@ -63,3 +63,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0; 0
 - Summary: 32 testes verdes (parity.test.ts e catalogText.test.ts); nenhuma chave intro.
 - Verdict: PASS
+
+### T1.8 RubricExplainer: critérios, regra e barras
+- Claim: RubricExplainer renderiza a forma catálogo e a forma projeto a partir do dado; {n} vem de criteria.length; sem texto de critério no código.
+- Command: npx vitest run src/components/catalog; npx tsc --noEmit; grep -rniE "clareza do código|code clarity" src/components src/pages
+- Exit code: 0; 0; 1 (sem ocorrência)
+- Summary: 20 testes verdes (3 arquivos de src/components/catalog); 4 e 5 critérios; parcial 2 de 4; barra aria-hidden.
+- Verdict: PASS
