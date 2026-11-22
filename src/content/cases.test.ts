@@ -5,6 +5,7 @@ import {
   caseByProject,
   caseByRoute,
   caseConsistencyProblems,
+  missingAnchors,
   cases,
   type ConsistencyInput,
 } from './cases';
@@ -115,5 +116,93 @@ describe('leitura dos casos (T2.3)', () => {
         }),
       ),
     ).toEqual(['o projeto "p2" aponta para o caso "c1", que pertence ao projeto "p1"']);
+  });
+});
+
+describe('o caso real migrado (T3.2)', () => {
+  const kase = cases[0]!;
+  const blocks = kase.sections.flatMap((section) => section.blocks);
+  const count = (kind: string) => blocks.filter((block) => block.kind === kind).length;
+
+  it('tem 14 seções com os papéis de §5.1, 3 itens de escopo e 4 decisões', () => {
+    expect(kase.sections).toHaveLength(14);
+    expect(kase.scope).toHaveLength(3);
+    expect(kase.decisions).toHaveLength(4);
+    expect(kase.sections.map((s) => s.role)).toEqual([
+      'context',
+      ...Array(10).fill('body'),
+      'decisions',
+      'outcome',
+      'glossary',
+    ]);
+  });
+
+  it('o índice tem 14 rótulos (`tocLabel`) e as âncoras PT e EN de hoje', () => {
+    expect(kase.sections.map((s) => s.tocLabel.pt)).toEqual([
+      'Contexto e Escopo',
+      'O Problema Real',
+      'Linguagem do Domínio',
+      'Campanha vs. Fluxo',
+      'Como uma Execução se Comporta',
+      'Separação em Camadas',
+      'Processamento Assíncrono',
+      'Os Três Workers',
+      'Idempotência e Entrega',
+      'Redis: Cache e Lock',
+      'Persistência e Auditoria',
+      'Trade-offs Assumidos',
+      'Rumo à Produção Real',
+      'Glossário',
+    ]);
+    expect(kase.sections[0]!.id).toEqual({ pt: 'contexto', en: 'context' });
+    expect(kase.sections[13]!.id).toEqual({ pt: 'glossario', en: 'glossary' });
+  });
+
+  it('conta os blocos do caso antigo: 3 h3, 14 "em termos técnicos", 2 destaques, 2 exemplos, 2 tabelas de termos', () => {
+    expect(count('h3')).toBe(3);
+    expect(count('tech')).toBe(14);
+    expect(count('callout')).toBe(2);
+    expect(count('example')).toBe(2);
+    expect(count('terms')).toBe(2);
+    expect(count('list')).toBe(2);
+    // as 3 tabelas do código antigo: 2 de termos + a de decisões (que vem de `decisions`)
+    expect(count('terms') + 1).toBe(3);
+  });
+
+  it('cada decisão tem ganho e custo, em PT e EN', () => {
+    for (const decision of kase.decisions) {
+      for (const field of [decision.decision, decision.gain, decision.cost]) {
+        expect(field.pt.trim()).not.toBe('');
+        expect(field.en.trim()).not.toBe('');
+      }
+    }
+  });
+
+  it('nenhum marcador [entre colchetes] fora de trechos de código, nem texto de exemplo', () => {
+    const strings: string[] = [];
+    const walk = (value: unknown, key = '') => {
+      if (typeof value === 'string') {
+        if (key !== 'code') strings.push(value);
+      } else if (Array.isArray(value)) {
+        value.forEach((item) => walk(item, key));
+      } else if (typeof value === 'object' && value !== null) {
+        for (const [k, item] of Object.entries(value)) walk(item, k);
+      }
+    };
+
+    walk(kase);
+    expect(strings.length).toBeGreaterThan(500);
+    expect(strings.filter((text) => /\[[^\]]+\]/.test(text))).toEqual([]);
+    // TODO só em maiúsculas: "todo" é palavra comum em português (mesma regra do guarda da 001).
+    expect(strings.filter((text) => /lorem ipsum|\bTBD\b|\bFIXME\b/i.test(text))).toEqual([]);
+    expect(strings.filter((text) => /\bTODO\b/.test(text))).toEqual([]);
+  });
+
+  it('âncora para seção inexistente é acusada, por idioma (tabela "Validação")', () => {
+    expect(missingAnchors(kase, 'pt', ['#contexto', '#glossario'])).toEqual([]);
+    expect(missingAnchors(kase, 'pt', ['#contexto', '#nao-existe'])).toEqual(['#nao-existe']);
+    // `#context` é âncora do EN; no PT não existe
+    expect(missingAnchors(kase, 'pt', ['#context'])).toEqual(['#context']);
+    expect(missingAnchors(kase, 'en', ['#context'])).toEqual([]);
   });
 });

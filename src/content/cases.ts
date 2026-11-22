@@ -101,3 +101,18 @@ export function caseConsistencyProblems({ cases, projects, routes }: Consistency
 
   return problems;
 }
+
+/**
+ * Âncoras (`href="#x"`) que não apontam para nenhuma seção do caso no idioma (V-05, tabela
+ * "Validação": âncora para seção inexistente é erro de verificação). O índice da página sai das
+ * seções, então só uma âncora escrita à mão (ou de outro idioma) pode falhar aqui.
+ */
+export function missingAnchors(
+  entry: Pick<ContentCase, 'sections'>,
+  lang: 'pt' | 'en',
+  hrefs: readonly string[],
+): string[] {
+  const ids = new Set(entry.sections.map((section) => section.id[lang]));
+
+  return hrefs.filter((href) => !ids.has(href.replace(/^#/, '')));
+}
