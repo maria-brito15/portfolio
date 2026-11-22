@@ -154,6 +154,27 @@ describe('LanguageOffer: comportamento', () => {
     expect(document.documentElement).not.toHaveAttribute(FLAG);
   });
 
+  it('dispensar leva o foco ao conteúdo, não ao body', () => {
+    const main = document.createElement('main');
+
+    main.id = 'conteudo';
+    main.tabIndex = -1;
+    document.body.append(main);
+    open('/projetos');
+    act(() => screen.getByRole('button', { name: 'Dispensar' }).click());
+    expect(document.activeElement).toBe(main);
+    main.remove();
+  });
+
+  it('o anel de foco do seletor de idioma fica por dentro e contrasta no idioma atual (FR-017)', () => {
+    const css = readFileSync('src/styles/shell.css', 'utf8');
+
+    expect(css).toMatch(/\.lang-switch a:focus-visible\s*\{[^}]*outline-offset:\s*-3px/);
+    expect(css).toMatch(
+      /\.lang-switch a\[aria-current='true'\]:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--on-accent\)/,
+    );
+  });
+
   it('dispensar com o armazenamento bloqueado: sem erro, e a faixa some nesta visita', () => {
     open('/projetos');
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {

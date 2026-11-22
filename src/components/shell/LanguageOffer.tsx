@@ -74,6 +74,8 @@ export default function LanguageOffer() {
       // sem armazenamento a faixa volta na próxima visita (FR-026); nesta, `closed` a esconde
     }
     setClosed(true);
+    // O botão sai do DOM: sem isto o foco cai no `body`. Vai para o conteúdo, como o skip link.
+    document.getElementById('conteudo')?.focus();
   }
 
   return (

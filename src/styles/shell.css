@@ -220,6 +220,18 @@
   text-decoration: underline;
 }
 
+/* O seletor corta o que passa da borda (`overflow: hidden`): o anel de foco fica por dentro do link
+   (offset negativo) e, no idioma atual (fundo de acento), usa a cor do texto sobre o acento para não
+   sumir (FR-017). */
+.lang-switch a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+.lang-switch a[aria-current='true']:focus-visible {
+  outline: 3px solid var(--on-accent);
+  outline-offset: -3px;
+}
+
 /* A faixa é `position: fixed` no topo (não entra no fluxo, então não desloca o conteúdo: CLS 0,
    FR-035). O espaço dela é reservado desde o primeiro desenho pelo boot (`data-lang-offer`). */
 html[data-lang-offer] body {
