@@ -221,6 +221,21 @@ describe('contraste dos tokens (FR-007, TD-003)', () => {
     }
   });
 
+  // Spec 005 (TD-007): estrelas. Contorno = --control-border e cheia = --accent sobre os fundos de
+  // página, nos dois temas.
+  it.each(themes)(
+    'tema %s: estrelas do catálogo passam o piso sobre --bg e --surface',
+    (_, theme) => {
+      for (const bg of ['bg', 'surface']) {
+        expect(
+          ratio(theme['control-border'], theme[bg]),
+          `contorno sobre ${bg}`,
+        ).toBeGreaterThanOrEqual(3);
+        expect(ratio(theme['accent'], theme[bg]), `cheia sobre ${bg}`).toBeGreaterThanOrEqual(3);
+      }
+    },
+  );
+
   it('as cinco cores decorativas existem nos dois temas (só decoração, sem contraste exigido)', () => {
     for (const [name, theme] of themes) {
       for (const token of DECO)

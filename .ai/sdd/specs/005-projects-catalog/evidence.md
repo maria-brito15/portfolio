@@ -42,3 +42,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0; 0
 - Summary: 43 testes verdes (contrast.test.ts ganhou o teste dos alias e catalog.css entrou na varredura de pares; styles.test.ts segue verde: sem hex nem gradient).
 - Verdict: PASS
+
+### T1.6 Estrelas e texto alternativo
+- Claim: Stars mostra 5 SVG (cheia/meia/vazia) com role=img e rótulo; sem nota são 5 contornos sem zero; símbolos uma vez por página; contorno e cheia passam o piso nos dois temas.
+- Command: npx vitest run src/components/catalog/Stars.test.tsx src/styles; npx tsc --noEmit
+- Exit code: 0; 0
+- Summary: 42 testes verdes (4 arquivos de src/styles incluídos); EN com ponto; parcial mostra 'n de N critérios avaliados'.
+- Verdict: PASS

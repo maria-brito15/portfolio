@@ -76,3 +76,43 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* Estrelas (TD-007): cheia = --accent; contorno = --control-border (3:1 sobre --bg e --surface, par
+   já na matriz de contrast.test.ts). Os símbolos moram num <svg> fora da vista. */
+.star-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.star-fill {
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.star-line {
+  fill: none;
+  stroke: var(--control-border);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.stars {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.stars__row {
+  display: inline-flex;
+  gap: 2px;
+}
+.stars__star {
+  display: block;
+  flex: none;
+}
+.stars__text {
+  font-family: var(--font-mono);
+  font-size: var(--fs-chrome);
+  color: var(--text-muted);
+}
