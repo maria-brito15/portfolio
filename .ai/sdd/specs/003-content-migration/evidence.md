@@ -267,3 +267,34 @@ Verdict:   PASS com ressalva (a 1ª execução do verify estourou o orçamento p
 2. **Aceitar a emenda FR-015 da 007** (`/agora` e `/setup`), registrada em `007/requirements.md` v1.1.
 3. Confirmar que o e-mail de serviços (`mariab.dev@zohomail.com`) fica no conteúdo de contato.
 4. A 1ª execução do `verify` estourou o orçamento sob carga da máquina; é o caso do PEND-008. Se a Duda quiser que o orçamento seja medido só com a máquina ociosa, vale registrar a regra.
+
+## T6.2 Descartar o teste de equivalência (FR-008)
+**Data:** 2026-11-22 · **Autorização:** a Duda mandou seguir as recomendações e fechar a 003 (a tarefa pedia aprovação explícita; registrada aqui como "recomendação adotada, a confirmar"). **Último commit com o teste vivo:** `c3fdcc5` (HEAD antes desta tarefa; `src/content/__migration__/` com `compare.ts`, `coverage.ts`, `equivalence.test.ts`, `legacy.ts`, `legacyFacts.ts`, `newFacts.ts`, `projectors.test.ts`, `README.md`).
+**Entregue:** `git rm` do diretório inteiro (8 arquivos, o `it.todo` de `equivalence.test.ts` some junto) e, em `src/content/importers.test.ts`, só o comentário que citava `__migration__/`. Os 8 módulos antigos em `src/data/*` não foram tocados.
+```
+Claim:     nada fora de src/content/__migration__/ o importava, e a referência sumiu do código
+Command:   git grep -n "__migration__" -- src scripts vite.config.ts package.json
+Exit code: 1
+Summary:   nenhuma ocorrência (antes da tarefa só o comentário de importers.test.ts, ajustado)
+Verdict:   PASS
+```
+```
+Claim:     a suíte inteira continua verde sem o diretório e o verify passa
+Command:   npm run verify
+Exit code: 0
+Summary:   verify OK em 116,8 s (orçamento 180 s): formatação 11,0 s, lint 28,5 s, tipos 21,9 s, testes 46,4 s, geração 9,1 s. Antes disso, npx vitest run --project unit src/content: 25 arquivos, 343 testes passando. Suíte completa de unidade depois: 80 arquivos, 1061 testes
+Verdict:   PASS
+```
+```
+Claim:     nenhum outro arquivo foi removido
+Command:   git diff --cached --stat --diff-filter=D
+Exit code: 0
+Summary:   só os 8 arquivos de src/content/__migration__/
+Verdict:   PASS
+```
+
+### Pendências do fim deste arquivo que só a Duda decide (não decididas aqui)
+1. **Confirmar o fechamento da 003** (a T6.2 foi executada com a autorização "seguir as recomendações"; a confirmação formal e o `review:done` são dela). O teste de equivalência já não existe; o histórico está em `c3fdcc5`.
+2. **Aceitar a emenda FR-015 da 007** (`/agora` e `/setup`), em `007/requirements.md`. O `tasks:approved` da 007 a aceitou implicitamente; falta o aceite explícito.
+3. **Confirmar o e-mail de serviços** (`mariab.dev@zohomail.com`) no conteúdo de contato.
+4. **Regra do orçamento do `verify`:** medir só com a máquina ociosa? (A 1ª execução da T6.1 estourou sob carga; a de hoje ficou em 116,8 s.) É o PEND-008.

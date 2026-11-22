@@ -41,7 +41,7 @@ function isForbiddenTarget(spec: string): boolean {
   );
 }
 
-/** Arquivos de `src/` (fora de `src/content/`, dos testes e de `__migration__/`) que importam o conteúdo novo. */
+/** Arquivos de `src/` (fora de `src/content/` e dos testes) que importam o conteúdo novo. */
 export function forbiddenImporters(files: readonly SourceFile[]): string[] {
   return files
     .filter((f) => !f.path.startsWith('src/content/') && !/\.test\.tsx?$/.test(f.path))
