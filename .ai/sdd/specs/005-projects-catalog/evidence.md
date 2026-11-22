@@ -56,3 +56,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0; 1 (sem ocorrência); 0
 - Summary: 12 testes verdes; nenhum import de zod no navegador; página fora da lista segue recusada.
 - Verdict: PASS
+
+### T1.9 Bloco catalog de textos de interface
+- Claim: ui.ts ganhou o bloco catalog em PT e EN com paridade, plural calculado e sem a introdução (texto da Duda).
+- Command: npx vitest run src/i18n; npx tsc --noEmit
+- Exit code: 0; 0
+- Summary: 32 testes verdes (parity.test.ts e catalogText.test.ts); nenhuma chave intro.
+- Verdict: PASS
