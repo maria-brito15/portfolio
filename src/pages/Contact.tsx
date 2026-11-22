@@ -29,7 +29,7 @@ export function ContactView({
         <p className="contact-text">{text.intro}</p>
         <ContactChannels contact={data} />
         <p className="reply-note">{text.replyNote}</p>
-        <ContactForm />
+        <ContactForm email={data.email} />
       </div>
     </section>
   );

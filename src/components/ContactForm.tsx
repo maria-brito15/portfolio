@@ -1,39 +1,84 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { profile } from '../data/profile';
-import { classifySendError, logSendFailure, sendContactMessage } from '../services/emailService';
 import { contactText } from '../i18n/contactText';
 import {
+  classifySendError,
+  logSendFailure,
+  preloadEmailService,
+  sendContactMessage,
+} from '../services/emailService';
+import {
+  countChars,
   overLimit,
   validateContact,
+  type ContactErrorCode,
   type ContactErrors,
   type ContactFields,
 } from '../utils/validateContact';
 
+// Formulário de contato (spec 007, FR-007 a FR-011, NFR-001 a NFR-003, TD-003 a TD-005, Q-D5, Q-D6).
+// `noValidate`: o erro é o do site, com ícone e texto ligado ao campo. Sem `maxLength` (cortaria texto
+// colado em silêncio): o contador mostra "N / 5000" e, acima do limite, vira erro e o envio é recusado.
 type FieldName = keyof ContactFields;
+type Status = 'idle' | 'sending' | 'success' | 'network' | 'rate-limited' | 'error';
 
 const EMPTY: ContactFields = { name: '', email: '', message: '' };
 const FIELDS: FieldName[] = ['name', 'email', 'message'];
 
-export default function ContactForm() {
+// Armadilha (TD-005): o nome NÃO pode ser um que o preenchimento automático reconheça (`website`, `url`,
+// `company`, `phone`, `email`...), senão um gerenciador de senhas preencheria e uma pessoa real seria
+// descartada. Exportado para o teste conferir que não está na lista proibida.
+export const TRAP_FIELD_NAME = 'campo_extra';
+
+function ErrorIcon() {
+  return (
+    <svg
+      className="form-error-icon"
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 4.5v4.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="8" cy="11.3" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+export default function ContactForm({ email }: { email: string }) {
   const { lang } = useLanguage();
-  const f = contactText[lang].form;
+  const text = contactText[lang].form;
   const [values, setValues] = useState<ContactFields>(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
-  // idle | sending | success | error | not-configured
-  const [status, setStatus] = useState('idle');
+  const [status, setStatus] = useState<Status>('idle');
   const inputs = useRef<Partial<Record<FieldName, HTMLInputElement | HTMLTextAreaElement | null>>>(
     {},
   );
-  // Trava síncrona: o estado só atualiza na próxima renderização, então dois
-  // envios disparados no mesmo instante passariam pelo teste de `status`.
+  // Trava síncrona: o estado só atualiza na próxima renderização, então dois envios disparados no
+  // mesmo instante passariam pelo teste de `status`.
   const sendingRef = useRef(false);
+  const preloaded = useRef(false);
+
+  const sending = status === 'sending';
+  const over = overLimit('message', values.message);
+
+  // Primeiro foco em qualquer campo: baixa o chunk do SDK (do nosso domínio) para o envio não custar
+  // INP. Nenhum terceiro é contatado antes do envio.
+  function handleFocus() {
+    if (preloaded.current) return;
+    preloaded.current = true;
+    preloadEmailService();
+  }
 
   function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    if (sendingRef.current) return;
+
     const name = event.target.name as FieldName;
     const { value } = event.target;
 
-    setValues((v) => ({ ...v, [name]: value }));
+    setValues((current) => ({ ...current, [name]: value }));
     // Depois do primeiro envio, o erro do campo some assim que ele fica válido.
     if (errors[name]) {
       setErrors((current) => {
@@ -51,9 +96,14 @@ export default function ContactForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sendingRef.current) return;
-    // Armadilha para bots: campo invisível que pessoas nunca preenchem.
-    if ((event.currentTarget.elements.namedItem('website') as HTMLInputElement | null)?.value) {
+
+    // Armadilha: campo que pessoas nunca veem nem focam. Checada ANTES da validação. Preenchida = nenhuma
+    // chamada ao serviço, nada gravado; mostra a confirmação normal e esvazia (descarte sem aviso, Q-D6).
+    const trap = event.currentTarget.elements.namedItem(TRAP_FIELD_NAME) as HTMLInputElement | null;
+
+    if (trap?.value) {
       setValues(EMPTY);
+      setErrors({});
       setStatus('success');
 
       return;
@@ -62,15 +112,16 @@ export default function ContactForm() {
     const found = validateContact(values);
 
     setErrors(found);
-    if (Object.keys(found).length) {
+    if (Object.keys(found).length > 0) {
       setStatus('idle');
 
-      const firstInvalid = FIELDS.find((f) => found[f]);
+      const firstInvalid = FIELDS.find((field) => found[field]);
 
       if (firstInvalid) inputs.current[firstInvalid]?.focus();
 
       return;
     }
+
     sendingRef.current = true;
     setStatus('sending');
     try {
@@ -85,24 +136,29 @@ export default function ContactForm() {
       const kind = classifySendError(error);
 
       if (kind !== 'not-configured') logSendFailure(error);
-      setStatus(kind);
+      // `not-configured` mostra o mesmo que `error`: o motivo técnico não é exposto (design, Estados).
+      setStatus(kind === 'not-configured' ? 'error' : kind);
     } finally {
       sendingRef.current = false;
     }
   }
 
-  const sending = status === 'sending';
+  function errorText(code: ContactErrorCode, name: FieldName) {
+    const message = text.errors[code];
 
-  function errorText(code: NonNullable<ContactErrors[FieldName]>, name: FieldName) {
-    const text = f.errors[code];
-
-    return typeof text === 'function' ? text(overLimit(name, values[name])) : text;
+    return typeof message === 'function' ? message(overLimit(name, values[name])) : message;
   }
 
   function field(name: FieldName, label: string, props: Record<string, string | number>) {
     const Tag = name === 'message' ? 'textarea' : 'input';
-    const code = errors[name];
+    // Acima do limite o erro aparece na hora (derivado do texto), sem esperar o envio (TD-004).
+    const code: ContactErrorCode | undefined =
+      errors[name] ?? (name === 'message' && over > 0 ? 'messageLong' : undefined);
     const errorId = `contact-${name}-error`;
+    const counterId = 'contact-message-count';
+    const describedBy = [code ? errorId : null, name === 'message' ? counterId : null]
+      .filter(Boolean)
+      .join(' ');
 
     return (
       <div className="form-field">
@@ -115,69 +171,82 @@ export default function ContactForm() {
           name={name}
           value={values[name]}
           onChange={handleChange}
-          disabled={sending}
-          required
+          readOnly={sending}
           aria-required="true"
           aria-invalid={Boolean(code)}
-          aria-describedby={code ? errorId : undefined}
+          aria-describedby={describedBy || undefined}
           {...props}
         />
+        {name === 'message' && (
+          <p
+            id={counterId}
+            className={`form-counter${over > 0 ? ' is-over' : ''}`}
+            data-over={over > 0 ? '' : undefined}
+          >
+            {text.counter(countChars(values.message))}
+          </p>
+        )}
         {code && (
-          <small id={errorId} className="form-error">
-            {errorText(code, name)}
+          <small
+            id={errorId}
+            className="form-error"
+            role={code === 'messageLong' && !errors.message ? 'alert' : undefined}
+          >
+            <ErrorIcon />
+            <span>{errorText(code, name)}</span>
           </small>
         )}
       </div>
     );
   }
 
-  const mail = <a href={`mailto:${profile.email}`}>{profile.email}</a>;
+  const mail = <a href={email}>{email.replace(/^mailto:/, '')}</a>;
+  const failure =
+    status === 'error' ? text.failure : status === 'network' ? text.network : text.rateLimited;
 
   return (
     <form
       className="contact-form"
       onSubmit={handleSubmit}
+      onFocusCapture={handleFocus}
       noValidate
       aria-labelledby="contact-form-title"
     >
       <h2 id="contact-form-title" className="contact-form-title">
-        {f.title}
+        {text.title}
       </h2>
-      {field('name', f.name, {
+      {field('name', text.name, {
         type: 'text',
         autoComplete: 'name',
-        maxLength: 100,
-        placeholder: f.namePlaceholder,
+        placeholder: text.namePlaceholder,
       })}
-      {field('email', f.email, {
+      {field('email', text.email, {
         type: 'email',
         autoComplete: 'email',
         inputMode: 'email',
-        placeholder: f.emailPlaceholder,
+        placeholder: text.emailPlaceholder,
       })}
-      {field('message', f.message, {
+      {field('message', text.message, {
         rows: 5,
-        maxLength: 5000,
-        placeholder: f.messagePlaceholder,
+        placeholder: text.messagePlaceholder,
       })}
-      <div className="hp-field" aria-hidden="true">
-        <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+      <div className="hp-field" aria-hidden="true" inert>
+        <input
+          type="text"
+          name={TRAP_FIELD_NAME}
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
       </div>
-      <button className="btn" type="submit" disabled={sending} aria-busy={sending}>
-        {sending ? f.sending : f.send}
+      <button className="btn" type="submit" aria-disabled={sending} aria-busy={sending}>
+        {sending ? text.sending : text.send}
       </button>
       <div className="form-status" role="status" aria-live="polite">
-        {status === 'success' && <p className="form-note success">{f.success}</p>}
-        {['error', 'network', 'rate-limited'].includes(status) && (
+        {status === 'success' && <p className="form-note success">{text.success}</p>}
+        {(status === 'error' || status === 'network' || status === 'rate-limited') && (
           <p className="form-note failure">
-            {status === 'error' && f.failure}
-            {status === 'network' && f.network}
-            {status === 'rate-limited' && f.rateLimited} {mail}.
-          </p>
-        )}
-        {status === 'not-configured' && (
-          <p className="form-note failure">
-            {f.notConfigured} {mail}.
+            {failure} {mail}.
           </p>
         )}
       </div>

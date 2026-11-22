@@ -31,3 +31,29 @@
     gap: 0.6rem;
   }
 }
+
+/* Formulário (spec 007, T2.5): erro com ícone e texto (não só cor), contador e estado "enviando". */
+.form-error {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+.form-error-icon {
+  flex: none;
+  margin-top: 0.15em;
+}
+.form-counter {
+  margin: 0;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-2);
+}
+.form-counter.is-over {
+  color: var(--err);
+  font-weight: 600;
+}
+.contact-form [aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
