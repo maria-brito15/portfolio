@@ -30,7 +30,7 @@ const blocks: CaseBlock[] = [
 
 describe('CaseBlocks (T4.2)', () => {
   it('renderiza cada tipo na ordem do dado, em PT', () => {
-    const { container } = render(<CaseBlocks blocks={blocks} lang="pt" />);
+    const { container } = render(<CaseBlocks title="Seção" blocks={blocks} lang="pt" />);
 
     expect(Array.from(container.children).map((el) => el.tagName.toLowerCase())).toEqual([
       'p',
@@ -47,8 +47,8 @@ describe('CaseBlocks (T4.2)', () => {
   it('o mesmo dado em EN usa a folha en e o mesmo desenho', () => {
     // A lista fica de fora: o item de lista do PT tem 2 parágrafos e o do EN, 1 (dado, não código).
     const same = blocks.filter((block) => block.kind !== 'list');
-    const pt = render(<CaseBlocks blocks={same} lang="pt" />).container;
-    const en = render(<CaseBlocks blocks={same} lang="en" />).container;
+    const pt = render(<CaseBlocks title="Seção" blocks={same} lang="pt" />).container;
+    const en = render(<CaseBlocks title="Seção" blocks={same} lang="en" />).container;
     const shape = (root: HTMLElement) =>
       Array.from(root.querySelectorAll('*')).map((el) => el.tagName + '.' + el.className);
 
@@ -57,20 +57,20 @@ describe('CaseBlocks (T4.2)', () => {
   });
 
   it('item de lista: cada parágrafo do Flow é um <p> dentro do <li>; o EN pode ter um só', () => {
-    const { container } = render(<CaseBlocks blocks={blocks} lang="pt" />);
+    const { container } = render(<CaseBlocks title="Seção" blocks={blocks} lang="pt" />);
     const items = container.querySelectorAll('li');
 
     expect(items).toHaveLength(2);
     expect(items[0]!.querySelectorAll(':scope > p')).toHaveLength(2);
     expect(items[0]!.querySelector('p strong')).toHaveTextContent('Título.');
 
-    const en = render(<CaseBlocks blocks={blocks} lang="en" />).container;
+    const en = render(<CaseBlocks title="Seção" blocks={blocks} lang="en" />).container;
 
     expect(en.querySelectorAll('li')[0]!.querySelectorAll(':scope > p')).toHaveLength(1);
   });
 
   it('callout é um div role="note" (sem landmark); tech traz o rótulo da interface', () => {
-    const { container } = render(<CaseBlocks blocks={blocks} lang="pt" />);
+    const { container } = render(<CaseBlocks title="Seção" blocks={blocks} lang="pt" />);
     const note = screen.getByRole('note');
 
     expect(note.tagName).toBe('DIV');
@@ -82,13 +82,13 @@ describe('CaseBlocks (T4.2)', () => {
     expect(tech.querySelector('.case-tech-label')).toHaveTextContent('Em termos técnicos');
     expect(tech.querySelector('code')).toHaveTextContent('x');
 
-    const en = render(<CaseBlocks blocks={blocks} lang="en" />).container;
+    const en = render(<CaseBlocks title="Seção" blocks={blocks} lang="en" />).container;
 
     expect(en.querySelector('.case-tech-label')).toHaveTextContent('In technical terms');
   });
 
   it('example traz o rótulo do dado e o texto; nenhum bloco usa <br>', () => {
-    const { container } = render(<CaseBlocks blocks={blocks} lang="pt" />);
+    const { container } = render(<CaseBlocks title="Seção" blocks={blocks} lang="pt" />);
     const example = container.querySelector('.case-example')!;
 
     expect(example.querySelector('.case-example-label')).toHaveTextContent('Exemplo de teste');

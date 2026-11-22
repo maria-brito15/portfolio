@@ -5,7 +5,8 @@
 import type { CaseBlock, Flow } from '../../content/schema/case';
 import { caseText } from '../../i18n/caseText';
 import type { Lang } from '../../types';
-import { RichParagraph } from './Inline';
+import { ScrollTable } from './DecisionsTable';
+import { Inline, RichParagraph } from './Inline';
 
 /** Os parágrafos de um `Flow`, cada um num `<p>`. */
 export function Paragraphs({ flow }: { flow: Flow }) {
@@ -18,7 +19,14 @@ export function Paragraphs({ flow }: { flow: Flow }) {
   );
 }
 
-export function CaseBlockView({ block, lang }: { block: CaseBlock; lang: Lang }) {
+interface BlockProps {
+  block: CaseBlock;
+  lang: Lang;
+  /** Título da seção: é o nome da tabela de termos (legenda oculta e região rolável). */
+  title: string;
+}
+
+export function CaseBlockView({ block, lang, title }: BlockProps) {
   switch (block.kind) {
     case 'p':
       return <RichParagraph rich={block.text[lang]} />;
@@ -55,17 +63,47 @@ export function CaseBlockView({ block, lang }: { block: CaseBlock; lang: Lang })
         </div>
       );
     case 'terms':
-      // A tabela de termos entra na T4.3 (`th scope="row"` e região rolável).
-      return null;
+      // Termo como `th scope="row"` (no código antigo era `td`; o texto é o mesmo, a associação de
+      // cabeçalhos é nova e atende NFR-003).
+      return (
+        <ScrollTable
+          caption={title}
+          head={
+            <>
+              <th scope="col">{block.headers[0][lang]}</th>
+              <th scope="col">{block.headers[1][lang]}</th>
+            </>
+          }
+        >
+          {block.rows.map((row, index) => (
+            <tr key={index}>
+              <th scope="row">
+                <Inline value={row.term[lang]} />
+              </th>
+              <td>
+                <Paragraphs flow={row.text[lang]} />
+              </td>
+            </tr>
+          ))}
+        </ScrollTable>
+      );
   }
 }
 
 /** Os blocos de uma seção, na ordem do dado. */
-export function CaseBlocks({ blocks, lang }: { blocks: CaseBlock[]; lang: Lang }) {
+export function CaseBlocks({
+  blocks,
+  lang,
+  title,
+}: {
+  blocks: CaseBlock[];
+  lang: Lang;
+  title: string;
+}) {
   return (
     <>
       {blocks.map((block, index) => (
-        <CaseBlockView key={index} block={block} lang={lang} />
+        <CaseBlockView key={index} block={block} lang={lang} title={title} />
       ))}
     </>
   );

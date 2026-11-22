@@ -70,3 +70,11 @@ Um bloco por tarefa (conventions.md). `.status` não é tocado por quem implemen
 - Summary: 9 testes. `Inline`: `strong > strong > em` (Circuit breaker*), `*` e `<img onerror>` escritos como texto ficam literais (nenhum elemento criado), `strong` com filhos mistos. `CaseBlocks`: cada tipo na ordem, mesma forma em PT e EN, item de lista com 2 `<p>` no PT e 1 no EN (é dado), `role="note"` num `div` e nenhum `aside`, rótulo técnico por idioma, sem `<br>`. verify OK em 89,7 s (suíte 45,7 s, 151 arquivos e 1876 testes).
 - Nota para a T5.1: como o `Flow` vira `<p>` dentro de `li`, `td`, `callout`, `tech`, o extrator da equivalência deve ignorar o `p` filho desses contêineres (o código antigo tinha o texto direto neles; o texto do contêiner é igual depois de normalizado).
 - Verdict: PASS
+
+### T4.3 Tabelas: `terms` e `DecisionsTable`
+- Claim: `terms` (em `CaseBlocks.tsx`) e `DecisionsTable.tsx` são `<table>` reais com `<caption>` visualmente oculto (`.sr-only`, o título da seção), `th scope="col"` no cabeçalho e `th scope="row"` na primeira coluna (o termo; a decisão), dentro de um contêiner `case-table-wrap` com `role="region"`, `tabindex="0"` e `aria-labelledby` apontando para a legenda (axe `scrollable-region-focusable`). Cabeçalho da tabela de decisões vem de `caseText` (interface); cabeçalhos dos termos, do dado. `CaseBlocks` passou a receber `title` (o título da seção, nome da tabela de termos).
+- Command: `npx vitest run src/components/case/Tables.test.tsx`; `npm run verify`
+- Exit code: 0; 0
+- Summary: 7 testes com o conteúdo real: `columnheader` Decisão/Ganho/Custo aceito (e Decision/Gain/Cost accepted), 4 linhas de 1 `rowheader` + 2 células, legenda presente, nenhuma célula vazia, região focável com nome nas duas tabelas, termo como `rowheader` com `strong`, "Exemplo:" em 2º parágrafo da célula no PT. verify OK (ver última linha do `verify` abaixo se registrada na execução).
+- Decisão a confirmar: a decisão da tabela de decisões também virou `th scope="row"` (o texto da tarefa só pede no termo; o design TD-012 diz "termo/decisão"). **Recomendação adotada, a confirmar.**
+- Verdict: PASS
