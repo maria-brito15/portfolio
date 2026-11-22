@@ -21,3 +21,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0 e 1 (grep sem ocorrência)
 - Summary: 15 testes verdes, inclui as 10^4 combinações contra a referência em racionais; nenhum toFixed/Math.round no arquivo. verify completo roda no fim da Fase 1.
 - Verdict: PASS
+
+### T1.3 Ordem por ano e ordem indeterminada
+- Claim: groupByYear ordena por ano decrescente, mês antes de sem mês, ordem do conteúdo no empate, e marca o grupo indeterminado nos 5 casos da 001; dateText mostra só o que o dado tem.
+- Command: npx vitest run src/catalog/order.test.ts
+- Exit code: 0
+- Summary: 11 testes verdes (estabilidade em 100 execuções, nenhum projeto some, entrada não mutada).
+- Verdict: PASS
