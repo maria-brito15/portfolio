@@ -1,6 +1,7 @@
 # 005 Projects catalog, Tasks
-**Status:** draft (aguarda a Duda; ver `.status`) · **Versão:** 1.0 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
-**Entrada:** `requirements.md` v1.0 (aprovada), `design.md` v0.1 (`design:approved` em 2026-11-19, com a seção "Decisões da Duda (2026-11-19)": DQ-001 a DQ-011 aceitas), `003-content-migration/design.md` (campos reais do projeto), `002/tasks.md` e `001/tasks.md` (formato).
+**Status:** ver `.status` (fonte de verdade) · **Versão:** 1.1 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Nota v1.1 (2026-11-22, revisão geral G-01 a G-09):** gate G0 reescrito (003 implementada); T1.7 e T4.1 atualizam `importers.test.ts`; T2.1/T5.1 testam a troca de idioma no detalhe; T5.2/T5.3 dizem `dist-prova` e `package.json`; cabeçalhos sem "draft". Sem requisito novo; 23 tarefas e 73 h inalteradas.
+**Entrada:** `requirements.md` v1.0 (aprovada), `design.md` v0.2 (aprovado em 2026-11-19, com a seção "Decisões da Duda (2026-11-19)": DQ-001 a DQ-011 aceitas), `003-content-migration/design.md` (campos reais do projeto), `002/tasks.md` e `001/tasks.md` (formato).
 **Estimativa total:** 23 tarefas, **73 h** (1 a 4 h cada), em 6 fases (0 a 5). 3 tarefas são **bloqueadas por conteúdo da Duda** (T3.1, T3.2, T3.3; ver Fase 3) e seguram a Fase 4 inteira. A "Ação da Duda" está no fim.
 
 ## Como ler
@@ -31,7 +32,7 @@
 | Todo Must Have coberto | OK: FR-001 a FR-015 e NFR-001 a NFR-003 na tabela Coverage; nenhum FR sem tarefa |
 | Todo Q-* e DQ-* respondido | OK. Pendentes **de conteúdo** (não de decisão): nomes EN dos critérios, descrições dos critérios e regra, 6 frases PT/EN, papel/equipe/estado/demonstração que ela quiser mostrar, `h1` e introdução de `/projetos` (T3.1 a T3.3) |
 | Toda tarefa tem dependência, critério e verificação | OK (ver cada tarefa) |
-| **Gate externo G0: spec 003 implementada e fechada** | **PENDENTE.** `.status` da 003 é `design:approved` (sem `tasks.md`). A 005 lê `src/content/projects.content.ts` e edita `registry.ts` (R-007). **Nenhuma tarefa daqui começa antes de G0.** A T0.1 confere: `projects.content.ts` existe e `validateAll` passa |
+| **Gate externo G0: spec 003 implementada** | **ATENDIDO (2026-11-22).** A 003 está implementada: conteúdo migrado e registrado, T6.1 fechada em `003/evidence.md`, T6.2 executada (o teste `__migration__/` já foi apagado). O gate aceita **esse estado real** (`tasks:approved` com T6.1 fechada); **não** exige `review:done`. A 005 lê `src/content/projects.content.ts` e edita `registry.ts` (R-007). A T0.1 confere: `projects.content.ts` existe, `validateAll` passa e `003/evidence.md` tem a T6.1 com Verdict PASS |
 | Contrato da 003 diferente do suposto | **Já divergente** (R-004): na 003 `name` é `LocalizedText` (o design da 005 supôs texto simples) e o início é `start` (não `date`), `stack` é `TagSet`, `images` pode ter as 3 capturas do EcoShop (003 L-002). Só o adaptador `projectView.ts` (T1.7) absorve; o `design.md` ganha uma linha de correção na T0.1 (sem mudar decisão) |
 | Spike obrigatório antes do resto | **T0.1** (R-002): rota-padrão de ponta a ponta com **um** detalhe e a medição real da entrada. Se inviável: voltar à alternativa (a) do TD-003 e **parar para a Duda** (muda a T2.1 e o total) |
 | Pontos que dependem de medição | 110 KB por página e entrada +≤ 0,5 KB (T0.1, T5.2, T5.3); CLS com `?stack=` (T5.3, R-003); INP dos filtros (T5.3). Se algum não couber, **parar e propor**; não editar número em silêncio |
@@ -125,10 +126,10 @@
 
 ### T1.7 Junção do conteúdo: adaptador `projectView` (TD-005, R-004)
 - **Requisito:** FR-001, FR-006, FR-008 · **Prioridade:** P0 · **Estimativa:** 2 h · **Dependências:** T1.1, T1.2
-- **Trabalho:** `src/catalog/projectView.ts`: função **pura** `joinCatalog(projects, entries, rubric)` (único lugar que conhece os nomes de campo da 003: `name` localizado, `start`, `stack`, `repo`, `caseStudy`, `images`, `badge`, `description`, `versions`) mais `catalogProjects()` que a chama com os arquivos reais (a chamada real só entra na T4.1, quando existem os arquivos da Duda). Devolve por projeto: dados do projeto, `summary`, `role/team/status/demo` (ausentes continuam ausentes), `score` (T1.2), índice declarado (para a capa).
+- **Trabalho:** (G-03) o `src/content/importers.test.ts` da 003 proíbe qualquer arquivo fora de `src/content/` de importar `projects.content`, `registry` ou `schema/*`: esta tarefa **ajusta** o teste (e o comentário), liberando só `src/catalog/projectView.ts` e, na T4.1, `Projects.tsx`/`ProjectDetail.tsx`, e acrescenta `rubric.content`/`projectCatalog.content` à lista `NEW_FILES`; sem isso o `verify` falha na T4.1. `src/catalog/projectView.ts`: função **pura** `joinCatalog(projects, entries, rubric)` (único lugar que conhece os nomes de campo da 003: `name` localizado, `start`, `stack`, `repo`, `caseStudy`, `images`, `badge`, `description`, `versions`) mais `catalogProjects()` que a chama com os arquivos reais (a chamada real só entra na T4.1, quando existem os arquivos da Duda). Devolve por projeto: dados do projeto, `summary`, `role/team/status/demo` (ausentes continuam ausentes), `score` (T1.2), índice declarado (para a capa).
 - **Testes:** `projectView.test.ts` com fixtures (junção completa; entrada sem `scores`; campo opcional ausente fica ausente, nunca string vazia; ordem declarada preservada; `import type` apenas para schemas, sem zod no navegador).
 - **Critérios de aceitação:** mudar um nome de campo da 003 mexe só neste arquivo e no seu teste.
-- **Arquivos prováveis:** `src/catalog/projectView.ts`, `src/catalog/projectView.test.ts`
+- **Arquivos prováveis:** `src/catalog/projectView.ts`, `src/catalog/projectView.test.ts`, `src/content/importers.test.ts`
 - **Verificação:** `npx vitest run src/catalog/projectView.test.ts` (exit 0); `git grep -n "from 'zod'" -- src/catalog src/components/catalog src/pages` (exit 1); `npm run verify` (exit 0)
 
 ### T1.8 `RubricExplainer`: critérios, regra e barras (FR-008)
@@ -152,11 +153,11 @@
 ## Fase 2: Rotas e geração
 ### T2.1 Rota-padrão `projeto` na tabela de rotas (TD-003; V-03)
 - **Requisito:** FR-007, FR-015 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T0.1 (viável)
-- **Trabalho:** uma linha nova em `src/data/routes.ts`: `projeto`, `path: '/projetos/:slug'`, `enPath: '/en/projects/:slug'`, `hidden: true`, `parent: 'projetos'`, `pattern: true` (campo opcional); `findPageByPath` casa o padrão (um segmento, só `[a-z0-9-]`); `equivalentPath(route, lang, slug)` mantém o slug; **todos** os consumidores listados na T0.1 pulam `pattern` (menu, `suggestRoutes`, terminal `ls`/`cd`, paleta, `legacyHashes`). Ajuste de `router.tsx`/`seo.ts` só no necessário.
-- **Testes:** `routes.test.ts` (rota existe, `hidden`, `pattern`, fora do menu; unicidade de caminhos preservada); um teste percorre **cada** consumidor e prova que `pattern` não aparece; `/projetos/EcoShop` (maiúscula) não casa; `equivalentPath` PT<->EN mantém o slug; o chunk de entrada medido não cresce além de +0,5 KB (confere o número da T0.1 sobre o build real).
+- **Trabalho:** uma linha nova em `src/data/routes.ts`: `projeto`, `path: '/projetos/:slug'`, `enPath: '/en/projects/:slug'`, `hidden: true`, `parent: 'projetos'`, `pattern: true` (campo opcional); `findPageByPath` casa o padrão (um segmento, só `[a-z0-9-]`); `equivalentPath(route, lang, slug)` mantém o slug, e `pathInLang`/`LanguageContext`/seletor de idioma (G-04) levam `/projetos/<id>` a `/en/projects/<id>` e de volta (teste de runtime, não só de tabela); **todos** os consumidores listados na T0.1 pulam `pattern` (menu, `suggestRoutes`, terminal `ls`/`cd`, paleta, `legacyHashes`). Ajuste de `router.tsx`/`seo.ts` só no necessário.
+- **Testes:** `routes.test.ts` (rota existe, `hidden`, `pattern`, fora do menu; unicidade de caminhos preservada); um teste percorre **cada** consumidor e prova que `pattern` não aparece; `/projetos/EcoShop` (maiúscula) não casa; `equivalentPath` PT<->EN mantém o slug; clicar no seletor de idioma no detalhe navega para o mesmo projeto no outro idioma (FR-007); o chunk de entrada medido não cresce além de +0,5 KB (confere o número da T0.1 sobre o build real).
 - **Critérios de aceitação:** testes de rota da 002 continuam verdes sem edição de asserção.
 - **Arquivos prováveis:** `src/data/routes.ts`, `src/router.tsx`, `src/data/seo.ts`, consumidores e testes
-- **Verificação:** `npx vitest run src/data/routes.test.ts` (exit 0); `npm run verify` (exit 0); `node scripts/measureBundle.mjs dist` (exit 0, entrada ≤ 97,9 KB + 0,5 KB)
+- **Verificação:** `npx vitest run src/data/routes.test.ts` (exit 0); `npm run verify` (exit 0); `node scripts/measureBundle.mjs dist-prova` (exit 0, entrada ≤ 97,9 KB + 0,5 KB)
 
 ### T2.2 Pré-render por projeto, `projectMeta` e servidor de teste (TD-003, TD-013; V-03, V-05)
 - **Requisito:** FR-007, FR-014 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T2.1, T1.9
@@ -204,9 +205,9 @@
 ### T4.1 Página do catálogo `/projetos` sem filtros (TD-009, TD-012; V-05)
 - **Requisito:** FR-001, FR-002, FR-008, FR-014 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T1.3, T1.5, T1.6, T1.7, T1.8, T1.9, T3.1, T3.2, T3.3
 - **Trabalho:** `src/pages/Projects.tsx` (chunk lazy em `lazyPages.ts`) com `h1` e introdução, seção por ano (`h2`, nota de ordem indeterminada do **grupo**), `<ul>` de cartões (`h3` com o único `<a>`, link esticado por `::after`, capa `aria-hidden`, estrelas e nota, data, stack em mono, `summary`, selo se existir, "Estudo de caso" derivado de `caseStudy`), `RubricExplainer` no fim; grade 4/2/1 colunas (1280/768/390 px); `catalogProjects()` chama `joinCatalog` com o conteúdo real; `catalog.css` importado pelo módulo da página; sem JS a seção de filtros (T4.2) não existe ainda.
-- **Testes:** `Projects.test.tsx` (6 cartões; agrupamento e nota do ano; "sem nota" nos 6; nome acessível do link = nome do projeto; um `h1`; sem texto de projeto no componente).
+- **Testes:** `Projects.test.tsx` (6 cartões; agrupamento e nota do ano; "sem nota" nos 6; nome acessível do link = nome do projeto; um `h1`; sem texto de projeto no componente; `importers.test.ts` continua verde com a lista ajustada na T1.7, e uma página fora da lista ainda é recusada).
 - **Critérios de aceitação:** o HTML renderizado no servidor traz o catálogo inteiro; nenhuma cor literal.
-- **Arquivos prováveis:** `src/pages/Projects.tsx`, `Projects.test.tsx`, `src/pages/lazyPages.ts`, `src/catalog/projectView.ts`, `src/styles/catalog.css`
+- **Arquivos prováveis:** `src/pages/Projects.tsx`, `Projects.test.tsx`, `src/pages/lazyPages.ts`, `src/catalog/projectView.ts`, `src/styles/catalog.css`, `src/content/importers.test.ts`
 - **Verificação:** `npx vitest run src/pages/Projects.test.tsx src/catalog/projectView.test.ts` (exit 0); `npm run verify` (exit 0)
 
 ### T4.2 Filtros na página: botões, endereço, status, estado vazio e foco (TD-001, TD-002, TD-012; V-02)
@@ -246,7 +247,7 @@
 ## Fase 5: Medição, e2e e fechamento
 ### T5.1 e2e do catálogo e do detalhe (V-06)
 - **Requisito:** FR-004, FR-005, FR-012, FR-013, NFR-002, NFR-003 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T4.4
-- **Trabalho:** `e2e/catalog.e2e.ts` sobre `dist` via `serveDist`: só teclado (alternar chips, limpar, abrir um projeto); foco visível; foco no título após "Limpar"; `aria-pressed` e ✓; sem rolagem horizontal em 390 px; axe 0 em `/projetos`, `/projetos/<id>` e versões EN, tema claro e escuro; todas as requisições da mesma origem; console sem aviso de hidratação (inclui `?stack=`); `?stack=<img onerror=x>` não vira DOM; voltar do detalhe preserva a query.
+- **Trabalho:** `e2e/catalog.e2e.ts` sobre o build de prova `dist-prova` via `serveDist` (o mesmo do projeto `shell`; design TD-011): só teclado (alternar chips, limpar, abrir um projeto); **trocar o idioma no detalhe leva ao mesmo projeto** (FR-007, G-04); foco visível; foco no título após "Limpar"; `aria-pressed` e ✓; sem rolagem horizontal em 390 px; axe 0 em `/projetos`, `/projetos/<id>` e versões EN, tema claro e escuro; todas as requisições da mesma origem; console sem aviso de hidratação (inclui `?stack=`); `?stack=<img onerror=x>` não vira DOM; voltar do detalhe preserva a query.
 - **Testes:** o próprio e2e.
 - **Critérios de aceitação:** zero violação axe; zero requisição externa.
 - **Arquivos prováveis:** `e2e/catalog.e2e.ts`
@@ -254,11 +255,11 @@
 
 ### T5.2 Medição por página e roteiro de filtros (TD-011; V-10)
 - **Requisito:** NFR-001 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T4.4
-- **Trabalho:** estender `scripts/measureBundle.mjs` para `--pages` e `--max-js`/`--max-css` (os 4 totais de JS ≤ 110 KB gzip; entrada +≤ 0,5 KB; chunks de página ≤ 8 KB; compartilhado ≤ 6 KB; `catalog.css` ≤ 4 KB; CSS da página ≤ 20 KB); `lighthouseRun.mjs` e `inpRun.mjs` aceitam a lista de URLs; o INP ganha o roteiro de filtros (abrir, alternar 3 chips, limpar) com CPU 4× mais lenta; incluir `/projetos?stack=react` na medição de CLS. Se algum total passar, **parar e voltar à Duda** (R-001).
+- **Trabalho:** (G-05) hoje `measureBundle.mjs` fixa `PAGES` em `_prova.html` e o diretório `dist-prova`, e `lighthouseRun.mjs`/`inpRun.mjs` servem `dist-prova`; a medição roda sobre `dist-prova` (que tem as rotas reais) e o script `prova` do `package.json` passa a lista de páginas. Estender `scripts/measureBundle.mjs` para `--pages` e `--max-js`/`--max-css` (os 4 totais de JS ≤ 110 KB gzip; entrada +≤ 0,5 KB; chunks de página ≤ 8 KB; compartilhado ≤ 6 KB; `catalog.css` ≤ 4 KB; CSS da página ≤ 20 KB); `lighthouseRun.mjs` e `inpRun.mjs` aceitam a lista de URLs; o INP ganha o roteiro de filtros (abrir, alternar 3 chips, limpar) com CPU 4× mais lenta; incluir `/projetos?stack=react` na medição de CLS. Se algum total passar, **parar e voltar à Duda** (R-001).
 - **Testes:** teste de unidade da função de julgamento de `measureBundle` (passa e reprova com número plantado).
 - **Critérios de aceitação:** função de julgamento testada nos dois sentidos; nenhum limite editado em silêncio.
-- **Arquivos prováveis:** `scripts/measureBundle.mjs`, `scripts/lighthouseRun.mjs`, `scripts/inpRun.mjs`, testes
-- **Verificação:** `npx vitest run scripts/measureBundle.test.ts` (exit 0); `node scripts/measureBundle.mjs dist --pages projetos.html,projetos/ecoshop.html,en/projects.html,en/projects/ecoshop.html --max-js 110000 --max-css 20000` (exit 0); `npm run verify` (exit 0)
+- **Arquivos prováveis:** `scripts/measureBundle.mjs`, `scripts/lighthouseRun.mjs`, `scripts/inpRun.mjs`, `package.json`, testes
+- **Verificação:** `npx vitest run scripts/measureBundle.test.ts` (exit 0); `node scripts/measureBundle.mjs dist-prova --pages projetos.html,projetos/ecoshop.html,en/projects.html,en/projects/ecoshop.html --max-js 110000 --max-css 20000` (exit 0); `npm run verify` (exit 0)
 
 ### T5.3 Medição final e fechamento da spec (V-10, Success Metrics)
 - **Requisito:** NFR-001, NFR-003, Success Metrics · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T5.1, T5.2, T4.5
@@ -287,7 +288,9 @@ T2.2, T4.2, T4.3 ─► T4.4 ─► T4.5 ; T4.4 ─► T5.1, T5.2 ; T4.5, T5.1, 
 ## Lacunas, propostas e perguntas abertas
 | ID | Lacuna ou ambiguidade | Proposta (a Duda decide) |
 | --- | --- | --- |
-| G0 | A 003 ainda não tem `tasks.md` nem código; a 005 depende de `projects.content.ts` e de `registry.ts` | Esperar a 003 fechada (R-007); a T0.1 confere |
+| G0 | (resolvida em v1.1) a 003 está implementada; o gate aceita T6.1 fechada, sem exigir `review:done` | A T0.1 confere `projects.content.ts`, `validateAll` e a evidência T6.1 da 003. **Recomendação adotada, a confirmar** |
+| L-E | Fonte da ligação projeto-caso (G-02): o campo `caseStudy` do projeto (003) manda; a 005 não importa `caseByProject` (design TD-005, nota v0.2) | **Recomendação adotada, a confirmar**; a 006 alinha no TD-009 |
+| L-F | Exemplos do requirements (`stack=react,java`) usam ids que o conteúdo real tem só 1 vez (G-08) | testes usam fixture; no conteúdo real valem `typescript`, `redis`, `postgresql`, `prisma` (≥ 2 projetos). A contagem de projetos ("6") é dado, nunca constante de teste (G-09) |
 | L-A | O `design.md` supôs `name` não localizado e `date`; a 003 usa `name` localizado e `start`; o EcoShop pode ter as 3 capturas migradas | O adaptador (T1.7) absorve; a T0.1 anota a correção; a T1.5 não assume "6 blocos" |
 | L-B | Conteúdo pendente: nomes EN, descrições dos critérios, regra, 6 frases, papel/equipe/estado/demonstração, `h1` e introdução | T3.1 a T3.3; **só a Duda escreve**; o agente entrega só PROPOSTA marcada |
 | L-C | `h1` hoje é o rótulo da rota em `routes.ts`; a Duda tratou o `h1` como conteúdo dela | T3.3 mexe no rótulo só se ela mudar o texto |

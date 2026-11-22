@@ -1,5 +1,7 @@
 # 005 Projects catalog, Requirements
-**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.0   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.1   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+
+**Nota v1.1 (2026-11-22, revisão G-08):** os exemplos da tabela de Validação (`stack=react`, `stack=react,java`) são ilustrativos. Pela regra do design (TD-010, DQ-009) só viram filtro as etiquetas usadas por 2 ou mais projetos; no conteúdo real isso vale para `typescript`, `redis`, `postgresql` e `prisma`, e `react-19`/`java` aparecem uma vez. Os testes usam fixture; nenhum requisito mudou.
 
 ## Overview
 O catálogo de projetos é a página que mais responde à pergunta do público (RH, professores, entrevistadores): "que evidência de engenharia ela tem?". Mostra os projetos como um acervo (grade, filtros), cada um com página de detalhe e uma **nota por critérios públicos**, para que o número tenha origem visível. Lê o conteúdo migrado na spec 003. Serve a quem escaneia em 60 segundos e a Duda, que mantém tudo em arquivo.
