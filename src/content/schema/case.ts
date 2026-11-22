@@ -4,6 +4,7 @@
 import { z } from 'zod';
 import { LANGS, type Localized } from '../../types';
 import { LocalizedTextSchema, textProblem, typeNameInPt } from './localized';
+import { withNoPlaceholders } from './placeholder';
 
 // ---------------------------------------------------------------------------------------------
 // Tipos
@@ -280,3 +281,206 @@ export const CaseBlockSchema = z.unknown().superRefine((value, ctx) => {
     emit(ctx, flatIssues(result.error));
   }
 }) as unknown as z.ZodType<CaseBlock>;
+
+// ---------------------------------------------------------------------------------------------
+// Seção, decisão e caso (T2.2, TD-003, TD-010)
+// ---------------------------------------------------------------------------------------------
+
+export const SECTION_ROLES = ['context', 'body', 'decisions', 'outcome', 'glossary'] as const;
+
+export type SectionRole = (typeof SECTION_ROLES)[number];
+
+export interface CaseSection {
+  /** Âncora por idioma (`#contexto` e `#context`): preserva os links que já circulam (TD-010). */
+  id: Localized;
+  role: SectionRole;
+  /** Rótulo do índice, separado do título (FR-007: o texto atual do índice fica como está). */
+  tocLabel: Localized;
+  title: Localized;
+  blocks: CaseBlock[];
+}
+
+export interface CaseDecision {
+  decision: Localized;
+  gain: Localized;
+  cost: Localized;
+}
+
+export interface CaseScopeItem {
+  label: Localized;
+  text: LocOf<Rich>;
+}
+
+export interface ContentCase {
+  /** Slug estável, igual ao id da rota. */
+  id: string;
+  /** Id da rota em `src/data/routes.ts`. */
+  route: string;
+  /** Id do projeto (spec 003). */
+  project: string;
+  badge: Localized;
+  title: Localized;
+  summary: LocOf<Rich>;
+  scope: CaseScopeItem[];
+  sections: CaseSection[];
+  decisions: CaseDecision[];
+}
+
+/** Âncora: minúscula, número e hífen; sem espaço nem acento. */
+export const ANCHOR_PATTERN = /^[a-z0-9-]+$/;
+
+// Ids que a própria página usa (título do escopo e do índice): uma seção não pode tomá-los.
+export const RESERVED_ANCHORS = ['scope-title', 'case-index-title'] as const;
+
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+const AnchorSchema = LocalizedTextSchema.superRefine((value, ctx) => {
+  if (typeof value !== 'object' || value === null) return;
+
+  for (const lang of LANGS) {
+    const id: unknown = (value as Record<string, unknown>)[lang];
+
+    if (typeof id !== 'string') continue;
+    if (!ANCHOR_PATTERN.test(id)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: [lang],
+        message: 'âncora fora do formato (só a-z, 0-9 e hífen, sem espaço nem acento)',
+      });
+    } else if ((RESERVED_ANCHORS as readonly string[]).includes(id)) {
+      ctx.addIssue({ code: 'custom', path: [lang], message: `âncora "${id}" é reservada` });
+    }
+  }
+});
+
+const SectionSchema = z.strictObject({
+  id: AnchorSchema,
+  role: z.enum(SECTION_ROLES, {
+    error: () => `papel desconhecido (aceitos: ${SECTION_ROLES.join(', ')})`,
+  }),
+  tocLabel: LocalizedTextSchema,
+  title: LocalizedTextSchema,
+  blocks: z.array(CaseBlockSchema).min(1, 'a seção precisa de pelo menos 1 bloco'),
+});
+
+const DecisionSchema = z.strictObject({
+  decision: LocalizedTextSchema,
+  gain: LocalizedTextSchema,
+  cost: LocalizedTextSchema,
+});
+
+const ScopeItemSchema = z.strictObject({
+  label: LocalizedTextSchema,
+  text: locOf(RichSchema),
+});
+
+// Regras entre seções (design §5.1): papéis e âncoras únicas por idioma.
+function sectionsIssues(sections: readonly CaseSection[], ctx: z.RefinementCtx): void {
+  const roleAt = new Map<string, number>();
+
+  sections.forEach((section, index) => {
+    const role = section?.role;
+
+    if (typeof role !== 'string') return;
+
+    const unique = role !== 'body';
+    const first = roleAt.get(role);
+
+    if (unique && first !== undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        path: [index, 'role'],
+        message: `papel '${role}' repetido (já usado em sections[${first}])`,
+      });
+    }
+    if (first === undefined) roleAt.set(role, index);
+  });
+
+  // O primeiro papel de cada tipo é o que vale para as regras abaixo.
+  for (const required of ['context', 'decisions'] as const) {
+    if (!roleAt.has(required)) {
+      ctx.addIssue({ code: 'custom', message: `falta a seção com papel '${required}'` });
+    }
+  }
+
+  const contextAt = roleAt.get('context');
+
+  if (contextAt !== undefined && contextAt !== 0) {
+    ctx.addIssue({
+      code: 'custom',
+      path: [contextAt, 'role'],
+      message: "a seção com papel 'context' é a primeira",
+    });
+  }
+
+  for (const lang of LANGS) {
+    const seen = new Map<string, number>();
+
+    sections.forEach((section, index) => {
+      const id: unknown = (section?.id as unknown as Record<string, unknown> | undefined)?.[lang];
+
+      if (typeof id !== 'string') return;
+
+      const first = seen.get(id);
+
+      if (first !== undefined) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [index, 'id', lang],
+          message: `repetido (já usado em sections[${first}].id.${lang})`,
+        });
+
+        return;
+      }
+      seen.set(id, index);
+    });
+  }
+}
+
+export interface CaseSchemaContext {
+  /** Ids dos projetos do conteúdo (spec 003); sem ele, só se exige que `project` seja um slug. */
+  projectIds?: readonly string[];
+}
+
+/** Fábrica do schema do caso: a regra "entre arquivos" (o projeto existe) recebe os ids de fora. */
+export function makeCaseSchema({ projectIds }: CaseSchemaContext = {}) {
+  const known = projectIds ? new Set(projectIds) : null;
+
+  const Case = z.strictObject({
+    id: z.string({ error: () => 'texto ausente' }).regex(SLUG, 'identificador fora do formato'),
+    route: z.string({ error: () => 'texto ausente' }).regex(SLUG, 'identificador fora do formato'),
+    project: z
+      .string({ error: () => 'projeto de origem ausente' })
+      .regex(SLUG, 'identificador de projeto fora do formato'),
+    badge: LocalizedTextSchema,
+    title: LocalizedTextSchema,
+    summary: locOf(RichSchema),
+    scope: z.array(ScopeItemSchema).min(1, 'o escopo precisa de pelo menos 1 item'),
+    sections: z
+      .array(SectionSchema)
+      .min(1, 'o caso precisa de pelo menos 1 seção')
+      .superRefine((sections, ctx) => sectionsIssues(sections as CaseSection[], ctx)),
+    decisions: z.array(DecisionSchema).min(1, 'o caso precisa de pelo menos 1 decisão'),
+  });
+
+  return withNoPlaceholders(
+    Case.superRefine((value, ctx) => {
+      if (value.id !== value.route) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['route'],
+          message: `deve ser igual ao id do caso ("${value.id}"), recebido "${value.route}"`,
+        });
+      }
+      if (known && !known.has(value.project)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['project'],
+          message: `projeto "${value.project}" não existe no conteúdo`,
+        });
+      }
+    }),
+  ) as unknown as z.ZodType<ContentCase>;
+}
+
+export const CaseSchema = makeCaseSchema();

@@ -46,3 +46,20 @@ export {
   type CatalogSchemaContext,
   type ContentCatalogEntry,
 } from './projectCatalog';
+export {
+  CaseBlockSchema,
+  CaseSchema,
+  FlowSchema,
+  RichSchema,
+  inlineText,
+  locOf,
+  makeCaseSchema,
+  type CaseBlock,
+  type CaseDecision,
+  type CaseSection,
+  type ContentCase,
+  type Flow,
+  type Inline,
+  type LocOf,
+  type Rich,
+} from './case';
