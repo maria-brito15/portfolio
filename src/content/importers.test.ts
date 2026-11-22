@@ -12,7 +12,17 @@ const NEW_FILES = [
   'contact',
   'now',
   'uses',
+  'rubric',
+  'projectCatalog',
 ].map((name) => `${name}.content`);
+
+// Spec 005 (T1.7, G-03): só estes arquivos de fora de `src/content/` podem importar o conteúdo do
+// catálogo. O adaptador junta os arquivos; as duas páginas do catálogo chamam o adaptador.
+const CATALOG_READERS = [
+  'src/catalog/projectView.ts',
+  'src/pages/Projects.tsx',
+  'src/pages/ProjectDetail.tsx',
+];
 
 interface SourceFile {
   path: string;
@@ -44,7 +54,12 @@ function isForbiddenTarget(spec: string): boolean {
 /** Arquivos de `src/` (fora de `src/content/` e dos testes) que importam o conteúdo novo. */
 export function forbiddenImporters(files: readonly SourceFile[]): string[] {
   return files
-    .filter((f) => !f.path.startsWith('src/content/') && !/\.test\.tsx?$/.test(f.path))
+    .filter(
+      (f) =>
+        !f.path.startsWith('src/content/') &&
+        !/\.test\.tsx?$/.test(f.path) &&
+        !CATALOG_READERS.includes(f.path),
+    )
     .flatMap((f) =>
       importedPaths(f.source)
         .filter(isForbiddenTarget)
@@ -110,6 +125,27 @@ describe('importadores do conteúdo novo', () => {
     ];
 
     expect(forbiddenImporters(files)).toEqual([]);
+  });
+
+  it('spec 005: só o adaptador e as duas páginas do catálogo podem importar o conteúdo dele', () => {
+    const source = "import { projects } from '../content/projects.content';";
+
+    expect(
+      forbiddenImporters([
+        { path: 'src/catalog/projectView.ts', source },
+        { path: 'src/pages/Projects.tsx', source },
+        { path: 'src/pages/ProjectDetail.tsx', source },
+      ]),
+    ).toEqual([]);
+    expect(forbiddenImporters([{ path: 'src/pages/Resume.tsx', source }])).toHaveLength(1);
+    expect(
+      forbiddenImporters([
+        {
+          path: 'src/pages/Outra.tsx',
+          source: "import { rubric } from '../content/rubric.content';",
+        },
+      ]),
+    ).toHaveLength(1);
   });
 
   it('testes e src/content/ podem importar o conteúdo', () => {

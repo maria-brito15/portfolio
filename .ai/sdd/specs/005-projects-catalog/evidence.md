@@ -49,3 +49,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0; 0
 - Summary: 42 testes verdes (4 arquivos de src/styles incluídos); EN com ponto; parcial mostra 'n de N critérios avaliados'.
 - Verdict: PASS
+
+### T1.7 Junção do conteúdo: adaptador projectView
+- Claim: joinCatalog é o único lugar que conhece os campos da 003; campo ausente continua ausente; importers.test.ts libera só o adaptador e as duas páginas e inclui rubric/projectCatalog em NEW_FILES.
+- Command: npx vitest run src/catalog/projectView.test.ts src/content/importers.test.ts; grep -rn "from 'zod'" src/catalog src/components/catalog src/pages; npx tsc --noEmit
+- Exit code: 0; 1 (sem ocorrência); 0
+- Summary: 12 testes verdes; nenhum import de zod no navegador; página fora da lista segue recusada.
+- Verdict: PASS
