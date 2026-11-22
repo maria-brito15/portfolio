@@ -104,3 +104,17 @@ Exit code:  0 ; 0 ; 0
 Summary:    3 arquivos / 26 testes (e 2 testes com -t "competência") passam; src/terminal e src/data: 29 arquivos / 347 testes passam; verify exit 0 em 113,9 s (formatação 7,3, lint 30,2, tipos 28,6, testes 41,9, geração 4,7), sem erro não tratado; a varredura de conteúdo da 001 e o teste de importadores seguem verdes
 Verdict:    PASS
 ```
+
+## T2.3 Acadêmico reescrito: tabelas por semestre e média (TD-008, Q-D3)
+**Entregue:** `src/pages/Academics.tsx` reescrito no lugar (`AcademicsView` recebe os dados; o `Academics` padrão lê o conteúdo da 003): formação em cartões com o estado em texto ("cursado até 2026", "em andamento · previsão 2029"), linha do tempo em lista ordenada, "O que fiz em cada ano" (tabela por ano, tipo em texto) e "Disciplinas e notas" (uma `<table>` por semestre com `<caption>` "semestre · curso", colunas Disciplina, Horas, Modalidade e Nota sempre presentes, ausente = "—", linha "média 82,0 · N disciplinas" só em semestre concluído, selo "em andamento" em texto e sem média, nota de rodapé quando vazio); `src/utils/academicYears.ts` (atividades por ano a partir do conteúdo, puro); `src/i18n/academicsText.ts` (rótulos PT/EN migrados da página antiga; a frase da escala e os estados de formação aqui); `DataTable` ganhou a prop opcional `caption` (aditiva, `sr-only`; ajuste mínimo em arquivo da 002); `resume.css` perdeu as regras do acadêmico antigo (barra de progresso, marcos, cartões de números, dica de desenvolvimento: 108 linhas a menos) e ganhou as da linha do tempo; `DocPages.test.tsx` virou teste comum das duas páginas.
+**Decisões (recomendação adotada, a confirmar):**
+- **Frase da escala (T1.1, TQ-003):** não está no conteúdo da 003, então vem de texto de interface em `academicsText.ts` ("só disciplinas aprovadas · nota de 0 a 100" / "approved courses only · grade from 0 to 100"), com comentário citando a decisão da Duda de 2026-11-19 (Q-D3). A Duda pode preferir movê-la para o conteúdo.
+- Os três cartões de números da página antiga ("2× finalista", "atividades acadêmicas", "cursos e competições") e a barra de progresso por calendário **saíram**: não estão no Interface Contract do design (a barra é `yearProgress`, TD-008 manda remover; os cartões são derivados e não estão nos FRs). Se a Duda quiser os cartões de volta, é pedido novo.
+- O período dos projetos nas atividades por ano é `MM/AAAA` (como o rótulo das experiências na mesma tabela), ou só o ano sem mês confirmado; usa `dateLabel` do projeto quando existe.
+```
+Claim:      a média exibida é a da função pura sobre o conteúdo (PT vírgula, EN ponto); Horas/Modalidade/Nota sempre presentes com "—"; semestre atual "em andamento" sem média; semestre concluído com disciplina sem nota usa só as lançadas e o rodapé conta todas as linhas; <caption> e cabeçalhos; a frase da escala; nenhuma barra de progresso
+Command:    npx vitest run src/pages src/utils src/i18n ; npm run verify
+Exit code:  0 ; 0
+Summary:    20 arquivos / 176 testes passam (Academics.test.tsx 17, academicYears.test.ts 6, academicsText.test.ts 3, DocPages.test.tsx 8); eslint e tsc limpos; verify exit 0 em 89,6 s (formatação 5,4, lint 18,7, tipos 16,6, testes 42,9, geração 4,9); chunk Academics 2,86 kB gzip
+Verdict:    PASS
+```

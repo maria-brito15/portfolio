@@ -19,6 +19,8 @@ interface DataTableProps<T> {
   footer?: ReactNode;
   stack?: boolean;
   className?: string;
+  /** `<caption>` da tabela (spec 007, T2.3); opcional, sem ele a tabela fica como era. */
+  caption?: ReactNode;
 }
 
 export default function DataTable<T>({
@@ -29,6 +31,7 @@ export default function DataTable<T>({
   footer,
   stack = false,
   className = '',
+  caption,
 }: DataTableProps<T>) {
   const span = columns.length;
 
@@ -39,6 +42,7 @@ export default function DataTable<T>({
           .filter(Boolean)
           .join(' ')}
       >
+        {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
           <tr>
             {columns.map((col) => (
