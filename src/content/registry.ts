@@ -2,6 +2,7 @@
 // Explícito (e não `import.meta.glob`) porque o `vite.config.ts` o importa direto, e lá não há glob.
 // Um `*.content.ts` que existe no disco e não está aqui é problema de verificação (EC-10).
 import type { ZodType } from 'zod';
+import { whatsappDispatcherCase } from './cases/whatsapp-dispatcher.content';
 import { credits } from './credits.content';
 import { academics } from './academics.content';
 import { contact } from './contact.content';
@@ -13,6 +14,7 @@ import { resume } from './resume.content';
 import { rubric } from './rubric.content';
 import { CreditsSchema } from './schema/credits';
 import { AcademicsSchema } from './schema/academics';
+import { makeCaseSchema } from './schema/case';
 import { ContactSchema } from './schema/contact';
 import { ExperienceGroupsSchema } from './schema/experience';
 import { NowSchema, UsesSchema } from './schema/now';
@@ -55,5 +57,12 @@ export const registry: RegistryEntry[] = [
       criteriaIds: rubric.criteria.map((criterion) => criterion.id),
     }),
     data: projectCatalog,
+  },
+  // Spec 006: o estudo de caso. A fábrica recebe os ids dos projetos lidos de outro arquivo, então a
+  // regra "o projeto existe" fica no dado. Um caso novo ganha uma entrada aqui (e em `routes.ts`).
+  {
+    file: 'src/content/cases/whatsapp-dispatcher.content.ts',
+    schema: makeCaseSchema({ projectIds: projects.map((project) => project.id) }),
+    data: whatsappDispatcherCase,
   },
 ];
