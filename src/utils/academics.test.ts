@@ -1,11 +1,14 @@
 import {
   activitiesByYear,
+  semesterAverage,
   semestersDesc,
   summarizeSemester,
   terseActivityPeriod,
   yearProgress,
 } from './academics';
 import { academics } from '../data/academics';
+import { academics as content } from '../content/academics.content';
+import { registry } from '../content/registry';
 import { projects } from '../data/projects';
 import { experienceGroups } from '../data/experiences';
 
@@ -89,5 +92,99 @@ describe('semestersDesc', () => {
       '2025-2',
       '2025-1',
     ]);
+  });
+});
+
+describe('semesterAverage (spec 007, T1.3, TD-008)', () => {
+  it('soma das notas lançadas ÷ quantidade, a uma casa', () => {
+    expect(semesterAverage([{ grade: 80 }, { grade: 85 }])).toBe(82.5);
+    expect(semesterAverage([{ grade: 90 }, { grade: 81 }, { grade: 84 }])).toBe(85);
+  });
+
+  it('.x5 arredonda para cima, sem erro de ponto flutuante', () => {
+    // 1 + 2 + 2 = 5 / 3 = 1,666… -> 1,7; 4 notas somando 341 = 85,25 -> 85,3; 2 notas somando 1 = 0,5 -> 0,5
+    expect(semesterAverage([{ grade: 1 }, { grade: 2 }, { grade: 2 }])).toBe(1.7);
+    expect(semesterAverage([{ grade: 85 }, { grade: 85 }, { grade: 85 }, { grade: 86 }])).toBe(
+      85.3,
+    );
+    expect(semesterAverage([{ grade: 0 }, { grade: 1 }])).toBe(0.5);
+    expect(semesterAverage([{ grade: 100 }, { grade: 99 }, { grade: 99 }, { grade: 99 }])).toBe(
+      99.3,
+    );
+    expect(semesterAverage([{ grade: 70 }, { grade: 71 }, { grade: 71 }, { grade: 71 }])).toBe(
+      70.8,
+    );
+  });
+
+  it('sem nota lançada é null, nunca 0; disciplina sem nota fica fora da média', () => {
+    expect(semesterAverage([])).toBeNull();
+    expect(semesterAverage([{}, { grade: undefined }, { grade: null }])).toBeNull();
+    expect(semesterAverage([{ grade: 80 }, {}, { grade: 90 }])).toBe(85);
+    expect(semesterAverage([{ grade: 0 }])).toBe(0);
+  });
+
+  it('sobre as notas reais do conteúdo: cada média é a calculada de forma independente (não digitada)', () => {
+    for (const semester of content.semesters) {
+      const grades = semester.courses.flatMap((c) => (c.grade === undefined ? [] : [c.grade]));
+      const average = semesterAverage(semester.courses);
+
+      if (grades.length === 0) {
+        expect(average, semester.id).toBeNull();
+        continue;
+      }
+
+      const exact = grades.reduce((a, b) => a + b, 0) / grades.length;
+
+      expect(Math.abs((average as number) - exact), semester.id).toBeLessThanOrEqual(0.05);
+    }
+  });
+
+  it('os três semestres concluídos dão 82,0; 85,4 e 71,8 (os valores do mockup) e o atual não tem média', () => {
+    const byId = Object.fromEntries(
+      content.semesters.map((s) => [s.id, semesterAverage(s.courses)]),
+    );
+
+    expect(byId).toEqual({ '2025-1': 82, '2025-2': 85.4, '2026-1': 71.8, '2026-2': null });
+  });
+
+  it('coincide com a média antiga do terminal (summarizeSemester): uma só verdade', () => {
+    for (const semester of content.semesters) {
+      const old = summarizeSemester(
+        semester.courses.map((c) => ({ hours: c.hours, grade: c.grade ?? null })),
+      );
+
+      expect(semesterAverage(semester.courses), semester.id).toBe(old.average);
+    }
+  });
+});
+
+describe('varredura do conteúdo: notas e médias (Q-D3, FR-004)', () => {
+  it('toda nota é inteiro de 0 a 100', () => {
+    const grades = content.semesters.flatMap((s) =>
+      s.courses.flatMap((c) => (c.grade === undefined ? [] : [c.grade])),
+    );
+
+    expect(grades.length).toBeGreaterThan(0);
+    for (const grade of grades) {
+      expect(Number.isInteger(grade)).toBe(true);
+      expect(grade).toBeGreaterThanOrEqual(0);
+      expect(grade).toBeLessThanOrEqual(100);
+    }
+  });
+
+  it('nenhum campo average ou media existe em conteúdo nenhum', () => {
+    const found: string[] = [];
+    const walk = (value: unknown, path: string) => {
+      if (Array.isArray(value)) value.forEach((v, i) => walk(v, path + '[' + i + ']'));
+      else if (value && typeof value === 'object') {
+        for (const [key, inner] of Object.entries(value)) {
+          if (/^(average|avg|media|média)$/i.test(key)) found.push(path + '.' + key);
+          walk(inner, path + '.' + key);
+        }
+      }
+    };
+
+    for (const entry of registry) walk(entry.data, entry.file);
+    expect(found).toEqual([]);
   });
 });

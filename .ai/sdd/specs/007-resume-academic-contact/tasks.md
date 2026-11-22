@@ -1,7 +1,8 @@
 # 007 Resume, academic and contact, Tasks
-**Status:** ver `.status` (fonte de verdade) · **Versão:** 1.1 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Status:** ver `.status` (fonte de verdade) · **Versão:** 1.2 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
 **Entrada:** `requirements.md` v1.1 (v1.0 aprovada; a emenda FR-015 foi aceita junto com este arquivo), `design.md` v1.2 (aprovado em 2026-11-19; decisões Q-D1 a Q-D6 e TD-011 registradas em "Decisões da Duda").
 **Nota v1.1 (2026-11-22, revisão geral G-01 a G-09):** gate da 003 reescrito (implementada); T1.1, T2.2, T2.4 e T3.1 alinhadas ao contrato real da 003 e ao design v1.2; ordem 007, 008, 009 declarada; cabeçalhos sem "draft". Sem requisito novo; 19 tarefas e 60 h inalteradas.
+**Nota v1.2 (2026-11-22, execução):** desvios registrados durante a implementação, todos "recomendação adotada, a confirmar" (detalhe no `evidence.md`): (1) textos de interface das páginas em `src/i18n/*Text.ts` e não em `ui.ts` (orçamento do chunk de entrada, como a 005); (2) T1.3: `courseColumnsVisible` e `yearProgress` **ficam** em `utils/academics.ts` porque o terminal (`sectionViews.tsx`) ainda os usa (design R-007); só deixam de ser usados pelas páginas e saem na 009; o critério da busca passa a valer para `src/pages`. Sem requisito novo.
 **Estimativa total:** 19 tarefas, **60 h** (1 a 4 h cada), em 6 fases. A "Ação da Duda" (fora da contagem) está no fim.
 
 ## Como ler

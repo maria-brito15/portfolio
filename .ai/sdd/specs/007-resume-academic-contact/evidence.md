@@ -48,3 +48,14 @@ Exit code:  0 ; 0
 Summary:    8 arquivos / 70 testes passam (tabela vazio, "a@", só espaços, 9/10, 4999/5000/5001, 5000 emojis, nome 1/2/100/101, e-mail 254/255, varredura sem os literais 5000/254/100 no texto); verify exit 0 mas com ORÇAMENTO excedido por carga (total 268,6 s, limite 180 s), máquina dividida com a spec 006; limite não alterado
 Verdict:    PASS (ressalva de tempo do verify por carga)
 ```
+
+## T1.3 `semesterAverage` e varredura de notas (TD-008, Q-D3, Q-001)
+**Entregue:** `semesterAverage` em `src/utils/academics.ts` (inteiros, meia para cima, `null` sem nota); testes e varredura em `academics.test.ts`.
+**Desvio (recomendação adotada, a confirmar; tasks.md v1.2):** a tarefa manda remover `courseColumnsVisible` e `yearProgress`, mas `src/terminal/sectionViews.tsx` os chama (linhas 18, 22, 192, 266). Removê-los quebraria o terminal, que é da 009 (design R-007 e tabela de remoções: "o terminal ainda usa"). Ficaram, com comentário nomeando o dono (009); as páginas deixam de usá-los (T2.3). O critério da busca `courseColumnsVisible|yearProgress` sem resultado em `src scripts` **não** pode valer enquanto o terminal existir: passa a valer para `src/pages`. Os testes deles ficam (as funções ficam).
+```
+Claim:      a média é pura, em inteiros, meia para cima, null sem nota; sobre o conteúdo real dá 82,0; 85,4; 71,8 e null no semestre atual; coincide com a média do terminal; toda nota é inteiro de 0 a 100 e não existe campo average/media em conteúdo
+Command:    npx vitest run src/utils/academics.test.ts ; npm run verify
+Exit code:  0 ; 0
+Summary:    17 testes passam (11 antigos + 6 novos); 1ª execução do verify falhou só no teste de tempo contentCost (8,6 s > 5 s, máquina sob carga; o teste isolado passa), 2ª execução exit 0 em 160 s (testes 47,3 s) dentro do orçamento
+Verdict:    PASS (com o desvio acima)
+```

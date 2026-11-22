@@ -21,6 +21,25 @@ export function summarizeSemester(courses: Pick<Course, 'hours' | 'grade'>[]) {
   return { done, total, average };
 }
 
+// Média do semestre (spec 007, TD-008, FR-004): função pura, nunca digitada em conteúdo. Soma das notas
+// lançadas × 10 ÷ quantidade, em inteiros (sem ponto flutuante), arredondada a uma casa com meia para
+// cima. Sem nota lançada devolve `null` (nunca 0); disciplina sem nota fica fora da conta.
+export function semesterAverage(courses: { grade?: number | null }[]): number | null {
+  const grades = courses
+    .map((c) => c.grade)
+    .filter((grade): grade is number => typeof grade === 'number');
+
+  if (grades.length === 0) return null;
+
+  const sum = grades.reduce((total, grade) => total + grade, 0);
+
+  return Math.floor((sum * 20 + grades.length) / (2 * grades.length)) / 10;
+}
+
+// ATENÇÃO (spec 007, T1.3): as duas funções abaixo (`courseColumnsVisible` e `yearProgress`) deixaram de
+// ser usadas pelas páginas. Ficam só porque o terminal (`terminal/sectionViews.tsx`) ainda as chama; a
+// spec 009 as apaga junto com o terminal (design R-007; desvio registrado no evidence.md da 007).
+
 // Carga horária e modalidade são opcionais (ver regras-de-dados.md): enquanto a
 // Duda não informa, ficam ausentes em toda disciplina. Mostrar a coluna cheia de
 // "—" só atrapalha a leitura, então cada tabela de semestre a esconde até que
