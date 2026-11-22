@@ -59,3 +59,13 @@ Exit code:  0 ; 0
 Summary:    17 testes passam (11 antigos + 6 novos); 1ª execução do verify falhou só no teste de tempo contentCost (8,6 s > 5 s, máquina sob carga; o teste isolado passa), 2ª execução exit 0 em 160 s (testes 47,3 s) dentro do orçamento
 Verdict:    PASS (com o desvio acima)
 ```
+
+## T1.4 `emailService` com import dinâmico e sem segredo (TD-001, Q-D2)
+**Entregue:** `emailService.ts` carrega `@emailjs/browser` por `import()` dentro de `sendContactMessage` (chunk próprio); `preloadEmailService()` (pré-carga do chunk, só se configurado); `logSendFailure(error)` (registra só o status); só `{ from_name, from_email, reply_to, message }` seguem ao SDK; nada em `localStorage`. `ContactForm.tsx` usa `logSendFailure` (ajuste mínimo; a chamada de `preloadEmailService()` no primeiro foco entra na T2.5). `secretScan.test.ts` e `secretGuard.test.ts` com `VITE_EMAILJS_PRIVATE_KEY` (e `_SECRET`, `_ACCESS_TOKEN`) reprovando e os três IDs públicos passando.
+```
+Claim:      o SDK só é carregado no envio (ou na pré-carga); payload sem campo extra; log sem campos; nenhuma chave privada passa; só emailService importa o SDK
+Command:    npx vitest run src/services/emailService.test.ts scripts/secretScan.test.ts scripts/secretGuard.test.ts src/components/ContactForm.test.tsx ; npm run verify
+Exit code:  0 ; 0
+Summary:    4 arquivos / 60 testes passam (SDK mockado: nenhum e-mail real; "importado só depois da chamada", 1 carga; "sem variáveis, nem carrega o SDK"; log só com o status; varredura de src: o pacote só aparece em emailService e no teste). verify exit 0: formatação 10,4 s, lint 35,4 s, tipos 20,2 s, testes 53,0 s, geração 11,5 s, total 131,8 s (dentro do orçamento)
+Verdict:    PASS
+```

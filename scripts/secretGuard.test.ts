@@ -66,6 +66,12 @@ describe('guardProblems (função pura)', () => {
     ).toEqual([]);
   });
 
+  it('VITE_EMAILJS_PRIVATE_KEY reprova (spec 007, T1.4); os 3 IDs públicos seguem passando', () => {
+    expect(guardProblems({ ...clean, publicEnvNames: ['VITE_EMAILJS_PRIVATE_KEY'] })).toEqual([
+      'segredo: variável VITE_EMAILJS_PRIVATE_KEY — nome de variável pública (VITE_) que sugere segredo; ela iria para o JavaScript do navegador.',
+    ]);
+  });
+
   it('valor curto (< 8) ou de variável comum não conta', () => {
     expect(
       secretValues({ A_TOKEN: '1234567', B_TOKEN: '12345678', NODE_ENV: 'production' }),

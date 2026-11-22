@@ -174,6 +174,10 @@ describe('variáveis públicas (VITE_*)', () => {
     'VITE_APIKEY',
     'VITE_PRIVATE_X',
     'VITE_SLACK_HOOK',
+    // Spec 007, T1.4: a chave privada do EmailJS nunca entra (só os 3 IDs públicos).
+    'VITE_EMAILJS_PRIVATE_KEY',
+    'VITE_EMAILJS_SECRET',
+    'VITE_EMAILJS_ACCESS_TOKEN',
   ])('%s falha', (name) => {
     expect(publicEnvFindings([name])).toHaveLength(1);
   });

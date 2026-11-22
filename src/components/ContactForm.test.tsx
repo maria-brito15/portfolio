@@ -26,6 +26,7 @@ vi.mock('../services/emailService', () => ({
         : e?.status === 0
           ? 'network'
           : 'error',
+  logSendFailure: (e: { status?: number } | null) => console.error('falha', e?.status),
   sendContactMessage: (...args: unknown[]) => send(...args),
 }));
 

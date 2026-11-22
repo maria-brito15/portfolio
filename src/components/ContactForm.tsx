@@ -1,7 +1,7 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { profile } from '../data/profile';
-import { classifySendError, sendContactMessage } from '../services/emailService';
+import { classifySendError, logSendFailure, sendContactMessage } from '../services/emailService';
 import { contactText } from '../i18n/contactText';
 import {
   overLimit,
@@ -84,7 +84,7 @@ export default function ContactForm() {
     } catch (error) {
       const kind = classifySendError(error);
 
-      if (kind !== 'not-configured') console.error('Falha no envio pelo EmailJS:', error);
+      if (kind !== 'not-configured') logSendFailure(error);
       setStatus(kind);
     } finally {
       sendingRef.current = false;
