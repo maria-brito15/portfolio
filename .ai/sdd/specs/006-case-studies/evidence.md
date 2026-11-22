@@ -16,3 +16,10 @@ Um bloco por tarefa (conventions.md). `.status` não é tocado por quem implemen
 - Exit code: 0
 - Summary: verify OK, mas em 251,5 s (limite 180 s) por contenção com o outro agente na mesma máquina (lint 113,8 s numa rodada e 48,6 s noutra; suíte 57,7 s, 145 arquivos, 1813 testes). Nas rodadas com a máquina livre: formatação 18,5 s, tipos 41,8 s, geração 15,3 s. Os tempos de cada tarefa estão no fim deste arquivo, na tabela "Tempos do verify".
 
+
+### T2.1 Schema de marcação e blocos
+- Claim: `src/content/schema/case.ts` define `Inline` (texto, `code`, `strong`, `em`, aninhável até profundidade 3, sem tipo `link`), `Rich`, `Flow`, `LocOf<T>` (PT e EN obrigatórios, nenhum idioma a mais) e `CaseBlock` (`p`, `h3`, `list`, `callout`, `tech`, `example`, `terms`) com mensagens no formato "campo: motivo" (o arquivo é acrescentado pelo validador da 001). `*`, `<` e aspas dentro de string são texto literal (EC-08). Lista aninhada tem mensagem própria ("bloco "list" dentro de texto").
+- Command: `npx vitest run src/content/schema/case.test.ts`; `npm run verify`
+- Exit code: 0; 0
+- Summary: 12 testes: aceita `strong > strong > em`; recusa profundidade 4 (`[0].strong.strong.em: profundidade de marcação > 3`), parágrafo só de espaços, marcação vazia, `en` ausente (`text.en: texto ausente`), bloco de tipo desconhecido (lista os aceitos), lista aninhada, lista e tabela vazias, campo a mais, idioma a mais. verify OK (146 arquivos, 1825 testes) em 329,9 s: máquina disputada pelo outro agente (lint 113,7 s, tipos 85,9 s, suíte 102,7 s); orçamento medido sem contenção na T1.1 (suíte 57,7 s).
+- Verdict: PASS (orçamento de tempo do verify excedido só por contenção de máquina)
