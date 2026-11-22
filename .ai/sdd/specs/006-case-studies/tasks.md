@@ -1,7 +1,8 @@
 # 006 Case studies, Tasks
-**Status:** draft (ver `.status`) · **Versão:** 1.0 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
-**Entrada:** `requirements.md` v1.0 (aprovada), `design.md` v0.1 (`design:approved` em 2026-11-19, com as 9 respostas registradas em §14.1).
-**Estimativa total:** 18 tarefas, **58 h** (1 a 4 h cada), em 7 fases (1 a 6, mais a "Ação da Duda").
+**Status:** ver `.status` (fonte de verdade) · **Versão:** 1.1 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Nota v1.1 (2026-11-22, revisão geral G-01 a G-08):** contagem de `h2` corrigida para 15; total de horas corrigido para 59 h (soma das 18 tarefas); dependências da 003 (implementada) e da 005 (com `tasks.md`) ligadas por ID; gerador e congelador rodam como testes do vitest (sem `tsx`); T5.2 usa o campo `caseStudy`; T5.3/T5.4 dependem de 005/T5.2 para medir páginas por argumento. Sem requisito novo.
+**Entrada:** `requirements.md` v1.0 (aprovada), `design.md` v0.2 (aprovado em 2026-11-19, com as 9 respostas registradas em §14.1).
+**Estimativa total:** 18 tarefas, **59 h** (1 a 4 h cada), em 7 fases (1 a 6, mais a "Ação da Duda").
 
 ## Como ler
 - **Testes ficam dentro de cada tarefa.** Não há fase de testes separada.
@@ -18,9 +19,9 @@
 | --- | --- | --- |
 | **001** (fechada, `review:done`) | `LocalizedText`, registro explícito, validador, mensagens "arquivo, campo, motivo", paridade, `npm run verify` | T2.1 a T2.3, T4.1 |
 | **002** (`tasks:approved`; casca, tokens, pré-render, `renderRoute`, `checkDist`, `measureBundle`, e2e com axe, `state.test.ts`) | casca, tokens, rota na tabela, pré-render por rota, ponto de quebra de 1024 px | T4.6, T4.7, T5.3, T5.4 |
-| **003** (conteúdo e schemas; `design:approved`, **sem `tasks.md` ainda**) | registro com `projects.content.ts` e o campo `caseStudy` do projeto, tipos `Link` e `LocalizedText`, `contentValidator` | **T2.3 (consistência com o projeto) e T3.2 (gera o conteúdo)** |
-| **005** (detalhe do projeto; `design:approved`, **sem `tasks.md` ainda**) | a página `ProjectDetail` que mostra o link "Ler o estudo de caso" só quando o projeto tem caso | **T5.2 (ligação projeto ↔ caso)** |
-Os IDs de tarefa da 003 e da 005 entram aqui quando os `tasks.md` delas existirem (a ligar numa revisão desta versão). Enquanto isso, a dependência é por **capacidade**: T2.3 e T3.2 só começam com o registro, o schema de projeto e o validador da 003 fechados e verdes; T5.2 só começa com `ProjectDetail` da 005 fechada.
+| **003** (implementada: `tasks:approved`, T6.1 fechada, conteúdo migrado; o gate aceita esse estado, sem exigir `review:done`) | registro com `projects.content.ts` e o campo `caseStudy` do projeto, tipos `Link` e `LocalizedText`, `contentValidator` | **T2.3 (consistência com o projeto) e T3.2 (gera o conteúdo)** |
+| **005** (`tasks:approved`; detalhe do projeto) | a página `ProjectDetail` (005/T4.3) que mostra o link "Ler o estudo de caso" só quando o projeto tem `caseStudy`; **005/T5.2** (`measureBundle`, `lighthouseRun`, `inpRun` com páginas por argumento) | **T5.2 (ligação projeto ↔ caso), T5.3 e T5.4 (medição)** |
+IDs ligados (v1.1): T2.3 e T3.2 dependem de **003/T5.2** (registro) e **003/T2.1** (schema de projeto, com `caseStudy`); T5.2 depende de **005/T4.3** (`ProjectDetail`); T5.3 e T5.4 dependem de **005/T5.2** (medição por página).
 
 ## Readiness Check
 | Item | Estado |
@@ -30,7 +31,7 @@ Os IDs de tarefa da 003 e da 005 entram aqui quando os `tasks.md` delas existire
 | Todo Must Have coberto | OK: FR-001 a FR-009, NFR-001 a NFR-003 e US-001 a US-003 na tabela Coverage |
 | Q-* e perguntas do design respondidas | OK: Q-001 a Q-004 do requirements e as 9 perguntas do design (§14.1) |
 | Toda tarefa tem dependência, critério e verificação | OK (ver cada tarefa) |
-| Dependências de outras specs | **Pendente de IDs:** 003 e 005 ainda não têm `tasks.md`; declaradas por capacidade (tabela acima). Não bloqueia T1.1 a T2.2, T4.1 a T4.5 |
+| Dependências de outras specs | OK: 003 implementada; IDs da 003 e da 005 ligados na tabela acima. Não bloqueia T1.1 a T2.2, T4.1 a T4.5 |
 | Dado a medir | tamanho do chunk do caso (V-14, T5.3); se passar do orçamento da 002 (110 KB, 005), **parar e propor** à Duda, sem subir o número em silêncio |
 | Tarefas de 4 h com risco | T3.1, T3.2, T4.2, T4.6, T4.7, T5.1, T5.4. Se uma estourar 4 h, **parar e avisar a Duda** antes de seguir (dividir muda o total) |
 | Risco de cadeia | o gerador (T3.1) e o dourado (T1.1) partem do mesmo HTML (R-03): o dourado guarda texto cru e o gerador tem 3 trechos conferidos à mão |
@@ -58,11 +59,11 @@ Os IDs de tarefa da 003 e da 005 entram aqui quando os `tasks.md` delas existire
 
 ## Fase 1: Congelar a referência
 ### T1.1 Dourado e normalização (TD-006, design §9.1 passos 1 e 2)
-- **Requisito:** FR-007 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** nenhuma
-- **Trabalho:** com os componentes antigos **intactos**, escrever `src/content/__fixtures__/normalize.ts` (função única: espaços colapsados, `<br>` e fronteira de bloco viram um espaço, NFC, sem alterar aspas nem Unicode; cada linha guarda `etiqueta: texto` para `h1`, `h2`, `h3`, `p`, `li`, `th`, `td`, `dt`, `dd`, `code`, `strong`, `em`). Um script de uma vez só (`scripts/freezeCaseGolden.mts`) renderiza `WhatsAppDispatcherPt`/`En` e o `CaseStudy` atual por idioma (que traz o texto de interface) com `renderToStaticMarkup`, e grava `case-whatsapp-dispatcher.golden.pt.json` e `.en.json` com o hash do commit de origem no cabeçalho. O script é removido na T6.1 (fica no histórico).
-- **Testes:** `normalize.test.ts` (espaços, `<br>`, NFC, aspas preservadas); `golden.test.ts` (os dois arquivos existem, têm cabeçalho com hash, e as contagens batem com o código antigo: 14 `h2`, 3 `h3`, 3 tabelas, 14 blocos "Em termos técnicos", 2 destaques, 2 exemplos).
+- **Requisito:** FR-007 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** nenhuma de tarefa; precisa do ambiente de teste (`src/test/setup.ts`, jsdom) e de `routes.ts`/`useDocumentMeta`, que `CaseStudy` lê (G-07)
+- **Trabalho:** com os componentes antigos **intactos**, escrever `src/content/__fixtures__/normalize.ts` (função única: espaços colapsados, `<br>` e fronteira de bloco viram um espaço, NFC, sem alterar aspas nem Unicode; cada linha guarda `etiqueta: texto` para `h1`, `h2`, `h3`, `p`, `li`, `th`, `td`, `dt`, `dd`, `code`, `strong`, `em`). Um **teste de vitest de uma vez só** (`scripts/freezeCaseGolden.test.ts`; sem `tsx` no repositório, TD-005) renderiza `WhatsAppDispatcherPt`/`En` e o `CaseStudy` atual por idioma (que traz o texto de interface) com `renderToStaticMarkup`, e grava (só se ainda não existem, ou com `CASE_GEN=1`; depois só confere) `case-whatsapp-dispatcher.golden.pt.json` e `.en.json` com o hash do commit de origem no cabeçalho. O teste é removido na T6.1 (fica no histórico).
+- **Testes:** `normalize.test.ts` (espaços, `<br>`, NFC, aspas preservadas); `golden.test.ts` (os dois arquivos existem, têm cabeçalho com hash, e as contagens batem com o código antigo: 15 `h2` (14 seções + "Escopo deste material"), 3 `h3`, 3 tabelas, 14 blocos "Em termos técnicos", 2 destaques, 2 exemplos).
 - **Critérios de aceitação:** dourados gerados antes de qualquer outra mudança; nenhum arquivo de `src/pages/case-study/` alterado (`git diff` vazio nele).
-- **Arquivos prováveis:** `src/content/__fixtures__/normalize.ts`, `normalize.test.ts`, `golden.test.ts`, `case-whatsapp-dispatcher.golden.{pt,en}.json`, `scripts/freezeCaseGolden.mts`
+- **Arquivos prováveis:** `src/content/__fixtures__/normalize.ts`, `normalize.test.ts`, `golden.test.ts`, `case-whatsapp-dispatcher.golden.{pt,en}.json`, `scripts/freezeCaseGolden.test.ts`
 - **Verificação:** `npx vitest run src/content/__fixtures__` (exit 0); `git diff --stat -- src/pages/case-study src/pages/CaseStudy.tsx` (vazio); `npm run verify` (exit 0)
 
 ---
@@ -97,10 +98,10 @@ Os IDs de tarefa da 003 e da 005 entram aqui quando os `tasks.md` delas existire
 ## Fase 3: Migrar o conteúdo
 ### T3.1 Gerador a partir do HTML renderizado (TD-005)
 - **Requisito:** FR-001, FR-007 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T1.1, T2.2
-- **Trabalho:** `scripts/migrateCase.mts` renderiza `WhatsAppDispatcherPt`/`En` com `renderToStaticMarkup`, faz o parse com `jsdom` (já é `devDependency`) e emite o objeto `Case` por papéis e blocos (`h3`, `callout`, `tech`, `example`, `terms`, `list`), com as duas diferenças da §9.1 passo 4 (`td` de termo vira linha de `terms`; `<br>` vira parágrafo). O gerador é removido na T6.1.
+- **Trabalho:** `scripts/migrateCase.test.ts` (teste de vitest, mesmo regime do congelador da T1.1: grava o arquivo se não existe ou com `CASE_GEN=1`, senão confere) renderiza `WhatsAppDispatcherPt`/`En` com `renderToStaticMarkup`, faz o parse com `jsdom` (já é `devDependency`) e emite o objeto `Case` por papéis e blocos (`h3`, `callout`, `tech`, `example`, `terms`, `list`), com as duas diferenças da §9.1 passo 4 (`td` de termo vira linha de `terms`; `<br>` vira parágrafo). O gerador é removido na T6.1.
 - **Testes:** `migrateCase.test.ts` com **3 trechos conferidos à mão**: um parágrafo com `strong > em`, uma lista (item com título e corpo no PT, tudo seguido no EN) e uma linha de glossário (PT com "Exemplo:" em outro parágrafo). Mais: a saída para os dois idiomas passa no schema.
 - **Critérios de aceitação:** os 3 trechos batem caractere a caractere; nenhum texto passa por resumo ou limpeza além da normalização declarada.
-- **Arquivos prováveis:** `scripts/migrateCase.mts`, `scripts/migrateCase.test.ts`
+- **Arquivos prováveis:** `scripts/migrateCase.test.ts`
 - **Verificação:** `npx vitest run scripts/migrateCase.test.ts` (exit 0); `npm run verify` (exit 0)
 
 ### T3.2 Gerar e registrar `whatsapp-dispatcher.content.ts` (TD-001, TD-005)
@@ -149,7 +150,7 @@ Os IDs de tarefa da 003 e da 005 entram aqui quando os `tasks.md` delas existire
 ### T4.5 Destaque da seção escolhida (TD-007, decisão 7)
 - **Requisito:** FR-004, FR-009 · **Prioridade:** P0 · **Estimativa:** 2 h · **Dependências:** T4.4
 - **Trabalho:** `src/hooks/useCurrentSection.ts` lê `location.hash` ao montar e em `hashchange` e devolve o id; `CaseIndex` marca `aria-current="location"` na âncora cujo `href` bate (comparação de texto com os `id` do conteúdo, nunca injeção). Sem `IntersectionObserver` nem rastreio de rolagem. Hash inexistente ou de outro idioma não destaca (EC-06, EC-07).
-- **Testes:** `useCurrentSection.test.tsx` (V-06): hash inicial; `hashchange` muda a âncora; `#xyz` não destaca; `#contexto` em EN não destaca; o teste `state.test.ts` da 002 confere que a regra `[aria-current]` muda `text-decoration` ou `font-weight` (verificado na T4.7).
+- **Testes:** `useCurrentSection.test.tsx` (V-06): hash inicial; `hashchange` muda a âncora; `#xyz` não destaca; `#contexto` em EN não destaca; a regra CSS de `[aria-current]` nasce na T4.7, que a confere com `state.test.ts` da 002 (G-08: esta tarefa não afirma o CSS).
 - **Critérios de aceitação:** sem JavaScript as âncoras seguem funcionando (a prova é a T5.3).
 - **Arquivos prováveis:** `src/hooks/useCurrentSection.ts`, `useCurrentSection.test.tsx`, `src/components/case/CaseIndex.tsx`
 - **Verificação:** `npx vitest run src/hooks/useCurrentSection.test.tsx src/components/case` (exit 0); `git grep -n IntersectionObserver -- src/hooks/useCurrentSection.ts src/components/case` (exit 1); `npm run verify` (exit 0)
@@ -157,7 +158,7 @@ Os IDs de tarefa da 003 e da 005 entram aqui quando os `tasks.md` delas existire
 ### T4.6 Página `CaseStudy` por conteúdo (TD-009, TD-013)
 - **Requisito:** FR-003, FR-005, FR-008, FR-009, NFR-001 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T3.2, T4.4, T4.5
 - **Trabalho:** reescrever `src/pages/CaseStudy.tsx`: lê o caso da rota (importa **o arquivo do caso direto**, não o registro nem o `zod`) e monta, na ordem do DOM: link "← Voltar aos projetos", cabeçalho, escopo, **índice**, `article` com as seções, botões finais ("Vamos conversar sobre isso →" vai a `/contato`). A página já não importa os componentes antigos. Segue `lazy` em `pages/lazyPages.ts`; `scripts/prerender.ts` e `src/test/setup.ts` não mudam.
-- **Testes:** `CaseStudy.test.tsx`: renderiza PT e EN a partir do mesmo caso; ordem do DOM (V-04); 14 `h2`; `git grep` de importação (a página não importa `case-study/`, nem o registro, nem código de outras páginas).
+- **Testes:** `CaseStudy.test.tsx`: renderiza PT e EN a partir do mesmo caso; ordem do DOM (V-04); 15 `h2` (14 seções + o título do escopo); `git grep` de importação (a página não importa `case-study/`, nem o registro, nem código de outras páginas).
 - **Critérios de aceitação:** `/estudos-de-caso/whatsapp-dispatcher` e `/en/case-studies/whatsapp-dispatcher` renderizam o mesmo caso.
 - **Arquivos prováveis:** `src/pages/CaseStudy.tsx`, `src/pages/CaseStudy.test.tsx`
 - **Verificação:** `npx vitest run src/pages/CaseStudy.test.tsx` (exit 0); `git grep -n -E "case-study/|content/registry|zod" -- src/pages/CaseStudy.tsx` (exit 1); `npm run verify` (exit 0)
@@ -182,35 +183,35 @@ Os IDs de tarefa da 003 e da 005 entram aqui quando os `tasks.md` delas existire
 - **Verificação:** `npx vitest run src/content/caseEquivalence.test.tsx` (exit 0); `npm run verify` (exit 0)
 
 ### T5.2 Ligação projeto ↔ caso e troca de idioma (FR-006, FR-008, V-08, V-13)
-- **Requisito:** FR-006, FR-008 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T4.6, **spec 005** (`ProjectDetail`)
-- **Trabalho:** teste de integração: o detalhe do projeto `whatsapp-dispatcher` mostra "Ler o estudo de caso" apontando para o endereço do caso (via `caseByProject`), e um projeto sem caso **não** mostra o link; a troca de idioma (002, FR-021) leva de uma URL do caso à outra; o dado do caso não é copiado para o projeto.
+- **Requisito:** FR-006, FR-008 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T4.6, **005/T4.3** (`ProjectDetail`)
+- **Trabalho:** teste de integração: o detalhe do projeto `whatsapp-dispatcher` mostra "Ler o estudo de caso" apontando para o endereço do caso (lido do campo `caseStudy` do projeto, 003; `ProjectDetail` **não** importa `caseByProject`, TD-009), e um projeto sem caso **não** mostra o link; o teste confere que o `caseStudy` é igual ao `Case.route`; a troca de idioma (002, FR-021) leva de uma URL do caso à outra; o dado do caso não é copiado para o projeto.
 - **Testes:** `caseLink.test.tsx`.
 - **Critérios de aceitação:** link só quando há caso; as duas URLs resolvem o mesmo caso.
 - **Arquivos prováveis:** `src/pages/caseLink.test.tsx`
 - **Verificação:** `npx vitest run src/pages/caseLink.test.tsx src/content/cases.test.ts` (exit 0); `npm run verify` (exit 0)
 
 ### T5.3 Sem JavaScript, sem HTML injetado, orçamento (V-12, V-14, V-15)
-- **Requisito:** FR-009, NFR-001, NFR-002 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T4.7, T5.1
-- **Trabalho:** (a) `renderRoute` (002) em vitest: o HTML das duas rotas contém os 14 `h2`, as 3 tabelas e o índice, e `checkDist.mjs` confere o `dist`; (b) teste de texto: nenhum `dangerouslySetInnerHTML` em `src/components/case/` nem em `CaseStudy.tsx`; (c) teste de importação (a página não puxa código de outras páginas) e medição do chunk da rota com `measureBundle`, registrando o tamanho no `evidence.md`. Se passar do orçamento, **parar e propor** (R-07, plano B do TD-013).
+- **Requisito:** FR-009, NFR-001, NFR-002 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T4.7, T5.1, **005/T5.2** (medição por página)
+- **Trabalho:** (a) `renderRoute` (002) em vitest: o HTML das duas rotas contém os 15 `h2`, as 3 tabelas e o índice, e `checkDist.mjs` confere o `dist`; (b) teste de texto: nenhum `dangerouslySetInnerHTML` em `src/components/case/` nem em `CaseStudy.tsx`; (c) teste de importação (a página não puxa código de outras páginas) e medição do chunk da rota com `measureBundle`, registrando o tamanho no `evidence.md`. Se passar do orçamento, **parar e propor** (R-07, plano B do TD-013).
 - **Testes:** `caseStatic.test.ts`.
 - **Critérios de aceitação:** HTML completo sem hidratação; chunk dentro do orçamento da 002/005 ou proposta à Duda.
 - **Arquivos prováveis:** `src/pages/caseStatic.test.ts`
-- **Verificação:** `npx vitest run src/pages/caseStatic.test.ts` (exit 0); `npm run build:prova && node scripts/checkDist.mjs dist-prova && node scripts/measureBundle.mjs dist-prova` (exit 0; tamanho no `evidence.md`); `npm run verify` (exit 0)
+- **Verificação:** `npx vitest run src/pages/caseStatic.test.ts` (exit 0); `npm run build:prova && node scripts/checkDist.mjs dist-prova && node scripts/measureBundle.mjs dist-prova --pages <as 2 páginas do caso, flag criada pela 005/T5.2>` (exit 0; tamanho no `evidence.md`); `npm run verify` (exit 0)
 
 ### T5.4 e2e: tela estreita, teclado, axe e capturas (V-07, V-09, V-10)
-- **Requisito:** FR-002, FR-004, FR-005, NFR-001, NFR-003 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T5.3
+- **Requisito:** FR-002, FR-004, FR-005, NFR-001, NFR-003 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T5.3, **005/T5.2** (`lighthouseRun` com URL por argumento)
 - **Trabalho:** `e2e/case.e2e.ts` sobre `dist-prova` (se a prova não incluir a rota do caso, ajustar o build de prova como a 002 faz, sem mudar o publicado): em 390 px, `scrollWidth <= clientWidth` do `document`, índice acima do artigo (`boundingBox`) e tabela de decisões rolando **dentro** da região focável; Tab até um item do índice, Enter, a URL ganha o hash e `aria-current` muda; axe (`@axe-core/playwright`) sem violação nas duas URLs e nos dois temas; capturas de tela (390 px e 1280 px, claro e escuro) para a Duda, sem baseline automático. Lighthouse ≥ 95 (acessibilidade, SEO, boas práticas) pelo `scripts/lighthouseRun.mjs`.
 - **Testes:** o próprio e2e.
 - **Critérios de aceitação:** zero violações axe; sem rolagem horizontal da página; índice por teclado.
 - **Arquivos prováveis:** `e2e/case.e2e.ts`, `e2e/shots/`
-- **Verificação:** `npm run build:prova && npx playwright test --project=shell e2e/case.e2e.ts` (exit 0); `node scripts/lighthouseRun.mjs` (exit 0, notas no `evidence.md`); `npm run verify` (exit 0)
+- **Verificação:** `npm run build:prova && npx playwright test --project=shell e2e/case.e2e.ts` (exit 0); `node scripts/lighthouseRun.mjs <URL do caso, pela flag da 005/T5.2>` (exit 0, notas no `evidence.md`); `npm run verify` (exit 0)
 
 ---
 
 ## Fase 6: Remover o código antigo
 ### T6.1 Remoção dos componentes antigos (design §11, P-Q-001)
 - **Requisito:** FR-001 (nenhum texto de caso em componente) · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** **T5.1, T5.2, T5.3 e T5.4 verdes**, e a leitura da Duda das seções 1 e 2 do arquivo de conteúdo (ver "Ação da Duda")
-- **Trabalho:** remover `src/pages/case-study/WhatsAppDispatcherPt.tsx`, `WhatsAppDispatcherEn.tsx` e a pasta; remover `scripts/migrateCase.*` e `scripts/freezeCaseGolden.mts`; apagar de `case-study.css` o que ficou sem uso e, de `tokens.css` (bloco LEGADO), os tokens que nenhum arquivo mais usa. **Ficam:** `src/data/resume.ts`, `src/data/projects.tsx` (donos: 003/007), a entrada em `routes.ts`, `scripts/prerender.ts` e `src/test/setup.ts`; os dourados e o `caseEquivalence.test.tsx` (a Duda decide a remoção depois do aceite).
+- **Trabalho:** remover `src/pages/case-study/WhatsAppDispatcherPt.tsx`, `WhatsAppDispatcherEn.tsx` e a pasta; remover `scripts/migrateCase.test.ts` e `scripts/freezeCaseGolden.test.ts`; apagar de `case-study.css` o que ficou sem uso e, de `tokens.css` (bloco LEGADO), os tokens que nenhum arquivo mais usa. **Ficam:** `src/data/resume.ts`, `src/data/projects.tsx` (donos: 003/007), a entrada em `routes.ts`, `scripts/prerender.ts` e `src/test/setup.ts`; os dourados e o `caseEquivalence.test.tsx` (a Duda decide a remoção depois do aceite).
 - **Testes:** a suíte inteira, em especial a equivalência, continua verde sem o código antigo.
 - **Critérios de aceitação:** nenhuma referência a `case-study/`, `WhatsAppDispatcherPt` ou `WhatsAppDispatcherEn`; `src/pages/case-study/` não existe.
 - **Arquivos prováveis:** os listados no Trabalho
@@ -237,7 +238,7 @@ T2.3 e T3.2 dependem da spec 003; T5.2, da 005. T1.1 e T4.1 a T4.5 podem andar s
 ## Lacunas e perguntas abertas
 | ID | Lacuna | Proposta |
 | --- | --- | --- |
-| TL-001 | 003 e 005 sem `tasks.md`: IDs de dependência não existem | Declarado por capacidade; ligar os IDs em revisão desta versão quando existirem |
+| TL-001 | (resolvida em v1.1) 003 implementada e 005 com `tasks.md`; IDs ligados | Gate da 003: T6.1 fechada. **Recomendação adotada, a confirmar** |
 | TL-002 | A 003 aceita só `**negrito**` na marcação dos projetos; o caso tem `Inline` próprio (`code`, `strong`, `em`) | Mantido separado (TD-002); se a Duda quiser unificar, é mudança de spec da 003 |
 | TL-003 | Não confirmado se `build:prova` publica a rota do caso | A T5.4 verifica e ajusta o build de prova se preciso |
 

@@ -1,5 +1,5 @@
 # 006 Case studies, Requirements
-**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.0   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.1   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
 
 ## Overview
 O estudo de caso é a "resenha" do projeto: mostra **como a Duda pensa** (decisões, trade-offs, resultado), que é a evidência de engenharia mais valiosa para entrevistadores. Reaproveita o detalhe do projeto (spec 005) e migra os casos existentes sem acrescentar texto.
@@ -90,6 +90,7 @@ Lista no topo, ou recolhível? Sugestão: lista no topo.
 As seções variam por caso, ou há um modelo fixo (contexto, decisões, resultado)? Define o schema.
 
 ### Q-004 (answered, 2026-11-19): marcação
+> **Emenda v1.1 (2026-11-22, revisão G-09):** a Duda aceitou, no `design.md` §14.1 (2026-11-19), que o modelo do caso, além de parágrafo, lista, código e ênfase, tenha blocos estruturais (`h3`, destaque, termos técnicos, exemplo, tabela) para não achatar o texto atual. Registro aqui só para o requirements não contradizer o design; nenhum requisito novo.
 **Resposta da Duda: aceita um conjunto pequeno de marcações** (parágrafo, lista, código, ênfase), com o teste de equivalência. Pergunta original:
 Os casos atuais são componentes com marcação própria. Aceita que o conteúdo migrado use um conjunto pequeno de marcações (parágrafo, lista, código, ênfase)?
 

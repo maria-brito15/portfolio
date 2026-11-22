@@ -1,5 +1,6 @@
 # 006 Case studies, Design
-**Status:** draft (ver `.status`) · **Versão:** 0.1 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Status:** ver `.status` (fonte de verdade) · **Versão:** 0.2 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Nota v0.2 (2026-11-22, revisão geral G-01, G-02, G-06, G-09):** o título de "Escopo deste material" é `h2` (15 `h2` no total, não 14); TD-009 e R-06 alinhados ao campo `caseStudy` da 003 e à 005; TD-005 diz como o gerador roda. Nenhum requisito novo.
 **Entrada:** `requirements.md` v1.0 (aprovada em 2026-11-19). **Depende de:** spec 001 (schemas, registro, validador, paridade), 002 (rotas, casca, pré-render, tokens), 003 (conteúdo dos projetos) e 005 (página de detalhe do projeto).
 
 ## 1. Executive Summary
@@ -127,7 +128,7 @@ A paridade estrutural vem de graça: **os blocos são compartilhados**, só as f
 **Página** `CaseStudy` (rota `whatsapp-dispatcher` em `routes.ts`, entrada já existente): `<main>` com, em ordem:
 1. Link "← Voltar aos projetos" (interface).
 2. `<header>`: selo (`badge`), `<h1>` (título), resumo.
-3. `<aside aria-labelledby>` "Escopo deste material": `<dl>` com `<dt>`/`<dd>` (FR-003).
+3. `<aside aria-labelledby>` "Escopo deste material": o título é um **`h2`** (como no código antigo, `id="scope-title"`), seguido de `<dl>` com `<dt>`/`<dd>` (FR-003). Por isso a página tem **15 `h2`** (14 seções + o escopo), 3 `h3` e 3 tabelas; o dourado e a equivalência contam 15 (G-01).
 4. `<nav aria-labelledby>` índice: `<ol>` de `<a href="#id">`; o destaque usa `aria-current="location"` na âncora atual, com sublinhado e peso no CSS (FR-004; mesma regra do TD-023 da 002, e o teste `state.test.ts` da 002 vale para esta regra).
 5. `<article>`: cada seção é `<section aria-labelledby>` com `<h2 id>` (`scroll-margin-top` pela altura do cabeçalho). Hierarquia: `h1` > `h2` > `h3` sem saltos (NFR-003).
 6. Botões finais "← Voltar aos projetos" e "Vamos conversar sobre isso →" (interface; este vai a `/contato`).
@@ -175,7 +176,7 @@ Comando-base de cada tarefa: `npm run verify`. Testes vivem dentro das tarefas (
 | V-09 | axe sem violação, cabeçalhos de tabela | e2e (`@axe-core/playwright` da 002) nas duas URLs, tema claro e escuro |
 | V-10 | Teclado | e2e: Tab até um item do índice, Enter, a URL ganha o hash e `aria-current` muda |
 | V-11 | **Equivalência de texto** (FR-007) | ver 9.1 |
-| V-12 | Sem JavaScript | `renderRoute` (002) em vitest: HTML da rota contém os 14 `h2`, as 3 tabelas e o índice; `checkDist.mjs` confere o `dist` |
+| V-12 | Sem JavaScript | `renderRoute` (002) em vitest: HTML da rota contém os 15 `h2`, as 3 tabelas e o índice; `checkDist.mjs` confere o `dist` |
 | V-13 | Idiomas e troca | teste: `/estudos-de-caso/whatsapp-dispatcher` e `/en/case-studies/whatsapp-dispatcher` renderizam o mesmo caso; a troca de idioma (002, FR-021) leva de um ao outro |
 | V-14 | Orçamento | medição do chunk da rota pelo `measureBundle` (002); a página não importa código de outras páginas (teste de importação) |
 | V-15 | Sem HTML injetado | teste de texto sobre os arquivos de `src/components/case/` e `CaseStudy.tsx` (sem `dangerouslySetInnerHTML`) |
@@ -215,6 +216,8 @@ Comando-base de cada tarefa: `npm run verify`. Testes vivem dentro das tarefas (
 **Alternativas:** (a) **digitar à mão** 2.387 linhas: risco alto de erro de caractere (R-01), tarefa longa e sem ganho; (b) **conversor permanente** (código que nunca mais é usado); (c) **copiar o JSX com busca e substituição**: frágil com `{' '}` e aninhamentos.
 **Motivo:** o HTML renderizado já resolve `{' '}`, entidades e aspas; o parse para o schema é mecânico e o teste de equivalência compara a saída com o **mesmo HTML antigo** (por isso o dourado nasce antes de o gerador rodar e de o código antigo sair). **Risco:** o gerador e o dourado partem da mesma fonte; um erro de leitura comum a ambos passaria. Mitigação: o dourado guarda linhas de texto sem interpretar marcação, e o gerador é testado com 3 trechos conferidos à mão (um parágrafo com `strong > em`, uma lista, uma linha de glossário).
 
+**Como o gerador roda (v0.2, G-06):** o repositório não tem `tsx`, `ts-node` nem `vite-node`, e o Node não importa `.tsx` com JSX. O congelador do dourado e o gerador são **arquivos de teste do vitest** (`scripts/freezeCaseGolden.test.ts`, `scripts/migrateCase.test.ts`): rodam no ambiente que já renderiza os componentes, gravam o arquivo só se ele não existe (ou com `CASE_GEN=1`) e, nas demais execuções, só conferem o que está gravado. Sem `skip`/`todo`. **Recomendação adotada, a confirmar.** Saem na T6.1.
+
 ### TD-006: Equivalência por texto normalizado, com referência congelada
 Ver §9.1. **Alternativas:** (a) **snapshot do HTML inteiro** (acusa toda mudança de marcação, inclusive as permitidas; ruído que se aprova sem ler); (b) **comparação por hash do texto** (não mostra onde difere); (c) **manter os componentes antigos até o fim para comparar ao vivo** (viola P-Q-001 e deixa 2.387 linhas mortas no repositório).
 **Motivo:** a lista de linhas mostra a primeira diferença legível e dispensa o código antigo.
@@ -230,7 +233,7 @@ Ver §9.1. **Alternativas:** (a) **snapshot do HTML inteiro** (acusa toda mudan�
 **Motivo:** é o que a Duda respondeu, e a ordem do DOM serve leitor de tela, teclado e a leitura sem CSS.
 
 ### TD-009: Ligação projeto ↔ caso, rota e URL
-**Decisão:** **uma fonte** para a ligação: `Case.project` e `Case.route`. O projeto não guarda cópia do endereço; a página do projeto (005) chama `caseByProject`. Se o conteúdo migrado dos projetos (003, FR-001) ainda tiver o campo de endereço do caso, um teste de consistência exige que ele seja igual ao endereço da rota do caso. A rota segue como entrada **escrita** em `routes.ts` (a tabela única da 002), com um teste que liga cada caso a uma rota e vice-versa.
+**Decisão:** **uma fonte** para a ligação: `Case.project` e `Case.route`. Para a 006, o caso guarda `Case.project` e `Case.route`. A 003 **já migrou** o campo `caseStudy` do projeto (`/estudos-de-caso/whatsapp-dispatcher`), e a 005 o usa para o link "Ler o estudo de caso" e para o filtro "Estudo de caso" (005, TD-005, nota v0.2): **o campo `caseStudy` do projeto é a fonte do link na página do projeto**. A página do projeto **não** chama `caseByProject` (importaria o texto do caso, 2.500 a 3.000 linhas, para o chunk de `ProjectDetail`, contra o limite de 8 KB da 005). `caseByProject` serve à página do caso, aos testes e ao teste de consistência, que exige que `caseStudy` seja igual ao endereço da rota do caso (G-02). **Recomendação adotada, a confirmar.** A rota segue como entrada **escrita** em `routes.ts` (a tabela única da 002), com um teste que liga cada caso a uma rota e vice-versa.
 **Endereço:** mantenho `/estudos-de-caso/whatsapp-dispatcher` e `/en/case-studies/whatsapp-dispatcher` (as rotas atuais). FR-008 pede que o endereço antigo "redirecione" e que "o destino exista"; se o endereço não mudar, o redirecionamento da spec 010 é vazio. **Pergunta 3:** a Duda quer outro endereço (por exemplo, sob `/projetos/...`)?
 **Alternativas:** (a) **gerar a rota do conteúdo** (poupa uma linha por caso, mas `routes.ts` deixaria de ser a única tabela, regra do conventions.md); (b) **gravar o endereço no projeto e no caso** (duas fontes; deriva).
 **Motivo:** a tabela única continua única; o teste pega esquecimento. Custo: um caso novo exige editar 3 lugares (arquivo, registro, rota), e o teste acusa a falta.
@@ -288,7 +291,7 @@ Conferido: só `CaseStudy.tsx` importa os dois componentes antigos (`grep`).
 | R-03 | O gerador e o dourado compartilham um erro de leitura | Baixa | Médio | Dourado em texto cru; 3 trechos conferidos à mão (TD-005) |
 | R-04 | Tabela de decisões em 390 px fica difícil de ler (rolagem interna) | Média | Baixo | TD-012; captura de tela para a Duda decidir |
 | R-05 | Os blocos além da marcação aceita em Q-004 não são aprovados | Média | Médio | Pergunta 1; alternativa (b) do TD-003 reduz o caso a parágrafos e muda o conteúdo |
-| R-06 | A 003 e a 005 ainda não têm design: o campo do projeto para o caso e o endereço do detalhe não estão fixados | Alta | Médio | O contrato (TD-009) só exige `caseByProject` e um teste de consistência; se a 003 trocar o campo, ajusta-se o teste, não o schema |
+| R-06 | O campo do projeto para o caso (003, `caseStudy`) e o endereço do detalhe (005) podem divergir do `Case.route` | Baixa | Médio | Teste de consistência (TD-009, T2.3): `caseStudy` igual ao endereço da rota do caso; se a 003 trocar o campo, ajusta-se o teste, não o schema |
 | R-07 | Chunk da rota acima do orçamento | Baixa | Médio | V-14 mede; plano B do TD-013 |
 | R-08 | O destaque do índice não aparece sem JavaScript | Alta | Baixo | Aceito: FR-009 trata como aprimoramento |
 
