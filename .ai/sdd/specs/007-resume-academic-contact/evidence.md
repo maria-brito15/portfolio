@@ -69,3 +69,13 @@ Exit code:  0 ; 0
 Summary:    4 arquivos / 60 testes passam (SDK mockado: nenhum e-mail real; "importado só depois da chamada", 1 carga; "sem variáveis, nem carrega o SDK"; log só com o status; varredura de src: o pacote só aparece em emailService e no teste). verify exit 0: formatação 10,4 s, lint 35,4 s, tipos 20,2 s, testes 53,0 s, geração 11,5 s, total 131,8 s (dentro do orçamento)
 Verdict:    PASS
 ```
+
+## T1.5 `.env.prova` e aviso de build sem variáveis (R-006, V-08)
+**Entregue:** `.env.prova` (commitado, três valores `prova-…`; o Vite o carrega só no modo `prova`, por cima do `.env`); `scripts/emailEnv.ts` (plugin que avisa com `this.warn`, sem falhar, quando faltam as variáveis fora do modo `prova`), ligado em `vite.config.ts`; `checkDist.mjs` ganhou `provaValues()` e reprova valor de prova em `dist/` publicado; testes em `scripts/emailEnv.test.ts`. O teste pedido como `buildConfig.test.ts` ficou em `emailEnv.test.ts` (o `buildConfig.test.ts` segue verde, com o plugin novo nos dois modos). `.env.example` não foi tocado (008).
+```
+Claim:      o build normal avisa (exit 0) sem as variáveis; o build de prova tem o formulário configurado (valores prova- no bundle) e o checkDist passa; o dist publicado não contém valor de prova
+Command:    npx vitest run scripts/emailEnv.test.ts scripts/buildConfig.test.ts scripts/checkDist.test.ts scripts/secretScan.test.ts scripts/envExample.test.ts ; npm run build:prova ; node scripts/checkDist.mjs dist-prova ; npm run verify ; node scripts/checkDist.mjs dist
+Exit code:  0 ; 0 ; 0 ; 0 ; 0
+Summary:    5 arquivos / 56 testes passam; build:prova exit 0 e `prova-service-id` aparece em dist-prova/static/SectionPage-*.js (formulário configurado); checkDist dist-prova "OK (54 páginas)"; verify exit 0 em 113 s (formatação 5,8, lint 19,8, tipos 24,0, testes 52,3, geração 9,9) com o aviso "[plugin portfolio-email-env] formulário de contato sem envio: faltam VITE_EMAILJS_SERVICE_ID, …" na saída do build; checkDist dist "OK (52 páginas)" (nenhum valor de prova no publicado)
+Verdict:    PASS
+```

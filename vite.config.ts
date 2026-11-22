@@ -1,3 +1,4 @@
+import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { seoPlugin } from './scripts/seoPlugin';
@@ -7,6 +8,7 @@ import { credits } from './src/content/credits.content';
 import { personalGuardPlugin } from './scripts/personalGuard';
 import { contentGuardPlugin } from './scripts/contentGuard';
 import { secretGuardPlugin } from './scripts/secretGuard';
+import { emailEnvPlugin } from './scripts/emailEnv';
 
 // `vite build --mode prova` gera `dist-prova/` com a rota `/_prova` (T5.1, TD-009); o resto da
 // configuração é igual à do build publicado (scripts/buildConfig.test.ts confere).
@@ -17,6 +19,7 @@ export default defineConfig(({ command, mode }) => ({
     personalGuardPlugin(),
     contentGuardPlugin(),
     secretGuardPlugin(),
+    emailEnvPlugin(mode, () => ({ ...loadEnv(mode, process.cwd(), 'VITE_'), ...process.env })),
   ],
   define: {
     // Dados reais do build para o comando `stats` (src/data/build.ts).

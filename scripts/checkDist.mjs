@@ -36,7 +36,26 @@ export function fileForPath(path) {
   return clean === '' ? 'index.html' : `${clean.slice(1)}.html`;
 }
 
-export function checkDist(dist) {
+// Valores FALSOS do `.env.prova` (spec 007, T1.5): valem só no build de prova; o `dist/` publicado
+// não pode conter nenhum (ficaria claro que o build normal leu o arquivo de prova).
+export function provaValues(envFile = '.env.prova') {
+  if (!existsSync(envFile)) return [];
+
+  return readFileSync(envFile, 'utf8')
+    .split(/\r?\n/)
+    .map((line) => /^\s*[A-Z0-9_]+\s*=\s*(.+?)\s*$/.exec(line)?.[1])
+    .filter((value) => Boolean(value));
+}
+
+function allFiles(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+
+    return statSync(full).isDirectory() ? allFiles(full) : [full];
+  });
+}
+
+export function checkDist(dist, envFile = '.env.prova') {
   const problems = [];
 
   if (!existsSync(dist)) return [`${dist}: pasta inexistente`];
@@ -58,6 +77,22 @@ export function checkDist(dist) {
 
       if (existsSync(p) && /_prova/.test(readFileSync(p, 'utf8')))
         problems.push(`${f}: cita /_prova no dist publicado`);
+    }
+  }
+
+  if (!prova) {
+    const values = provaValues(envFile);
+
+    if (values.length) {
+      for (const file of allFiles(dist)) {
+        const text = readFileSync(file, 'utf8');
+
+        for (const value of values)
+          if (text.includes(value))
+            problems.push(
+              `${relative(dist, file).split(sep).join('/')}: contém um valor de prova do .env.prova`,
+            );
+      }
     }
   }
 
