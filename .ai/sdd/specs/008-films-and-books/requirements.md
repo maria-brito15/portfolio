@@ -1,5 +1,7 @@
 # 008 Films and books, Requirements
-**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.0   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+**Status:** approved (v1.0 aprovada pela Duda em 2026-11-19)   **Version:** 1.1   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-19
+
+**Nota v1.1 (2026-11-22, revisão G-04, G-05):** as respostas da Duda (Q-D8 do design, Q-006, Q-003) já valem no design e nas tarefas; este documento recebe a nota em FR-007, FR-014 e FR-015 para não contradizê-las. Nenhum requisito novo.
 
 ## Overview
 `/pessoal` mostra a personalidade da Duda (filmes e livros) em segundo plano, sem disputar a atenção da engenharia. O conteúdo é **curado por ela, à mão**, em arquivos validados; não há API, token, cache de servidor nem Function (decisão de 2026-11-15, PLAN). Esta spec também remove o código de API antigo e reescreve as páginas juntos, para o `/pessoal` nunca ficar quebrado. Origem das decisões: `PROPOSTA-pessoal-conteudo-curado.md` (Q-P1 a Q-P14, todas respondidas).
@@ -57,6 +59,7 @@ THE SYSTEM SHALL validar a nota de 0,5 a 5 em passos de 0,5 (001, FR-018) e most
 
 ### FR-007: Capa (Must Have) — US-001
 THE SYSTEM SHALL mostrar como capa um bloco tipográfico colorido (título e ano) ou foto própria validada pela 001 (FR-009); imagem de terceiros SHALL exigir registro de origem, licença, atribuição e data de verificação na spec, e sem o registro a verificação recusa a imagem. SHALL NOT haver hotlink.
+> **Emenda v1.1 (Q-D8, 2026-11-19):** o registro de origem, licença, atribuição e data de verificação vive **no próprio item** (campo `autoria: terceiros`), não em texto da spec.
 
 ### FR-008: Totais e médias (Must Have) — US-001
 THE SYSTEM SHALL calcular totais e médias do conteúdo e, enquanto a Duda não declarar o histórico completo, rotulá-los como "itens registrados".
@@ -78,9 +81,11 @@ THE SYSTEM SHALL remover, nas tarefas desta spec e junto com a reescrita das pá
 
 ### FR-014: Escala (Must Have) — US-002
 THE SYSTEM SHALL aguentar centenas de itens: a página lista com paginação ou carregamento sob demanda, e a verificação de conteúdo cabe no limite de 5 s da 001 (medida com 500 itens).
+> **Emenda v1.1 (Q-006, 2026-11-19):** a escala é resolvida **agrupando por ano, com anos recolhíveis** (`<details>`), tudo no HTML; não há paginação nem carregamento sob demanda.
 
 ### FR-015: Idiomas, rota e sem JavaScript (Must Have) — US-001
 THE SYSTEM SHALL servir as três páginas em PT e EN (002, FR-020), com o texto de interface em PT/EN e a resenha no idioma em que a Duda escreveu (Q-003), e entregar a lista no HTML sem JavaScript.
+> **Emenda v1.1 (Q-003, 2026-11-19):** a resposta da Q-003 é "PT e EN": a resenha traz **os dois idiomas** e o schema exige ambos; o título é texto único (Q-D2).
 
 ## Non-Functional Requirements
 ### NFR-001: Performance

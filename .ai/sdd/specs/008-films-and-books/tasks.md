@@ -1,6 +1,7 @@
 # 008 Films and books, Tasks
-**Status:** draft (ver `.status`) · **Versão:** 1.0 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
-**Entrada:** `requirements.md` v1.0 (aprovada), `design.md` v1.0 (`design:approved` em 2026-11-19, com a seção "Decisões da Duda (2026-11-19)"), modelo dos `tasks.md` da 001 e da 002.
+**Status:** ver `.status` (fonte de verdade) · **Versão:** 1.1 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Entrada:** `requirements.md` v1.0 (aprovada), `design.md` v1.1 (`design:approved` em 2026-11-19, com a seção "Decisões da Duda (2026-11-19)"), modelo dos `tasks.md` da 001 e da 002.
+**Nota v1.1 (2026-11-22, revisão geral G-01 a G-10):** greps de resíduo restritos às pastas certas (T3.3, T3.4) e sem casar `usePersonalText` (T3.6 a T3.8, T5.1, T6.5); T3.5 prende `pessoal` como último do menu; ordem 007, 008, 009; Lighthouse em `dist-prova` (T6.4); regra para PEND-001 sem export; cabeçalho sem "draft". Sem requisito novo; 26 tarefas e 76 h inalteradas.
 **Estimativa total:** 26 tarefas, **76 h** (1 a 4 h cada), em 7 fases (0 a 6). Uma tarefa (T2.1) é **bloqueada por dado da Duda** e arrasta T2.2 a T2.4 e T5.1. A "Ação da Duda" está no fim.
 Nada foi escrito em código nem removido para gerar este arquivo.
 
@@ -25,9 +26,10 @@ Nada foi escrito em código nem removido para gerar este arquivo.
 | Perguntas respondidas | OK: Q-001 a Q-007 do requirements e Q-D1 a Q-D9 do design (registradas no `design.md`) |
 | Remoção aprovada | OK: seções A, B, C e D (Q-D9); Anexo B da 001 e `tech-stack.md` autorizados, com emenda visível (T5.2) |
 | Toda tarefa tem dependência, critério e verificação | OK |
-| **Dado que falta** | **Export real do Letterboxd (PEND-001).** Sem ele T2.1 não fecha e **T2.2, T2.3, T2.4 e T5.1 não começam**. Nada mais depende dele: Fases 1, 3 e 4 e T5.2 em diante seguem. Nenhuma coluna de CSV é suposta (R-002) |
+| **Dado que falta** | **Export real do Letterboxd (PEND-001).** Sem ele T2.1 não fecha e **T2.2, T2.3, T2.4 e T5.1 não começam**. Nada mais depende dele: Fases 1, 3 e 4 e T5.2 em diante seguem. Nenhuma coluna de CSV é suposta (R-002). **Se o export não vier**, o importador novo é validado só com CSV de teste (`scripts/fixtures/`, marcado como exemplo), T5.1 segue e a T6.5 lista "importador sem export real" como pendência aberta (recomendação adotada, a confirmar) |
 | Pontos que dependem de medição | limites de 5 s de validação, LCP/INP/CLS e peso do chunk (T1.4, T6.3). Se algum falhar, **parar e voltar à Duda** (TD-006, TD-014), sem aumentar o número em silêncio |
 | Tarefas de 4 h que concentram risco | T1.2, T2.3, T3.1 a T3.4, T6.1: se estourar, parar e avisar a Duda antes de dividir (muda o total) |
+| Ordem entre specs | **007, 008, 009** (design, "Recomendações adotadas"): a 008 parte do `netlify.toml`, do modo `prova`, de `npm run prova` e de `checkDist.mjs` como a 007 os deixou. **Recomendação adotada, a confirmar** |
 | Ressalva de dependência | o importador antigo (`scripts/importLetterboxd.mjs`) importa `netlify/personal/{letterboxdCsv,tmdb}.ts`, e `letterboxdCsv.ts` importa `letterboxd.ts`; `cache.ts` é importado por `tmdb.ts`. Por isso a remoção do servidor se divide em 4.1 (o que não depende do importador) e 5.1 (o resto, depois do importador novo) |
 
 ## Coverage
@@ -152,7 +154,7 @@ Cada tarefa mantém o `/pessoal` funcionando (com as prateleiras vazias a págin
 - **Testes:** `Films.test.tsx` (3 estados: vazio; poucos itens; um ano fechado com o texto no HTML); `FilmRow.test.tsx`; `pages` e `films` antigos reescritos ou removidos um a um; rota `/en/personal/films` com texto em inglês.
 - **Critérios de aceitação:** nenhum `fetch`, nenhuma URL externa na página além do `perfil`; sem `usePersonalFilms` na página.
 - **Arquivos prováveis:** `src/pages/personal/Films.tsx`, `src/components/personal/FilmRow.tsx` e testes; removidos conforme o `grep`
-- **Verificação:** `npx vitest run src/pages/personal src/components/personal` (exit 0); `git grep -n -E "FilmsDiary|DiaryEntry|FilmPoster|usePersonalFilms" -- src` (exit 1); `npm run verify` (exit 0)
+- **Verificação:** `npx vitest run src/pages/personal src/components/personal` (exit 0); `git grep -n -E "FilmsDiary|DiaryEntry|FilmPoster|usePersonalFilms" -- src/pages/personal src/components/personal` (exit 1; `usePersonalFilms` ainda vive em `hooks/usePersonal.ts` até a T3.8); `npm run verify` (exit 0)
 
 ### T3.4 Página de livros: `BookRow`, `Books.tsx` e remoção das estantes antigas (TD-001, TD-003, TD-011)
 - **Requisito:** FR-003, FR-005, FR-009, FR-010, FR-013, FR-015 · **Prioridade:** P0 · **Estimativa:** 4 h · **Dependências:** T3.3
@@ -160,11 +162,11 @@ Cada tarefa mantém o `/pessoal` funcionando (com as prateleiras vazias a págin
 - **Testes:** `Books.test.tsx` e `BookRow.test.tsx`: vazio; `lendo` com a data; `quero-ler` sem estrelas; `abandonado` com texto; PT e EN.
 - **Critérios de aceitação:** nenhum livro sem nota mostra "0" nem "sem nota" como valor falso; sem `usePersonalBooks`.
 - **Arquivos prováveis:** `src/pages/personal/Books.tsx`, `src/components/personal/BookRow.tsx` e testes; removidos conforme o `grep`
-- **Verificação:** `npx vitest run src/pages/personal src/components/personal` (exit 0); `git grep -n -E "BooksShelves|BookCard|ShelfGrid|CoverFigure|usePersonalBooks" -- src` (exit 1); `npm run verify` (exit 0)
+- **Verificação:** `npx vitest run src/pages/personal src/components/personal` (exit 0); `git grep -n -E "BooksShelves|BookCard|ShelfGrid|CoverFigure|usePersonalBooks" -- src/pages/personal src/components/personal` (exit 1; `usePersonalBooks` ainda vive em `hooks/usePersonal.ts` até a T3.8); `npm run verify` (exit 0)
 
 ### T3.5 `routeStatus` sem `mock` nem `integrated`, hub reescrito (TD-013)
 - **Requisito:** FR-010, FR-013 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T3.4
-- **Trabalho:** reescrever `src/data/routeStatus.ts`: `pessoal-filmes` é rascunho (`noindex`, fora do sitemap) com `films.itens` vazio; `pessoal-livros`, com `books.itens` vazio; `pessoal`, quando ambas vazias; `musica` e `teatro` seguem `musicHasContent`/`theaterHasContent`; saem `personalMode`, `integrated` e `showInNav` como regra. Reescrever `HubIndex` e `PersonalHub.tsx` (cartões de filmes e livros com os totais e o rótulo; "lendo agora: título, desde mmm/aaaa"). **Remove:** `src/data/personal/integrations.ts` (importado só por `routeStatus.ts`). Conferir que `Pessoal` continua o último item do menu (US-001, DQ-019 da 002) sem alterar `routes.ts`.
+- **Trabalho:** reescrever `src/data/routeStatus.ts`: `pessoal-filmes` é rascunho (`noindex`, fora do sitemap) com `films.itens` vazio; `pessoal-livros`, com `books.itens` vazio; `pessoal`, quando ambas vazias; **teste em `routes.test.ts` que prende `pessoal` como o maior `order` do menu** (G-09, US-001); `musica` e `teatro` seguem `musicHasContent`/`theaterHasContent`; saem `personalMode`, `integrated` e `showInNav` como regra. Reescrever `HubIndex` e `PersonalHub.tsx` (cartões de filmes e livros com os totais e o rótulo; "lendo agora: título, desde mmm/aaaa"). **Remove:** `src/data/personal/integrations.ts` (importado só por `routeStatus.ts`). Conferir que `Pessoal` continua o último item do menu (US-001, DQ-019 da 002) sem alterar `routes.ts`.
 - **Testes:** `personalRoutes.test.tsx`, `personalDiscovery.test.tsx`, `routes.test.ts`, `seo.test.ts` ajustados à nova regra (vazio gera `noindex` e fica fora do sitemap; com itens publica); hub com 0, 1 e 2 prateleiras cheias.
 - **Critérios de aceitação:** nenhum import de `services/integrations/mode` em `routeStatus.ts`; o sitemap gerado não lista a rota vazia.
 - **Arquivos prováveis:** `src/data/routeStatus.ts`, `src/components/personal/HubIndex.tsx`, `src/pages/personal/PersonalHub.tsx` e testes
@@ -174,9 +176,9 @@ Cada tarefa mantém o `/pessoal` funcionando (com as prateleiras vazias a págin
 - **Requisito:** FR-013 · **Prioridade:** P1 · **Estimativa:** 3 h · **Dependências:** T3.5
 - **Trabalho:** `Music.tsx`, `Theater.tsx`, `MusicList`, `TheaterTimeline` passam a ler `music.ts` e `theater.ts`, sem `usePersonal*` e sem carregando/erro/vencido. **O que cada página mostra não muda** (listas hoje vazias seguem vazias, com o mesmo texto). Tipos `Album`, `TheaterVisit`, `Instrument` e afins ficam em `src/data/personal/types.ts` sem `provenance`. Os dados fictícios de `manual/mock.ts` **não** viram conteúdo. `music.ts` e `theater.ts` perdem só o comentário sobre `provenance`.
 - **Testes:** `Music` e `Theater` com os mesmos textos e estados de antes (capturar antes e comparar); sem `SourceBadge`/`PlaceholderBadge`.
-- **Critérios de aceitação:** o HTML pré-renderizado de `/pessoal/musica` e `/pessoal/teatro` **não muda** em texto visível (comparar a saída do `build` antes e depois, no `evidence.md`); `git grep usePersonal` em `Music|Theater|MusicList|TheaterTimeline` vazio.
+- **Critérios de aceitação:** o HTML pré-renderizado de `/pessoal/musica` e `/pessoal/teatro` **não muda** em texto visível (comparar a saída do `build` antes e depois, no `evidence.md`); `git grep -n -E "usePersonal(Films|Books|Albums|Theater)\b|hooks/usePersonal\b"` em `Music|Theater|MusicList|TheaterTimeline` vazio (`usePersonalText` é o hook de texto e fica).
 - **Arquivos prováveis:** `src/pages/personal/{Music,Theater}.tsx`, `src/components/personal/{MusicList,TheaterTimeline}.tsx`, `src/data/personal/{types,music,theater}.ts` e testes
-- **Verificação:** `npx vitest run src/pages/personal src/components/personal src/data/personal` (exit 0); `git grep -n "usePersonal" -- src/pages/personal src/components/personal` (exit 1); `npm run verify` (exit 0)
+- **Verificação:** `npx vitest run src/pages/personal src/components/personal src/data/personal` (exit 0); `git grep -n -E "usePersonal(Films|Books|Albums|Theater)\b|hooks/usePersonal\b" -- src/pages/personal src/components/personal` (exit 1); `npm run verify` (exit 0)
 
 ### T3.7 Terminal: comando `pessoal` lê o conteúdo (TD-012, Q-D1)
 - **Requisito:** FR-013 · **Prioridade:** P1 · **Estimativa:** 2 h · **Dependências:** T3.5, T3.6
@@ -184,7 +186,7 @@ Cada tarefa mantém o `/pessoal` funcionando (com as prateleiras vazias a págin
 - **Testes:** `personal.test.tsx` do terminal ajustado: saída do comando `pessoal` com prateleiras vazias igual à anterior; com um item de teste lido do conteúdo.
 - **Critérios de aceitação:** nenhuma outra mudança em `src/terminal/` além desses dois arquivos e do teste (conferir com `git diff --stat`).
 - **Arquivos prováveis:** `src/terminal/extras/{personalView,personal}.tsx`, `personal.test.tsx`
-- **Verificação:** `npx vitest run src/terminal` (exit 0); `git grep -n -E "usePersonal|PlaceholderBadge" -- src/terminal` (exit 1); `git diff --stat -- src/terminal` (só os arquivos acima); `npm run verify` (exit 0)
+- **Verificação:** `npx vitest run src/terminal` (exit 0); `git grep -n -E "usePersonal(Films|Books|Albums|Theater)\b|hooks/usePersonal\b|PlaceholderBadge" -- src/terminal` (exit 1; se a 009 já apagou `extras/`, esta tarefa perde o objeto, ver Readiness); `git diff --stat -- src/terminal` (só os arquivos acima); `npm run verify` (exit 0)
 
 ### T3.8 Remove o hook, as integrações e os selos de fonte (TD-011, onda 2)
 - **Requisito:** FR-003, FR-013, NFR-002 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T3.3 a T3.7
@@ -192,7 +194,7 @@ Cada tarefa mantém o `/pessoal` funcionando (com as prateleiras vazias a págin
 - **Testes:** os testes removidos saem com o código; `envExample.test.ts` ajustado; nenhum teste órfão.
 - **Critérios de aceitação:** o `grep` por importadores, colado antes, só lista arquivos removidos aqui; `typecheck` limpo; nenhum `process.env`/`import.meta.env` de `PERSONAL` em `src/`.
 - **Arquivos prováveis:** removidos conforme a lista da seção A e B do `design.md`; `.env.example`, `scripts/envExample.test.ts`
-- **Verificação:** `git grep -n -E "usePersonal|services/integrations|FeedState|StaleNotice|SourceBadge|PlaceholderBadge|AttributionFooter|VITE_PERSONAL_SOURCE" -- src scripts e2e vite.config.ts .env.example` (exit 1); `npx tsc --noEmit` (exit 0); `npm run verify` (exit 0)
+- **Verificação:** `git grep -n -E "usePersonal(Films|Books|Albums|Theater)\b|hooks/usePersonal\b|services/integrations|FeedState|StaleNotice|SourceBadge|PlaceholderBadge|AttributionFooter|VITE_PERSONAL_SOURCE" -- src scripts e2e vite.config.ts .env.example` (exit 1); `npx tsc --noEmit` (exit 0); `npm run verify` (exit 0)
 
 ### T3.9 Remove o `personalGuard`, funções e chaves de API, e reduz tipos (TD-005, TD-011, onda 2)
 - **Requisito:** FR-011, FR-013 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T3.8, T1.1
@@ -230,7 +232,7 @@ Cada tarefa mantém o `/pessoal` funcionando (com as prateleiras vazias a págin
 - **Testes:** `envExample.test.ts`, `headers.test.ts` e `netlifyToml` (se existir) ajustados; o `build` não precisa de nenhuma variável de API.
 - **Critérios de aceitação:** o `grep` do V-10 sai sem linhas; `npm ls @netlify/blobs` não encontra o pacote; o build funciona com o ambiente sem as variáveis de API.
 - **Arquivos prováveis:** removidos conforme a seção A e D do `design.md`; `package.json`, `package-lock.json`, `netlify.toml`, `.env.example`, `scripts/envExample.test.ts`, `scripts/headers.test.ts`
-- **Verificação:** `git grep -n -i -E "hardcover|tmdb|usePersonal|personalMode|netlify/blobs|netlify/personal" -- src scripts netlify.toml package.json .env.example vite.config.ts` (**exit 1, sem linhas**); `npm ls @netlify/blobs` (exit 1); `npm run verify` (exit 0)
+- **Verificação:** `git grep -n -i -E "hardcover|tmdb|usePersonal(Films|Books|Albums|Theater)\b|hooks/usePersonal\b|personalMode|netlify/blobs|netlify/personal" -- src scripts netlify.toml package.json .env.example vite.config.ts` (**exit 1, sem linhas**); `npm ls @netlify/blobs` (exit 1); `npm run verify` (exit 0)
 
 ### T5.2 Emenda do Anexo B da 001 e do `tech-stack.md` (Q-D9, R-008)
 - **Requisito:** FR-013 · **Prioridade:** P2 · **Estimativa:** 1 h · **Dependências:** T5.1 (T4.1 não basta: as Functions só somem de fato na T5.1)
@@ -269,19 +271,19 @@ Cada tarefa mantém o `/pessoal` funcionando (com as prateleiras vazias a págin
 
 ### T6.4 Acessibilidade e teclado das três páginas (NFR-003, FR-015)
 - **Requisito:** NFR-003, FR-015, FR-012 · **Prioridade:** P0 · **Estimativa:** 3 h · **Dependências:** T3.10, T6.1
-- **Trabalho:** estender o e2e e o axe da 002 às 3 páginas, PT e EN, claro e escuro, sobre `dist-prova` e sobre `dist`: axe sem violação; abrir e fechar `<details>` por teclado com foco visível; sem rolagem horizontal a 320 px; Lighthouse ≥ 95 em acessibilidade, SEO e boas práticas em `/pessoal`, `/pessoal/filmes`, `/pessoal/livros`.
+- **Trabalho:** estender o e2e e o axe da 002 às 3 páginas, PT e EN, claro e escuro, sobre `dist-prova` e sobre `dist` (nas páginas vazias de `dist` valem axe e teclado): axe sem violação; abrir e fechar `<details>` por teclado com foco visível; sem rolagem horizontal a 320 px; Lighthouse ≥ 95 em acessibilidade, SEO e boas práticas em `/pessoal`, `/pessoal/filmes`, `/pessoal/livros` **medido em `dist-prova`** (com a fixture; com prateleiras vazias as páginas são `noindex` por desenho e reprovariam o SEO; o `evidence.md` diz qual build foi medido; G-03b).
 - **Testes:** `e2e/personal.e2e.ts`.
 - **Critérios de aceitação:** zero violação do axe; foco visível no `<summary>`; Lighthouse ≥ 95.
 - **Arquivos prováveis:** `e2e/personal.e2e.ts`, `scripts/axeRun.mjs` (se for preciso incluir as rotas)
-- **Verificação:** `npx playwright test --project=shell` (exit 0); `node scripts/lighthouseRun.mjs` (exit 0, notas no `evidence.md`); `npm run verify` (exit 0)
+- **Verificação:** `npx playwright test --project=shell` (exit 0); `node scripts/lighthouseRun.mjs` sobre `dist-prova` (exit 0, notas no `evidence.md`); `npm run verify` (exit 0)
 
 ### T6.5 Varredura final, `evidence.md` e fechamento (V-10, FR-003, FR-013)
 - **Requisito:** FR-003, FR-013, NFR-002 · **Prioridade:** P0 · **Estimativa:** 2 h · **Dependências:** T5.1, T5.2, T6.3, T6.4
-- **Trabalho:** rodar a varredura de resíduos do V-10; o teste do HTML sem URL externa além de `perfil` nas 3 páginas (V-03) e o de `.env.example`; conferir que `dist/` não tem a fixture; resumo de cada requisito com a tarefa e a evidência; listar o que ficou aberto (importador sem export real, `perfil`, `historicoCompleto`). Atualizar o painel `INDEX.md` **só com o texto**; a promoção de `.status` é da Duda.
+- **Trabalho:** rodar a varredura de resíduos do V-10; o teste do HTML sem URL externa além de `perfil` nas 3 páginas (V-03) e o de `.env.example`; conferir que `dist/` não tem a fixture; resumo de cada requisito com a tarefa e a evidência; listar o que ficou aberto (importador sem export real, se for o caso; `perfil`, `historicoCompleto`). Atualizar o painel `INDEX.md` **só com o texto**; a promoção de `.status` é da Duda.
 - **Testes:** `scripts/pessoalExternal.test.ts` (varre o HTML pré-renderizado de `/pessoal`, `/pessoal/filmes`, `/pessoal/livros` atrás de `src=`/`href=` externos que não sejam o `perfil`).
 - **Critérios de aceitação:** todo FR com evidência; nenhum resíduo; `verify` verde.
 - **Arquivos prováveis:** `scripts/pessoalExternal.test.ts`, `.ai/sdd/specs/008-films-and-books/evidence.md`
-- **Verificação:** `git grep -n -i -E "hardcover|tmdb|usePersonal|personalMode|netlify/blobs|netlify/personal" -- src scripts netlify.toml package.json .env.example vite.config.ts` (exit 1); `npx vitest run scripts/pessoalExternal.test.ts scripts/envExample.test.ts` (exit 0); `npm run verify` (exit 0)
+- **Verificação:** `git grep -n -i -E "hardcover|tmdb|usePersonal(Films|Books|Albums|Theater)\b|hooks/usePersonal\b|personalMode|netlify/blobs|netlify/personal" -- src scripts netlify.toml package.json .env.example vite.config.ts` (exit 1); `npx vitest run scripts/pessoalExternal.test.ts scripts/envExample.test.ts` (exit 0); `npm run verify` (exit 0)
 
 ---
 

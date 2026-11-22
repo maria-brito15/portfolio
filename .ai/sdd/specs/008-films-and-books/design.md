@@ -1,5 +1,6 @@
 # 008 Films and books, Design
-**Status:** draft (ver `.status`) · **Versão:** 1.0 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Status:** ver `.status` (fonte de verdade) · **Versão:** 1.1 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Nota v1.1 (2026-11-22, revisão geral G-02 a G-10):** greps de resíduo sem `usePersonalText`; `editadoEm` reutiliza `CalendarDateSchema` da 003; ordem 007, 008, 009; Lighthouse das prateleiras vazias em `dist-prova`; cabeçalho sem "draft". Nenhum requisito novo.
 **Entrada:** `requirements.md` v1.0 (aprovada em 2026-11-19), `PROPOSTA-pessoal-conteudo-curado.md` (seções 1 a 5 e respostas Q-P1 a Q-P14), `.ai/steering/*`, o design da 002 (aprovado), os schemas da 001 em `src/content/schema/`, e o código lido em 2026-11-19: `src/pages/personal`, `src/components/personal`, `src/data/personal`, `src/services/integrations`, `src/hooks/usePersonal.ts`, `netlify/`, `scripts/`.
 
 Nada aqui foi aprovado. Nada foi removido nem escrito em código. Onde a escolha é da Duda, está em "Perguntas deste design".
@@ -88,7 +89,7 @@ Os campos seguem o vocabulário já usado nos schemas da 001 (`strictObject`, `C
 | `resenha` | `LocalizedText`, opcional | PT e EN obrigatórios quando existe; até 600 caracteres por idioma (Q-D4) | "resenha curta" no dado |
 | `tom` | um dos 6 tons de apoio, opcional | `peach` `lilac` `mint` `lemon` `sky` `pink` | ausente: derivado do `slug` (TD-004) |
 | `foto` | objeto, opcional | ver TD-004 | sem `foto`: bloco tipográfico |
-| `editadoEm` | dia `AAAA-MM-DD`, obrigatório | data de calendário real | base do "atualizado em" (TD-008) |
+| `editadoEm` | dia `AAAA-MM-DD`, obrigatório | `CalendarDateSchema` da 003 (`schema/calendarDate.ts`), sem regra nova de dia | base do "atualizado em" (TD-008) |
 | `letterboxdUri` | link `https`, opcional | `boxd.it` ou `letterboxd.com`; único | só o importador usa (dedupe); **não é exibido** (Q-D5) |
 
 ### Livro (`itens[]` de `books.content.ts`)
@@ -126,7 +127,7 @@ Mensagem: `itens[4].resenha.pt: texto de exemplo ("[...]" ) não pode ser public
 | `latestEdit(itens)` | itens | maior `editadoEm` ou `undefined` (vazio) |
 | `toneFor(slug, tom?)` | slug e tom opcional | o `tom` se houver; senão um dos 6 por hash estável do `slug` |
 
-**Texto de data:** `src/content/dates.ts` ganha `formatDay(dia, lang)` com **tabela fixa de meses** (como o `formatDate` existente; nada de `Intl`, que varia entre versões do ICU), para "19 nov 2026" / "nov 19, 2026".
+**Texto de data:** `src/content/dates.ts` ganha `formatDay(dia, lang)` (só o texto; a validação do dia é a `CalendarDateSchema` da 003) com **tabela fixa de meses** (como o `formatDate` existente; nada de `Intl`, que varia entre versões do ICU), para "19 nov 2026" / "nov 19, 2026".
 
 **Componentes** (em `src/components/personal/`, reescritos no lugar quando o nome já existe):
 | Componente | Papel |
@@ -346,7 +347,7 @@ Todo comando sai com código 0 e é rodado por `npm run verify` ao final; os de 
 | V-07 | totais e média calculados; "itens registrados" com `historicoCompleto: false` e "filmes" com `true`; ano mais recente sem relógio | `npx vitest run src/data/personal/shelf.test.ts` |
 | V-08 | estado vazio nas 3 páginas e rascunho (`noindex`) com 0 itens | `npx vitest run src/data/personalRoutes.test.tsx src/data/seo.test.ts` |
 | V-09 | importador: ensaio não grava; `--escrever` grava e valida; idempotência; recusa nota 3,7; filmes só em `watched.csv` sem data; resenha vai ao relatório; sem `tmdbId`; saída passa em `prettier --check` | `npx vitest run scripts/letterboxdCsv.test.ts scripts/importLetterboxd.test.ts` |
-| V-10 | remoção: `grep` sem resíduo (`Hardcover`, `TMDB`, `usePersonal`, `personalMode`, `@netlify/blobs`, `netlify/personal`) fora de `.ai/`, `docs/` e histórico; `npm run verify` verde | `npm run verify` e `git grep -n -i -E "hardcover\|tmdb\|usePersonal\|personalMode\|netlify/blobs\|netlify/personal" -- src scripts netlify.toml package.json .env.example vite.config.ts` (o último deve sair sem linhas, código 1) |
+| V-10 | remoção: `grep` sem resíduo (`Hardcover`, `TMDB`, `usePersonal`, `personalMode`, `@netlify/blobs`, `netlify/personal`) fora de `.ai/`, `docs/` e histórico; `npm run verify` verde | `npm run verify` e `git grep -n -i -E "hardcover\|tmdb\|usePersonal(Films\|Books\|Albums\|Theater)\b\|hooks/usePersonal\b\|personalMode\|netlify/blobs\|netlify/personal" -- src scripts netlify.toml package.json .env.example vite.config.ts` (o último deve sair sem linhas, código 1) |
 | V-11 | **500 itens:** validação ≤ 5 s; tamanho do HTML e dos chunks; LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1; `dist/` sem a fixture | `npx vitest run scripts/shelves500.test.ts` e `npm run prova` (aponta `dist-prova` com a fixture) e `node scripts/checkDist.mjs dist` |
 | V-12 | PT e EN com paridade de interface; lista no HTML sem JavaScript (HTML pré-renderizado contém os 500 títulos da fixture e o `<details>` do ano mais recente com `open`) | `npx vitest run src/i18n/personal.test.ts scripts/prerender.test.ts` |
 | V-13 | axe sem violação e Lighthouse ≥ 95 em `/pessoal`, `/pessoal/filmes`, `/pessoal/livros` (PT e EN, claro e escuro); foco por teclado nos `<details>` | `npx playwright test --project=shell` e `node scripts/lighthouseRun.mjs` |
@@ -382,6 +383,15 @@ A Duda aceitou as recomendações deste design nas Q-D1 a Q-D9 (registro do pedi
 **Emenda visível (autorizada em 2026-11-19):** a 001 está em `review:done` e `tech-stack.md` é steering. A Duda autorizou os dois ajustes citados em D (Anexo B, linhas 47 e 155 a 158, e a seção Netlify/"Dados de filmes..." do `tech-stack.md`). Quando a tarefa T5.2 os fizer, cada arquivo recebe uma linha "Emenda 2026-11-19 (spec 008): ..." e o diff entra no `evidence.md`. Nada além disso nesses arquivos.
 
 **Ações da Duda fora do repositório** (nada aqui é feito por tarefa): PEND-001 export real do Letterboxd em `letterboxd-export/`; PEND-005 apagar as variáveis de API no painel do Netlify **depois** do deploy da 008; PEND-006 ligar `historicoCompleto` só quando o histórico estiver completo; PEND-007 traduzir as resenhas (PT e EN) e conferir os itens importados; PEND-008 decidir os `slug` de títulos com colchetes. A lista completa está no fim do `tasks.md`.
+
+## Recomendações adotadas, a confirmar (v1.1, revisão geral de 2026-11-22)
+Onde faltava decisão da Duda, vale a recomendação do relatório até ela confirmar; nenhum requisito novo.
+- **G-02 (`usePersonalText`):** `src/i18n/usePersonalText.ts` é o hook do **texto de interface** (PT/EN) e **fica**: os componentes novos o usam. Os greps de resíduo passam a casar só os hooks de API: `usePersonal(Films|Books|Albums|Theater)\b|hooks/usePersonal\b`. A T3.9 só remove `usePersonalText.ts` se nenhum componente novo o usar.
+- **G-03a (sem o export do Letterboxd):** se a PEND-001 não for atendida, o importador novo (T2.2 a T2.4) é validado **só com CSV de teste** em `scripts/fixtures/` (marcado como exemplo, nunca em `src/content/`), a remoção do servidor (T5.1) segue, e a T6.5 lista "importador sem export real" como pendência aberta. Nenhum dado real é inventado e as prateleiras ficam vazias.
+- **G-03b (Lighthouse x `noindex`):** com prateleiras vazias as três páginas são rascunho (`noindex`, fora do sitemap, TD-013), o que é proposital e reprova a auditoria de SEO. O Lighthouse (SEO, acessibilidade, boas práticas ≥ 95) mede-se em **`dist-prova`** (com a fixture de 500 itens) ou em `dist` depois de haver itens; acessibilidade e boas práticas também valem nas páginas vazias. O `evidence.md` diz qual build foi medido.
+- **G-06/G-07 (ordem entre specs):** **007 → 008 → 009.** A 008 parte do estado em que a 007 deixou `netlify.toml` (301), o modo `prova` do `vite.config.ts`, `npm run prova` e `checkDist.mjs`. Se a 009 vier antes da T3.7, ela já terá apagado `src/terminal/extras/` e a T3.7 perde o objeto (registrar; os greps da T3.8 caem para `src`).
+- **G-08 (dia de calendário):** `editadoEm` **reutiliza** `CalendarDateSchema` (`src/content/schema/calendarDate.ts`, 003); a 008 não cria outra regra de dia. `formatDay` é só o texto da data.
+- **G-09 (`pessoal` por último):** a T3.5 acrescenta um teste em `routes.test.ts` que prende `pessoal` como o maior `order` do menu.
 
 ## Perguntas deste design
 Todas respondidas em 2026-11-19 (ver "Decisões da Duda"). O texto original fica como histórico.
