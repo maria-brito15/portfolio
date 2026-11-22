@@ -28,3 +28,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0
 - Summary: 11 testes verdes (estabilidade em 100 execuções, nenhum projeto some, entrada não mutada).
 - Verdict: PASS
+
+### T1.4 Filtros: opções, parse do endereço e aplicação
+- Claim: filterOptions/parseFilters/serializeFilters/applyFilters cobrem todas as linhas da tabela de entrada do Data Model; só ids da lista fechada passam; E entre grupos, OU dentro; 50 projetos de fixture.
+- Command: npx vitest run src/catalog/filters.test.ts; grep -rnE "obj\[|\[key\]|innerHTML|dangerouslySetInnerHTML" src/catalog; npx tsc --noEmit
+- Exit code: 0; 1 (sem ocorrência); 0
+- Summary: 25 testes verdes; tsc limpo; grep sem ocorrência (usei grep -r porque o git grep só vê arquivos rastreados).
+- Verdict: PASS
