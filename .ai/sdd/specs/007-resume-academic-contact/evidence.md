@@ -1,0 +1,39 @@
+# 007 Resume, academic and contact, Evidência
+Execução da spec 007 no worktree `agent-a7cb05456edb7fa91`, branch `rebuild/sdd-007` (criada a partir de `rebuild/sdd` em 0dc4a02). `.status` lido: `tasks:approved` (não promovido). Máquina compartilhada com outro agente (spec 006): o orçamento de tempo do `verify` pode estourar por carga; cada ocorrência é registrada sem mudar o limite.
+
+## T1.1 Conferir a spec 003 e a lista de campos (D-A)
+```
+Claim:      a 003 está implementada e o conteúdo oferece todos os campos do Data Model do design v1.2; nenhuma lacuna
+Command:    node scripts/status.mjs read 003-content-migration ; npx vitest run src/content ; npm run verify
+Exit code:  0 ; 0 ; 0
+Summary:    003 = tasks:approved com T6.1 PASS em 003/evidence.md; src/content tem os 8 arquivos + credits + rubric/projectCatalog no registry (11 entradas); 28 arquivos / 363 testes passam; verify exit 0 mas com ORÇAMENTO excedido por carga (suíte 109,9 s, total 283,2 s; ver abaixo); tabela de campos abaixo sem lacuna
+Verdict:    PASS (com ressalva de tempo do verify por carga da máquina)
+```
+
+### Tabela campo do design -> módulo e campo real
+| Campo do design | Módulo (`src/content/`) | Campo real | Conferência |
+| --- | --- | --- | --- |
+| nome, apresentação, local | `resume.content.ts` (`resume`) | `name` (string), `headline`, `location` (Localized) | existe |
+| e-mail, GitHub, LinkedIn | `contact.content.ts` (`contact`) | `email` (`mailto:`), `github`, `linkedin` (https) | existe |
+| foto | `contact.content.ts` | `photo: { path, alt{pt,en}, width, height }`, obrigatória (768x768) | existe; componente aceita ausência (G-02a) |
+| texto "sobre" | `resume.content.ts` | `summary: Localized[]` (parágrafos) | existe |
+| projetos em destaque | `resume.content.ts` | `featuredProjects[] { project (id), subtitle, award?, points[] }`; nome/link vêm do projeto (`projects.content.ts`) | existe |
+| reconhecimentos | `resume.content.ts` | `featuredProjects[].award?` (G-02b) | existe (seção só se houver) |
+| experiências | `experiences.content.ts` (`experienceGroups`) | `{ id, title, items[{ id, period{start,label}, org, role, description, tag? }] }` | existe |
+| competências | `skills.content.ts` (`skillGroups`) | `{ id, title, items[{ name, since?, source? }] }`; `since` e `source` juntos ou nenhum | existe |
+| lista completa de áreas | `resume.content.ts` | `skillAreas[{ label, text }]` | existe |
+| formação | `academics.content.ts` | `programs[{ id, institution, degree, start, end, expected? }]` | existe |
+| idiomas | `resume.content.ts` | `languages: Localized` | existe |
+| linha do tempo | `academics.content.ts` | `timeline[{ year, label }]` | existe |
+| atividades por ano | `academics.content.ts` | `years[{ year, items[{ kind, id }] }]` (ids de projeto/experiência) | existe |
+| semestres e disciplinas | `academics.content.ts` | `semesters[{ id, label, program, inProgress?, courses[{ name, hours?, modality?, grade? }] }]` | existe; `hours` e `modality` ausentes em todas as 17 disciplinas ("—"); `grade` presente |
+| agora | `now.content.ts` (`now`) | `updated?`, `items[{ label, text }]` | existe |
+| setup | `uses.content.ts` (`uses`) | `updated?`, `groups[{ title, items[{ name, note? }] }]`; hoje `groups: []` | existe (vazio, rascunho) |
+| `servicesEmail` | `contact.content.ts` | `servicesEmail` | existe; hoje lido só por `Services.tsx` (via `profile`), `terminal/*` e `data/profile.ts`; **nenhuma das três páginas o lê** (Q-002) |
+
+### Pontos que a T1.1 manda registrar
+- **Frase da escala de notas (Q-D3): NÃO está no conteúdo da 003** (`grep` por "0 a 100" / "aprovad" em `src/content/*.content.ts` só acha comentário da rubrica). Vai para `ui.ts` (texto de interface), citando a decisão da Duda de 2026-11-19 (T2.3, TQ-003).
+- **Frase de abertura de `/contato`:** não há campo no `ContactSchema`; é o texto de interface `contact.text` de `src/data/portfolio.tsx` (PT: "Se tiver alguma oportunidade, colaboração ou projeto que ache que combina comigo, me chama."; EN: "If you've got an opportunity, a collaboration, or a project that seems like a fit, reach out."), migrado sem alteração para o módulo de texto (G-02c).
+- **Ressalva de arquitetura:** `src/content/importers.test.ts` hoje proíbe qualquer leitor do conteúdo novo fora de uma lista (`CATALOG_READERS`). A 007 estende a lista com as páginas dela (nota na T2.2).
+- **Nomes de tipo:** `ContentResume`, `ContentContact`, `ContentAcademics`, `ContentSkillGroup`, `ContentExperienceGroup`, `ContentNow`, `ContentUses`.
+- **Tempo do verify (carga):** `npm run verify` saiu exit 0 com `ORÇAMENTO excedido: suíte em 109,9 s (limite 90 s)` e `total em 283,2 s (limite 180 s)`; a máquina estava dividida com o agente da spec 006. Limite não alterado.
