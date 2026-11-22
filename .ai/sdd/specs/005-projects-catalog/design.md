@@ -1,5 +1,6 @@
 # 005 Projects catalog, Design
-**Status:** ver `.status` (fonte de verdade) · **Versão:** 0.2 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Status:** ver `.status` (fonte de verdade) · **Versão:** 0.3 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Nota v0.3 (2026-11-22, T0.1):** spike concluído (`spike-001.md`, veredito viável; entrada base 97,94 KB). Campos reais da 003 conferidos: sem mudança de decisão; o EcoShop tem 3 imagens (capa de imagem própria), os outros 5 usam bloco.
 **Nota v0.2 (2026-11-22, revisão geral G-01 a G-06):** cabeçalho e "Confirm" sem "draft"; "Contrato esperado da 003" reescrito com o contrato real; TD-005 diz qual campo liga projeto e caso; TD-011 e V-06/V-10 dizem como a medição roda (`dist-prova`); a tabela de arquivos lista `importers.test.ts`, `registry.test.ts` e `package.json`. Nenhum requisito novo.
 **Entrada:** `requirements.md` v1.0 (aprovada em 2026-11-19; Q-001 a Q-006 respondidas), `003-content-migration/requirements.md` v1.0 e `003-content-migration/design.md` (implementada; ver "Contrato da 003"), `002-design-system-and-shell/design.md` v2.4 e `evidence.md` (orçamento medido), `001-engineering-baseline/design.md` (primitivas), `AGENTS.md`, `.ai/steering/*`, os mockups `Projetos.dc.html` e `Projeto.dc.html` (referência visual, não especificação) e o código atual (`src/router.tsx`, `src/data/routes.ts`, `scripts/prerender.ts`, `scripts/measureBundle.mjs`).
 
