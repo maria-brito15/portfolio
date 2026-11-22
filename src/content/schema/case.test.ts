@@ -325,6 +325,23 @@ describe('caso (CaseSchema), T2.2', () => {
     ]);
   });
 
+  it('colchetes dentro de { code } são código, não pendência; fora do code continuam recusados', () => {
+    const value: Record<string, any> = base();
+
+    value.sections[0]!.blocks = [
+      { kind: 'p', text: loc(['no schema, ', { code: '@@unique([campaign_id, contact_id])' }]) },
+    ];
+    expect(problems(CaseSchema, value)).toEqual([]);
+
+    value.sections[0]!.blocks = [
+      { kind: 'p', text: loc(['antes ', { code: 'a[0]' }, ' e [pendente]']) },
+    ];
+    expect(problems(CaseSchema, value)).toEqual([
+      'sections[0].blocks[0].text.pt[2]: marcador [entre colchetes] (texto de exemplo ou pendência)',
+      'sections[0].blocks[0].text.en[2]: marcador [entre colchetes] (texto de exemplo ou pendência)',
+    ]);
+  });
+
   it('escopo vazio, seção sem blocos e campo desconhecido falham', () => {
     expect(problems(CaseSchema, { ...base(), scope: [] })).toEqual([
       'scope: o escopo precisa de pelo menos 1 item',

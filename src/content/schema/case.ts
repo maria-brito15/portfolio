@@ -442,6 +442,18 @@ export interface CaseSchemaContext {
   projectIds?: readonly string[];
 }
 
+const NoPlaceholders = withNoPlaceholders(z.unknown());
+
+/** Cópia do dado com o texto de cada `{ code }` trocado por vazio (o caminho dos demais textos fica igual). */
+function withoutCode(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(withoutCode);
+  if (typeof value !== 'object' || value === null) return value;
+
+  return Object.fromEntries(
+    Object.entries(value).map(([key, item]) => [key, key === 'code' ? '' : withoutCode(item)]),
+  );
+}
+
 /** Fábrica do schema do caso: a regra "entre arquivos" (o projeto existe) recebe os ids de fora. */
 export function makeCaseSchema({ projectIds }: CaseSchemaContext = {}) {
   const known = projectIds ? new Set(projectIds) : null;
@@ -463,24 +475,28 @@ export function makeCaseSchema({ projectIds }: CaseSchemaContext = {}) {
     decisions: z.array(DecisionSchema).min(1, 'o caso precisa de pelo menos 1 decisão'),
   });
 
-  return withNoPlaceholders(
-    Case.superRefine((value, ctx) => {
-      if (value.id !== value.route) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['route'],
-          message: `deve ser igual ao id do caso ("${value.id}"), recebido "${value.route}"`,
-        });
-      }
-      if (known && !known.has(value.project)) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['project'],
-          message: `projeto "${value.project}" não existe no conteúdo`,
-        });
-      }
-    }),
-  ) as unknown as z.ZodType<ContentCase>;
+  return Case.superRefine((value, ctx) => {
+    if (value.id !== value.route) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['route'],
+        message: `deve ser igual ao id do caso ("${value.id}"), recebido "${value.route}"`,
+      });
+    }
+    if (known && !known.has(value.project)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['project'],
+        message: `projeto "${value.project}" não existe no conteúdo`,
+      });
+    }
+
+    // Pendência herdada da 001/003. Os trechos `code` ficam de fora: `a[0]` ou `@@unique([a, b])` são
+    // código, não marcador `[entre colchetes]`. Recomendação adotada, a confirmar (T3.1).
+    const marker = NoPlaceholders.safeParse(withoutCode(value));
+
+    if (!marker.success) emit(ctx, flatIssues(marker.error));
+  }) as unknown as z.ZodType<ContentCase>;
 }
 
 export const CaseSchema = makeCaseSchema();
