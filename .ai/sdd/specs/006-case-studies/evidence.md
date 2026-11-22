@@ -78,3 +78,10 @@ Um bloco por tarefa (conventions.md). `.status` não é tocado por quem implemen
 - Summary: 7 testes com o conteúdo real: `columnheader` Decisão/Ganho/Custo aceito (e Decision/Gain/Cost accepted), 4 linhas de 1 `rowheader` + 2 células, legenda presente, nenhuma célula vazia, região focável com nome nas duas tabelas, termo como `rowheader` com `strong`, "Exemplo:" em 2º parágrafo da célula no PT. verify OK (ver última linha do `verify` abaixo se registrada na execução).
 - Decisão a confirmar: a decisão da tabela de decisões também virou `th scope="row"` (o texto da tarefa só pede no termo; o design TD-012 diz "termo/decisão"). **Recomendação adotada, a confirmar.**
 - Verdict: PASS
+
+### T4.4 Cabeçalho, escopo, seção e índice
+- Claim: `CaseHeader.tsx` (selo, `h1`, resumo), `CaseScope.tsx` (`aside aria-labelledby` com `h2#scope-title` e `dl` de `dt`/`dd`), `CaseSection.tsx` (`section aria-labelledby` com `h2 id` da âncora do idioma; a seção `decisions` termina com a tabela de decisões, onde estava no código antigo) e `CaseIndex.tsx` (`nav aria-labelledby` com `ol` de `a href="#id"` e o `tocLabel`) só desenham dado. Rótulos do índice iguais aos atuais; âncoras por idioma. As classes `.case-*` ficam (o CSS é reescrito na T4.7).
+- Command: `npx vitest run src/components/case/CaseParts.test.tsx`; `npm run verify`
+- Exit code: 0; 0
+- Summary: 12 testes (6 por idioma, com o caso real): selo/`h1`/resumo do dado; `dl` do escopo (3 `dt`, 3 `dd`) antes do primeiro `h2` do `article`; índice com 14 âncoras e os rótulos atuais, depois do escopo e antes do artigo; todo `href="#x"` tem `id="x"` no artigo e as âncoras do outro idioma não existem; hierarquia `h1 > h2 > h3` sem salto, 1 `h1`, 15 `h2`, 3 `h3`; 14 seções nomeadas pelo `h2`, 3 tabelas no artigo, a de decisões na seção `decisions`. verify OK em 171,7 s (dentro de 180 s, mas perto: suíte 70,4 s com a máquina disputada).
+- Verdict: PASS
