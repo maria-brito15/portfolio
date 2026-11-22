@@ -13,6 +13,7 @@ export default [
       'dist-prova',
       'docs',
       'node_modules',
+      '.claude/worktrees',
       'coverage',
       'playwright-report',
       'test-results',

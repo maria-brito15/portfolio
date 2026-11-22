@@ -42,7 +42,7 @@ export default defineConfig(({ command, mode }) => ({
     pool: 'vmThreads',
     // As páginas renderizam o site inteiro (jsdom); em máquinas lentas 5 s não bastam.
     testTimeout: 20000,
-    exclude: ['node_modules', 'dist', 'e2e'],
+    exclude: ['node_modules', 'dist', 'e2e', '.claude/worktrees/**'],
     // Dois projetos (TD-008): `unit` roda em Node, sem jsdom nem o `setup.ts` de DOM; `dom` roda
     // as páginas e componentes (`.test.tsx`) em jsdom, com o `setup.ts`. Um `.test.ts` que precise
     // de DOM declara `// @vitest-environment jsdom` na primeira linha (hoje nenhum precisa).
