@@ -39,3 +39,10 @@ export { TagSchema, TagSetSchema, tagIdProblem, type ContentTag } from './tag';
 export { RatingSchema, ratingProblem } from './rating';
 export { RouteTableSchema, routeTableProblems } from './route';
 export { ImageSchema, imagePathProblem, IMAGE_EXTENSIONS, type ContentImage } from './image';
+export { RubricSchema, type ContentCriterion, type ContentRubric } from './rubric';
+export {
+  MAX_SUMMARY_LENGTH,
+  makeProjectCatalogSchema,
+  type CatalogSchemaContext,
+  type ContentCatalogEntry,
+} from './projectCatalog';

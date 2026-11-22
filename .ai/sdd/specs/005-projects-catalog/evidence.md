@@ -7,3 +7,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0 (build), 0 (measureBundle), 0 (test/grep)
 - Summary: `index-*.js` 97,94 KB gzip; `_prova.html` JS 98,4 KB, CSS 13,7 KB; veredito "viável" no `spike-001.md`; `git status` só com spike, design e evidence.
 - Verdict: PASS
+
+### T1.1 Schemas da rubrica e da entrada do catálogo
+- Claim: `RubricSchema` e `makeProjectCatalogSchema` recusam cada caso da tabela do Data Model com arquivo, campo e motivo; N = 1, 4 e 5 passam.
+- Command: `npx vitest run src/content/schema/rubric.test.ts src/content/schema/projectCatalog.test.ts` e `npm run verify`
+- Exit code: 0 e 0
+- Summary: 13 testes verdes; `verify` OK em 123,5 s (orçamento 180 s). Decisão tomada: `summary` e `description` do critério são opcionais (conteúdo que só a Duda escreve fica ausente), registrada no design (v0.4).
+- Verdict: PASS
