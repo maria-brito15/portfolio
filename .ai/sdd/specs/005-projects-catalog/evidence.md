@@ -14,3 +14,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0 e 0
 - Summary: 13 testes verdes; `verify` OK em 123,5 s (orçamento 180 s). Decisão tomada: `summary` e `description` do critério são opcionais (conteúdo que só a Duda escreve fica ausente), registrada no design (v0.4).
 - Verdict: PASS
+
+### T1.2 Nota em aritmética inteira
+- Claim: projectScore/formatScore/formatCriterion seguem TD-006 em inteiros; 4;4,5;4;5 vira 438 e 9 meias; parcial e nenhum viram sem nota.
+- Command: npx vitest run src/catalog/score.test.ts; grep -nE "toFixed|Math\.round" src/catalog/score.ts
+- Exit code: 0 e 1 (grep sem ocorrência)
+- Summary: 15 testes verdes, inclui as 10^4 combinações contra a referência em racionais; nenhum toFixed/Math.round no arquivo. verify completo roda no fim da Fase 1.
+- Verdict: PASS
