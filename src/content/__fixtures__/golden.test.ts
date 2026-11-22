@@ -17,7 +17,7 @@ describe('dourado do caso (T1.1)', () => {
         expect(golden.commit).toMatch(/^[0-9a-f]{7,}$/);
         expect(golden.lang).toBe(lang);
         expect(golden.lines.length).toBeGreaterThan(300);
-        expect(golden.lines.every((line) => /^[a-z0-9]+: \S/.test(line))).toBe(true);
+        expect(golden.lines.every((line) => /^[A-Za-z0-9]+: \S/.test(line))).toBe(true);
       });
 
       it('as contagens batem com o código antigo', () => {

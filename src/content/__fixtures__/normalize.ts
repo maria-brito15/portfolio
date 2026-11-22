@@ -65,7 +65,7 @@ export function textOf(el: Element): string {
 
 // Etiquetas de elemento que entram no dourado (design §9.1 passo 2) e, além delas, as que carregam
 // texto de interface ou de bloco e que a lista da spec não nomeia: `a` (índice e botões), `span`
-// (selo e rótulos) e os três blocos de classe (`callout`, `tech`, `example`), que têm texto próprio
+// (selo e rótulos) e os blocos de classe (`callout`, `tech`, `tocLabel`), que têm texto próprio
 // fora de um `<p>`. Sem elas o dourado perderia o selo, o índice, os botões e o texto dos destaques.
 const TAGS = new Set([
   'h1',
@@ -88,6 +88,7 @@ const TAGS = new Set([
 const BLOCK_CLASS: ReadonlyArray<readonly [string, string]> = [
   ['case-callout', 'callout'],
   ['case-tech', 'tech'],
+  ['case-toc-label', 'tocLabel'],
 ];
 
 function labelOf(el: Element): string | null {
