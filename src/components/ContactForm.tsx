@@ -2,7 +2,13 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { profile } from '../data/profile';
 import { classifySendError, sendContactMessage } from '../services/emailService';
-import { validateContact, type ContactErrors, type ContactFields } from '../utils/validateContact';
+import { contactText } from '../i18n/contactText';
+import {
+  overLimit,
+  validateContact,
+  type ContactErrors,
+  type ContactFields,
+} from '../utils/validateContact';
 
 type FieldName = keyof ContactFields;
 
@@ -10,7 +16,8 @@ const EMPTY: ContactFields = { name: '', email: '', message: '' };
 const FIELDS: FieldName[] = ['name', 'email', 'message'];
 
 export default function ContactForm() {
-  const { t } = useLanguage();
+  const { lang } = useLanguage();
+  const f = contactText[lang].form;
   const [values, setValues] = useState<ContactFields>(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
   // idle | sending | success | error | not-configured
@@ -86,6 +93,12 @@ export default function ContactForm() {
 
   const sending = status === 'sending';
 
+  function errorText(code: NonNullable<ContactErrors[FieldName]>, name: FieldName) {
+    const text = f.errors[code];
+
+    return typeof text === 'function' ? text(overLimit(name, values[name])) : text;
+  }
+
   function field(name: FieldName, label: string, props: Record<string, string | number>) {
     const Tag = name === 'message' ? 'textarea' : 'input';
     const code = errors[name];
@@ -111,7 +124,7 @@ export default function ContactForm() {
         />
         {code && (
           <small id={errorId} className="form-error">
-            {(t.form.errors as Record<string, string>)[code]}
+            {errorText(code, name)}
           </small>
         )}
       </div>
@@ -128,43 +141,43 @@ export default function ContactForm() {
       aria-labelledby="contact-form-title"
     >
       <h2 id="contact-form-title" className="contact-form-title">
-        {t.form.title}
+        {f.title}
       </h2>
-      {field('name', t.form.name, {
+      {field('name', f.name, {
         type: 'text',
         autoComplete: 'name',
         maxLength: 100,
-        placeholder: t.form.namePlaceholder,
+        placeholder: f.namePlaceholder,
       })}
-      {field('email', t.form.email, {
+      {field('email', f.email, {
         type: 'email',
         autoComplete: 'email',
         inputMode: 'email',
-        placeholder: t.form.emailPlaceholder,
+        placeholder: f.emailPlaceholder,
       })}
-      {field('message', t.form.message, {
+      {field('message', f.message, {
         rows: 5,
         maxLength: 5000,
-        placeholder: t.form.messagePlaceholder,
+        placeholder: f.messagePlaceholder,
       })}
       <div className="hp-field" aria-hidden="true">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <button className="btn" type="submit" disabled={sending} aria-busy={sending}>
-        {sending ? t.form.sending : t.form.send}
+        {sending ? f.sending : f.send}
       </button>
       <div className="form-status" role="status" aria-live="polite">
-        {status === 'success' && <p className="form-note success">{t.form.success}</p>}
+        {status === 'success' && <p className="form-note success">{f.success}</p>}
         {['error', 'network', 'rate-limited'].includes(status) && (
           <p className="form-note failure">
-            {status === 'error' && t.form.failure}
-            {status === 'network' && t.form.network}
-            {status === 'rate-limited' && t.form.rateLimited} {mail}.
+            {status === 'error' && f.failure}
+            {status === 'network' && f.network}
+            {status === 'rate-limited' && f.rateLimited} {mail}.
           </p>
         )}
         {status === 'not-configured' && (
           <p className="form-note failure">
-            {t.form.notConfigured} {mail}.
+            {f.notConfigured} {mail}.
           </p>
         )}
       </div>

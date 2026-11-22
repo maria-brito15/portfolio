@@ -86,34 +86,6 @@ export const ui = {
       prev: 'Imagem anterior',
       next: 'Próxima imagem',
     },
-    form: {
-      title: 'Ou mande uma mensagem por aqui',
-      name: 'Nome',
-      email: 'E-mail',
-      message: 'Mensagem',
-      namePlaceholder: 'Seu nome',
-      emailPlaceholder: 'voce@exemplo.com',
-      messagePlaceholder: 'Escreva sua mensagem',
-      send: 'Enviar mensagem',
-      sending: 'Enviando…',
-      errors: {
-        nameRequired: 'Informe seu nome.',
-        nameLength: 'O nome deve ter entre 2 e 100 caracteres.',
-        emailRequired: 'Informe seu e-mail.',
-        emailInvalid: 'Informe um e-mail válido, como nome@exemplo.com.',
-        messageRequired: 'Escreva uma mensagem.',
-        messageLength: 'A mensagem deve ter entre 10 e 5000 caracteres.',
-      },
-      success: 'Mensagem enviada! Obrigada pelo contato, respondo assim que puder.',
-      failure:
-        'Não foi possível enviar a mensagem agora. Tente de novo em instantes ou escreva para',
-      network:
-        'Sem conexão com a internet ou com o serviço de e-mail. Verifique sua rede e tente de novo, ou escreva para',
-      rateLimited:
-        'Você acabou de enviar uma mensagem. Aguarde alguns segundos para enviar outra, ou escreva para',
-      notConfigured:
-        'O envio pelo formulário ainda não está ativo neste site. Enquanto isso, escreva diretamente para',
-    },
     doc: { toc: 'Seções desta página' },
     shell: {
       back: '← Voltar',
@@ -304,33 +276,6 @@ export const ui = {
       close: 'Close',
       prev: 'Previous image',
       next: 'Next image',
-    },
-    form: {
-      title: 'Or send a message here',
-      name: 'Name',
-      email: 'Email',
-      message: 'Message',
-      namePlaceholder: 'Your name',
-      emailPlaceholder: 'you@example.com',
-      messagePlaceholder: 'Write your message',
-      send: 'Send message',
-      sending: 'Sending…',
-      errors: {
-        nameRequired: 'Please enter your name.',
-        nameLength: 'Your name must be between 2 and 100 characters.',
-        emailRequired: 'Please enter your email.',
-        emailInvalid: 'Please enter a valid email, like name@example.com.',
-        messageRequired: 'Please write a message.',
-        messageLength: 'Your message must be between 10 and 5000 characters.',
-      },
-      success: "Message sent! Thanks for reaching out, I'll reply as soon as I can.",
-      failure: "The message couldn't be sent right now. Please try again shortly or write to",
-      network:
-        'No connection to the internet or to the email service. Check your network and try again, or write to',
-      rateLimited:
-        'You just sent a message. Please wait a few seconds before sending another, or write to',
-      notConfigured:
-        "Sending through this form isn't enabled on this site yet. In the meantime, write directly to",
     },
     doc: { toc: 'Sections on this page' },
     shell: {

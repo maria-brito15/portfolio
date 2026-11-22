@@ -37,3 +37,14 @@ Verdict:    PASS (com ressalva de tempo do verify por carga da máquina)
 - **Ressalva de arquitetura:** `src/content/importers.test.ts` hoje proíbe qualquer leitor do conteúdo novo fora de uma lista (`CATALOG_READERS`). A 007 estende a lista com as páginas dela (nota na T2.2).
 - **Nomes de tipo:** `ContentResume`, `ContentContact`, `ContentAcademics`, `ContentSkillGroup`, `ContentExperienceGroup`, `ContentNow`, `ContentUses`.
 - **Tempo do verify (carga):** `npm run verify` saiu exit 0 com `ORÇAMENTO excedido: suíte em 109,9 s (limite 90 s)` e `total em 283,2 s (limite 180 s)`; a máquina estava dividida com o agente da spec 006. Limite não alterado.
+
+## T1.2 `CONTACT_LIMITS`, `countChars` e `validateContact` (TD-003, TD-004, Q-D5)
+**Entregue:** `src/utils/validateContact.ts` (constante, `countChars`, `overLimit`, códigos curto/longo), `src/i18n/contactText.ts` (textos do contato e do formulário, PT e EN, com os números interpolados da constante), `contactText.test.ts`, testes reescritos. O bloco `form` saiu de `ui.ts` (os dois idiomas) e `ContactForm.tsx` passou a lê-lo do módulo novo (ajuste mínimo; a reescrita é a T2.5).
+**Decisão a confirmar (recomendação adotada, a confirmar):** os textos de interface das páginas da 007 ficam em módulos próprios em `src/i18n/` (`contactText.ts`; depois `resumeText.ts`, `academicsText.ts`), e não em `ui.ts`, pela mesma razão da 005 (orçamento de +0,5 KB do chunk de entrada, que `ui.ts` integra). Efeito: o chunk de entrada encolhe. A paridade PT/EN é testada em `contactText.test.ts`. O tasks.md diz "em `ui.ts`"; a mudança de lugar não muda o texto nem a paridade.
+```
+Claim:      5001 caracteres = erro de tamanho, 5000 aceita; limites vêm só de CONTACT_LIMITS; emoji conta um ponto de código; paridade PT e EN passa
+Command:    npx vitest run src/utils/validateContact.test.ts src/i18n scripts/parity.test.ts src/components/ContactForm.test.tsx ; npm run verify
+Exit code:  0 ; 0
+Summary:    8 arquivos / 70 testes passam (tabela vazio, "a@", só espaços, 9/10, 4999/5000/5001, 5000 emojis, nome 1/2/100/101, e-mail 254/255, varredura sem os literais 5000/254/100 no texto); verify exit 0 mas com ORÇAMENTO excedido por carga (total 268,6 s, limite 180 s), máquina dividida com a spec 006; limite não alterado
+Verdict:    PASS (ressalva de tempo do verify por carga)
+```
