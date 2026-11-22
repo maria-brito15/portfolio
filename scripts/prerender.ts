@@ -95,7 +95,8 @@ export function assertRendered(path: string, html: string) {
 export function prerenderPaths(prova = false): { path: string; routeId?: string }[] {
   return [
     ...allRoutes
-      .filter((route) => !route.prova || prova)
+      // A rota-padrão não é uma página concreta (spec 005): é expandida por conteúdo (T2.2).
+      .filter((route) => (!route.prova || prova) && !route.pattern)
       .flatMap((route) => [
         { path: route.path, routeId: route.id },
         { path: route.enPath, routeId: route.id },

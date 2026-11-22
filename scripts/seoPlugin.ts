@@ -62,7 +62,7 @@ export function seoPlugin({ prova = false }: SeoPluginOptions = {}): Plugin {
 
       // Páginas em construção não entram no sitemap (o HTML delas sai com noindex).
       const urls = routes
-        .filter((r) => !isDraft(r.id) && !r.prova)
+        .filter((r) => !isDraft(r.id) && !r.prova && !r.pattern)
         .map((r) => `  <url><loc>${absoluteUrl(r.path)}</loc></url>`);
 
       write(

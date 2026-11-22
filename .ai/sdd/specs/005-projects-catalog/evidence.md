@@ -77,3 +77,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0 (a 1ª execução falhou no lint em cover.ts e contrast.test.ts; corrigido e repetido)
 - Summary: verify OK em 123,4 s (orçamento 180 s): prettier 12,4 s, eslint 30,5 s, tsc 24,3 s, vitest 46,8 s, build 9,4 s.
 - Verdict: PASS
+
+### T2.1 Rota-padrão projeto na tabela de rotas
+- Claim: A tabela ganhou UMA rota-padrão (/projetos/:slug, /en/projects/:slug) com pattern, hidden e parent; findPageByPath casa só [a-z0-9-] de um segmento; equivalentPath mantém o slug; consumidores pulam a rota; entrada medida em 98,25 KB (+0,31 KB, dentro de +0,5 KB).
+- Command: npx vitest run (suíte inteira); npx vitest run src/data/routesPattern.test.ts src/components/shell/LanguageSwitch.test.tsx; npm run build:prova && node scripts/measureBundle.mjs dist-prova; npx tsc --noEmit; npx eslint src/data src/components --max-warnings 0
+- Exit code: 0; 0; 0; 0; 0
+- Summary: Teste de runtime do seletor de idioma: /projetos/ecoshop <-> /en/projects/ecoshop. Duas edições necessárias em testes da 002 (loop de equivalentPath e contagem de arquivos do pré-render pulam a rota-padrão), sem mudar asserção de comportamento. A 1ª medição deu +0,97 KB (bloco catalog dentro de ui.ts): movido para catalogText.ts, registrado no design v0.5. verify completo no fim da Fase 2.
+- Verdict: PASS com ressalva (textos do catálogo em catalogText.ts em vez de ui.ts, a confirmar pela Duda)

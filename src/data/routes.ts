@@ -58,6 +58,10 @@ export interface Route {
   group?: NavGroup;
   segment?: Localized;
   hidden?: boolean;
+  // Rota-padrão (spec 005, TD-003): `path` e `enPath` têm `:slug`, que casa um segmento
+  // `[a-z0-9-]`. Não é uma página concreta: menu, `ls`, `cd`, paleta e sitemap a pulam, e o
+  // pré-render a expande por conteúdo (`scripts/prerender.ts`).
+  pattern?: true;
 }
 
 export interface Crumb {
@@ -418,6 +422,29 @@ const baseRoutes: Route[] = [
     hidden: true,
   })),
   {
+    // Detalhe de um projeto (spec 005, TD-003): UMA rota-padrão no lugar de uma linha por projeto,
+    // para o chunk de entrada não carregar o conteúdo. O slug é o `id` do projeto, igual nos dois
+    // idiomas. O título e a descrição de cada projeto saem de `projectMeta`, não desta linha.
+    id: 'projeto',
+    enPath: '/en/projects/:slug',
+    title: {
+      pt: 'Projeto | Duda Brito',
+      en: 'Project | Duda Brito',
+    },
+    description: {
+      pt: 'Detalhe de um projeto de Duda Brito: ficha técnica, links e nota por critério.',
+      en: 'Details of a Duda Brito project: technical sheet, links and rating by criterion.',
+    },
+    kind: 'page',
+    path: '/projetos/:slug',
+    parent: 'projetos',
+    pattern: true,
+    segment: L('projeto', 'project'),
+    command: 'projetos',
+    label: L('Projeto', 'Project'),
+    hidden: true,
+  },
+  {
     // Fora do `ls`: é uma página dentro de "projetos".
     id: 'whatsapp-dispatcher',
     enPath: '/en/case-studies/whatsapp-dispatcher',
@@ -489,21 +516,57 @@ export const langOfPath = (path: string): Lang => {
 // Página (rota própria) que atende a um caminho em português (`path`) ou em inglês (`enPath`), ou
 // undefined para o 404. `/en/` vale `/en` (normalizePath). Os endereços em inglês antigos
 // (`/about`) não existem mais (a spec 010 os redireciona).
-export function findPageByPath(path: string) {
-  const clean = normalizePath(path);
+// Segmento de um endereço `/projetos/<slug>`: só minúsculas, números e hífen.
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SLUG_MARK = ':slug';
 
-  return routes.find((r) => r.kind === 'page' && (r.path === clean || r.enPath === clean));
+// O slug de `path` numa rota-padrão, ou undefined se não casa (um segmento depois do prefixo).
+function slugIn(route: Route, path: string): string | undefined {
+  for (const pattern of [route.path, route.enPath]) {
+    const prefix = pattern.slice(0, pattern.indexOf(SLUG_MARK));
+
+    if (path.startsWith(prefix)) {
+      const slug = path.slice(prefix.length);
+
+      if (SLUG.test(slug)) return slug;
+    }
+  }
+
+  return undefined;
 }
 
-// Endereço da mesma página no idioma pedido (o seletor de idioma navega para ele).
-export const equivalentPath = (route: Route, lang: Lang) =>
-  lang === 'en' ? route.enPath : route.path;
+// Rota exata primeiro; depois a rota-padrão (`/projetos/<id>`). A rota-padrão não casa o próprio
+// texto `:slug` nem um segmento com maiúscula ou barra.
+export function findPageByPath(path: string) {
+  const clean = normalizePath(path);
+  const exact = routes.find(
+    (r) => r.kind === 'page' && !r.pattern && (r.path === clean || r.enPath === clean),
+  );
+
+  return exact ?? routes.find((r) => r.pattern && slugIn(r, clean) !== undefined);
+}
+
+// O slug de um endereço que casa uma rota-padrão (`ecoshop` em `/en/projects/ecoshop`).
+export function slugFromPath(path: string): string | undefined {
+  const clean = normalizePath(path);
+  const route = routes.find((r) => r.pattern && slugIn(r, clean) !== undefined);
+
+  return route ? slugIn(route, clean) : undefined;
+}
+
+// Endereço da mesma página no idioma pedido (o seletor de idioma navega para ele). Na rota-padrão o
+// slug se mantém; sem slug, vale o texto da própria rota.
+export const equivalentPath = (route: Route, lang: Lang, slug?: string) => {
+  const base = lang === 'en' ? route.enPath : route.path;
+
+  return route.pattern && slug !== undefined ? base.replace(SLUG_MARK, slug) : base;
+};
 
 // O mesmo, a partir do endereço aberto: uma rota desconhecida (a 404) vai para a home do idioma.
 export function pathInLang(path: string, lang: Lang) {
   const route = findPageByPath(path);
 
-  if (route) return equivalentPath(route, lang);
+  if (route) return equivalentPath(route, lang, slugFromPath(path));
 
   return lang === 'en' ? '/en' : '/';
 }

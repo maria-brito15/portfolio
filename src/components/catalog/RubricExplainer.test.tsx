@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { projectScore } from '../../catalog/score';
 import { makeExampleRubric } from '../../content/__fixtures__/catalog.fixture';
-import { ui } from '../../i18n/ui';
+import { catalogText } from '../../i18n/catalogText';
 import RubricExplainer, { ruleText } from './RubricExplainer';
 
 // Rubricas e notas de EXEMPLO (não é conteúdo real).
@@ -14,9 +14,9 @@ describe('RubricExplainer (forma catálogo)', () => {
   it('lista os critérios e a regra com {n} preenchido pelo dado', () => {
     const rubric = makeExampleRubric(4);
 
-    render(<RubricExplainer rubric={rubric} lang="pt" text={ui.pt.catalog} />);
+    render(<RubricExplainer rubric={rubric} lang="pt" text={catalogText.pt} />);
     expect(
-      screen.getByRole('heading', { level: 2, name: ui.pt.catalog.rubricTitle }),
+      screen.getByRole('heading', { level: 2, name: catalogText.pt.rubricTitle }),
     ).toBeVisible();
     expect(screen.getAllByRole('term').map((t) => t.textContent)).toEqual([
       'Critério 1',
@@ -30,7 +30,7 @@ describe('RubricExplainer (forma catálogo)', () => {
   it('com 5 critérios o número da regra muda sem mexer no código', () => {
     const rubric = makeExampleRubric(5);
 
-    render(<RubricExplainer rubric={rubric} lang="en" text={ui.en.catalog} />);
+    render(<RubricExplainer rubric={rubric} lang="en" text={catalogText.en} />);
     expect(screen.getByText('EXAMPLE: simple average of the 5 criteria.')).toBeInTheDocument();
     expect(screen.getAllByRole('term')).toHaveLength(5);
     expect(ruleText(rubric, 'pt')).toContain('5 critérios');
@@ -40,7 +40,7 @@ describe('RubricExplainer (forma catálogo)', () => {
     const rubric = makeExampleRubric(2);
 
     rubric.criteria[0]!.description = { pt: 'Definição de exemplo', en: 'Example definition' };
-    render(<RubricExplainer rubric={rubric} lang="pt" text={ui.pt.catalog} />);
+    render(<RubricExplainer rubric={rubric} lang="pt" text={catalogText.pt} />);
     expect(screen.getAllByRole('definition')).toHaveLength(1);
     expect(screen.getByText('Definição de exemplo')).toBeInTheDocument();
   });
@@ -57,11 +57,11 @@ describe('RubricExplainer (forma projeto)', () => {
       'criterio-4': 5,
     });
     const { container } = render(
-      <RubricExplainer rubric={rubric} lang="pt" text={ui.pt.catalog} project={project} />,
+      <RubricExplainer rubric={rubric} lang="pt" text={catalogText.pt} project={project} />,
     );
 
     expect(
-      screen.getByRole('heading', { level: 2, name: ui.pt.catalog.ratingTitle }),
+      screen.getByRole('heading', { level: 2, name: catalogText.pt.ratingTitle }),
     ).toBeVisible();
     expect(screen.getByRole('img', { name: 'nota 4,38 de 5' })).toBeInTheDocument();
     expect(screen.getByText('média de 4 critérios')).toBeInTheDocument();
@@ -76,7 +76,7 @@ describe('RubricExplainer (forma projeto)', () => {
   it('parcial 2 de 4: "sem nota", "ainda não avaliado" nos que faltam, sem média', () => {
     const project = rating(rubric, { 'criterio-1': 5, 'criterio-3': 3.5 });
 
-    render(<RubricExplainer rubric={rubric} lang="pt" text={ui.pt.catalog} project={project} />);
+    render(<RubricExplainer rubric={rubric} lang="pt" text={catalogText.pt} project={project} />);
     expect(
       screen.getByRole('img', { name: 'sem nota · 2 de 4 critérios avaliados' }),
     ).toBeInTheDocument();
@@ -89,7 +89,7 @@ describe('RubricExplainer (forma projeto)', () => {
       <RubricExplainer
         rubric={rubric}
         lang="en"
-        text={ui.en.catalog}
+        text={catalogText.en}
         project={rating(rubric, undefined)}
       />,
     );

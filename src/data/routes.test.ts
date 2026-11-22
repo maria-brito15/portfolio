@@ -246,7 +246,8 @@ describe('endereços por idioma (FR-019 a FR-021)', () => {
   });
 
   it('equivalentPath leva a página ao outro idioma e de volta', () => {
-    for (const r of routes) {
+    // A rota-padrão (`pattern`, spec 005) tem o teste dela em `routesPattern.test.ts`.
+    for (const r of routes.filter((route) => !route.pattern)) {
       expect(equivalentPath(r, 'pt'), r.id).toBe(r.path);
       expect(equivalentPath(r, 'en'), r.id).toBe(r.enPath);
       expect(findPageByPath(equivalentPath(r, 'en'))?.id, r.id).toBe(r.id);

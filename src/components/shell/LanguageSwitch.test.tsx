@@ -104,3 +104,19 @@ describe('LanguageSwitch (FR-021, FR-022, FR-040)', () => {
     expect(css).toMatch(/\.lang-switch a\[aria-current='true'\][^}]*text-decoration:\s*underline/);
   });
 });
+
+// Spec 005 (T2.1, FR-007): no detalhe de um projeto a troca de idioma leva ao mesmo projeto.
+describe('LanguageSwitch na rota-padrão do projeto (spec 005, FR-007)', () => {
+  it('/projetos/ecoshop leva a /en/projects/ecoshop e de volta, mantendo o slug', () => {
+    open('/projetos/ecoshop');
+    expect(link('EN')).toHaveAttribute('href', '/en/projects/ecoshop');
+    expect(link('PT')).toHaveAttribute('href', '/projetos/ecoshop');
+
+    act(() => link('EN').click());
+    expect(screen.getByTestId('path')).toHaveTextContent('/en/projects/ecoshop');
+    expect(link('PT')).toHaveAttribute('href', '/projetos/ecoshop');
+
+    act(() => link('PT').click());
+    expect(screen.getByTestId('path')).toHaveTextContent('/projetos/ecoshop');
+  });
+});

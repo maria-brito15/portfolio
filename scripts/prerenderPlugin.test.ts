@@ -33,7 +33,8 @@ describe('endereço → arquivo', () => {
     const files = prerenderPaths().map((p) => p.path);
 
     expect(new Set(files).size).toBe(files.length);
-    expect(files).toHaveLength(routes.length * 2 + 2);
+    // A rota-padrão `projeto` é expandida por conteúdo (spec 005, T2.2), não conta como página.
+    expect(files).toHaveLength(routes.filter((r) => !r.pattern).length * 2 + 2);
   });
 });
 

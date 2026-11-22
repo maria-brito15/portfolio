@@ -1,6 +1,6 @@
 import { formatCriterion, type ProjectScore } from '../../catalog/score';
 import type { ContentRubric } from '../../content/schema/rubric';
-import type { ui } from '../../i18n/ui';
+import type { CatalogText } from '../../i18n/catalogText';
 import type { Lang } from '../../types';
 import Stars from './Stars';
 
@@ -10,7 +10,6 @@ import Stars from './Stars';
 //  - catálogo: a lista dos critérios (com a definição, se existir) e a regra;
 //  - projeto: cada critério com a nota (barra decorativa, o número está no texto), "ainda não
 //    avaliado" para os que faltam, a nota final com estrelas e a regra.
-type CatalogText = (typeof ui)['pt']['catalog'];
 
 interface BaseProps {
   rubric: ContentRubric;

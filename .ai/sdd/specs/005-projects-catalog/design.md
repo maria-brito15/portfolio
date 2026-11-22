@@ -1,5 +1,6 @@
 # 005 Projects catalog, Design
-**Status:** ver `.status` (fonte de verdade) · **Versão:** 0.4 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Status:** ver `.status` (fonte de verdade) · **Versão:** 0.5 · **Autor:** Claude (rascunho para a Duda) · **Data:** 2026-11-19
+**Nota v0.5 (2026-11-22, T2.1, recomendação adotada, a confirmar):** o bloco `catalog` de textos de interface mora em `src/i18n/catalogText.ts` (PT e EN, com teste de paridade), **não** em `ui.ts`: `ui.ts` está no chunk de entrada e o bloco o fez crescer +0,97 KB gzip junto da rota-padrão, acima do teto de +0,5 KB do TD-011. Com o bloco fora, a entrada fecha em 98,25 KB (+0,31 KB sobre os 97,94 KB medidos no spike). O texto continua em um lugar só e só entra nos chunks das páginas do catálogo.
 **Nota v0.4 (2026-11-22, T1.1, recomendação adotada, a confirmar):** `summary` (entrada do catálogo) e `description` (critério) são **opcionais** no schema: a Duda ainda não escreveu as frases nem as definições, e o AGENTS.md proíbe texto inventado; enquanto ausentes, o cartão não mostra frase e a rubrica mostra só o nome do critério. Quando ela escrever, basta preencher o conteúdo (nenhum código muda). A `rule` usa o texto proposto no design (deriva só das respostas Q-002 e Q-004 dela); o `h1` é o rótulo existente da rota e a introdução (`catalog.intro`) fica ausente.
 **Nota v0.3 (2026-11-22, T0.1):** spike concluído (`spike-001.md`, veredito viável; entrada base 97,94 KB). Campos reais da 003 conferidos: sem mudança de decisão; o EcoShop tem 3 imagens (capa de imagem própria), os outros 5 usam bloco.
 **Nota v0.2 (2026-11-22, revisão geral G-01 a G-06):** cabeçalho e "Confirm" sem "draft"; "Contrato esperado da 003" reescrito com o contrato real; TD-005 diz qual campo liga projeto e caso; TD-011 e V-06/V-10 dizem como a medição roda (`dist-prova`); a tabela de arquivos lista `importers.test.ts`, `registry.test.ts` e `package.json`. Nenhum requisito novo.
@@ -364,6 +365,7 @@ A Duda aceitou as recomendações do agente nas DQ-001 a DQ-011 (registrado a pe
 Regra para quem implementa: texto que a Duda não aprovou **não entra** em arquivo de conteúdo nem em `ui.ts`; o teste de código usa fixture marcada como exemplo (001).
 
 ## Recomendações adotadas, a confirmar (v0.2)
+- **v0.5:** textos de interface do catálogo em `src/i18n/catalogText.ts` (fora do chunk de entrada) em vez de `ui.ts`; ver nota v0.5.
 - **v0.4:** conteúdo da Duda ausente (frases, descrições dos critérios, introdução, papel, equipe, estado, demonstração) fica omitido: campos opcionais no schema; nada é publicado como marcador. Regra e nomes EN dos critérios seguem a proposta do design (Q-001 aprovou os nomes; a regra deriva de Q-002/Q-004).
 - **G-02:** `caseStudy` do projeto é a fonte; a 005 não importa `caseByProject` (ver TD-005).
 - **G-01:** o gate G0 aceita a 003 como implementada (T6.1 fechada), sem exigir `review:done`.

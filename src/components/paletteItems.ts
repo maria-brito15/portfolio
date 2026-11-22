@@ -118,7 +118,7 @@ export function paletteItems(lang: Lang): PaletteItem[] {
   }));
 
   // Estudos de caso são rotas ocultas (filhas de "projetos").
-  for (const r of routes.filter((route) => route.parent === 'projetos'))
+  for (const r of routes.filter((route) => route.parent === 'projetos' && !route.pattern))
     projects.push({
       id: `case:${r.id}`,
       kind: 'project',
