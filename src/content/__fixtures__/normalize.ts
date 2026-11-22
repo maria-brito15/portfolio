@@ -91,10 +91,34 @@ const BLOCK_CLASS: ReadonlyArray<readonly [string, string]> = [
   ['case-toc-label', 'tocLabel'],
 ];
 
+// Contêineres cujo texto o código antigo escrevia direto, sem `<p>`; a página nova põe um `<p>` por
+// parágrafo de `Flow` dentro deles (TD-004). O `p` filho de um deles não gera linha própria: o texto
+// do contêiner (a linha `li`, `td`, `dd`, `callout` ou `tech`) já o contém. No código antigo nenhum
+// `p` está dentro de um deles, então o dourado não muda com esta regra.
+const FLOW_HOSTS = new Set(['li', 'td', 'th', 'dd']);
+
+function isFlowParagraph(el: Element): boolean {
+  const parent = el.parentElement;
+
+  return (
+    el.tagName.toLowerCase() === 'p' &&
+    parent !== null &&
+    (FLOW_HOSTS.has(parent.tagName.toLowerCase()) ||
+      parent.classList.contains('case-callout') ||
+      parent.classList.contains('case-tech'))
+  );
+}
+
 function labelOf(el: Element): string | null {
+  if (isFlowParagraph(el)) return null;
+
   for (const [cls, label] of BLOCK_CLASS) if (el.classList.contains(cls)) return label;
 
   const tag = el.tagName.toLowerCase();
+
+  // Diferença declarada (design §9.1 passo 4): o termo (ou a decisão) de uma tabela era um `td` e
+  // agora é `th scope="row"`, para o leitor de tela associar a linha. A linha vale como "célula de termo".
+  if (tag === 'th' && el.getAttribute('scope') === 'row') return 'td';
 
   return TAGS.has(tag) ? tag : null;
 }
@@ -123,7 +147,7 @@ export function extractLines(root: Element): string[] {
   return lines;
 }
 
-/** Contagem de elementos por etiqueta do HTML (usada para conferir o dourado contra o código). */
+/** Contagem de elementos por seletor (usada para conferir o dourado contra o código). */
 export function countTags(root: Element, selector: string): number {
   return root.querySelectorAll(selector).length;
 }
