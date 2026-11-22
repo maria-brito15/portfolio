@@ -1,4 +1,4 @@
-import { act, render } from '@testing-library/react';
+import { act, render, waitFor } from '@testing-library/react';
 import { RouterProvider } from '../router';
 import { LanguageProvider } from '../i18n/LanguageContext';
 import { ThemeProvider } from '../hooks/useTheme';
@@ -30,3 +30,8 @@ export function goToEnglish() {
     window.dispatchEvent(new PopStateEvent('popstate'));
   });
 }
+
+// `useDocumentMeta` carrega o módulo do <head> por import() sob demanda. Um arquivo de teste curto pode
+// terminar antes dele chegar e o vitest acusa "module runner has been closed" (erro não tratado). Quem
+// renderiza uma página inteira espera o título aparecer ao fim de cada teste (como o catálogo da 005).
+export const metaSettled = () => waitFor(() => expect(document.title).not.toBe(''));

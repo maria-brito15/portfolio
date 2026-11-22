@@ -658,3 +658,38 @@
   letter-spacing: 0;
   color: var(--text-2);
 }
+
+/* Currículo (spec 007): botão de imprimir só com JavaScript (`[data-ready]`, TD-002); foto do "sobre". */
+.doc-actions .doc-print {
+  display: none;
+}
+.doc-actions[data-ready] .doc-print {
+  display: inline-block;
+}
+.doc-about.has-photo {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.doc-photo {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+.doc-entry-links {
+  display: inline-flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+.sk-areas-title {
+  margin-top: var(--space-6);
+}
+@media (max-width: 600px) {
+  .doc-about.has-photo {
+    grid-template-columns: 1fr;
+  }
+}

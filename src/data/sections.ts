@@ -41,11 +41,14 @@ const firstProjects = projects
   .join(', ');
 const years = `${Math.min(...academics.programs.map((p) => p.start))}–${Math.max(...academics.programs.map((p) => p.end))}`;
 
+// Spec 007 (T2.2): o currículo novo usa ids de seção fixos (`sobre`, `projetos-em-destaque`,
+// `experiencias`, `competencias`, `formacao`, `reconhecimentos`); só o `anchor` mudou aqui, os ids de seção
+// do terminal ficam como estão (ajuste mínimo; o resto é da spec 009).
 const CURRICULO = [
   S(
     'resumo',
     'summary',
-    'resumo',
+    'sobre',
     L('Sobre mim', 'About me'),
     L('resumo profissional', 'professional summary'),
   ),
@@ -59,7 +62,7 @@ const CURRICULO = [
   S(
     'experiencias',
     'experience',
-    'experiencias-cv',
+    'experiencias',
     L('Experiências', 'Experience'),
     L(
       resume.pt.experienceSummary(exp.count, exp.firstYear),
@@ -69,7 +72,7 @@ const CURRICULO = [
   S(
     'projetos',
     'projects',
-    'projetos-cv',
+    'projetos-em-destaque',
     L('Projetos em destaque', 'Selected projects'),
     L(`${firstProjects}…`, `${firstProjects}…`),
   ),

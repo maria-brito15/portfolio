@@ -24,6 +24,16 @@ const CATALOG_READERS = [
   'src/pages/ProjectDetail.tsx',
 ];
 
+// Spec 007 (T2.2 a T2.7): as páginas de currículo, acadêmico, contato, agora e setup leem o conteúdo da
+// 003 direto (cada uma é um chunk lazy, então o pacote da home não muda). Lista fechada, com nota: um
+// arquivo novo que leia o conteúdo precisa entrar aqui de propósito.
+const PAGE_READERS = [
+  'src/pages/Resume.tsx',
+  'src/pages/Academics.tsx',
+  'src/pages/Contact.tsx',
+  'src/pages/InfoPages.tsx',
+];
+
 interface SourceFile {
   path: string;
   source: string;
@@ -58,7 +68,8 @@ export function forbiddenImporters(files: readonly SourceFile[]): string[] {
       (f) =>
         !f.path.startsWith('src/content/') &&
         !/\.test\.tsx?$/.test(f.path) &&
-        !CATALOG_READERS.includes(f.path),
+        !CATALOG_READERS.includes(f.path) &&
+        !PAGE_READERS.includes(f.path),
     )
     .flatMap((f) =>
       importedPaths(f.source)
@@ -137,7 +148,7 @@ describe('importadores do conteúdo novo', () => {
         { path: 'src/pages/ProjectDetail.tsx', source },
       ]),
     ).toEqual([]);
-    expect(forbiddenImporters([{ path: 'src/pages/Resume.tsx', source }])).toHaveLength(1);
+    expect(forbiddenImporters([{ path: 'src/pages/Falsa.tsx', source }])).toHaveLength(1);
     expect(
       forbiddenImporters([
         {
@@ -146,6 +157,16 @@ describe('importadores do conteúdo novo', () => {
         },
       ]),
     ).toHaveLength(1);
+  });
+
+  it('spec 007: só as páginas de currículo, acadêmico, contato e agora/setup podem importar o conteúdo delas', () => {
+    const source = "import { resume } from '../content/resume.content';";
+
+    expect(forbiddenImporters(PAGE_READERS.map((path) => ({ path, source })))).toEqual([]);
+    expect(forbiddenImporters([{ path: 'src/pages/Services.tsx', source }])).toHaveLength(1);
+    expect(forbiddenImporters([{ path: 'src/components/ContactForm.tsx', source }])).toHaveLength(
+      1,
+    );
   });
 
   it('testes e src/content/ podem importar o conteúdo', () => {

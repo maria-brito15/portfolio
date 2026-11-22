@@ -89,3 +89,18 @@ Exit code:  0 ; 0
 Summary:    8 arquivos / 55 testes passam (8 do ExpandableText); verify exit 0 em 124,8 s (formatação 10,0, lint 31,9, tipos 25,5, testes 49,4, geração 6,1). Observação: o e2e do comportamento visual sem JavaScript é a T5.2 (ESCRITO, NÃO EXECUTADO quando chegar lá)
 Verdict:    PASS
 ```
+
+## T2.2 Currículo reescrito: seis seções, "sobre" e foto (TD-009, Q-D1)
+**Entregue:** `src/pages/Resume.tsx` reescrito no lugar (`ResumeView` recebe os dados; o `Resume` padrão lê o conteúdo da 003), ids fixos `sobre`, `projetos-em-destaque`, `experiencias`, `competencias`, `formacao`, `reconhecimentos`; foto de `contact.photo` com `alt` do idioma, largura e altura (o componente aceita ausência: nenhum `<img>` nem espaço); botão de imprimir só com JavaScript (`[data-ready]` pelo `useHydrated`); `ExpandableText` nas descrições; `src/i18n/resumeText.ts` (rótulos PT/EN, os mesmos que o currículo já mostrava), `src/utils/skillSince.ts` (tempo de uso, mesma regra de `formatSince`); `resume.css` (foto, botão); `lazyPages.ts` já registrava `Resume` (sem mudança); `src/content/importers.test.ts` estendido com a lista `PAGE_READERS` (páginas da 007 que leem o conteúdo; nota no arquivo); `DocPages.test.tsx` perdeu a parte do currículo (agora em `Resume.test.tsx`); `src/test/helpers.tsx` ganhou `metaSettled` (espera o `<head>` carregar por `import()` sob demanda; sem isso um arquivo de teste curto acusa "module runner has been closed").
+**Decisões e ajustes (recomendação adotada, a confirmar):**
+- Reconhecimentos = `featuredProjects[].award` (G-02b): 2 itens (EcoShop, Planoriza). O grupo `awards` de `experiences.content.ts` (o cartão "Finalista" que a página antiga mostrava com contagem "3×") **não** aparece mais na página, porque o design manda a seção 6 vir de `featuredProjects[].award`; ele também fica fora da lista de experiências, como já ficava. Se a Duda quiser a contagem de volta, é decisão dela (spec 003/007).
+- A lista "Por área" (`resume.skillAreas`) agora é sempre visível (`<dl>`), e não mais dentro de `<details>` fechado: FR-002 exige a lista inteira sem JavaScript.
+- Ajuste mínimo fora da 007: `src/data/sections.ts` (terminal, dono 009) só trocou os três `anchor` do currículo (`resumo` -> `sobre`, `experiencias-cv` -> `experiencias`, `projetos-cv` -> `projetos-em-destaque`) para o "abrir página própria" do terminal continuar caindo na seção certa; os ids de seção e comandos do terminal não mudaram. Teste em `Resume.test.tsx` confere que toda âncora do terminal existe na página.
+- O link do projeto em destaque leva à página de detalhe (005); o estudo de caso e o GitHub vêm de `caseStudy` e `repo` do projeto. Nada de emoji.
+```
+Claim:      as seis seções aparecem em PT e EN com o texto do conteúdo, cada uma ligada ao título por aria-labelledby, com os ids fixos; foto com alt/largura/altura e ausência sem <img>; competência sem ano só com o nome; um só h1; imprimir chama window.print; nenhum texto de conteúdo no componente
+Command:    npx vitest run src/pages/Resume.test.tsx src/pages/DocPages.test.tsx src/content/importers.test.ts ; npx vitest run src/pages/Resume.test.tsx -t "competência" ; npm run verify
+Exit code:  0 ; 0 ; 0
+Summary:    3 arquivos / 26 testes (e 2 testes com -t "competência") passam; src/terminal e src/data: 29 arquivos / 347 testes passam; verify exit 0 em 113,9 s (formatação 7,3, lint 30,2, tipos 28,6, testes 41,9, geração 4,7), sem erro não tratado; a varredura de conteúdo da 001 e o teste de importadores seguem verdes
+Verdict:    PASS
+```
