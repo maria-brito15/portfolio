@@ -61,3 +61,29 @@ Verdict:    PASS
 ```
 
 **PENDENTE (depende de navegador, negado pelo ambiente nesta sessão):** nenhum item da T1.1 depende de navegador; as provas de navegador da 007 são as T5.x.
+
+---
+
+## T1.2 `CONTACT_LIMITS`, `countChars` e `validateContact` (TD-003, TD-004, Q-D5)
+**Entregue:** `src/utils/validateContact.ts` exporta `CONTACT_LIMITS` (nome 2 a 100, e-mail máx. 254, mensagem 10 a 5000), `countChars` (`[...text.trim()].length`) e `validateContact` (códigos `nameRequired/nameShort/nameLong`, `emailRequired/emailInvalid/emailLong`, `messageRequired/messageShort/messageLong`; padrão de e-mail inalterado). `src/i18n/ui.ts` (PT e EN) interpola os números de `CONTACT_LIMITS`; os códigos antigos `nameLength` e `messageLength` saíram (nenhum outro leitor: `ContactForm.tsx` indexa o texto pelo código). `validateContact.test.ts` reescrito. Nenhum texto novo além das mensagens de tamanho que o requisito exige (curto/longo/e-mail longo), em PT e EN; sem ambiguidade encontrada.
+
+**Nota de escopo:** "Passou do limite em N caracteres" (contador) é da T2.5; aqui `messageLong` é a mensagem estática de limite.
+**Nota TD-004:** "letra composta" conta por ponto de código: `e` + acento solto = 2, `é` pré-composto = 1 (o teste fixa esse comportamento; contar grafemas não é o que o TD-004 define).
+
+```
+Claim:      5001 caracteres = erro de tamanho e 5000 aceita; nome 1/2/100/101 e e-mail 254/255 nos limites certos; emoji conta 1; os textos de erro PT e EN vêm de CONTACT_LIMITS (sem 5000/254/100 literais) e a paridade passa
+Command:    npx vitest run src/utils/validateContact.test.ts scripts/parity.test.ts
+Exit code:  0
+Summary:    2 arquivos, 35 testes passando (tabela do requirements, varredura de literais em ui.ts, todos os códigos presentes em PT e EN)
+Verdict:    PASS
+```
+
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify: OK em 133,3 s (orçamento 180 s); 5 etapas OK (1ª tentativa parou no lint por linhas em branco no teste; corrigido com eslint --fix e repetido).
+Verdict:    PASS
+```
+
+**PENDENTE (navegador, negado nesta sessão):** nada na T1.2 depende de navegador; o comportamento no formulário (ícone, foco, contador) é T2.5 e as provas de navegador são as T5.x.

@@ -1,5 +1,6 @@
 // Textos de interface (navegação, botões, formulário). O conteúdo do portfólio
 // fica em src/data, separado por idioma.
+import { CONTACT_LIMITS } from '../utils/validateContact';
 import { wsEn, wsPt } from './ws';
 
 export const ui = {
@@ -98,11 +99,14 @@ export const ui = {
       sending: 'Enviando…',
       errors: {
         nameRequired: 'Informe seu nome.',
-        nameLength: 'O nome deve ter entre 2 e 100 caracteres.',
+        nameShort: `O nome deve ter pelo menos ${CONTACT_LIMITS.name.min} caracteres.`,
+        nameLong: `O nome deve ter no máximo ${CONTACT_LIMITS.name.max} caracteres.`,
         emailRequired: 'Informe seu e-mail.',
         emailInvalid: 'Informe um e-mail válido, como nome@exemplo.com.',
+        emailLong: `O e-mail deve ter no máximo ${CONTACT_LIMITS.email.max} caracteres.`,
         messageRequired: 'Escreva uma mensagem.',
-        messageLength: 'A mensagem deve ter entre 10 e 5000 caracteres.',
+        messageShort: `A mensagem deve ter pelo menos ${CONTACT_LIMITS.message.min} caracteres.`,
+        messageLong: `A mensagem deve ter no máximo ${CONTACT_LIMITS.message.max} caracteres.`,
       },
       success: 'Mensagem enviada! Obrigada pelo contato, respondo assim que puder.',
       failure:
@@ -317,11 +321,14 @@ export const ui = {
       sending: 'Sending…',
       errors: {
         nameRequired: 'Please enter your name.',
-        nameLength: 'Your name must be between 2 and 100 characters.',
+        nameShort: `Your name must have at least ${CONTACT_LIMITS.name.min} characters.`,
+        nameLong: `Your name must have at most ${CONTACT_LIMITS.name.max} characters.`,
         emailRequired: 'Please enter your email.',
         emailInvalid: 'Please enter a valid email, like name@example.com.',
+        emailLong: `Your email must have at most ${CONTACT_LIMITS.email.max} characters.`,
         messageRequired: 'Please write a message.',
-        messageLength: 'Your message must be between 10 and 5000 characters.',
+        messageShort: `Your message must have at least ${CONTACT_LIMITS.message.min} characters.`,
+        messageLong: `Your message must have at most ${CONTACT_LIMITS.message.max} characters.`,
       },
       success: "Message sent! Thanks for reaching out, I'll reply as soon as I can.",
       failure: "The message couldn't be sent right now. Please try again shortly or write to",
