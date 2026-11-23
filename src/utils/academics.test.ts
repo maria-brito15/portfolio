@@ -1,10 +1,13 @@
 import {
   activitiesByYear,
+  semesterAverage,
   semestersDesc,
   summarizeSemester,
   terseActivityPeriod,
   yearProgress,
 } from './academics';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { academics } from '../data/academics';
 import { projects } from '../data/projects';
 import { experienceGroups } from '../data/experiences';
@@ -89,5 +92,80 @@ describe('semestersDesc', () => {
       '2025-2',
       '2025-1',
     ]);
+  });
+});
+
+describe('semesterAverage', () => {
+  const closed = academics.semesters.filter((s) => !s.inProgress);
+  // Expectativa calculada por fora da função, em ponto flutuante, sobre as notas reais.
+  const expected = (grades: number[]) =>
+    Math.round((grades.reduce((a, g) => a + g, 0) / grades.length) * 10) / 10;
+
+  it('média de cada semestre concluído = soma das notas ÷ quantidade, calculada sobre o conteúdo', () => {
+    expect(closed.length).toBeGreaterThan(0);
+    for (const s of closed) {
+      const grades = s.courses.map((c) => c.grade).filter((g): g is number => g !== null);
+
+      expect(semesterAverage(s.courses)).toBe(expected(grades));
+    }
+  });
+  it('bate com os valores do mockup (82,0; 85,4; 71,8) para 2025-1, 2025-2 e 2026-1', () => {
+    const byId = (id: string) =>
+      semesterAverage(academics.semesters.find((s) => s.id === id)!.courses);
+
+    expect([byId('2025-1'), byId('2025-2'), byId('2026-1')]).toEqual([82, 85.4, 71.8]);
+  });
+  it('.x5 arredonda para cima', () => {
+    expect(semesterAverage([{ grade: 85 }, { grade: 86 }])).toBe(85.5);
+    // 1/8 = 0,125 -> 0,1 ; 1+2 = 1,5 ; 1/4 = 0,25 -> 0,3
+    expect(
+      semesterAverage([
+        { grade: 1 },
+        { grade: 0 },
+        { grade: 0 },
+        { grade: 0 },
+        { grade: 0 },
+        { grade: 0 },
+        { grade: 0 },
+        { grade: 0 },
+      ]),
+    ).toBe(0.1);
+    expect(semesterAverage([{ grade: 1 }, { grade: 2 }])).toBe(1.5);
+    expect(semesterAverage([{ grade: 0 }, { grade: 1 }, { grade: 0 }, { grade: 0 }])).toBe(0.3);
+  });
+  it('sem nota é null, nunca 0', () => {
+    expect(semesterAverage([])).toBeNull();
+    expect(semesterAverage([{ grade: null }, { grade: null }])).toBeNull();
+    expect(semesterAverage(academics.semesters.find((s) => s.inProgress)!.courses)).toBeNull();
+  });
+  it('disciplina sem nota fica fora da média', () => {
+    expect(semesterAverage([{ grade: 90 }, { grade: null }, { grade: 80 }])).toBe(85);
+  });
+  it('coincide com a média do terminal (summarizeSemester): uma verdade só', () => {
+    for (const s of academics.semesters) {
+      expect(semesterAverage(s.courses)).toBe(summarizeSemester(s.courses).average);
+    }
+  });
+});
+
+describe('varredura do conteúdo da 003 (Q-D3, FR-004)', () => {
+  it('toda grade é inteiro de 0 a 100', () => {
+    const grades = academics.semesters.flatMap((s) => s.courses.map((c) => c.grade));
+
+    for (const g of grades) {
+      if (g === null) continue;
+      expect(Number.isInteger(g)).toBe(true);
+      expect(g).toBeGreaterThanOrEqual(0);
+      expect(g).toBeLessThanOrEqual(100);
+    }
+  });
+  it('nenhum campo average ou media existe em arquivo de conteúdo', () => {
+    const dir = join(process.cwd(), 'src', 'content');
+    const files = readdirSync(dir).filter((f) => f.endsWith('.content.ts'));
+
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) {
+      expect(readFileSync(join(dir, f), 'utf8')).not.toMatch(/\b(average|media)\s*:/);
+    }
   });
 });

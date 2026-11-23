@@ -87,3 +87,33 @@ Verdict:    PASS
 ```
 
 **PENDENTE (navegador, negado nesta sessão):** nada na T1.2 depende de navegador; o comportamento no formulário (ícone, foco, contador) é T2.5 e as provas de navegador são as T5.x.
+
+---
+
+## T1.3 `semesterAverage`, remoção do que sai e varredura de notas (TD-008, Q-D3, Q-001): PARCIAL
+**Entregue:** `semesterAverage(courses)` em `src/utils/academics.ts` (soma×10 em inteiros, uma casa, meia para cima, `null` sem nota, disciplina sem nota fora da média). `academics.test.ts`: médias calculadas sobre as notas reais (82,0; 85,4; 71,8 conferidas), `.x5` para cima, `null`, coincidência com `summarizeSemester` (terminal), varredura (toda `grade` é inteiro de 0 a 100; nenhum `average`/`media` em `src/content/*.content.ts`). Q-D3: a frase da escala não está no conteúdo (T1.1); fica para `ui.ts` na T2.3.
+
+**NÃO entregue (parei, decisão da Duda):** remover `courseColumnsVisible` e `yearProgress`. O critério `git grep ... (exit 1)` conflita com leitores vivos: `src/pages/Academics.tsx` (reescrita só na T2.3, que depende da T1.3) e `src/terminal/sectionViews.tsx` (linhas 18, 22, 192, 266; terminal é da 009; design linha 226 só garante que `summarizeSemester`/`activitiesByYear` ficam, e a G-05 só autoriza ajuste mínimo de destino de rota). Remover agora quebra o `tsc` e a página, ou exige editar o terminal. Sugestão: mover a remoção (e os testes de `yearProgress`) para a T2.3 (Academics) e tratar `sectionViews` com ajuste mínimo registrado, ou deixar para a 009; a Duda decide e a spec é emendada.
+
+```
+Claim:      semesterAverage e a varredura de notas (inteiro 0-100, sem average/media em conteúdo) passam; a remoção de courseColumnsVisible/yearProgress NÃO foi feita (leitores vivos)
+Command:    npx vitest run src/utils/academics.test.ts
+Exit code:  0
+Summary:    1 arquivo, 17 testes passando
+Verdict:    PASS (parte entregue)
+```
+```
+Claim:      critério de remoção: nenhuma ocorrência de courseColumnsVisible|yearProgress em src e scripts
+Command:    git grep -n -E "courseColumnsVisible|yearProgress" -- src scripts
+Exit code:  0 (esperado 1)
+Summary:    ocorrências em academics.ts, academics.test.ts, pages/Academics.tsx, terminal/sectionViews.tsx, terminal.css (comentário)
+Verdict:    FAIL (bloqueado por conflito de spec, ver acima)
+```
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify: OK em 95,0 s (orçamento 180 s); 5 etapas OK.
+Verdict:    PASS
+```
+**PENDENTE:** nada de navegador nesta tarefa. Pendente de decisão: onde remover as duas funções (acima).

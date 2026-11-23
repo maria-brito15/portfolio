@@ -21,6 +21,23 @@ export function summarizeSemester(courses: Pick<Course, 'hours' | 'grade'>[]) {
   return { done, total, average };
 }
 
+// Média do semestre (FR-004, TD-008): soma das notas lançadas ÷ quantidade de
+// notas lançadas, uma casa, meia para cima, sobre inteiros (soma*10/quantidade)
+// para não depender de ponto flutuante. Sem nota lançada devolve `null`, nunca 0.
+// Disciplina sem nota fica fora da média. Nenhuma média vive em conteúdo.
+export function semesterAverage(courses: Pick<Course, 'grade'>[]): number | null {
+  const grades = courses
+    .map((c) => c.grade)
+    .filter((g): g is number => typeof g === 'number' && Number.isFinite(g));
+
+  if (!grades.length) return null;
+
+  const sum = grades.reduce((a, g) => a + g, 0);
+  const tenths = Math.floor((sum * 10 * 2 + grades.length) / (grades.length * 2));
+
+  return tenths / 10;
+}
+
 // Carga horária e modalidade são opcionais (ver regras-de-dados.md): enquanto a
 // Duda não informa, ficam ausentes em toda disciplina. Mostrar a coluna cheia de
 // "—" só atrapalha a leitura, então cada tabela de semestre a esconde até que
