@@ -3,8 +3,8 @@
 // `hreflang` aponta para um arquivo que existe; `data-shell="bare"` só no terminal; nada sobrou de
 // `.vite/` nem de `.prerender/`. Uso: `node scripts/checkDist.mjs dist` (sai 0 sem problema).
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { basename, join, relative, resolve, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const REQUIRED = [
   'index.html',
@@ -36,7 +36,30 @@ export function fileForPath(path) {
   return clean === '' ? 'index.html' : `${clean.slice(1)}.html`;
 }
 
-export function checkDist(dist) {
+// Valores do `.env.prova` (falsos, só do build de prova): nunca podem aparecer no `dist` publicado.
+const ENV_PROVA = join(dirname(fileURLToPath(import.meta.url)), '..', '.env.prova');
+
+export function provaValues(file = ENV_PROVA) {
+  if (!existsSync(file)) return [];
+
+  return readFileSync(file, 'utf8')
+    .split(/\r?\n/)
+    .flatMap((line) => {
+      const m = /^\s*([A-Z0-9_]+)\s*=\s*(.+?)\s*$/.exec(line);
+
+      return m && !line.trimStart().startsWith('#') ? [[m[1], m[2]]] : [];
+    });
+}
+
+function allFiles(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+
+    return statSync(full).isDirectory() ? allFiles(full) : [full];
+  });
+}
+
+export function checkDist(dist, envProva = ENV_PROVA) {
   const problems = [];
 
   if (!existsSync(dist)) return [`${dist}: pasta inexistente`];
@@ -58,6 +81,21 @@ export function checkDist(dist) {
 
       if (existsSync(p) && /_prova/.test(readFileSync(p, 'utf8')))
         problems.push(`${f}: cita /_prova no dist publicado`);
+    }
+  }
+
+  // Os valores do `.env.prova` só valem no build de prova (T1.5): o publicado nunca os contém.
+  if (!prova) {
+    const values = provaValues(envProva);
+
+    for (const file of allFiles(dist)) {
+      const text = readFileSync(file, 'latin1');
+
+      for (const [name, value] of values)
+        if (text.includes(value))
+          problems.push(
+            `${relative(dist, file).split(sep).join('/')}: valor de prova (${name}) no dist publicado`,
+          );
     }
   }
 

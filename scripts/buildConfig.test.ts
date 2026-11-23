@@ -1,6 +1,13 @@
 // T5.1 (TD-009): `vite build` e `vite build --mode prova` têm a mesma configuração, salvo o modo, a
 // pasta de saída, o `__PROVA__` e o que o plugin faz com a rota de prova. O publicado nunca a contém.
+import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { loadEnv } from 'vite';
+import { provaValues } from './checkDist.mjs';
 import config from '../vite.config';
+import { emailEnvWarning, emailEnvWarningPlugin, missingEmailEnv } from './emailEnv';
+import { PUBLIC_BY_DESIGN } from './secretScan';
 import { allRoutes } from '../src/data/routes';
 import { prerenderPaths } from './prerender';
 
@@ -81,5 +88,74 @@ describe('a rota /_prova só existe no build de prova', () => {
     expect(without).not.toContain('/en/_prova');
     expect(withProva).toEqual(expect.arrayContaining(['/_prova', '/en/_prova']));
     expect(withProva).toHaveLength(without.length + 2);
+  });
+});
+
+describe('.env.prova e aviso de build sem variáveis (T1.5, R-006)', () => {
+  const file = join(process.cwd(), '.env.prova');
+  const parsed = Object.fromEntries(provaValues(file));
+
+  it('o .env.prova tem os três IDs, todos com prefixo prova-', () => {
+    expect(Object.keys(parsed).sort()).toEqual([...PUBLIC_BY_DESIGN].sort());
+    for (const value of Object.values(parsed)) expect(value).toMatch(/^prova-/);
+  });
+
+  it('o vite lê o .env.prova só no modo prova, sobrepondo o .env', () => {
+    // O vitest já põe o `.env` local em process.env (que vence os arquivos): isola numa pasta.
+    const saved = PUBLIC_BY_DESIGN.map((name) => [name, process.env[name]] as const);
+    const dir = mkdtempSync(join(tmpdir(), 'envprova-'));
+
+    try {
+      for (const name of PUBLIC_BY_DESIGN) delete process.env[name];
+      writeFileSync(join(dir, '.env'), 'VITE_EMAILJS_SERVICE_ID=do-env');
+      copyFileSync(file, join(dir, '.env.prova'));
+
+      expect(loadEnv('prova', dir, 'VITE_EMAILJS_')).toMatchObject(parsed);
+      expect(loadEnv('production', dir, 'VITE_EMAILJS_')).toEqual({
+        VITE_EMAILJS_SERVICE_ID: 'do-env',
+      });
+    } finally {
+      for (const [name, value] of saved) if (value !== undefined) process.env[name] = value;
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('sem variáveis, o aviso lista as três; com elas, some', () => {
+    expect(missingEmailEnv({})).toEqual(PUBLIC_BY_DESIGN);
+    expect(missingEmailEnv({ ...parsed, VITE_EMAILJS_PUBLIC_KEY: '  ' })).toEqual([
+      'VITE_EMAILJS_PUBLIC_KEY',
+    ]);
+    expect(missingEmailEnv(parsed)).toEqual([]);
+    expect(emailEnvWarning(missingEmailEnv({}))).toContain('VITE_EMAILJS_SERVICE_ID');
+  });
+
+  it('o plugin avisa (sem falhar) fora do modo prova e fica mudo na prova', () => {
+    const run = (mode: string, env: Record<string, string>) => {
+      const saved = PUBLIC_BY_DESIGN.map((name) => [name, process.env[name]] as const);
+
+      for (const name of PUBLIC_BY_DESIGN) delete process.env[name];
+      Object.assign(process.env, env);
+
+      const warn = vi.fn();
+      const hook = emailEnvWarningPlugin().configResolved as (c: unknown) => void;
+
+      try {
+        hook({ mode, envDir: tmpdir(), root: tmpdir(), logger: { warn } });
+      } finally {
+        for (const [name, value] of saved) {
+          if (value === undefined) delete process.env[name];
+          else process.env[name] = value;
+        }
+
+        for (const name of Object.keys(env))
+          if (!PUBLIC_BY_DESIGN.includes(name)) delete process.env[name];
+      }
+
+      return warn;
+    };
+
+    expect(run('production', {})).toHaveBeenCalledTimes(1);
+    expect(run('production', parsed)).not.toHaveBeenCalled();
+    expect(run('prova', {})).not.toHaveBeenCalled();
   });
 });

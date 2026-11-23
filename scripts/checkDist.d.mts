@@ -1,2 +1,3 @@
 export function fileForPath(path: string): string;
-export function checkDist(dist: string): string[];
+export function provaValues(file?: string): [string, string][];
+export function checkDist(dist: string, envProva?: string): string[];

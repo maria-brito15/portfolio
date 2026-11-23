@@ -146,3 +146,39 @@ Summary:    verify: OK em 96,9 s (orçamento 180 s); 5 etapas OK (tentativas ant
 Verdict:    PASS
 ```
 **PENDENTE:** nada de navegador nesta tarefa (a prova de rede do SDK só ao enviar é T5.1). Ações manuais da Duda (domínios no painel EmailJS, conferir template) seguem para a T6.1.
+
+---
+
+## T1.5 `.env.prova` e aviso de build sem variáveis (R-006, V-08): PASS
+**Entregue:** `.env.prova` (commitado) só com `prova-service-id`, `prova-template-id`, `prova-public-key` para os três IDs; o Vite o lê só em `--mode prova` e ele vence o `.env`. `scripts/emailEnv.ts`: `missingEmailEnv`, `emailEnvWarning` e `emailEnvWarningPlugin` (registrado em `vite.config.ts`, mesmo plugin nos dois modos; avisa por `logger.warn`, nunca falha; mudo no modo `prova`). `scripts/checkDist.mjs`: `provaValues()` lê o `.env.prova` e `checkDist` reprova qualquer valor de prova em qualquer arquivo do `dist` publicado (o `dist-prova` pode tê-los). `.env.example` intocado.
+Testes: `buildConfig.test.ts` (prefixo `prova-`, só os três nomes de `PUBLIC_BY_DESIGN`, leitura só no modo `prova` e sobrepondo o `.env` em pasta isolada, aviso com/sem variáveis, plugin avisa uma vez e fica mudo na prova); `checkDist.test.ts` (parser, `.env.prova` real, reprovação em `static/*.js`, dist limpo passa).
+
+```
+Claim:      valores do .env.prova têm prefixo prova-; aviso aparece sem variáveis e some com elas; checkDist reprova valor de prova no dist publicado
+Command:    npx vitest run scripts/buildConfig.test.ts scripts/checkDist.test.ts
+Exit code:  0
+Summary:    2 arquivos, 26 testes passando
+Verdict:    PASS
+```
+```
+Claim:      build normal sem .env sai 0 com aviso visível e o dist não contém valores de prova
+Command:    (.env movido de lado) npm run build ; node scripts/checkDist.mjs dist
+Exit code:  0 ; 0
+Summary:    "AVISO: faltam VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY..." impresso; checkDist: OK (52 páginas); grep de "prova-service-id" em dist/: 0 arquivos. .env restaurado depois.
+Verdict:    PASS
+```
+```
+Claim:      build de prova sai 0, sem aviso, e embute os IDs falsos (formulário configurado)
+Command:    npm run build:prova ; grep -l prova-service-id -r dist-prova ; node scripts/checkDist.mjs dist-prova
+Exit code:  0 ; 0 ; 0
+Summary:    sem AVISO; valor presente em 1 chunk (dist-prova/static/SectionPage-*.js); checkDist: OK (54 páginas)
+Verdict:    PASS
+```
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify: OK em 107,4 s (orçamento 180 s); 5 etapas OK (uma tentativa anterior parou no lint do arquivo de teste; corrigido).
+Verdict:    PASS
+```
+**PENDENTE:** "formulário configurado" no navegador (não cai em `not-configured`) só se prova no e2e da T5.1 (Playwright negado nesta sessão); aqui está provado que o valor entra no bundle de prova. Observação: o `verify` local roda `vite build` com o `.env` da Duda, então o aviso só aparece onde as variáveis faltam (provado acima movendo o `.env`).

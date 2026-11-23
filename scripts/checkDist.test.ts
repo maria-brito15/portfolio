@@ -2,7 +2,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { checkDist, fileForPath } from './checkDist.mjs';
+import { checkDist, fileForPath, provaValues } from './checkDist.mjs';
 
 const BASE = 'https://exemplo.test';
 const page = (
@@ -160,5 +160,49 @@ describe('checkDist', () => {
     expect(fileForPath('/')).toBe('index.html');
     expect(fileForPath('/en')).toBe('en.html');
     expect(fileForPath('/en/about')).toBe('en/about.html');
+  });
+});
+
+describe('checkDist: valores do .env.prova (T1.5)', () => {
+  const envFile = (text: string) => {
+    const root = mkdtempSync(join(tmpdir(), 'envprova-'));
+
+    made.push(root);
+    writeFileSync(join(root, '.env.prova'), text);
+
+    return join(root, '.env.prova');
+  };
+  const ENV = [
+    '# comentario',
+    'VITE_EMAILJS_SERVICE_ID=prova-service-id' + String.fromCharCode(13),
+    'VITE_X=prova-x',
+  ].join(String.fromCharCode(10));
+
+  it('lê só as linhas NOME=valor (sem comentário, aceita CRLF)', () => {
+    expect(provaValues(envFile(ENV))).toEqual([
+      ['VITE_EMAILJS_SERVICE_ID', 'prova-service-id'],
+      ['VITE_X', 'prova-x'],
+    ]);
+    expect(provaValues('/nao/existe/.env.prova')).toEqual([]);
+  });
+
+  it('o .env.prova real é lido e seus valores têm prefixo prova-', () => {
+    const values = provaValues();
+
+    expect(values).toHaveLength(3);
+    for (const [, value] of values) expect(value).toMatch(/^prova-/);
+  });
+
+  it('reprova valor de prova em qualquer arquivo do dist publicado', () => {
+    const bad = dist({ ...ESSENTIAL, 'static/index-a.js': 'x="prova-service-id";' });
+    const problems = checkDist(bad, envFile(ENV));
+
+    expect(problems).toEqual([
+      'static/index-a.js: valor de prova (VITE_EMAILJS_SERVICE_ID) no dist publicado',
+    ]);
+  });
+
+  it('um dist sem valor de prova passa; o dist-prova pode tê-los', () => {
+    expect(checkDist(dist(ESSENTIAL), envFile(ENV))).toEqual([]);
   });
 });
