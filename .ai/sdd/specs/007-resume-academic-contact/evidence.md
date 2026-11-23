@@ -200,3 +200,43 @@ Verdict:    PASS
 ```
 **Decisões de implementação (sem requisito novo):** limite `EXPANDABLE_TEXT_LIMIT = 160` (o valor do `ExperienceCard` que o componente substitui; a spec só pede "constante nomeada"). Classes novas `.expandable`, `.expandable-body`, `.expandable-more` em `resume.css`, para não alterar o `ExperienceCard` antigo (`.xp-desc.clamped`), que a T2.2 troca. `data-ready` fica no contêiner `.expandable`. O botão está no HTML do servidor e o CSS o oculta sem `[data-ready]`.
 **PENDENTE (CSS/navegador, Playwright negado):** que o recorte de 2 linhas e o botão só apareçam sob `[data-ready]`, que sem JavaScript a lista saia inteira e sem botão, e que a impressão abra o texto (V-10, T5.2/T5.3). Aqui só se provou a regra por leitura do CSS. Observação: o teste da T2.1 "sem data-ready o botão não aparece" é verificado como ausência do atributo + regra de CSS, pois o botão existe no HTML por desenho (TD-007). O uso no currículo entra na T2.2.
+
+---
+
+## T2.2 Currículo reescrito: seis seções, "sobre" e foto (TD-009, Q-D1): PASS (com pendências)
+**Entregue:** `src/pages/Resume.tsx` reescrito no lugar, só lendo o conteúdo da 003 (`resume`, `contact`, `projects`, `experienceGroups`, `skillGroups`, `academics.programs`). `ResumeView({ content })` recebe o conteúdo por parâmetro (o teste injeta fixture sem foto); `Resume` (default, registrado no `lazyPages.ts` desde antes) passa o conteúdo real. Cabeçalho: nome, apresentação, local, e-mail, GitHub, LinkedIn, botão "Imprimir / salvar em PDF" (`window.print()`) e a dica. Seis `<section aria-labelledby>` com ids fixos exportados em `RESUME_SECTION_IDS`: `sobre`, `projetos-em-destaque`, `experiencias`, `competencias`, `formacao`, `reconhecimentos` (a última só se algum `featuredProjects[].award` existir; o índice lateral acompanha). Foto: `contact.photo` com `alt` PT/EN, largura, altura e `loading="lazy"`; ausente = nenhum `<img>`. Experiências usam `ExpandableText` (T2.1) no lugar do `ExperienceCard` embutido (removido). Competência sem ano mostra só o nome; com ano, "desde 2025 (fonte)" (de `since`/`source`, sem cálculo relativo à data de hoje). Reconhecimentos de `featuredProjects[].award`; formação de `academics.programs`; idiomas de `resume.languages`. Texto de interface em `ui.ts` (`resume.*`, PT e EN; o EN de `print`, `printHint`, `showMore`… é o de `src/data/resume.ts`, sem texto novo). `resume.css`: saíram `.xp-desc.clamped` e `.xp-more` (o recorte agora só existe sob `[data-ready]`, T2.1); entrou `.resume-photo` e a regra que oculta o botão de imprimir sem a classe `js`. O bloco `@media print` de `resume.css` não foi tocado (é a T4.1).
+Testes: `Resume.test.tsx` novo (13: seis seções ligadas ao título e na ordem, em PT e EN; texto do conteúdo; um `<h1>`; cabeçalho com os três links; foto com alt/largura/altura; ids fixos; sem foto sem `<img>`; sem reconhecimento a seção e o item do índice somem; competência sem/com ano; `window.print` mockado). `DocPages.test.tsx`: índice com os novos ids e removido o bloco "estilo cards" (testava o `ExperienceCard`, as contagens "6 atividades desde 2025" e "2×" que saíram; cobertura de recolher/expandir é a do `ExpandableText.test.tsx`).
+
+**Ajuste fora da lista de arquivos da tarefa (precisa de OK):** `src/content/importers.test.ts` (trava da 003: só leitores listados podem importar conteúdo novo) reprovava `Resume.tsx`. Adicionei `RESUME_READERS = ['src/pages/Resume.tsx']`, no mesmo molde do `CATALOG_READERS` da 005, e um teste da regra; o exemplo negativo da 005 trocou `Resume.tsx` por `Falsa.tsx`. T2.3 e T2.4 precisarão acrescentar suas páginas ali.
+
+**Decisões/lacunas (não inventei; ver relato):** (a) `resume.skillAreas` (lista "Lista completa do currículo" do currículo antigo) não está no Data Model do design nem nas seis seções, então não é renderizado; (b) as experiências excluem o grupo `awards` por id (como a página antiga), pois reconhecimentos vêm só de `featuredProjects[].award`; (c) a contagem "N atividades desde ANO" e a frase `skillsSummary` do antigo não voltam (a spec não as pede); (d) `src/data/sections.ts` (palette/terminal) ainda aponta âncoras antigas do currículo (`resumo`, `experiencias-cv`, `projetos-cv`): ficam sem alvo até a T3.1 (que lista `sections.ts`); `competencias`, `formacao`, `reconhecimentos` seguem iguais.
+
+```
+Claim:      as seis seções do currículo existem em PT e EN com o texto do conteúdo, ids fixos, ligadas ao título; foto com alt/largura/altura e ausência sem <img>; competência sem ano só com nome; botão chama window.print
+Command:    npx vitest run src/pages/Resume.test.tsx src/pages/DocPages.test.tsx
+Exit code:  0
+Summary:    2 arquivos, 18 testes passando
+Verdict:    PASS
+```
+```
+Claim:      o filtro por "competência" passa
+Command:    npx vitest run src/pages/Resume.test.tsx -t "competência"
+Exit code:  0
+Summary:    5 passando (o nome do describe contém a palavra), 8 pulados
+Verdict:    PASS
+```
+```
+Claim:      a trava de importadores da 003 e a paridade PT/EN seguem verdes com o currículo lendo o conteúdo
+Command:    npx vitest run src/content/importers.test.ts scripts/parity.test.ts
+Exit code:  0
+Summary:    passando (importers 7 testes; paridade com o novo `resume`)
+Verdict:    PASS
+```
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify OK, 5 etapas. 1ª tentativa parou nos testes (importers.test.ts, corrigido). 2ª: OK em 201,1 s; 3ª: OK em 183,2 s (formatação 15,8, lint 39,3, tipos 27,6, testes 89,0 s, geração 11,5). Orçamento total (180 s) estourado por 3 s e a suíte da 2ª rodada (100,7 s > 90 s): a máquina está mais lenta que nas tarefas anteriores (lint 39 s contra 19 s da T1.1), sem outro vitest em paralelo; não atribuído ao código, mas a Duda deve saber.
+Verdict:    PASS (com ressalva de orçamento de tempo)
+```
+**PENDENTE (CSS/navegador, Playwright/Chrome/Lighthouse negados):** aparência da foto (`.resume-photo`), botão de imprimir oculto sem `js`, recorte de 2 linhas só sob `[data-ready]` e impressão (T4.1, T5.2, T5.3); LCP/CLS da página com a foto (T5.4); índice lateral escondido na impressão. Aqui só se provou DOM e conteúdo.

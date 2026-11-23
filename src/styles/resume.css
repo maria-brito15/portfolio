@@ -548,21 +548,6 @@
   font-size: 0.92rem;
   color: var(--text-2);
 }
-.xp-desc.clamped {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.xp-more {
-  margin: 0.3rem 0 0 calc(0.9rem + 2ch);
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--accent);
-  cursor: pointer;
-  font-size: 0.82rem;
-}
 .xp-tags {
   list-style: none;
   padding: 0;
@@ -616,17 +601,12 @@
     text-align: left;
   }
   .xp-desc,
-  .xp-more,
+  .expandable-more,
   .xp-tags {
     margin-left: calc(0.9rem + 2ch);
   }
 }
 @media print {
-  .xp-desc.clamped {
-    display: block;
-    -webkit-line-clamp: unset;
-    overflow: visible;
-  }
   .xp-card {
     border: 0;
     padding: 0.3rem 0;
@@ -680,4 +660,19 @@
   text-transform: none;
   letter-spacing: 0;
   color: var(--text-2);
+}
+
+/* Currículo (T2.2): o botão de imprimir precisa de JavaScript; sem ele fica oculto (a impressão pelo
+   menu do navegador continua válida). A foto do "sobre" ocupa o espaço que a imagem declara. */
+html:not(.js) .doc-actions {
+  display: none;
+}
+.resume-photo {
+  display: block;
+  width: 7rem;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: var(--space-4);
 }

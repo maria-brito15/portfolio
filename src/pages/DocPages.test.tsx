@@ -16,10 +16,10 @@ describe('currículo', () => {
         .getAllByRole('link')
         .map((a) => a.getAttribute('href')),
     ).toEqual([
-      '#resumo',
+      '#sobre',
+      '#projetos-em-destaque',
+      '#experiencias',
       '#competencias',
-      '#experiencias-cv',
-      '#projetos-cv',
       '#formacao',
       '#reconhecimentos',
     ]);
@@ -31,41 +31,6 @@ describe('currículo', () => {
   it('funciona em inglês e pelo endereço /en/resume', () => {
     renderApp('/en/resume');
     expect(screen.getByRole('heading', { level: 2, name: /Technical skills/ })).toBeInTheDocument();
-  });
-});
-
-describe('currículo no estilo cards', () => {
-  it('mostra tempo nas competências, experiências numeradas e prêmios com contagem', async () => {
-    const user = userEvent.setup();
-
-    renderApp('/curriculo');
-
-    const skills = document.getElementById('competencias')!;
-
-    expect(within(skills).getByText('Java').parentElement).toHaveTextContent(/\+ ano|< 1 ano/);
-    // tecnologia sem projeto datado não ganha tempo inventado
-    expect(
-      within(skills).getByText('PHP').parentElement!.querySelector<HTMLElement>('.sk-time')!,
-    ).toBeNull();
-
-    const xp = document.getElementById('experiencias-cv')!;
-
-    expect(within(xp).getByText('6 atividades desde 2025')).toBeInTheDocument();
-
-    const more = within(xp).getByRole('button', { name: 'Mostrar mais' });
-
-    expect(more).toHaveAttribute('aria-expanded', 'false');
-    await user.click(more);
-    expect(within(xp).getByRole('button', { name: 'Mostrar menos' })).toHaveAttribute(
-      'aria-expanded',
-      'true',
-    );
-
-    const awards = document.getElementById('reconhecimentos')!;
-
-    expect(within(awards).getByText('2×')).toBeInTheDocument();
-    expect(within(awards).getByText(/recebido 2 vezes/)).toBeInTheDocument();
-    expect(within(awards).getByRole('link', { name: 'Planoriza' })).toBeInTheDocument();
   });
 });
 

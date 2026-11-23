@@ -1,239 +1,207 @@
-import { useState } from 'react';
-import type { Experience, ExperienceGroup } from '../data/experiences';
-import type { Lang, Localized } from '../types';
+import type { ReactNode } from 'react';
 import DocPage, { DocSection } from '../components/DocPage';
-import { Link } from '../router';
-import { resume } from '../data/resume';
-import { academics } from '../data/academics';
-import { experienceGroups } from '../data/experiences';
-import { profile } from '../data/profile';
-import { projects } from '../data/projects';
-import { skillTimeline, formatSince } from '../data/skillTimeline';
-import { formatProjectDate } from '../utils/projectDate';
-import { experienceStats, finalistProjects } from '../utils/resume';
+import ExpandableText from '../components/ExpandableText';
 import Card from '../components/ui/Card';
 import Chip from '../components/ui/Chip';
-import { useLanguage } from '../i18n/LanguageContext';
+import { academics as realAcademics } from '../content/academics.content';
+import { contact as realContact } from '../content/contact.content';
+import { experienceGroups as realExperienceGroups } from '../content/experiences.content';
+import { pick } from '../content/pick';
+import { projects as realProjects } from '../content/projects.content';
+import { resume as realResume } from '../content/resume.content';
+import type { ContentAcademics } from '../content/schema/academics';
+import type { ContentContact } from '../content/schema/contact';
+import type { ContentExperienceGroup } from '../content/schema/experience';
+import type { ContentProject } from '../content/schema/project';
+import type { ContentResume } from '../content/schema/resume';
+import type { ContentSkillGroup } from '../content/schema/skills';
+import { skillGroups as realSkillGroups } from '../content/skills.content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useLanguage } from '../i18n/LanguageContext';
+import { Link } from '../router';
 
-type ResumeContent = (typeof resume)[Lang];
+// Currículo (spec 007, T2.2, FR-001, FR-002, FR-006, FR-013). Só lê o conteúdo da 003; o texto de interface
+// vem de `ui.ts`. Os ids das seções são fixos: os redirecionamentos da T3.1 apontam para `#sobre`,
+// `#experiencias` e `#competencias`.
+export const RESUME_SECTION_IDS = {
+  about: 'sobre',
+  featured: 'projetos-em-destaque',
+  experience: 'experiencias',
+  skills: 'competencias',
+  education: 'formacao',
+  awards: 'reconhecimentos',
+} as const;
 
-const pick = (value: string | Localized, lang: Lang) =>
-  typeof value === 'string' ? value : value[lang];
+// O grupo de experiências que o currículo mostra na seção "Reconhecimentos" (e não em "Experiências").
+const AWARDS_GROUP_ID = 'awards';
 
-// Descrições longas começam recolhidas, como no azal.im; na impressão abrem.
-function ExperienceCard({
-  index,
-  item,
-  kind,
-  c,
-  lang,
-}: {
-  index: number;
-  item: Experience;
-  kind: string;
-  c: ResumeContent;
-  lang: Lang;
-}) {
-  const [open, setOpen] = useState(false);
-  const description = item.description[lang];
-  const long = description.length > 160;
-  const id = `exp-${item.id}`;
-
-  return (
-    <Card as="li" className="xp-card">
-      <div className="xp-head">
-        <span className="xp-num" aria-hidden="true">
-          {String(index).padStart(2, '0')}
-        </span>
-        <div>
-          <h3>{item.role[lang]}</h3>
-          <p className="xp-org">
-            {pick(item.org, lang)} <span className="doc-muted">· {kind}</span>
-          </p>
-        </div>
-        <span className="doc-date">{item.period[lang]}</span>
-      </div>
-      <p id={id} className={`xp-desc${long && !open ? ' clamped' : ''}`}>
-        {description}
-      </p>
-      {long && (
-        <button
-          type="button"
-          className="xp-more no-print"
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? c.showLess : c.showMore}
-        </button>
-      )}
-      {item.tag && (
-        <ul className="xp-tags">
-          <Chip as="li">{item.tag[lang]}</Chip>
-        </ul>
-      )}
-    </Card>
-  );
+export interface ResumeContent {
+  resume: ContentResume;
+  // A foto é obrigatória no conteúdo real; o componente aceita ausência (FR-006).
+  contact: Omit<ContentContact, 'photo'> & { photo?: ContentContact['photo'] };
+  projects: ContentProject[];
+  experienceGroups: ContentExperienceGroup[];
+  skillGroups: ContentSkillGroup[];
+  academics: Pick<ContentAcademics, 'programs'>;
 }
 
-export default function Resume() {
-  const { lang } = useLanguage();
-  const c = resume[lang];
+const realContent: ResumeContent = {
+  resume: realResume,
+  contact: realContact,
+  projects: realProjects,
+  experienceGroups: realExperienceGroups,
+  skillGroups: realSkillGroups,
+  academics: realAcademics,
+};
 
-  useDocumentMeta('curriculo');
+export function ResumeView({ content }: { content: ResumeContent }) {
+  const { lang, t } = useLanguage();
+  const r = t.resume;
+  const { resume, contact, projects, experienceGroups, skillGroups, academics } = content;
+  const ids = RESUME_SECTION_IDS;
 
-  const groups = experienceGroups.filter((g) => g.id !== 'awards');
-  const experiences = groups.flatMap((g) => g.items.map((item) => ({ item, kind: g.title[lang] })));
-  const { firstYear } = experienceStats(experienceGroups);
-
-  // Reconhecimentos: o card "Finalista" das experiências, com uma linha por
-  // projeto finalista (projetos cujo selo começa com "Finalista").
-  const finalists = finalistProjects(projects);
-  const awards = (experienceGroups.find((g) => g.id === 'awards') as ExperienceGroup).items.map(
-    (item) => ({
-      item,
-      instances: item.id === 'finalista' ? finalists : [],
-    }),
-  );
-  const awardTotal = awards.reduce((sum, a) => sum + Math.max(1, a.instances.length), 0);
+  const projectById = new Map(projects.map((p) => [p.id, p]));
+  const featured = resume.featuredProjects.map((f) => ({ f, project: projectById.get(f.project) }));
+  const awards = featured.filter(({ f }) => f.award !== undefined);
+  const experiences = experienceGroups
+    .filter((g) => g.id !== AWARDS_GROUP_ID)
+    .flatMap((g) => g.items.map((item) => ({ item, kind: pick(g.title, lang) })));
 
   const sections = [
-    { id: 'resumo', title: c.sections.summary },
-    { id: 'competencias', title: c.sections.skills },
-    { id: 'experiencias-cv', title: c.sections.experience },
-    { id: 'projetos-cv', title: c.sections.projects },
-    { id: 'formacao', title: c.sections.education },
-    { id: 'reconhecimentos', title: c.sections.awards },
+    { id: ids.about, title: r.sections.about },
+    { id: ids.featured, title: r.sections.featured },
+    { id: ids.experience, title: r.sections.experience },
+    { id: ids.skills, title: r.sections.skills },
+    { id: ids.education, title: r.sections.education },
+    ...(awards.length > 0 ? [{ id: ids.awards, title: r.sections.awards }] : []),
   ];
 
-  const actions = (
+  const actions: ReactNode = (
     <div className="doc-actions">
       <button type="button" className="btn" onClick={() => window.print()}>
-        {c.print}
+        {r.print}
       </button>
-      <span className="t-dim">{c.printHint}</span>
+      <span className="t-dim">{r.printHint}</span>
     </div>
   );
+
+  const section = (id: string) => sections.findIndex((s) => s.id === id) + 1;
+  const title = (id: string) => sections.find((s) => s.id === id)?.title;
 
   return (
     <DocPage sections={sections} actions={actions}>
       <header className="doc-head">
-        <h1>{c.name}</h1>
-        <p className="doc-headline">{c.headline}</p>
-        <p className="doc-muted">{c.location}</p>
+        <h1>{resume.name}</h1>
+        <p className="doc-headline">{pick(resume.headline, lang)}</p>
+        <p className="doc-muted">{pick(resume.location, lang)}</p>
         <ul className="doc-contacts">
           <li>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={contact.email}>{contact.email.replace(/^mailto:/, '')}</a>
           </li>
           <li>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
+            <a href={contact.github} target="_blank" rel="noopener noreferrer">
+              {r.github}
             </a>
           </li>
           <li>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">
-              GitHub
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+              {r.linkedin}
             </a>
-          </li>
-          <li>
-            <Link to="/">mariab.dev</Link>
           </li>
         </ul>
       </header>
 
-      <DocSection id="resumo" index={1} title={c.sections.summary}>
-        {c.summary.map((p) => (
-          <p key={p.slice(0, 24)}>{p}</p>
+      <DocSection id={ids.about} index={section(ids.about)} title={title(ids.about)}>
+        {contact.photo && (
+          <img
+            className="resume-photo"
+            src={contact.photo.path}
+            alt={pick(contact.photo.alt, lang)}
+            width={contact.photo.width}
+            height={contact.photo.height}
+            loading="lazy"
+          />
+        )}
+        {resume.summary.map((paragraph) => (
+          <p key={paragraph.pt}>{pick(paragraph, lang)}</p>
         ))}
       </DocSection>
 
-      <DocSection id="competencias" index={2} title={c.sections.skills} summary={c.skillsSummary}>
-        <div className="sk-grid">
-          {skillTimeline.map((group) => (
-            <div className="sk-group" key={group.id}>
-              <h3 className="doc-group-title">{group.title[lang]}</h3>
-              <ul>
-                {group.items.map((skill) => {
-                  const time = formatSince(skill.since, lang);
-
-                  return (
-                    <li key={skill.name}>
-                      <span>{skill.name}</span>
-                      {time && (
-                        <span
-                          className="sk-time"
-                          title={c.since(skill.since as number, pick(skill.source ?? '', lang))}
-                        >
-                          {time}
-                          <span className="sr-only">
-                            {' '}
-                            — {c.since(skill.since as number, pick(skill.source ?? '', lang))}
-                          </span>
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <details className="sk-all">
-          <summary>
-            {lang === 'pt' ? 'Lista completa do currículo' : 'Full list from the resume'}
-          </summary>
-          <dl className="doc-kv">
-            {c.skills.map(([area, list]) => (
-              <div key={area}>
-                <dt>{area}</dt>
-                <dd>{list}</dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-      </DocSection>
-
-      <DocSection
-        id="experiencias-cv"
-        index={3}
-        title={c.sections.experience}
-        summary={c.experienceSummary(experiences.length, firstYear)}
-      >
-        <ol className="xp-list">
-          {experiences.map(({ item, kind }, i) => (
-            <ExperienceCard key={item.id} index={i + 1} item={item} kind={kind} c={c} lang={lang} />
-          ))}
-        </ol>
-      </DocSection>
-
-      <DocSection id="projetos-cv" index={4} title={c.sections.projects}>
-        {c.projects.map((p) => (
-          <article className="doc-entry" key={p.name}>
+      <DocSection id={ids.featured} index={section(ids.featured)} title={title(ids.featured)}>
+        {featured.map(({ f, project }) => (
+          <article className="doc-entry" key={f.project}>
             <div className="doc-entry-head">
               <h3>
-                {p.name} <span className="doc-muted">— {p.subtitle}</span>
+                {project ? pick(project.name, lang) : f.project}{' '}
+                <span className="doc-muted">— {pick(f.subtitle, lang)}</span>
               </h3>
-              {p.link &&
-                (p.link.to ? (
-                  <Link to={p.link.to}>{p.link.label} →</Link>
-                ) : (
-                  <a href={p.link.href} target="_blank" rel="noopener noreferrer">
-                    {p.link.label} →
-                  </a>
-                ))}
+              {project?.caseStudy && <Link to={project.caseStudy}>{r.caseStudy} →</Link>}
+              {project?.repo && (
+                <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                  {r.github} →
+                </a>
+              )}
             </div>
-            {p.award && <p className="doc-award">🏆 {p.award}</p>}
+            {f.award && <p className="doc-award">{pick(f.award, lang)}</p>}
             <ul>
-              {p.points.map((point) => (
-                <li key={point.slice(0, 24)}>{point}</li>
+              {f.points.map((point) => (
+                <li key={point.pt}>{pick(point, lang)}</li>
               ))}
             </ul>
           </article>
         ))}
       </DocSection>
 
-      <DocSection id="formacao" index={5} title={c.sections.education}>
+      <DocSection id={ids.experience} index={section(ids.experience)} title={title(ids.experience)}>
+        <ol className="xp-list">
+          {experiences.map(({ item, kind }, i) => (
+            <Card as="li" className="xp-card" key={item.id}>
+              <div className="xp-head">
+                <span className="xp-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3>{pick(item.role, lang)}</h3>
+                  <p className="xp-org">
+                    {pick(item.org, lang)} <span className="doc-muted">· {kind}</span>
+                  </p>
+                </div>
+                <span className="doc-date">{pick(item.period.label, lang)}</span>
+              </div>
+              <ExpandableText className="xp-desc" text={pick(item.description, lang)} />
+              {item.tag && (
+                <ul className="xp-tags">
+                  <Chip as="li">{pick(item.tag, lang)}</Chip>
+                </ul>
+              )}
+            </Card>
+          ))}
+        </ol>
+      </DocSection>
+
+      <DocSection id={ids.skills} index={section(ids.skills)} title={title(ids.skills)}>
+        <div className="sk-grid">
+          {skillGroups.map((group) => (
+            <div className="sk-group" key={group.id}>
+              <h3 className="doc-group-title">{pick(group.title, lang)}</h3>
+              <ul>
+                {group.items.map((skill) => (
+                  <li key={skill.name}>
+                    <span>{skill.name}</span>
+                    {skill.since !== undefined && skill.source !== undefined && (
+                      <span className="sk-time">
+                        {r.since(skill.since, pick(skill.source, lang))}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </DocSection>
+
+      <DocSection id={ids.education} index={section(ids.education)} title={title(ids.education)}>
         <ol className="xp-list">
           {[...academics.programs].reverse().map((p, i) => (
             <Card as="li" className="xp-card" key={p.id}>
@@ -242,62 +210,43 @@ export default function Resume() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3>{p.degree[lang]}</h3>
+                  <h3>{pick(p.degree, lang)}</h3>
                   <p className="xp-org">{p.institution}</p>
                 </div>
                 <span className="doc-date">
                   {p.start}–{p.end}
-                  {p.expected ? ` (${c.expected})` : ''}
+                  {p.expected ? ` (${r.expected})` : ''}
                 </span>
               </div>
             </Card>
           ))}
         </ol>
         <p>
-          <strong>{c.languagesLabel}:</strong> {c.languages}
+          <strong>{r.languagesLabel}:</strong> {pick(resume.languages, lang)}
         </p>
         <p className="no-print">
-          <Link to="/academico">{c.academicsLink}</Link>
+          <Link to="/academico">{r.academicsLink}</Link>
         </p>
       </DocSection>
 
-      <DocSection
-        id="reconhecimentos"
-        index={6}
-        title={c.sections.awards}
-        summary={c.awardsSummary(awardTotal)}
-      >
-        <ul className="aw-list">
-          {awards.map(({ item, instances }) => {
-            const times = Math.max(1, instances.length);
-
-            return (
-              <Card as="li" className="xp-card aw-card" key={item.id}>
-                <div className="aw-head">
-                  <span className="aw-count">{times}×</span>
-                  <div>
-                    <h3>{item.role[lang]}</h3>
-                    <p className="xp-org">
-                      {pick(item.org, lang)}{' '}
-                      <span className="doc-muted">· {c.received(times)}</span>
-                    </p>
-                  </div>
-                </div>
-                {instances.length > 0 && (
-                  <ul className="aw-instances">
-                    {instances.map((p) => (
-                      <li key={p.id}>
-                        <Link to="/projetos">{p.name}</Link>
-                        <span className="doc-date">{formatProjectDate(p.date)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+      {awards.length > 0 && (
+        <DocSection id={ids.awards} index={section(ids.awards)} title={title(ids.awards)}>
+          <ul className="aw-list">
+            {awards.map(({ f, project }) => (
+              <Card as="li" className="xp-card" key={f.project}>
+                <h3>{project ? pick(project.name, lang) : f.project}</h3>
+                <p className="xp-org">{pick(f.award!, lang)}</p>
               </Card>
-            );
-          })}
-        </ul>
-      </DocSection>
+            ))}
+          </ul>
+        </DocSection>
+      )}
     </DocPage>
   );
+}
+
+export default function Resume() {
+  useDocumentMeta('curriculo');
+
+  return <ResumeView content={realContent} />;
 }

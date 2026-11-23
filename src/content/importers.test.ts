@@ -24,6 +24,10 @@ const CATALOG_READERS = [
   'src/pages/ProjectDetail.tsx',
 ];
 
+// Spec 007 (T2.2): a página do currículo lê o conteúdo da 003 (FR-001). Cada página nova da 007 que o
+// ler entra aqui (T2.3, T2.4), na mesma regra da 005.
+const RESUME_READERS = ['src/pages/Resume.tsx'];
+
 interface SourceFile {
   path: string;
   source: string;
@@ -58,7 +62,8 @@ export function forbiddenImporters(files: readonly SourceFile[]): string[] {
       (f) =>
         !f.path.startsWith('src/content/') &&
         !/\.test\.tsx?$/.test(f.path) &&
-        !CATALOG_READERS.includes(f.path),
+        !CATALOG_READERS.includes(f.path) &&
+        !RESUME_READERS.includes(f.path),
     )
     .flatMap((f) =>
       importedPaths(f.source)
@@ -137,7 +142,7 @@ describe('importadores do conteúdo novo', () => {
         { path: 'src/pages/ProjectDetail.tsx', source },
       ]),
     ).toEqual([]);
-    expect(forbiddenImporters([{ path: 'src/pages/Resume.tsx', source }])).toHaveLength(1);
+    expect(forbiddenImporters([{ path: 'src/pages/Falsa.tsx', source }])).toHaveLength(1);
     expect(
       forbiddenImporters([
         {
@@ -146,6 +151,13 @@ describe('importadores do conteúdo novo', () => {
         },
       ]),
     ).toHaveLength(1);
+  });
+
+  it('spec 007: a página do currículo pode importar o conteúdo; outra página, não', () => {
+    const source = "import { resume } from '../content/resume.content';";
+
+    expect(forbiddenImporters([{ path: 'src/pages/Resume.tsx', source }])).toEqual([]);
+    expect(forbiddenImporters([{ path: 'src/pages/Outra.tsx', source }])).toHaveLength(1);
   });
 
   it('testes e src/content/ podem importar o conteúdo', () => {
