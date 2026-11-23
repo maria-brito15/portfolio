@@ -182,3 +182,21 @@ Summary:    verify: OK em 107,4 s (orçamento 180 s); 5 etapas OK (uma tentativa
 Verdict:    PASS
 ```
 **PENDENTE:** "formulário configurado" no navegador (não cai em `not-configured`) só se prova no e2e da T5.1 (Playwright negado nesta sessão); aqui está provado que o valor entra no bundle de prova. Observação: o `verify` local roda `vite build` com o `.env` da Duda, então o aviso só aparece onde as variáveis faltam (provado acima movendo o `.env`).
+
+## T2.1 `ExpandableText` (TD-007)
+```
+Claim:      ExpandableText: nasce recolhido, Enter/Espaço alternam, aria-expanded/aria-controls coerentes, texto curto sem botão, texto completo sempre no DOM, rótulo PT/EN (ui.ts), sem data-ready (renderToString) o texto vem inteiro, data-ready posto após montar, CSS liga recorte e botão só sob [data-ready]
+Command:    npx vitest run src/components/ExpandableText.test.tsx scripts/parity.test.ts
+Exit code:  0
+Summary:    2 arquivos, 18 testes passando (6 do componente; paridade PT/EN com o novo `expandable`)
+Verdict:    PASS
+```
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify: OK em 142,2 s (orçamento 180 s); 5 etapas OK (uma tentativa anterior parou no lint: setState dentro de useEffect; trocado por ref + setAttribute)
+Verdict:    PASS
+```
+**Decisões de implementação (sem requisito novo):** limite `EXPANDABLE_TEXT_LIMIT = 160` (o valor do `ExperienceCard` que o componente substitui; a spec só pede "constante nomeada"). Classes novas `.expandable`, `.expandable-body`, `.expandable-more` em `resume.css`, para não alterar o `ExperienceCard` antigo (`.xp-desc.clamped`), que a T2.2 troca. `data-ready` fica no contêiner `.expandable`. O botão está no HTML do servidor e o CSS o oculta sem `[data-ready]`.
+**PENDENTE (CSS/navegador, Playwright negado):** que o recorte de 2 linhas e o botão só apareçam sob `[data-ready]`, que sem JavaScript a lista saia inteira e sem botão, e que a impressão abra o texto (V-10, T5.2/T5.3). Aqui só se provou a regra por leitura do CSS. Observação: o teste da T2.1 "sem data-ready o botão não aparece" é verificado como ausência do atributo + regra de CSS, pois o botão existe no HTML por desenho (TD-007). O uso no currículo entra na T2.2.

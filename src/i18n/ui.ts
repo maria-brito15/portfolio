@@ -119,6 +119,7 @@ export const ui = {
         'O envio pelo formulário ainda não está ativo neste site. Enquanto isso, escreva diretamente para',
     },
     doc: { toc: 'Seções desta página' },
+    expandable: { more: 'Mostrar mais', less: 'Mostrar menos' },
     shell: {
       back: '← Voltar',
       backLabel: 'Voltar à página anterior',
@@ -340,6 +341,7 @@ export const ui = {
         "Sending through this form isn't enabled on this site yet. In the meantime, write directly to",
     },
     doc: { toc: 'Sections on this page' },
+    expandable: { more: 'Show more', less: 'Show less' },
     shell: {
       back: '← Back',
       backLabel: 'Back to the previous page',
