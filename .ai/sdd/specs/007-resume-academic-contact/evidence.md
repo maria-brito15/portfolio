@@ -1,0 +1,63 @@
+# 007 Resume, academic and contact, Evidence
+
+## T1.1 Conferir a spec 003 e a lista de campos (D-A)
+**Entregue:** só esta evidência (nenhum código de produção). Resultado da trava: **sem lacuna**; nenhum campo do Data Model (design v1.2) falta.
+
+### Gate da 003
+- `node scripts/status.mjs read 003-content-migration` devolve `tasks:approved` (aceito pelo gate real da 007, sem exigir `review:done`).
+- `003/evidence.md` tem a T6.1 com `Verdict: PASS com ressalva` (a ressalva é só o orçamento de tempo do `verify` sob carga na 1ª execução; a 2ª ficou dentro).
+- `src/content/registry.ts` registra 12 entradas; as 8 que a 007 lê estão nela (mais `credits`, `rubric`, `projectCatalog` e o caso da 006).
+
+### Tabela "campo do design → módulo e campo real"
+| Campo do design (Data Model) | Módulo (export) | Campo real | Tipo/observação |
+| --- | --- | --- | --- |
+| nome | `src/content/resume.content.ts` (`resume`) | `name` | `string` (não localizado) |
+| apresentação | `resume` | `headline` | `Localized` |
+| local | `resume` | `location` | `Localized` |
+| e-mail | `src/content/contact.content.ts` (`contact`) | `email` | `mailto:` sem parâmetros (schema exige) |
+| GitHub | `contact` | `github` | `https://github.com/...` (host validado) |
+| LinkedIn | `contact` | `linkedin` | `https://linkedin.com/...` (host validado) |
+| foto (obrigatória) | `contact` | `photo` | `ContentImage`: `path` (`/assets/portfolio.jpeg`), `alt` PT/EN, `width` 768, `height` 768 |
+| texto "sobre" | `resume` | `summary` | `Localized[]` (2 parágrafos), mín. 1 |
+| projetos em destaque | `resume` | `featuredProjects[]` = `{ project (id), subtitle, award?, points[] }` | nome e links vêm de `projects` (`src/content/projects.content.ts`, export `projects`) pelo id |
+| reconhecimentos | `resume` | `featuredProjects[].award?` | `Localized` opcional; 2 entradas do conteúdo atual trazem `award` (linhas 109 e 160) |
+| experiências | `src/content/experiences.content.ts` (`experienceGroups`) | `ContentExperienceGroup[]`: `{ id, title, items[{ id, highlight?, period{start,label}, org, role, description, tag? }] }` | grupos `academic`, `learning`, `awards` |
+| competências | `src/content/skills.content.ts` (`skillGroups`) | `ContentSkillGroup[]`: `{ id, title, items[{ name, since?, source? }] }` | `since` e `source` juntos ou nenhum (ausência = só o nome) |
+| formação | `src/content/academics.content.ts` (`academics`) | `programs[]` = `{ id, institution, degree, start, end, expected? }` | |
+| idiomas | `resume` | `languages` | `Localized` |
+| acadêmico: linha do tempo | `academics` | `timeline[]` = `{ year, label }` | |
+| acadêmico: atividades por ano | `academics` | `years[]` = `{ year, items[{ kind, id }] }` | |
+| acadêmico: semestres | `academics` | `semesters[]` = `{ id, label, program, inProgress?, courses[] }` | |
+| disciplina | `academics.semesters[].courses[]` | `{ name, hours?, modality?, grade? }` | os três opcionais; ausência permanece ausência |
+| agora | `src/content/now.content.ts` (`now`) | `updated?`, `items[{ label, text }]` | `updated` obrigatório quando há itens (hoje `2026-11-11`, 1 item) |
+| setup | `src/content/uses.content.ts` (`uses`) | `updated?`, `groups[{ title, items[{ name, note? }] }]` | hoje `groups: []`, sem `updated` (opcional); rascunho |
+
+Tipos: `ContentResume`, `ContentContact`, `ContentAcademics`, `ContentNow`, `ContentUses` em `src/content/schema/*.ts`.
+
+### Pontos pedidos pela tarefa
+- **Frase da escala de notas (Q-D3):** **não existe** no conteúdo da 003 (`git grep -i "0 a 100|0 to 100|aprovad" src/content/*.content.ts` só acha um comentário em `rubric.content.ts`, sem relação). Logo, a T2.3 coloca a frase em `ui.ts` (PT e EN) com comentário citando a decisão da Duda de 2026-11-19 (TQ-003 já prevê isso).
+- **Frase de abertura de `/contato`:** é texto de interface, hoje `contact.text` em `src/data/portfolio.tsx` (PT: "Se tiver alguma oportunidade, colaboração ou projeto que ache que combina comigo, me chama."; EN: "If you've got an opportunity, a collaboration, or a project that seems like a fit, reach out."). `ContactSchema` não tem campo para ela; migra sem alteração para `ui.ts` na T2.4 (design G-02c).
+- **Notas inteiras de 0 a 100 (insumo da T1.3):** as 17 `grade` do conteúdo atual são inteiros (varredura por `grep` das linhas `grade:`: nenhuma fora do padrão `grade: N,`; mín. 60, máx. 99). O schema da 003 só exige `>= 0` e não impõe teto nem inteiro; a varredura de Q-D3 é a T1.3.
+- **`servicesEmail` não é lido pelas três páginas (Q-002):** `git grep -n servicesEmail -- src/pages src/components src/sections` só acha `src/pages/Services.tsx` (linhas 18 e 148, intocável). Outros leitores fora das três páginas: `src/data/profile.ts`, `src/terminal/sectionViews.tsx`, `src/terminal/views.tsx` (donos: 009).
+
+### Observações para as próximas tarefas (nenhuma é lacuna de campo)
+1. A nota "Respondo por e-mail" da T2.4 (design, "Contato") **não existe** em `src` (`git grep -i "Respondo por" -- src` vazio); só existe em PT no mockup `.ai/sdd/specs/002-design-system-and-shell/design-reference/mockup/Contato.dc.html` linha 59 ("Respondo por e-mail. O formulário ao lado envia a mesma mensagem para a minha caixa de entrada."). Não é campo de conteúdo: é texto de interface que a T2.4 cria em `ui.ts`. **A versão EN não existe em lugar nenhum**: a T2.4 deve pedir à Duda a tradução (ou aprovação de uma proposta), sem inventar. Registrada aqui como pendência da T2.4, não da T1.1.
+2. Os textos de interface de currículo que a 003 deixou fora (`print`, `showMore`, `since`, citados no cabeçalho de `resume.content.ts`) continuam em `src/data/resume.ts` e vão para `ui.ts` nas T2.1/T2.2.
+
+```
+Claim:      os oito módulos da 003 (projetos, experiências, acadêmico, currículo, competências, contato, agora, setup) existem em src/content/, estão no registry e oferecem todos os campos da tabela Data Model do design v1.2; a trava de campos (D-A) não aciona; servicesEmail não é lido pelas três páginas
+Command:    node scripts/status.mjs check 007-resume-academic-contact tasks:approved ; node scripts/status.mjs read 003-content-migration ; npx vitest run src/content
+Exit code:  0 ; 0 ; 0
+Summary:    .status da 007 = tasks:approved e o da 003 = tasks:approved (com a T6.1 em PASS no 003/evidence.md); vitest src/content: 33 arquivos e 429 testes passando; leitura de resume/contact/academics/skills/experience/now schemas e conteúdos confirma cada campo da tabela acima; git grep de servicesEmail só em Services.tsx, profile.ts e terminal. Não há lacuna: nada volta para a 003 nem para o design da 007.
+Verdict:    PASS
+```
+
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify: OK em 84,4 s (orçamento 180 s): formatação 8,5 s, lint 18,7 s, tipos 12,9 s, testes 37,8 s (orçamento 90 s), geração 6,4 s; as 5 etapas OK.
+Verdict:    PASS
+```
+
+**PENDENTE (depende de navegador, negado pelo ambiente nesta sessão):** nenhum item da T1.1 depende de navegador; as provas de navegador da 007 são as T5.x.
