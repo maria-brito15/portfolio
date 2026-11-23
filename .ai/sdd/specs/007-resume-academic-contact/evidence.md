@@ -240,3 +240,37 @@ Summary:    verify OK, 5 etapas. 1ª tentativa parou nos testes (importers.test.
 Verdict:    PASS (com ressalva de orçamento de tempo)
 ```
 **PENDENTE (CSS/navegador, Playwright/Chrome/Lighthouse negados):** aparência da foto (`.resume-photo`), botão de imprimir oculto sem `js`, recorte de 2 linhas só sob `[data-ready]` e impressão (T4.1, T5.2, T5.3); LCP/CLS da página com a foto (T5.4); índice lateral escondido na impressão. Aqui só se provou DOM e conteúdo.
+
+---
+
+## T2.7 `/agora` e `/setup` reescritas (FR-015, TD-011, D4 da 003): PASS (com pendências)
+**Entregue:** `src/pages/InfoPages.tsx` reescrito no lugar: lê `now` de `src/content/now.content.ts` e `uses` de `src/content/uses.content.ts`; mesma tela de antes (título e descrição de `routes.ts`, lista `dl`, "atualizado em"/"updated on" com `updated` do conteúdo, aviso de rascunho de `ui.draft` quando não há itens/grupos). Nenhum texto novo. `routeStatus.ts` sem diff (as rotas seguem `draft` pelos módulos antigos). `InfoBodies.tsx`, `data/now.ts` e `data/uses.ts` ficam (terminal). A página não importa mais `InfoBodies` (o aviso e as linhas foram reproduzidos em `InfoPages.tsx`, a mesma marcação). `src/content/importers.test.ts`: `InfoPages.tsx` acrescentado a `RESUME_READERS` (mesmo molde da T2.2; fora da lista de arquivos da tarefa, mas exigido pela trava da 003). Testes novos em `InfoPages.test.tsx`: equivalência descartável com `data/now.ts`/`data/uses.ts` (comentário "remover na 009"), página sem import de `data/now|uses`, `/agora` PT e EN com item, data e um `h1`, `/setup` vazio com aviso e sem lista.
+```
+Claim:      /agora mostra item e data do conteúdo novo em PT e EN; /setup vazio mostra o aviso sem lista; um h1; rotas seguem draft; conteúdo novo igual ao antigo; trava de importadores aceita a página
+Command:    npx vitest run src/pages/InfoPages.test.tsx src/data/routes.test.ts src/data/seo.test.ts src/content/importers.test.ts
+Exit code:  0
+Summary:    4 arquivos, 67 testes passando
+Verdict:    PASS
+```
+```
+Claim:      nenhum diff em routeStatus.ts
+Command:    git diff --stat src/data/routeStatus.ts
+Exit code:  0
+Summary:    saída vazia (sem diff)
+Verdict:    PASS
+```
+```
+Claim:      as páginas não importam mais data/now nem data/uses
+Command:    git grep -n -E "data/(now|uses)" -- src/pages
+Exit code:  0 (o critério pedia 1)
+Summary:    3 acertos fora de InfoPages.tsx: src/pages/Home.tsx:4 (import de ../data/now, página da 004, não tocada) e src/pages/InfoPages.test.tsx (o teste de equivalência e a varredura, que precisam citar o módulo antigo). InfoPages.tsx não tem import dos módulos antigos (conferido pelo teste "não importam mais").
+Verdict:    FAIL no critério literal do grep; PASS para InfoPages.tsx (ver PENDENTE)
+```
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify OK em 178,7 s (formatação 13,9; lint 35,9; tipos 27,3; testes 87,9; geração 13,7). Dentro dos 180 s, folga mínima, máquina lenta. Tentativas anteriores pararam no lint/prettier do arquivo de teste (corrigido).
+Verdict:    PASS
+```
+**PENDENTE (decisão da Duda):** o comando literal `git grep -n -E "data/(now|uses)" -- src/pages` não dá exit 1 porque `Home.tsx` (spec 004, fora de escopo) importa `data/now` e o teste de equivalência exigido pela tarefa cita o caminho. Sugestão de ajuste na spec: restringir o grep a `src/pages/InfoPages.tsx`. Sem CSS/navegador novo nesta tarefa (a marcação e as classes são as de antes).

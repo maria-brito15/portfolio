@@ -25,8 +25,8 @@ const CATALOG_READERS = [
 ];
 
 // Spec 007 (T2.2): a página do currículo lê o conteúdo da 003 (FR-001). Cada página nova da 007 que o
-// ler entra aqui (T2.3, T2.4), na mesma regra da 005.
-const RESUME_READERS = ['src/pages/Resume.tsx'];
+// ler entra aqui (T2.3, T2.4; T2.7: InfoPages.tsx), na mesma regra da 005.
+const RESUME_READERS = ['src/pages/Resume.tsx', 'src/pages/InfoPages.tsx'];
 
 interface SourceFile {
   path: string;

@@ -5,6 +5,9 @@ import { directories, findPageByPath } from '../data/routes';
 import { routeStatus } from '../data/routeStatus';
 import { now } from '../data/now';
 import { uses } from '../data/uses';
+import { now as contentNow } from '../content/now.content';
+import { uses as contentUses } from '../content/uses.content';
+import { readFileSync } from 'node:fs';
 import { commandInventory, findCommand } from '../terminal/commands';
 
 const input = () => screen.getByRole('textbox', { name: 'Linha de comando do terminal' });
@@ -112,5 +115,44 @@ describe('ls e cd', () => {
     await user.type(input(), 'ls{Enter}');
     expect(within(log()).getByRole('link', { name: 'agora' })).toHaveAttribute('href', '/agora');
     expect(within(log()).getByRole('link', { name: 'setup' })).toHaveAttribute('href', '/setup');
+  });
+});
+
+describe('páginas lendo o conteúdo da 003 (spec 007, FR-015, T2.7)', () => {
+  // Remover na 009: some junto com data/now.ts e data/uses.ts, que só o terminal ainda lê.
+  it('o conteúdo novo é igual ao de data/now.ts e data/uses.ts (equivalência descartável)', () => {
+    expect(contentNow.updated).toBe(now.updated);
+    expect(contentNow.items).toEqual(now.items);
+    expect(contentUses.groups).toEqual(uses.groups);
+  });
+
+  it('as páginas não importam mais data/now nem data/uses', () => {
+    const source = readFileSync('src/pages/InfoPages.tsx', 'utf8');
+
+    expect(source).not.toMatch(/data\/(now|uses)/);
+    expect(source).not.toContain('InfoBodies');
+  });
+
+  it('/agora mostra o item e a data nos dois idiomas, com um único h1', () => {
+    const pt = renderApp('/agora');
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByText(contentNow.items[0].label.pt)).toBeInTheDocument();
+    expect(screen.getByText(contentNow.items[0].text.pt)).toBeInTheDocument();
+    expect(screen.getByText(`atualizado em ${contentNow.updated}`)).toBeInTheDocument();
+    pt.unmount();
+
+    renderApp('/en/now');
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByText(contentNow.items[0].text.en)).toBeInTheDocument();
+    expect(screen.getByText(`updated on ${contentNow.updated}`)).toBeInTheDocument();
+  });
+
+  it('/setup vazio mostra o aviso e nenhuma lista, um único h1', () => {
+    renderApp('/setup');
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByText('Em construção.')).toBeInTheDocument();
+    expect(document.querySelector('.info-page dl')).toBeNull();
+    expect(document.querySelector('.info-page ul')).toBeNull();
   });
 });
