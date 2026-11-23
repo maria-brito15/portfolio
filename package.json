@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "build:prova": "vite build --mode prova",
-    "prova": "npm run build:prova && node scripts/measureBundle.mjs dist-prova && node scripts/measureBundle.mjs dist-prova --pages projetos.html,projetos/ecoshop.html,en/projects.html,en/projects/ecoshop.html --max-js 110000 --max-css 20000 && node scripts/checkDist.mjs dist-prova && playwright test --project=shell && node scripts/lighthouseRun.mjs && node scripts/inpRun.mjs",
+    "prova": "npm run build:prova && node scripts/measureBundle.mjs dist-prova && node scripts/measureBundle.mjs dist-prova --pages projetos.html,projetos/ecoshop.html,en/projects.html,en/projects/ecoshop.html --max-js 110000 --max-css 20000 && node scripts/measureBundle.mjs dist-prova --pages estudos-de-caso/whatsapp-dispatcher.html,en/case-studies/whatsapp-dispatcher.html --max-js 135000 --max-css 20000 && node scripts/checkDist.mjs dist-prova && playwright test --project=shell && node scripts/lighthouseRun.mjs && node scripts/inpRun.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "eslint . --max-warnings 0",

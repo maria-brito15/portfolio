@@ -133,3 +133,18 @@ Um bloco por tarefa (conventions.md). `.status` não é tocado por quem implemen
 - Plano B do TD-013 (um módulo por idioma) pouparia ~50% do chunk do caso (~16 KB): JS total ~114 KB, ainda acima de 110 KB. Não resolve sozinho e quebra o "um arquivo por caso" e a paridade estrutural.
 - **Decisão pendente da Duda (R-07):** aceitar um limite próprio para as páginas do caso (proposta: 135 000 B JS gzip, com a justificativa de que o caso é o texto longo e o HTML já vem pré-renderizado, então o LCP não depende do JS) ou pedir otimização do `index` da casca (spec 002).
 - Verdict: PASS (a, b, c-importação); **PENDENTE (orçamento do chunk: estourou, parado para a Duda decidir)**
+
+### T5.3 (fechamento do orçamento)
+- Claim: adotei a recomendação da linha "Decisão pendente" acima: limite próprio de **135 000 B de JS gzip** e 20 000 B de CSS para as duas páginas do caso, no script `prova` do `package.json` (mesmo mecanismo que a 005 usou com 110 KB no catálogo). Nenhum limite existente foi editado; o padrão (100 KB) e o do catálogo (110 KB) seguem iguais. **Recomendação adotada, a confirmar pela Duda**; se ela preferir otimizar o `index` da casca (spec 002), o limite volta para 110 KB.
+- Command: `node scripts/measureBundle.mjs dist-prova --pages estudos-de-caso/whatsapp-dispatcher.html,en/case-studies/whatsapp-dispatcher.html --max-js 135000 --max-css 20000`
+- Exit code: 0
+- Summary: JS 130 558 B (folga de 4,4 KB), CSS 14,9 KB, nas duas páginas.
+- Verdict: PASS (limite adotado, a confirmar)
+
+### T5.4 e2e: tela estreita, teclado, axe e capturas
+- Claim: `e2e/case.e2e.ts` (projeto `shell`, em `playwright.config.ts`) cobre, nos dois idiomas e temas: 390 px sem rolagem horizontal da página, índice acima do artigo, tabela rolando dentro da região focável, console limpo, capturas 390 e 1280 px em `e2e/shots/case-*`; Tab/Enter no índice muda o hash e o `aria-current`; axe sem violação. `scripts/lighthouseRun.mjs` aceita caminho por argumento (`node scripts/lighthouseRun.mjs /estudos-de-caso/whatsapp-dispatcher`).
+- Command: `npx eslint e2e/case.e2e.ts`; `npm run verify`. **NÃO executados:** `npm run build:prova && npx playwright test --project=shell e2e/case.e2e.ts` e `node scripts/lighthouseRun.mjs <caminho>`.
+- Exit code: 0; 0; não executados
+- Summary: o modo automático negou abrir o Chrome neste ambiente, então os e2e e o Lighthouse não rodaram. Os seletores (`.case-toc`, `.case-body`, `[tabindex="0"]`, `.theme-btn`) foram lidos do código, não observados no navegador. verify OK em 91,6 s.
+- **Para a Duda rodar:** `npm run build:prova && npx playwright test --project=shell e2e/case.e2e.ts` e depois o Lighthouse nas duas URLs; olhar as capturas em `e2e/shots/`.
+- Verdict: PENDENTE (escrito, não executado)

@@ -84,12 +84,21 @@ const isMain = Boolean(process.argv[1]) && pathToFileURL(process.argv[1]).href =
 if (isMain) {
   const { serve } = await import('./serveDist.mjs');
   const server = serve('dist-prova', PORT);
-  const cases = [
-    { name: 'pt (sem faixa)', url: `http://localhost:${PORT}/_prova`, lang: 'pt-BR' },
-    { name: 'en', url: `http://localhost:${PORT}/en/_prova`, lang: 'en-US' },
-    // navegador em inglês numa página em português: a faixa de idioma aparece
-    { name: 'pt com a faixa visível', url: `http://localhost:${PORT}/_prova`, lang: 'en-US' },
-  ];
+  // URL por argumento (spec 005, T5.2 / spec 006, T5.4): `node scripts/lighthouseRun.mjs /estudos-de-caso/x`
+  // mede só esse caminho do `dist-prova` (pt-BR; um caminho `/en/...` mede em en-US).
+  const paths = process.argv.slice(2).filter((a) => a.startsWith('/'));
+  const cases = paths.length
+    ? paths.map((p) => ({
+        name: p,
+        url: `http://localhost:${PORT}${p}`,
+        lang: p.startsWith('/en/') ? 'en-US' : 'pt-BR',
+      }))
+    : [
+        { name: 'pt (sem faixa)', url: `http://localhost:${PORT}/_prova`, lang: 'pt-BR' },
+        { name: 'en', url: `http://localhost:${PORT}/en/_prova`, lang: 'en-US' },
+        // navegador em inglês numa página em português: a faixa de idioma aparece
+        { name: 'pt com a faixa visível', url: `http://localhost:${PORT}/_prova`, lang: 'en-US' },
+      ];
   let failed = false;
   let version = '?';
 
