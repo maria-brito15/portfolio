@@ -174,11 +174,19 @@ describe('variáveis públicas (VITE_*)', () => {
     'VITE_APIKEY',
     'VITE_PRIVATE_X',
     'VITE_SLACK_HOOK',
+    'VITE_EMAILJS_PRIVATE_KEY',
+    'VITE_EMAILJS_SECRET',
+    'VITE_EMAILJS_TOKEN',
   ])('%s falha', (name) => {
     expect(publicEnvFindings([name])).toHaveLength(1);
   });
 
   it('as 3 do EmailJS passam, e nomes comuns também', () => {
+    expect(PUBLIC_BY_DESIGN).toEqual([
+      'VITE_EMAILJS_SERVICE_ID',
+      'VITE_EMAILJS_TEMPLATE_ID',
+      'VITE_EMAILJS_PUBLIC_KEY',
+    ]);
     expect(publicEnvFindings(PUBLIC_BY_DESIGN)).toEqual([]);
     expect(publicEnvFindings(['VITE_PERSONAL_SOURCE', 'VITE_APP_NAME', 'MODE'])).toEqual([]);
   });

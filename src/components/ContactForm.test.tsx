@@ -96,7 +96,6 @@ describe('formulário de contato', () => {
     await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
     expect(await screen.findByText(/Não foi possível enviar/)).toBeInTheDocument();
     expect(screen.getByLabelText('Mensagem')).toHaveValue('Gostei do portfólio!');
-    expect(spy).toHaveBeenCalled();
     spy.mockRestore();
   });
 

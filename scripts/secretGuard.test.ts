@@ -50,6 +50,12 @@ describe('guardProblems (função pura)', () => {
     expect(problems.join('')).not.toContain(fakeToken);
   });
 
+  it('VITE_EMAILJS_PRIVATE_KEY falha pelo nome (T1.4)', () => {
+    expect(guardProblems({ ...clean, publicEnvNames: ['VITE_EMAILJS_PRIVATE_KEY'] })).toEqual([
+      'segredo: variável VITE_EMAILJS_PRIVATE_KEY — nome de variável pública (VITE_) que sugere segredo; ela iria para o JavaScript do navegador.',
+    ]);
+  });
+
   it('VITE_X_TOKEN falha pelo nome; as 3 do EmailJS passam', () => {
     expect(guardProblems({ ...clean, publicEnvNames: ['VITE_X_TOKEN'] })).toEqual([
       'segredo: variável VITE_X_TOKEN — nome de variável pública (VITE_) que sugere segredo; ela iria para o JavaScript do navegador.',

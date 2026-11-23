@@ -77,7 +77,6 @@ export default function ContactForm() {
     } catch (error) {
       const kind = classifySendError(error);
 
-      if (kind !== 'not-configured') console.error('Falha no envio pelo EmailJS:', error);
       setStatus(kind);
     } finally {
       sendingRef.current = false;

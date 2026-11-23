@@ -117,3 +117,32 @@ Summary:    verify: OK em 95,0 s (orçamento 180 s); 5 etapas OK.
 Verdict:    PASS
 ```
 **PENDENTE:** nada de navegador nesta tarefa. Pendente de decisão: onde remover as duas funções (acima).
+
+---
+
+## T1.4 `emailService` com import dinâmico e sem segredo (TD-001, Q-D2): PASS
+**Entregue:** `src/services/emailService.ts` carrega `@emailjs/browser` por `import()` dentro de `sendContactMessage` (chunk próprio); exporta `preloadEmailService()` (só baixa se configurado; sem terceiros); `blockHeadless`, `limitRate` 15 s e `classifySendError` mantidos; payload só `{ from_name, from_email, reply_to, message }`; `console.error` do serviço registra só o status; nada em `localStorage`. Ajuste mínimo em `ContactForm.tsx` (T2.5 reescreve): saiu o `console.error` com a string "EmailJS" e o erro inteiro, para o critério do `git grep` valer (o log agora vive no serviço); a asserção correspondente em `ContactForm.test.tsx` foi removida (o serviço é mockado ali; o log é testado em `emailService.test.ts`). Chamar `preloadEmailService()` no foco é da T2.5.
+Testes novos: payload sem campos extras e sem `localStorage`; o SDK não é importado antes do envio; sem variáveis nem envio nem pré-carga baixam o SDK; pré-carga baixa sem enviar; log só com status (sem nome, e-mail ou mensagem); rede/429/erro. `secretScan.test.ts`: `VITE_EMAILJS_PRIVATE_KEY`, `VITE_EMAILJS_SECRET`, `VITE_EMAILJS_TOKEN` reprovam; os três IDs públicos passam (lista fixa). `secretGuard.test.ts`: caso `VITE_EMAILJS_PRIVATE_KEY`.
+
+```
+Claim:      serviço, varredura de segredos e formulário (mock) passam
+Command:    npx vitest run src/services/emailService.test.ts scripts/secretScan.test.ts scripts/secretGuard.test.ts src/components/ContactForm.test.tsx
+Exit code:  0
+Summary:    4 arquivos, 60 testes passando
+Verdict:    PASS
+```
+```
+Claim:      "emailjs" em src só no serviço e no teste; SDK fora do pacote principal
+Command:    git grep -n -i emailjs -- src ; grep -c "api.emailjs.com" dist/static/index-*.js
+Exit code:  0
+Summary:    ocorrências só em emailService.ts e emailService.test.ts; a URL do SDK está em 1 chunk próprio (index-CQgKCrt3.js) e em 0 nos outros dois index-*.js
+Verdict:    PASS
+```
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify: OK em 96,9 s (orçamento 180 s); 5 etapas OK (tentativas anteriores pararam em lint/prettier do arquivo de teste; corrigidas).
+Verdict:    PASS
+```
+**PENDENTE:** nada de navegador nesta tarefa (a prova de rede do SDK só ao enviar é T5.1). Ações manuais da Duda (domínios no painel EmailJS, conferir template) seguem para a T6.1.

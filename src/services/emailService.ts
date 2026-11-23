@@ -1,4 +1,3 @@
-import emailjs from '@emailjs/browser';
 import type { ContactFields } from '../utils/validateContact';
 
 // Integração com o EmailJS (envio de e-mail direto do navegador).
@@ -41,18 +40,34 @@ export function classifySendError(error: unknown) {
   return 'error';
 }
 
+// O SDK é um chunk próprio: só baixa quando alguém envia (ou foca um campo).
+const loadSdk = () => import('@emailjs/browser');
+
+// Pré-carga opcional no primeiro foco de um campo; sem configuração não baixa nada.
+export function preloadEmailService() {
+  if (isEmailConfigured()) void loadSdk().catch(() => undefined);
+}
+
 // Os nomes dos parâmetros precisam existir no template do EmailJS (ver README).
 export async function sendContactMessage({ name, email, message }: ContactFields) {
   if (!isEmailConfigured()) throw new EmailNotConfiguredError();
 
-  return emailjs.send(
-    config.serviceId as string,
-    config.templateId as string,
-    { from_name: name, from_email: email, reply_to: email, message },
-    {
-      publicKey: config.publicKey,
-      blockHeadless: true,
-      limitRate: { id: 'portfolio-contact', throttle: THROTTLE_MS },
-    },
-  );
+  const { default: emailjs } = await loadSdk();
+
+  try {
+    return await emailjs.send(
+      config.serviceId as string,
+      config.templateId as string,
+      { from_name: name, from_email: email, reply_to: email, message },
+      {
+        publicKey: config.publicKey,
+        blockHeadless: true,
+        limitRate: { id: 'portfolio-contact', throttle: THROTTLE_MS },
+      },
+    );
+  } catch (error) {
+    // Só o status: o log nunca recebe os campos digitados.
+    console.error('Falha no envio, status:', (error as { status?: number } | null)?.status);
+    throw error;
+  }
 }

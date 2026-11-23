@@ -86,4 +86,121 @@ describe('emailService', () => {
     expect(mod.classifySendError({ status: 400, text: 'template invalid' })).toBe('error');
     expect(mod.classifySendError(new mod.EmailNotConfiguredError())).toBe('not-configured');
   });
+
+  it('payload: só from_name, from_email, reply_to e message; nada em localStorage', async () => {
+    const send = vi.fn().mockResolvedValue({ status: 200 });
+    const mod = await load({ service: 's', template: 't', key: 'k' }, send);
+    const setItem = vi.fn();
+
+    vi.stubGlobal('localStorage', { setItem, getItem: vi.fn() });
+
+    await mod.sendContactMessage({ name: 'Ana', email: 'a@b.co', message: 'olá, tudo bem?' });
+
+    expect(Object.keys(send.mock.calls[0][2]).sort()).toEqual(
+      ['from_name', 'from_email', 'message', 'reply_to'].sort(),
+    );
+    expect(setItem).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+
+  it('o SDK só é importado dentro de sendContactMessage (import dinâmico)', async () => {
+    const loaded = vi.fn();
+    const send = vi.fn().mockResolvedValue({ status: 200 });
+
+    vi.resetModules();
+    vi.stubEnv('VITE_EMAILJS_SERVICE_ID', 's');
+    vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', 't');
+    vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', 'k');
+    vi.doMock('@emailjs/browser', () => {
+      loaded();
+
+      return { default: { send } };
+    });
+
+    const mod = await import('./emailService');
+
+    expect(loaded).not.toHaveBeenCalled();
+
+    const pending = mod.sendContactMessage({ name: 'Ana', email: 'a@b.co', message: 'olá, tudo' });
+
+    await pending;
+    expect(loaded).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
+  it('sem variáveis, nem o envio nem a pré-carga baixam o SDK', async () => {
+    const loaded = vi.fn();
+
+    vi.resetModules();
+    vi.stubEnv('VITE_EMAILJS_SERVICE_ID', '');
+    vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', '');
+    vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', '');
+    vi.doMock('@emailjs/browser', () => {
+      loaded();
+
+      return { default: { send: vi.fn() } };
+    });
+
+    const mod = await import('./emailService');
+
+    mod.preloadEmailService();
+    await mod
+      .sendContactMessage({ name: 'A', email: 'a@b.co', message: 'x' })
+      .catch(() => undefined);
+    expect(loaded).not.toHaveBeenCalled();
+  });
+
+  it('a pré-carga, configurada, baixa o SDK sem enviar', async () => {
+    const loaded = vi.fn();
+    const send = vi.fn();
+
+    vi.resetModules();
+    vi.stubEnv('VITE_EMAILJS_SERVICE_ID', 's');
+    vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', 't');
+    vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', 'k');
+    vi.doMock('@emailjs/browser', () => {
+      loaded();
+
+      return { default: { send } };
+    });
+
+    const mod = await import('./emailService');
+
+    mod.preloadEmailService();
+    await vi.waitFor(() => expect(loaded).toHaveBeenCalledTimes(1));
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('console.error registra só o status, nunca os campos', async () => {
+    const mod = await load({ service: 's', template: 't', key: 'k' }, () =>
+      Promise.reject({ status: 429, text: 'texto@do.servidor' }),
+    );
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await mod
+      .sendContactMessage({
+        name: 'Ana Secreta',
+        email: 'ana@exemplo.com',
+        message: 'mensagem privada',
+      })
+      .catch(() => undefined);
+
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.calls[0]).toEqual(['Falha no envio, status:', 429]);
+    expect(JSON.stringify(spy.mock.calls)).not.toMatch(/Ana|exemplo|privada/);
+    spy.mockRestore();
+  });
+
+  it('rede (status 0) e erro do serviço também propagam e classificam', async () => {
+    const mod = await load({ service: 's', template: 't', key: 'k' }, () =>
+      Promise.reject({ status: 0, text: '' }),
+    );
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const error = await mod
+      .sendContactMessage({ name: 'Ana', email: 'a@b.co', message: 'olá, tudo bem?' })
+      .catch((e) => e);
+
+    expect(mod.classifySendError(error)).toBe('network');
+    spy.mockRestore();
+  });
 });
