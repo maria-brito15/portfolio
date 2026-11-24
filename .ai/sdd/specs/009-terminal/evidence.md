@@ -169,3 +169,39 @@ Verdict: FAIL (medição) · PENDENTE: decisão da Duda
 - **R-T1.2-3 (`intro` e `hint` sem nome):** o mockup tem "duda@portfolio — digite “ajuda”…"; como o critério proíbe nome no bloco, `intro` ficou "digite “ajuda” para ver os comandos" e `hint` "dica: digite “ajuda”" (o mockup põe `ajuda` em negrito; a T2.3 decide a marcação). Pergunta exata: "O prefixo `duda@portfolio —` da introdução deve voltar (lido de `portfolio`/conteúdo, na T2.2) ou fica sem?"
 - **R-T1.2-4 (EN do `exit` e `descriptions`):** "Exit the terminal" (o requisito dá só o PT "Sair do terminal") e traduções livres das oito descrições do mockup ("lists the commands", "lists the site sections", "who I am", "lists the projects", "resume summary", "education and courses", "email, GitHub and LinkedIn", "back to the start"); `pagesLabel` EN "Prefer no terminal?". Pergunta exata: "Aprova esses textos em EN?"
 - **R-T1.2-5 (forma das descrições):** as oito vivem em `descriptions` (objeto por `CommandId`), não como oito chaves soltas. Pergunta: "Serve?"
+
+## T1.3 `sources.ts`: o único adaptador de conteúdo (TD-008), 2026-11-24
+
+Dependências: T1.1 fechada (bloco acima); gate da 003 conferido (conteúdo em `src/content/`, no `registry`; `resume`, `academics`, `projects` e `contact` têm todos os campos usados; nenhum campo faltou, nada inventado). Arquivos: `src/terminal/sources.ts`, `src/terminal/equivalence.test.ts` (novos), `src/content/importers.test.ts` (nova lista `TERMINAL_READERS = ['src/terminal/sources.ts']`, no molde de RESUME/CATALOG/SHELF_READERS), `design.md` (tabela "Saída de cada comando" e nota v0.2.1). Terminal antigo intacto. Nada importa `sources.ts` ainda, então o bundle do 1º acesso não muda (o terminal novo ficará em chunk próprio quando a T2.2 o ligar).
+
+### Campos fixados (Q-T2; a Duda revê no fechamento)
+- `profileLine(lang)`: `"<resume.name> · <resume.headline[lang]>"`.
+- `projectLines(lang)`: `{ id, date, name }[]`; `date` = `formatDate(start)` (só o ano sem mês; `mês/ano` com mês confirmado); ordem: ano mais recente primeiro, ordem do conteúdo quando indeterminada (`compareDates`).
+- `resumeSummary(lang)`: `{ about, currentProgram?, skillAreaCount }`: primeira frase de `resume.summary[0]`; `degree` do programa com semestre `inProgress`; `resume.skillAreas.length`.
+- `academicSummary(lang)`: por programa, mais recente primeiro (mesma ordem da página): `{ degree, institution, period: "start–end", expected, current }`. Sem nota, disciplina, carga horária ou modalidade.
+- `contactChannels()`: `{ key, value, href }` de e-mail, GitHub e LinkedIn (`contact.servicesEmail` fica de fora).
+- Rotas (lidas da tabela): `pageHref(routeId, lang)` (lança se a rota não existe) e `menuRoutes(lang)` (rotas com `menu: true` por `order`, `label`, `desc` só se existir, `href` por `pathInLang`).
+- Sem texto de interface: rótulos ("previsão", "Para ver os detalhes, abra", link do formulário) ficam para a T1.4 em `ui.terminal`.
+
+```
+Claim: equivalência com o conteúdo (V-06): nomes e contagem de projetos, datas sem mês só com ano, campos do acadêmico, canais, rotas do ls pela tabela, varredura de imports e de literais de conteúdo em src/terminal
+Command: npx vitest run src/terminal/equivalence.test.ts src/content/importers.test.ts
+Exit code: 0
+Summary: 2 arquivos, 26 testes passam (equivalence.test.ts novo; importers.test.ts verde com a nova lista).
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0 (uma 1ª execução parou na etapa 1 por formatação do teste novo, corrigida com prettier --write)
+Summary: 5 etapas OK, `verify: OK em 147,0 s` (orçamento 180 s; testes 60,8 s). `npm run content:check` roda dentro das etapas de testes e geração do verify.
+Verdict: PASS
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T1.3-1 (API além das cinco funções):** acrescentei `pageHref` e `menuRoutes`, porque `sources.ts` é o único do terminal que lê a tabela de rotas (TD-008) e a T1.4 precisa de links e do `ls`. Pergunta: "Serve ter `pageHref` e `menuRoutes` em `sources.ts`?" (nota: `match.ts` da T1.1 já importa `fold` de `routes.ts`; a varredura da T1.3 vale só para `src/content`.)
+- **R-T1.3-2 (retorno é dado, não Block[]):** as funções devolvem objetos tipados e a T1.4 monta os `Block[]` com os rótulos do `ui.terminal` (que ainda não tem chaves para "previsão", "áreas de competência" etc.). Pergunta: "Aceita que a T1.4 acrescente essas chaves PT/EN ao bloco `terminal`?"
+- **R-T1.3-3 (linha do `whoami`):** "nome · cargo" usa `resume.headline` (cargo almejado: "Estágio em Engenharia de Software ..."). Alternativa: `resume.location` (curso e cidade). Pergunta: "Prefere o curso (`location`) em vez do `headline` no `whoami`?"
+- **R-T1.3-4 (canais):** só e-mail, GitHub e LinkedIn; `servicesEmail` omitido (é do contato de serviços). Rótulos "E-mail", "GitHub", "LinkedIn" são nomes próprios fixos em `sources.ts`. Pergunta: "Inclui o e-mail de serviços no `contato`?"
+- **R-T1.3-5 (ordem dos projetos):** mais recente primeiro (como a página de projetos); itens sem ordem determinável mantêm a ordem do conteúdo. Pergunta: "Serve?"
+- **R-T1.3-6 (links de projeto):** `projectLines` não traz link por projeto (o design manda link só para `/projetos`). Pergunta: "O terminal deve linkar cada projeto para `/projetos/<slug>`?"

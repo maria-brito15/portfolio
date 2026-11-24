@@ -1,7 +1,9 @@
 # 009 Terminal, Design
-**Status:** ver `.status` (fonte de verdade)   **Version:** 0.2   **Author:** Claude (arquiteto)   **Date:** 2026-11-19
+**Status:** ver `.status` (fonte de verdade)   **Version:** 0.2.1   **Author:** Claude (arquiteto)   **Date:** 2026-11-19
 **Nota v0.2 (2026-11-22, revisão geral G-01 a G-14):** gate da 003 e ordem 007, 008, 009; textos EN do desconhecido; V-05 e V-12 com varredura alcançável; `sections.ts` na T3.3; "Sair" x "Fechar o terminal" na 404; ordem ler, mostrar, gravar da dica; medição com Lighthouse, LCP e CLS. Nenhum requisito novo.
 **Entrada:** `requirements.md` v1.0 (aprovada em 2026-11-19), `.ai/steering/*`, `design.md` e `requirements.md` da 002 (FR-008, FR-009, FR-010, FR-018, FR-021, FR-027, FR-039, FR-041; TD-006, TD-014, TD-022, TD-024, TD-025), `requirements.md` da 003 (sem design ainda), o mockup `Terminal.dc.html`, e o código atual de `src/terminal/*`, `src/pages/TerminalPage.tsx` e `src/pages/NotFound.tsx` (lidos em 2026-11-19).
+
+**Nota v0.2.1 (2026-11-24, T1.3, Q-T2):** campos de `curriculo` e `academico` fixados na tabela "Saída de cada comando" (nota de versão pedida pela Q-T2, sem requisito novo; a Duda revê no fechamento).
 
 ## Executive Summary
 O terminal atual tem cerca de 3 800 linhas (interpretador de 930 linhas, 20 comandos, extras, índice de seções, redirecionamento com barra de carregamento, sessão com replay). Os FRs aprovados pedem oito comandos sem argumento. Por isso este design **reescreve o terminal no lugar** (Q-001 do PLAN) num módulo pequeno e remove o resto. Sete decisões sustentam o resto:
@@ -79,8 +81,8 @@ Regras e onde moram:
 | `ls` | as rotas com `menu: true`, em ordem: rótulo, descrição, link | tabela de rotas | cada rota |
 | `whoami` | nome, cargo/curso em uma linha | conteúdo de perfil (003) | `/curriculo` (DQ-001) |
 | `projetos` / `projects` | uma linha por projeto: ano (mês só se confirmado, regra 001/FR-013) e nome; frase "Para ver os detalhes, abra /projetos" | conteúdo de projetos (003) | `/projetos` |
-| `curriculo` / `resume` | primeira frase de "sobre mim", curso atual, competências em contagem; **campos exatos fixados quando o design da 003 existir** | conteúdo do currículo (003) | `/curriculo` |
-| `academico` / `academics` | curso, instituição, período ou previsão (nada que não exista no conteúdo) | conteúdo acadêmico (003) | `/academico` |
+| `curriculo` / `resume` | primeira frase de `resume.summary[0]`, curso atual (programa com semestre `inProgress`; ausente se nenhum) e contagem de `resume.skillAreas`; **campos fixados na 009/T1.3** (`resumeSummary`) | `resume.content.ts` e `academics.content.ts` (003) | `/curriculo` |
+| `academico` / `academics` | por programa (mais recente primeiro): `degree`, `institution`, período `start–end` e o marcador `expected` (previsão); sem notas, disciplinas, carga horária nem modalidade; **campos fixados na 009/T1.3** (`academicSummary`) | `academics.content.ts` (003) | `/academico` |
 | `contato` / `contact` | e-mail, GitHub, LinkedIn, e link para o formulário | conteúdo de contato (003) | `/contato` |
 | `home` | navega para a home no idioma da rota; sem saída | rota `home` | (navegação) |
 

@@ -37,6 +37,9 @@ const SHELF_READERS = [
   'src/data/routeStatus.ts',
 ];
 
+// Spec 009 (T1.3, TD-008): `sources.ts` é o único arquivo do terminal que lê o conteúdo.
+const TERMINAL_READERS = ['src/terminal/sources.ts'];
+
 interface SourceFile {
   path: string;
   source: string;
@@ -73,7 +76,8 @@ export function forbiddenImporters(files: readonly SourceFile[]): string[] {
         !/\.test\.tsx?$/.test(f.path) &&
         !CATALOG_READERS.includes(f.path) &&
         !RESUME_READERS.includes(f.path) &&
-        !SHELF_READERS.includes(f.path),
+        !SHELF_READERS.includes(f.path) &&
+        !TERMINAL_READERS.includes(f.path),
     )
     .flatMap((f) =>
       importedPaths(f.source)
