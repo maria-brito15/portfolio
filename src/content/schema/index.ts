@@ -63,3 +63,20 @@ export {
   type LocOf,
   type Rich,
 } from './case';
+export {
+  AuthorshipSchema,
+  EditedOnSchema,
+  PhotoSchema,
+  SHELF_TONES,
+  SLUG_PATTERN,
+  SlugSchema,
+  ToneSchema,
+  makeShelfSchema,
+  slugProblem,
+  toneProblem,
+  type PhotoAuthorship,
+  type Shelf,
+  type ShelfPhoto,
+  type ShelfTone,
+} from './shelf';
+export { itemMarkerProblems, markerProblem, type MarkerOptions } from './marker';
