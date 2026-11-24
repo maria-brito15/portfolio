@@ -50,3 +50,32 @@
 - Marcador de exemplo só é conferido quando o resto do item já passa na forma (comportamento do zod com `superRefine` na prateleira).
 
 **Pendente (depende de navegador):** nada nesta tarefa.
+
+## T1.3 Funções puras da prateleira e `formatDay`
+
+**Claim:** `src/data/personal/shelf.ts` (`groupByYear`, `shelfTotals`, `bookCounts`, `latestEdit`, `toneFor`) e `formatDay(dia, lang)` em `src/content/dates.ts` cumprem os testes da tarefa: ano mais recente primeiro e "sem-data" por último; empate mantém a ordem do arquivo; `ordemIndeterminada` quando falta mês ou os meses são iguais; `media` ausente sem nota (nunca 0); `anoRecente` igual com o relógio falsificado em dois valores; `latestEdit([])` é `undefined`; `toneFor` não muda quando entra item antes; `formatDay` "19 nov 2026" e "nov 19, 2026".
+**Command:** `npx vitest run src/data/personal/shelf.test.ts src/content/dates.test.ts`
+**Exit code:** 0
+**Summary:** 2 arquivos, 28 testes passaram (`shelf.test.ts` 17 novos; `dates.test.ts` +3).
+**Verdict:** PASS
+
+**Claim:** nenhuma função de `shelf.ts` usa `Date.now`, `new Date()` sem argumento nem `Intl`.
+**Command:** `git grep -n -E "Date\.now|new Date\(\)|Intl\." -- src/data/personal/shelf.ts`
+**Exit code:** 1
+**Summary:** nenhuma ocorrência.
+**Verdict:** PASS
+
+**Claim:** o repositório inteiro continua verde.
+**Command:** `npm run verify` (duas execuções; a segunda com a máquina ociosa, nada em paralelo)
+**Exit code:** 0 (as duas)
+**Summary:** 5 de 5 etapas OK. 1a: 231,2 s (suíte 113,1 s); 2a, ociosa: 219,1 s (suíte 115,6 s; formatação 17,1, lint 39,1, tipos 30,4, geração 17,0). 2164 testes passaram em 167 arquivos. Os dois tempos passam do orçamento de 180 s e da suíte de 90 s (o `verify` avisa "ORÇAMENTO excedido"); a repetição ociosa não baixou, então não é só carga momentânea. Uma execução intermediária falhou no `importers.test.ts` (ver nota 1) e no lint (blank line), ambos corrigidos antes das duas execuções acima.
+**Verdict:** PASS (exit 0, com ressalva de tempo: orçamento excedido, a decidir pela Duda)
+
+**Notas de implementação (a confirmar pela Duda):**
+1. `shelf.ts` não pode importar valores de `schema/` (o teste `importers.test.ts` da 003 proíbe, pois puxaria o zod para o navegador). Por isso importa só tipos e repete as listas de 6 tons e 4 estados (`TONES`, `STATES`); `shelf.test.ts` confere que são iguais a `SHELF_TONES` e `BOOK_STATES`.
+2. `shelfTotals(itens, dateOf)` recebe também `dateOf` (filme usa `assistidoEm`, livro `lidoEm`); a tabela do design lista só `itens`. `media` sai sem arredondar (a casa decimal e a vírgula são da exibição, T3.2).
+3. O design não diz se o grupo "sem-data" leva `ordemIndeterminada`; ficou `false` (sem mês a comparar, ordem do arquivo). Dentro de um ano, `ordemIndeterminada` é verdadeiro se algum par vizinho já ordenado for indeterminado pela `compareDates`.
+4. `formatDay` escreve o dia sem zero à esquerda ("7 fev 2026"); o design só dá o exemplo do dia 19. Fora do formato `AAAA-MM-DD` devolve texto vazio (como o `formatDay` antigo de `review.ts`, que fica até a T3.9).
+5. Nenhum CSV, coluna ou dado do Letterboxd foi suposto (PEND-001).
+
+**Pendente (depende de navegador):** nada nesta tarefa.

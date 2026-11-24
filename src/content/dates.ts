@@ -25,3 +25,18 @@ export function compareDates(a: ProjectDate, b: ProjectDate): DateOrder {
 
   return a.month < b.month ? 'a-antes' : 'b-antes';
 }
+
+/**
+ * "19 nov 2026" (PT) / "nov 19, 2026" (EN) a partir de `AAAA-MM-DD`. Só o texto: quem valida o dia
+ * é o `CalendarDateSchema`. Fora do formato devolve vazio. Tabela fixa de meses, sem API de locale.
+ */
+export function formatDay(dia: string, lang: Lang): string {
+  const match = /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.exec(dia);
+
+  if (!match) return '';
+
+  const month = MONTHS[lang][Number(match[2]) - 1];
+  const day = Number(match[3]);
+
+  return lang === 'pt' ? `${day} ${month} ${match[1]}` : `${month} ${day}, ${match[1]}`;
+}

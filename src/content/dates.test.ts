@@ -1,4 +1,4 @@
-import { compareDates, formatDate } from './dates';
+import { compareDates, formatDate, formatDay } from './dates';
 
 describe('formatDate', () => {
   it('sem mês mostra só o ano, nos dois idiomas', () => {
@@ -40,5 +40,31 @@ describe('compareDates (as 5 linhas da tabela "Exibição de data")', () => {
     expect(compareDates({ year: 2025, month: 7 }, { year: 2025, month: 3 })).toBe('b-antes');
     expect(compareDates({ year: 2026 }, { year: 2025, month: 1 })).toBe('b-antes');
     expect(compareDates({ year: 2025 }, { year: 2025, month: 3 })).toBe('indeterminada');
+  });
+});
+
+describe('formatDay', () => {
+  it('PT e EN, sem zero à esquerda no dia', () => {
+    expect(formatDay('2026-11-19', 'pt')).toBe('19 nov 2026');
+    expect(formatDay('2026-11-19', 'en')).toBe('nov 19, 2026');
+    expect(formatDay('2026-02-07', 'pt')).toBe('7 fev 2026');
+    expect(formatDay('2026-02-07', 'en')).toBe('feb 7, 2026');
+  });
+
+  it('os 12 meses saem da tabela fixa', () => {
+    const all = (lang: 'pt' | 'en') =>
+      Array.from({ length: 12 }, (_, i) =>
+        formatDay(`2026-${String(i + 1).padStart(2, '0')}-15`, lang),
+      );
+
+    expect(all('pt')[11]).toBe('15 dez 2026');
+    expect(all('en')[4]).toBe('may 15, 2026');
+    expect(new Set(all('pt')).size).toBe(12);
+  });
+
+  it('fora do formato devolve vazio', () => {
+    expect(formatDay('2026-13-01', 'pt')).toBe('');
+    expect(formatDay('19/11/2026', 'en')).toBe('');
+    expect(formatDay('', 'pt')).toBe('');
   });
 });
