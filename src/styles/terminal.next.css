@@ -73,3 +73,44 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* Página /terminal nova (T2.4): só tokens; sem animação nem transição. */
+.tpage {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--space-5);
+}
+.tpage h1 {
+  margin: 0;
+}
+.tpage-exit {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--accent);
+}
+.tpage-exit:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.tpage-hint,
+.tpage-pages p {
+  margin: 0;
+}
+.tpage-pages ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+}
+.tpage-pages a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  color: var(--accent);
+}
+.tpage-pages a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -349,3 +349,55 @@ Verdict: PENDENTE (T5.1: axe, contraste e captura em Chrome)
 - **R-T2.2-6 (foco na montagem, T4.1):** o `Terminal` não tem prop de foco inicial; a T4.1 precisa dela (ou de um `ref`) para "foco na linha de comando ao abrir pela 404". Pergunta: "Posso acrescentar uma prop `autoFocus` opcional (falsa por padrão) na T4.1?"
 - **R-T2.2-7 (classes novas):** prefixo `terminal-*` (sem colisão com `term-*` do CSS antigo, que ainda é carregado no `main.tsx`). `terminal-ok` existe para o tom `ok`, que nenhum comando usa hoje.
 - **Pendente herdado:** estouro transitório do 1º acesso (R-T1.2-1, R-T1.4-1) não foi remedido (esta tarefa não muda o `index`).
+
+## T2.4 `TerminalPage.next.tsx` e o HTML pré-renderizado (TD-009), 2026-11-24
+
+Dependências T2.3 e T1.2 (e T2.2): fechadas. Arquivos novos: `src/pages/TerminalPage.next.tsx`, `scripts/prerenderTerminal.test.ts`. Alterados: `src/styles/terminal.next.css` (acréscimo `.tpage*`, só tokens, sem animation/transition), `src/terminal/Terminal.next.test.tsx` (ver R-T2.4-5). Rota e `lazyPages` atuais, terminal antigo e `.status` intactos; nada importa a página nova ainda (a T3.1 a liga), então o `index` não cresce.
+
+Como ficou: `div.tpage` dentro do `main` da casca `bare`, na ordem do DOM: `Link` "Sair do terminal" (para `pageHref('home', lang)`), `h1` "Terminal", dica (`p[hidden]` quando `useTerminalHint()` diz já vista), `Terminal.next` só depois da hidratação (`useSyncExternalStore`, servidor `false`), `nav` com a lista "Prefere sem terminal?" (um link por rota de menu, de `menuRoutes`, com `desc` quando existe) e `<noscript>` com `ui.terminal.noJs`, depois da lista (por isso "acima" no texto vale). Textos só de `ui.terminal`; nenhuma chave nova. O `prerender` (react-dom/static) emite o conteúdo do `<noscript>`: o fallback do TD-009 não foi necessário.
+
+```
+Claim: HTML pré-renderizado de /terminal e /en/terminal (V-10): um main, um h1, lang e data-shell=bare, "Sair do terminal" primeiro e link para a home do idioma, lista de rotas do menu como links (contagem e hrefs da tabela), dica e mensagem sem JavaScript, sem form, input nem role=log, /terminal fora da lista, canonical e hreflang recíprocos (G-09), rota bare e fora do menu
+Command: npx vitest run scripts/prerenderTerminal.test.ts
+Exit code: 0
+Summary: 1 arquivo, 13 testes passam (projeto unit, Node, 3,7 s).
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0 (3 execuções anteriores pararam: tipos e lint no teste novo, corrigidos; depois a suíte falhou 2 vezes por timeout de 20 s no teste de 50 entradas da T2.2 sob carga, ver R-T2.4-5)
+Summary: 5 etapas OK, `verify: OK em 166,9 s` (orçamento 180 s; testes 75,4 s, 2176 passam).
+Verdict: PASS
+```
+```
+Claim: build e dist válidos
+Command: npm run build && node scripts/checkDist.mjs dist
+Exit code: 0 e 0
+Summary: `checkDist: OK (52 páginas)`.
+Verdict: PASS
+```
+```
+Claim: a página nova não piora o JS do 1º acesso
+Command: nenhum (a página não está no grafo: nada a importa até a T3.1, que a liga pelo `lazy` já existente)
+Exit code: n/a
+Summary: o estouro transitório de ~174 B (R-T1.2-1, R-T1.4-1) não foi remedido. Medição do chunk e do CSS fica na T5.2.
+Verdict: PENDENTE (T3.1/T5.2)
+```
+```
+Claim: sem divergência de hidratação e sem CLS ao montar o terminal; ordem de foco com a página real; visual
+Command: nenhum (exige navegador; Playwright/Chrome/Lighthouse negados). O teste de hidratação existente da 002 (`src/mount.test.tsx`) roda no verify, mas a página nova só entra na rota na T3.1
+Exit code: n/a
+Summary: por construção o servidor e a 1ª hidratação renderizam o mesmo (terminal só depois, snapshot `false`; dica com snapshot de servidor `false`). Altura do `hidden` da dica e reserva de espaço do terminal não medidos.
+Verdict: PENDENTE (T3.1: hidratação com a rota real; T5.1/T5.2: CLS, axe, foco)
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T2.4-1 (`nav` nomeado pelo rótulo visível, não `aria-label="Páginas"`):** o design diz `nav aria-label="Páginas"`, mas `ui.terminal` não tem texto "Páginas"/"Pages" (e o critério proíbe chave nova). Usei `aria-labelledby` apontando para o texto visível "Prefere sem terminal?" / "Prefer no terminal?". Pergunta exata: "Aceita o nome do `nav` ser 'Prefere sem terminal?', ou crio a chave `terminal.pagesNav` ('Páginas'/'Pages')?"
+- **R-T2.4-2 (dica com `hidden`, altura):** a dica some com o atributo `hidden` (display none) quando já vista; o design pede "sem mudar a altura da linha", o que o `hidden` não garante (o layout é uma grade com `gap`, então a coluna sobe uma linha). Não mexi para evitar CSS sem medição. Pergunta exata: "A dica deve esconder com `visibility: hidden` (mantém a altura, mas deixa um vazio) ou com `hidden` (some, e o conteúdo sobe uma linha após a hidratação, possível CLS)?" Medir na T5.2.
+- **R-T2.4-3 (terminal sem marcador reservado):** como a T2.2 já está fechada, a seção do terminal usa o `Terminal.next` real, só no cliente; sem altura reservada no HTML estático (o formulário e os atalhos entram depois da hidratação, empurrando a lista de páginas). Pergunta exata: "Reservo uma altura mínima no servidor para o terminal (evita CLS, deixa um vazio sem JavaScript) ou aceita o deslocamento?" Medição na T5.2 decide.
+- **R-T2.4-4 (importação estática do terminal na página):** `TerminalPage.next` importa `Terminal.next` estático (mesmo chunk lazy da página), em vez de `lazy()` próprio; assim o HTML da página e o terminal chegam juntos e a página nunca fica sem o terminal depois da hidratação. Pergunta: "Serve, ou prefere `lazy()` separado para o terminal (a lista de páginas sai mais cedo, o terminal chega depois)?"
+- **R-T2.4-5 (ajuste de teste da T2.2, fora do escopo estrito):** `Terminal.next.test.tsx` > "o registro guarda no máximo 50 entradas" levava ~13 s sozinho e estourava o timeout de 20 s sob carga, derrubando o `verify` (e os testes seguintes em cascata). Troquei `user.type('{Enter}')` por `fireEvent.submit(form)` (mesmo caminho do Enter pelo `onSubmit`), e o teste caiu para ~8,5 s. Nenhum limite de orçamento ou timeout global foi editado. Pergunta: "Serve o ajuste? Ele ainda leva ~8,5 s: prefere reduzir para menos iterações ou elevar o timeout só desse teste?"
+- **R-T2.4-6 (teste em `.ts` com `createElement`):** o teste é `.ts` (projeto `unit`, Node, sem jsdom, como `prerender.test.ts`) e usa `createElement` com `children` por prop, com `eslint-disable react/no-children-prop` só nesse trecho (necessário porque o tipo do provedor exige `children` e a regra proíbe a forma de argumentos extra com os overloads). Pergunta: "Serve, ou prefere o teste em `.tsx` no projeto `dom` (jsdom, mais lento)?"
+- **R-T2.4-7 (estilo da página):** classes novas `tpage*` em `terminal.next.css` (fora do `terminal.css` antigo, ainda carregado no `main.tsx`); layout simples (uma coluna de até 48 rem), alvos ≥ 44 px, foco visível de 3 px. Visual não conferido em navegador. Pergunta: "O visual da página (coluna única, lista de páginas abaixo do terminal) segue o mockup `Terminal.dc.html`?"
+- **Pendente herdado:** estouro transitório do 1º acesso (R-T1.2-1, R-T1.4-1); `useTerminalHint(true)` grava a marca ao montar a página (não ao montar o `Terminal`), igual a DQ-008 ("ao abrir").

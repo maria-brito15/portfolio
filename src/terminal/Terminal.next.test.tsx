@@ -142,13 +142,11 @@ describe('Terminal novo: Enter e registro (V-03)', () => {
     ).toContain(pathInLang('/projetos', 'pt'));
   });
 
-  it('o registro guarda no máximo 50 entradas', async () => {
-    const user = userEvent.setup();
-
+  it('o registro guarda no máximo 50 entradas', () => {
     renderTerminal();
     for (let i = 0; i < 52; i++) {
       fireEvent.change(field(), { target: { value: i % 2 ? 'ls' : 'ajuda' } });
-      await user.type(field(), '{Enter}');
+      fireEvent.submit(field().closest('form')!);
     }
     expect(log().children).toHaveLength(50);
   });
