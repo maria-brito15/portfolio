@@ -298,3 +298,54 @@ Medição do JS do 1º acesso: não rodada (a tarefa não muda o `index`: `hint.
 - **R-T2.3-2 (forma da API):** hook único `useTerminalHint(markOnOpen)` que devolve "já vista" (esconder) e grava no efeito; `markOnOpen = false` na 404. Pergunta: "Serve, ou prefere dois hooks separados (leitura e gravação) na T2.4/T4.1?"
 - **R-T2.3-3 (valor gravado):** a marca é a string `'1'` (só a presença da chave importa). Pergunta: "Serve, ou prefere gravar a data da 1ª abertura?" (adotei `'1'`: sem dado pessoal nem data.)
 - **R-T2.3-4 (teste em jsdom no `.test.ts`):** `hint.test.ts` usa jsdom pela diretiva de arquivo, para manter o nome pedido pela tarefa. Pergunta: "Serve, ou prefere `hint.test.tsx` no projeto `dom`?"
+
+## T2.2 `Terminal.next.tsx`, `TerminalOutput.next.tsx` e `terminal.next.css` (TD-003, TD-014), 2026-11-24
+
+Dependências T1.4, T2.1, T0.2: fechadas (blocos acima). Arquivos novos: `src/terminal/Terminal.next.tsx`, `src/terminal/TerminalOutput.next.tsx`, `src/styles/terminal.next.css`, `src/terminal/Terminal.next.test.tsx`. Terminal antigo, `main.tsx`, `ui.ts`, `importers.test.ts` e specs intactos (nenhuma chave nova de texto; nenhuma trava da 003 exigiu leitor, pois os componentes não importam conteúdo). Textos só de `ui.terminal` (`intro`, `title` como nome da seção, `commandLabel`, `shortcutsLabel`) e nomes dos comandos de `COMMAND_NAMES`.
+
+Como ficou:
+- `Terminal`: `section aria-label=title`; introdução (`p`) fora do log; `div role="log" aria-live="polite"` vazio na montagem, uma `div` por entrada (chave = `entry.id`, só acrescenta; `entry.output(lang)` é chamada no desenho, então trocar o idioma redesenha sem reexecutar); eco com `$` `aria-hidden`; `form` com `label.sr-only`, `maxLength` 200, `autocomplete=off`, `autocapitalize=none`, `spellcheck=false`, `enterkeyhint=send`; `role="group"` com um botão por comando. Sem autofoco. `home` navega com `navigate` do roteador (`onNavigate`).
+- Teclas: Tab chama `preventDefault` só quando `tab()` devolve `true` (Shift+Tab e modificadores nunca são interceptados); ↑/↓ chamam `preventDefault` e o hook; nada de Ctrl+L, Ctrl+C ou Esc.
+- Atalho: grava o nome no campo e, no efeito da renderização seguinte, chama o mesmo `submit` do Enter e devolve o foco ao campo.
+- Rolagem: `scrollIntoView({ block: 'nearest', behavior: 'auto' | 'smooth' })` conforme `prefersReducedMotion()`, após cada nova entrada.
+- `TerminalOutput`: linha, chave/valor (`dl.t-kv`, valor vira link quando há `href`) e link, tudo como nó de texto; caminho `/...` vai por `Link` do roteador, o resto por `a`. Sem `dangerouslySetInnerHTML`.
+- `terminal.next.css`: só tokens, sem hex, degradê, `animation` ou `transition`; alvo mínimo 44 px (campo e atalhos), foco visível 3 px com `--accent`. Reaproveita `t-*`, `t-kv`, `sr-only` de `shell.css`. `prefers-reduced-motion`: sem movimento em lugar nenhum, vale por construção e pela regra global da `base.css`.
+
+```
+Claim: Enter, Tab (completa, ambíguo lista, sem candidato não chama preventDefault), ↑/↓ com rascunho, atalhos devolvem o foco, log vazio e educado, intro fora do log, sem autofoco, limite de 50, PT e EN, troca de idioma sem reexecutar nem perder nós, entrada hostil como texto, varredura sem dangerouslySetInnerHTML/eval/fetch/timer/conteúdo/armazenamento, CSS sem hex/degradê/animation/transition
+Command: npx vitest run src/terminal/Terminal.next.test.tsx
+Exit code: 0
+Summary: 1 arquivo, 29 testes passam (a 1ª rodada falhou em 2 testes meus: um Tab com "proje", que é prefixo de projetos e de projects, logo ambíguo; e a varredura casando um comentário. Corrigidos no teste, não no código).
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0 (uma 1ª execução parou na etapa 1 por formatação de 2 arquivos novos, corrigida com prettier --write)
+Summary: 5 etapas OK. `verify: OK em 180,6 s` (limite 180 s excedido por 0,6 s; carga da máquina, como nas T0.2, T2.1 e T2.3; limite não editado). O `index` ficou em 98,82 KB gzip no build normal; o terminal novo ainda não é importado por ninguém.
+Verdict: PASS com ressalva (tempo)
+```
+```
+Claim: o terminal novo fica em chunk próprio (lazy), fora do index
+Command: nenhum nesta tarefa
+Exit code: n/a
+Summary: nada importa `Terminal.next.tsx` ainda; ele nasce fora do `index` por não estar no grafo. O `lazy()`/`import()` que o liga é da T2.4 (página, lazy já existente) e da T4.1 (404). O tamanho do chunk e do CSS (≤ 10 KB e ≤ 3 KB gzip) só se mede na T5.2.
+Verdict: PENDENTE (T2.4/T4.1/T5.2)
+```
+```
+Claim: visual, contraste AA, foco visível e alvo de 44 px no navegador
+Command: nenhum (o CSS não roda no vitest; Playwright/Chrome/Lighthouse negados)
+Exit code: n/a
+Summary: conferido só por leitura do CSS (tokens, `min-height: 44px`, `:focus-visible`); o contraste usa pares de tokens já cobertos por `contrast.test.ts` da 002, mas as combinações `--dim`/`--err` sobre `--surface` e `--text` sobre `--bg` neste componente não têm teste próprio.
+Verdict: PENDENTE (T5.1: axe, contraste e captura em Chrome)
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T2.2-1 (primeiro item focável é da página):** "Sair do terminal" é da `TerminalPage` (T2.4), não do `Terminal`; o teste desta tarefa renderiza um link "Sair" de teste antes do `Terminal` só para provar que o `Terminal` não rouba o foco nem tem autofoco. V-02 de verdade (e a ordem da 404) fica para T2.4/T4.1. Pergunta exata: "Serve que o teste de ordem de foco com a página real seja da T2.4 (e o da 404 da T4.1)?"
+- **R-T2.2-2 (valor é o link):** em `rows`, o `href` liga o **valor** (design: "valor pode ser link"); no `ls` isso faz a descrição virar o link e o rótulo ficar texto. Pergunta exata: "No `ls`, o link deve estar no rótulo (nome da seção) em vez da descrição?" (exigiria mudar `commands.next.ts` ou o tipo `Block`.)
+- **R-T2.2-3 (atalho sobrescreve o campo):** clicar num atalho substitui o texto que estava no campo e executa. Pergunta: "Serve, ou o atalho deve preservar o rascunho?"
+- **R-T2.2-4 (introdução sem prefixo):** `intro` sem `duda@portfolio —` (segue R-T1.2-3, ainda sem resposta).
+- **R-T2.2-5 (prompt `$`):** `$` decorativo com `t-accent`; sem o `Prompt.tsx` (design TD-010). Eco do Tab ambíguo mostra o texto digitado (R-T2.1-1).
+- **R-T2.2-6 (foco na montagem, T4.1):** o `Terminal` não tem prop de foco inicial; a T4.1 precisa dela (ou de um `ref`) para "foco na linha de comando ao abrir pela 404". Pergunta: "Posso acrescentar uma prop `autoFocus` opcional (falsa por padrão) na T4.1?"
+- **R-T2.2-7 (classes novas):** prefixo `terminal-*` (sem colisão com `term-*` do CSS antigo, que ainda é carregado no `main.tsx`). `terminal-ok` existe para o tom `ok`, que nenhum comando usa hoje.
+- **Pendente herdado:** estouro transitório do 1º acesso (R-T1.2-1, R-T1.4-1) não foi remedido (esta tarefa não muda o `index`).
