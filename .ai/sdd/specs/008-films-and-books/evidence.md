@@ -418,3 +418,18 @@
 1. "Reescrever" foi lido como poda: o arquivo já usava só tokens da 002; mantive as regras vivas sem reformular o visual (mudança visual sem referência seria inventar). Pergunta: "ok a poda, ou quer um redesenho visual das páginas /pessoal?"
 2. O arquivo é compartilhado com música, teatro e hub (`pe-entries`, `pe-index`, `pe-cards`, `pe-num`...), por isso essas classes ficaram. Pergunta: "ok?"
 3. Removi dois testes de `editorial.test.tsx` que amarravam o CSS a classes sem uso (`.pe-row-link`, `.pe-split`) e os substituí por equivalentes das classes vivas. Pergunta: "ok?"
+
+## T4.1 Remove Functions, `books.ts`, `films.ts`, `hardcover.ts` e a sonda
+
+- Claim: removidos `netlify/functions/personal-books.mts` e `personal-films.mts`; `netlify/personal/{books,films,hardcover}.ts` e os testes `{books,films,hardcover,qa}.test.ts`; `scripts/hardcoverProbe.mjs`, `hardcoverProbe.test.ts` e o script `personal:probe` do `package.json`. Ficam (T5.1): `netlify/personal/{letterboxd,letterboxdCsv,tmdb,cache}.ts` e testes, fixture RSS, `data/letterboxd-history.json`, `@netlify/blobs`, `[functions]`, `.env.example`, `envExample.test.ts`, `scripts/importLetterboxd.mjs`. Dependência T3.9 fechada (bloco acima).
+- Command: `git grep -n -E "personal-books|personal-films|hardcover|personal:probe" -- src scripts netlify package.json netlify.toml` (antes e depois); `npx tsc --noEmit`; `npm run verify`
+- Exit code: tsc 0; verify 0
+- Summary: ANTES, importadores dos removidos: só o próprio conjunto (as 2 Functions importam `books`/`films`; `qa.test.ts` importa `films`; a sonda importa `hardcover.ts`); nenhum arquivo que fica os importa (`letterboxd/letterboxdCsv/tmdb/cache` e seus testes importam só entre si e tipos de `src/data/personal/types`). DEPOIS, restam: comentário em `netlify/personal/tmdb.ts:232` (string "personal-films: tmdb", dentro do que sai na T5.1), `src/data/personal/profiles.ts` (`HARDCOVER_PROFILE`, aguarda PEND-002), `types.ts:10` (tipo `Source`, sai com `netlify/personal` na T5.1), `searchRanking.ts:46-47` (palavra-chave de busca "hardcover" para livros; fora da lista da tarefa, não tocada). Variante com escopo: o grep literal não dá exit 1 por essas 4 ocorrências, todas fora do conjunto da T4.1. `tsc` sem erro. `verify` 5 de 5 OK em 1966,5 s (lint 1704,5 s com a máquina muito carregada, um processo node com 2,6 GB; suíte 165,4 s; formatação 20,8 s; tipos 55,5 s; geração 20,3 s): exit 0 com orçamento estourado (90 s e 180 s), por carga da máquina, não por falha. `headers.test.ts` e `envExample.test.ts` passaram dentro da suíte.
+- Verdict: PASS com ressalva
+
+**Divergência (a confirmar):** o critério "`importLetterboxd.mjs` antigo ainda executa o `--ajuda`" não é verificável: `node scripts/importLetterboxd.mjs --ajuda` falha com `ERR_MODULE_NOT_FOUND` (`letterboxdCsv.ts` importa `./letterboxd` sem extensão, que o Node 24 puro não resolve), **igual antes da T4.1** (conferido com `git stash`); o script antigo também não tem `--ajuda` (isso é do importador novo, T2.3). Nada que ele importa saiu nesta tarefa.
+
+**Recomendações adotadas, a confirmar:**
+1. `netlify.toml` mantém `[functions] directory = "netlify/functions"`, e a pasta `netlify/functions/` agora está vazia (some do git). Pergunta: "ok manter assim até a T5.1, já que o Netlify só avisa de diretório ausente?"
+2. A palavra "hardcover" em `searchRanking.ts` (busca do site) ficou. Pergunta: "ok manter, ou removo a palavra-chave na T5.1/T6.5 (a varredura V-10 cobre `src`)?"
+3. Lint em 1704 s: causa provável o `.claude/worktrees/` não versionado na raiz sendo varrido, a confirmar. Pergunta: "quer que o `eslint.config` ignore `.claude/`?" (não alterei: fora da spec.)
