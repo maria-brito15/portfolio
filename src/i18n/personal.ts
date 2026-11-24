@@ -7,7 +7,7 @@ export const personalPt = {
     hint: 'Conteúdo de exemplo para validar o layout. Nada aqui foi lido, assistido ou ouvido pela Duda.',
     item: 'fictício',
   },
-  rating: { none: 'sem nota' },
+  rating: { none: 'sem nota', label: (value: string) => `nota ${value} de 5` },
   state: {
     loading: 'Carregando…',
     error: 'Não foi possível carregar agora.',
@@ -140,7 +140,7 @@ export const personalEn = {
     hint: 'Example content to validate the layout. Nothing here was read, watched or listened to by Duda.',
     item: 'placeholder',
   },
-  rating: { none: 'no rating' },
+  rating: { none: 'no rating', label: (value: string) => `rating ${value} out of 5` },
   state: {
     loading: 'Loading…',
     error: 'Could not load right now.',

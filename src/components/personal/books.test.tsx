@@ -168,7 +168,7 @@ describe('BooksShelves: favoritos, atividade e perfil', () => {
     const section = screen.getByRole('region', { name: 'Favoritos · nota 5' });
 
     expect(within(section).getAllByRole('listitem')).toHaveLength(favoriteBooks(mockBooks).length);
-    expect(within(section).getByRole('img', { name: '5 de 5' })).toBeInTheDocument();
+    expect(within(section).getByRole('img', { name: 'nota 5 de 5' })).toBeInTheDocument();
   });
 
   it('sem nenhum livro nota 5, a seção de favoritos não aparece', () => {

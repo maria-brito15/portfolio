@@ -121,15 +121,119 @@
   color: var(--dim);
 }
 
+/* ---------- Capa da prateleira (008, TD-004, Q-D6) ----------
+   Os 6 tons de apoio do item mapeiam nos 4 escuros da 002 por aqui, sem tocar em tokens.css:
+   peach e sky dividem --tone-dark-1; lilac e pink dividem --tone-dark-2. O texto é sempre --text
+   (matriz de contrast.test.ts) e a borda é o --divider da página, nunca sobre o tom. */
+:root {
+  --shelf-peach: var(--tone-peach);
+  --shelf-lilac: var(--tone-lilac);
+  --shelf-mint: var(--tone-mint);
+  --shelf-lemon: var(--tone-lemon);
+  --shelf-sky: var(--tone-sky);
+  --shelf-pink: var(--tone-pink);
+}
+[data-theme='dark'] {
+  --shelf-peach: var(--tone-dark-1);
+  --shelf-lilac: var(--tone-dark-2);
+  --shelf-mint: var(--tone-dark-3);
+  --shelf-lemon: var(--tone-dark-4);
+  --shelf-sky: var(--tone-dark-1);
+  --shelf-pink: var(--tone-dark-2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --shelf-peach: var(--tone-dark-1);
+    --shelf-lilac: var(--tone-dark-2);
+    --shelf-mint: var(--tone-dark-3);
+    --shelf-lemon: var(--tone-dark-4);
+    --shelf-sky: var(--tone-dark-1);
+    --shelf-pink: var(--tone-dark-2);
+  }
+}
+.pe-shelfcover {
+  margin: 0;
+}
+.pe-shelfcover-frame {
+  box-sizing: border-box;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--divider);
+}
+.pe-shelfcover-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pe-shelfcover--block {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-3);
+  color: var(--text);
+  font-size: var(--fs-chrome);
+  overflow-wrap: anywhere;
+}
+.pe-shelfcover--block[data-tone='peach'] {
+  background: var(--shelf-peach);
+}
+.pe-shelfcover--block[data-tone='lilac'] {
+  background: var(--shelf-lilac);
+}
+.pe-shelfcover--block[data-tone='mint'] {
+  background: var(--shelf-mint);
+}
+.pe-shelfcover--block[data-tone='lemon'] {
+  background: var(--shelf-lemon);
+}
+.pe-shelfcover--block[data-tone='sky'] {
+  background: var(--shelf-sky);
+}
+.pe-shelfcover--block[data-tone='pink'] {
+  background: var(--shelf-pink);
+}
+.pe-shelfcover-title {
+  font-weight: 700;
+  line-height: 1.3;
+}
+.pe-shelfcover figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--fs-chrome);
+  color: var(--text-muted);
+}
+
 /* ---------- Nota, aviso e rodapé ---------- */
 .pe-rating {
-  font-size: 0.95rem;
-  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   white-space: nowrap;
-  color: var(--tone, var(--warn));
 }
-.pe-rating--none {
-  color: var(--dim);
+.pe-star {
+  display: block;
+  flex: none;
+}
+.pe-star-line {
+  fill: none;
+  stroke: var(--control-border);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.pe-star-line--full {
+  stroke: var(--accent);
+}
+.pe-star-fill {
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.pe-rating-value {
+  margin-left: var(--space-2);
+  font-size: var(--fs-chrome);
+  color: var(--text);
 }
 .pe-foot {
   display: grid;

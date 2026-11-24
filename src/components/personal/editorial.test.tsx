@@ -9,7 +9,6 @@ import { RouterProvider } from '../../router';
 import AttributionFooter from './AttributionFooter';
 import CoverFigure from './CoverFigure';
 import EditorialHeader from './EditorialHeader';
-import RatingStars from './RatingStars';
 import SectionIndex from './SectionIndex';
 import StaleNotice from './StaleNotice';
 
@@ -120,27 +119,6 @@ describe('CoverFigure (CL-18)', () => {
     render(<CoverFigure alt="x" title="T" caption="Legenda" />, { wrapper });
 
     expect(screen.getByText('Legenda').tagName).toBe('FIGCAPTION');
-  });
-});
-
-describe('RatingStars (CL-22, CL-37)', () => {
-  it('estrelas em texto, com o equivalente acessível em PT', () => {
-    render(<RatingStars rating={3.5} />, { wrapper });
-
-    expect(screen.getByRole('img', { name: '3,5 de 5' })).toHaveTextContent('★★★½');
-  });
-
-  it('em inglês', () => {
-    window.history.replaceState(null, '', '/en');
-    render(<RatingStars rating={4} />, { wrapper });
-
-    expect(screen.getByRole('img', { name: '4 out of 5' })).toHaveTextContent('★★★★');
-  });
-
-  it('sem nota: travessão e "sem nota", sem quebrar', () => {
-    render(<RatingStars />, { wrapper });
-
-    expect(screen.getByRole('img', { name: 'sem nota' })).toHaveTextContent('—');
   });
 });
 

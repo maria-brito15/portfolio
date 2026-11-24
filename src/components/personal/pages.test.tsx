@@ -84,11 +84,11 @@ describe('FilmsDiary com o mock (CL-22, CL-25, CL-13)', () => {
     expect(screen.getByText('PLACEHOLDER DATA')).toBeInTheDocument();
   });
 
-  it('filme sem nota mostra "sem nota"; com nota, o texto acessível', () => {
+  it('filme sem nota não mostra nada de nota; com nota, o texto acessível (008, T3.1)', () => {
     render(<FilmsDiary state={ready(mockFilms)} retry={noop} />, { wrapper });
 
-    expect(screen.getAllByRole('img', { name: 'sem nota' })).toHaveLength(1);
-    expect(screen.getByRole('img', { name: '3,5 de 5' })).toHaveTextContent('★★★½');
+    expect(screen.queryAllByRole('img', { name: 'sem nota' })).toHaveLength(0);
+    expect(screen.getByRole('img', { name: 'nota 3,5 de 5' })).toHaveTextContent('3,5');
   });
 
   it('marcas de série, revisto e curtido', () => {
@@ -298,7 +298,7 @@ describe('BooksShelves com o mock (CL-21)', () => {
   it('nota, páginas, estado e nota editorial', () => {
     render(<BooksShelves state={ready(mockBooks)} retry={noop} />, { wrapper });
 
-    expect(screen.getByRole('img', { name: '4,5 de 5' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'nota 4,5 de 5' })).toBeInTheDocument();
     expect(screen.getByText('412 páginas')).toBeInTheDocument();
     expect(screen.getByText('pausado')).toBeInTheDocument();
     expect(screen.getByText('abandonado')).toBeInTheDocument();
@@ -338,7 +338,7 @@ describe('BooksShelves com o mock (CL-21)', () => {
     expect(container.querySelector('aside')).toBeNull();
   });
 
-  it('livro lido sem nota diz "sem nota"; lendo sem nota não mostra nada', () => {
+  it('livro sem nota, lido ou lendo, não mostra nada de nota (008, T3.1)', () => {
     render(
       <BooksShelves
         state={ready([
@@ -350,7 +350,7 @@ describe('BooksShelves com o mock (CL-21)', () => {
       { wrapper },
     );
 
-    expect(screen.getAllByRole('img', { name: 'sem nota' })).toHaveLength(1);
+    expect(screen.queryAllByRole('img', { name: 'sem nota' })).toHaveLength(0);
   });
 
   it('selo de dados fictícios e rodapé', () => {

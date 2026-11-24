@@ -112,3 +112,41 @@
 3. O teste de tempo roda o `validateAll` sem `contentDir` (só schema e arquivos de imagem; a fixture não tem imagem). O `contentGuard` com alias é da T6.1.
 
 **Pendente (depende de navegador):** nada nesta tarefa (LCP, INP e CLS com 500 itens ficam na T6.3).
+
+## T3.1 `RatingStars` em SVG, `Cover` e mapeamento de tons por CSS
+
+**Claim:** `RatingStars` desenha 5 estrelas SVG (cheia, meia por `clipPath` com id único por instância, vazia), `role="img"` com "nota 4,5 de 5" / "rating 4.5 out of 5", número visível ao lado; sem nota nada é renderizado. `Cover` é bloco tipográfico 2:3 (`data-tone`, `aria-hidden`) ou `<img>` local com `alt`, `width`, `height` e legenda de atribuição quando `autoria.tipo = terceiros`; sem `srcSet`, sem `onError`, sem URL externa. Os 6 tons mapeiam nos 4 escuros por CSS em `personal.css`; texto sobre todo tom passa de 13 (claro) e de 6,6 (escuro, valor arredondado, ver nota 2).
+**Command:** `npx vitest run src/components/personal/RatingStars.test.tsx src/components/personal/Cover.test.tsx src/styles/contrast.test.ts`
+**Exit code:** 0
+**Summary:** 3 arquivos, 34 testes passaram (6 de `RatingStars`, 7 de `Cover`, 4 novos em `contrast.test.ts`). Conjunto maior (`src/components/personal src/styles src/i18n src/pages`): 32 arquivos, 381 testes, exit 0.
+**Verdict:** PASS
+
+**Claim:** `tokens.css` sem diff.
+**Command:** `git diff --stat -- src/styles/tokens.css`
+**Exit code:** 0
+**Summary:** saída vazia (0 linhas de diff).
+**Verdict:** PASS
+
+**Claim:** `grep` de consumidores de `RatingStars`, antes de mudar a assinatura.
+**Command:** `git grep -n -E "RatingStars|rating\.none" -- src ':!*.test.tsx'`
+**Exit code:** 0
+**Summary:** só `BookCard.tsx` e `DiaryEntry.tsx` (que saem em T3.3 e T3.4) importam `RatingStars`; ambos passam `rating` (agora `number | undefined`, sem mudança de chamada). `rating.none` não é mais usado por componente; a chave fica até a T3.9. Testes antigos ajustados porque o comportamento mudou (rótulo "nota N de 5", sem travessão/"sem nota"): `books.test.tsx`, `foundation.test.tsx`, `pages.test.tsx`; o bloco `RatingStars` de `editorial.test.tsx` foi movido para `RatingStars.test.tsx`.
+**Verdict:** PASS
+
+**Tons que dividem o mesmo escuro (Q-D6, só em CSS):** `peach` e `sky` usam `--tone-dark-1`; `lilac` e `pink` usam `--tone-dark-2`; `mint` usa `--tone-dark-3`; `lemon` usa `--tone-dark-4`. Mesma lógica do `--cover-N` do catálogo (005).
+
+**Claim:** o repositório inteiro continua verde.
+**Command:** `npm run verify` (a primeira execução falhou no lint, linha em branco em `Cover.test.tsx`; corrigido com `eslint --fix` e repetido)
+**Exit code:** 0
+**Summary:** 5 de 5 etapas OK em **157,2 s** (suíte 81,2 s; geração 11,1 s), dentro do orçamento de 180 s e de 90 s desta vez.
+**Verdict:** PASS
+
+**Notas de implementação (Recomendação adotada, a confirmar):**
+1. `Cover` recebe `{ slug, titulo, ano?, tom?, foto? }`; o design não fixa as props. Pergunta: "essas props servem para `FilmRow`/`BookRow` (T3.3, T3.4)?" `CoverFigure` e `FilmPoster` ficam (ainda têm consumidores). Classes novas `pe-shelfcover*`, para não colidir com `pe-cover*`.
+2. A tabela da 002 dá 6,6 para `--text` sobre `--tone-dark-2`; o valor real do par `lilac`/`pink` no escuro é 6,5995. O teste compara o valor arredondado a 1 casa (6,6) e a matriz da 002 já exige 4,5. Pergunta: "aceitar o arredondamento ou subir o `--tone-dark-2` na 002?" (não toquei em `tokens.css`).
+3. Borda da capa é `--divider` da página (a 002 o chama "só decoração"; o catálogo usa o mesmo). O design diz "token de borda da página" sem nomear. Pergunta: "`--divider` basta ou a capa deve usar `--control-border` (3:1)?"
+4. Chave nova `rating.label(valor)` em `i18n/personal.ts` (PT e EN, paridade passa); a T3.2 acrescenta as demais. O tamanho da estrela (16 px) e o espaçamento são escolha minha; não medi em navegador.
+5. Legenda de terceiros mostra só o texto de `atribuicao`, sem prefixo; `origem` e `licenca` ficam no dado, não na tela. A pergunta: "mostrar também a licença?"
+6. `RatingStars` também não renderiza para valor `<= 0` (o schema já recusa); nunca mostra "0".
+
+**Pendente (depende de navegador):** aparência real das estrelas (meia estrela por `clipPath`), cor e legibilidade dos 6 tons nos dois temas, `aria-label` lido por leitor de tela e a ordem de foco; só foram verificados por teste de DOM e de contraste calculado (jsdom não aplica o CSS).

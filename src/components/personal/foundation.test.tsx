@@ -199,7 +199,7 @@ describe('BookCard e FilmPoster', () => {
 
     expect(screen.getAllByText('Livro de teste')).toHaveLength(2);
     expect(screen.getByText('de Autora A, Autor B')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: '4 de 5' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'nota 4 de 5' })).toBeInTheDocument();
     expect(screen.getByText('200 páginas')).toBeInTheDocument();
     expect(container.querySelector('.pe-cover-ph')).not.toBeNull();
   });

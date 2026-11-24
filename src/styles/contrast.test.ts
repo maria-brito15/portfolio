@@ -292,3 +292,74 @@ describe('contraste dos tokens (FR-007, TD-003)', () => {
     expect(ratio('#ffffff', '#000000')).toBeCloseTo(21, 0);
   });
 });
+
+// Spec 008 (T3.1, TD-004, Q-D6): os 6 tons de capa da prateleira mapeiam nos 4 escuros por CSS, em
+// personal.css, sem tocar em tokens.css. Texto da capa é sempre --text.
+describe('capa da prateleira (008, T3.1)', () => {
+  const personal = readFileSync(join(process.cwd(), 'src/styles/personal.css'), 'utf8');
+  const TONES = ['peach', 'lilac', 'mint', 'lemon', 'sky', 'pink'];
+  const mapping = (block: string) =>
+    Object.fromEntries(
+      [...block.matchAll(/--shelf-(\w+):\s*var\(--([\w-]+)\)/g)].map(([, tone, token]) => [
+        tone,
+        token,
+      ]),
+    );
+  const after = (selector: string) =>
+    personal.slice(personal.indexOf(selector)).match(/\{([\s\S]*?)\}/)?.[1] ?? '';
+  const lightMap = mapping(after(':root {'));
+  const darkMap = mapping(after("[data-theme='dark'] {"));
+  const systemMap = mapping(after(':root:not([data-theme]) {'));
+
+  it('os 6 tons claros usam os pastéis; os 6 escuros usam só os 4 tons escuros', () => {
+    expect(Object.keys(lightMap).sort()).toEqual([...TONES].sort());
+    expect(Object.keys(darkMap).sort()).toEqual([...TONES].sort());
+    expect(darkMap).toEqual(systemMap);
+
+    for (const tone of TONES) {
+      expect(lightMap[tone]).toBe(`tone-${tone}`);
+      expect(DARK_TONES).toContain(darkMap[tone]);
+    }
+    expect(new Set(Object.values(darkMap)).size).toBe(4);
+  });
+
+  it('o texto passa de 13:1 no claro e de 6,6:1 no escuro sobre todo tom', () => {
+    for (const tone of TONES) {
+      const onLight = ratio(light['text'], light[lightMap[tone]]);
+      const onDark = ratio(dark['text'], dark[darkMap[tone]]);
+
+      expect(onLight, `claro: --text sobre ${tone}: ${onLight.toFixed(2)}`).toBeGreaterThanOrEqual(
+        13,
+      );
+      // a tabela da 002 arredonda: o pior par (lilac sobre dark-2) é 6,5995, exibido como 6,6
+      expect(
+        Math.round(onDark * 10) / 10,
+        `escuro: --text sobre ${tone}: ${onDark.toFixed(4)}`,
+      ).toBeGreaterThanOrEqual(6.6);
+      expect(() => assertAllowed('light', 'text', lightMap[tone])).not.toThrow();
+      expect(() => assertAllowed('dark', 'text', darkMap[tone])).not.toThrow();
+    }
+  });
+
+  it('a borda é o --divider da página (decoração) nos dois temas; sem hex nem degradê', () => {
+    for (const [, theme] of themes) expect(theme['divider']).toMatch(/^#[0-9a-f]{3,6}$/i);
+
+    const block = personal.slice(
+      personal.indexOf('/* ---------- Capa da prateleira'),
+      personal.indexOf('/* ---------- Nota, aviso e rodapé'),
+    );
+
+    expect(block).toContain('border: 1px solid var(--divider)');
+    expect(block).not.toMatch(/#[0-9a-f]{3,6}(?![0-9a-z])/i);
+    expect(block).not.toMatch(/gradient/i);
+  });
+
+  it('nenhuma regra de personal.css usa um par de tom fora da matriz', () => {
+    for (const [fg, bg] of pairsInCss(personal)) {
+      expect(
+        (['light', 'dark'] as const).some((t) => ALLOWED[t].some(([f, b]) => f === fg && b === bg)),
+        `personal.css: --${fg} sobre --${bg}`,
+      ).toBe(true);
+    }
+  });
+});
