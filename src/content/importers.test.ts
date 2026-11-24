@@ -28,6 +28,10 @@ const CATALOG_READERS = [
 // ler entra aqui (T2.3, T2.4; T2.7: InfoPages.tsx), na mesma regra da 005.
 const RESUME_READERS = ['src/pages/Resume.tsx', 'src/pages/InfoPages.tsx'];
 
+// Spec 008 (T3.3): as páginas da prateleira leem o conteúdo da 008 direto (FR-001). Books.tsx entra
+// na T3.4; routeStatus.ts e o hub, na T3.5.
+const SHELF_READERS = ['src/pages/personal/Films.tsx'];
+
 interface SourceFile {
   path: string;
   source: string;
@@ -63,7 +67,8 @@ export function forbiddenImporters(files: readonly SourceFile[]): string[] {
         !f.path.startsWith('src/content/') &&
         !/\.test\.tsx?$/.test(f.path) &&
         !CATALOG_READERS.includes(f.path) &&
-        !RESUME_READERS.includes(f.path),
+        !RESUME_READERS.includes(f.path) &&
+        !SHELF_READERS.includes(f.path),
     )
     .flatMap((f) =>
       importedPaths(f.source)

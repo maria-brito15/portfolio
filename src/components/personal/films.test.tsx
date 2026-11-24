@@ -1,21 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
-import type { ReactNode } from 'react';
 import { filmsPerYear, posterWall } from '../../data/personal/stats';
 import type { FilmDiaryEntry } from '../../data/personal/types';
-import type { PersonalState } from '../../hooks/usePersonal';
-import { LanguageProvider } from '../../i18n/LanguageContext';
-import { RouterProvider } from '../../router';
 import { FILMS_ENDPOINT, liveFilmsSource } from '../../services/integrations/letterboxd/live';
 import { parseFilmFeed } from '../../services/integrations/letterboxd/parse';
 import { MOCK_FETCHED_AT } from '../../services/integrations/source';
-import FilmsDiary from './FilmsDiary';
-
-const wrapper = ({ children }: { children: ReactNode }) => (
-  <RouterProvider>
-    <LanguageProvider>{children}</LanguageProvider>
-  </RouterProvider>
-);
-
 const film = (over: Partial<FilmDiaryEntry> = {}): FilmDiaryEntry => ({
   id: 'lb:watch-1',
   kind: 'movie',
@@ -31,19 +18,6 @@ const film = (over: Partial<FilmDiaryEntry> = {}): FilmDiaryEntry => ({
   },
   ...over,
 });
-
-const ready = (items: FilmDiaryEntry[], stale = false): PersonalState<FilmDiaryEntry> => ({
-  status: 'ready',
-  feed: { items, updatedAt: '2026-11-14T12:00:00.000Z', stale, source: 'letterboxd' },
-});
-
-const meta = {
-  tmdbId: 1,
-  directors: ['Fulana'],
-  genres: { pt: ['Drama'], en: ['Drama EN'] },
-  runtimeMin: 100,
-  overview: { pt: 'Sinopse em português.', en: 'Synopsis in English.' },
-};
 
 afterEach(() => window.history.replaceState(null, '', '/'));
 
@@ -75,86 +49,6 @@ describe('estatísticas e parede de pôsteres (funções puras)', () => {
     );
 
     expect(wall.map((f) => f.id)).toEqual(['1', '4']);
-  });
-});
-
-describe('página de filmes com dados reais', () => {
-  it('mostra pôster, créditos, sinopse, link do perfil, última sincronização e atribuição do TMDB', () => {
-    const entry = film({
-      tmdbId: 1,
-      posterUrl: 'https://image.tmdb.org/t/p/w342/a.jpg',
-      meta,
-      rating: 3.5,
-      review: 'Gostei.',
-    });
-
-    render(<FilmsDiary state={ready([entry])} retry={() => {}} />, { wrapper });
-
-    expect(screen.getAllByRole('img', { name: 'Filme de teste (2026)' }).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Direção: Fulana · Drama · 100 min/)).toBeInTheDocument();
-    expect(screen.getByText('Sinopse')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Ver perfil no Letterboxd/ })).toHaveAttribute(
-      'href',
-      'https://letterboxd.com/dudapbrt/',
-    );
-    expect(screen.getByText(/Última sincronização/)).toBeInTheDocument();
-    expect(screen.getByText(/via Letterboxd/)).toBeInTheDocument();
-    expect(screen.getByText(/not endorsed or certified by TMDB/)).toBeInTheDocument();
-  });
-
-  it('sem pôster nem metadado: sem atribuição do TMDB, sem parede, sem créditos', () => {
-    render(<FilmsDiary state={ready([film()])} retry={() => {}} />, { wrapper });
-
-    expect(screen.queryByText(/TMDB/)).not.toBeInTheDocument();
-    expect(screen.queryByText('Pôsteres recentes')).not.toBeInTheDocument();
-    expect(screen.queryByText(/Direção:/)).not.toBeInTheDocument();
-  });
-
-  it('nunca afirma "assistido no cinema" nem "favorito" (a fonte não diz)', () => {
-    const { container } = render(
-      <FilmsDiary state={ready([film({ liked: true })])} retry={() => {}} />,
-      { wrapper },
-    );
-
-    expect(container.textContent).not.toMatch(/cinema|theat|favorit/i);
-  });
-
-  it('resenha com spoiler leva o aviso; publish: false não mostra resenha', () => {
-    render(
-      <FilmsDiary
-        state={ready([
-          film({ id: 'a', title: 'Com spoiler', review: 'Texto A', spoiler: true }),
-          film({ id: 'b', title: 'Escondido', review: 'Texto B', publish: false }),
-        ])}
-        retry={() => {}}
-      />,
-      { wrapper },
-    );
-
-    expect(screen.getByText(/pode conter spoilers/)).toBeInTheDocument();
-    expect(screen.getByText('Texto A')).toBeInTheDocument();
-    expect(screen.queryByText('Texto B')).not.toBeInTheDocument();
-  });
-
-  it('vencido mostra o aviso; vazio mostra a mensagem', () => {
-    const { unmount } = render(<FilmsDiary state={ready([film()], true)} retry={() => {}} />, {
-      wrapper,
-    });
-
-    expect(screen.getByRole('status')).toHaveTextContent(/Não foi possível atualizar/);
-    unmount();
-    render(<FilmsDiary state={ready([])} retry={() => {}} />, { wrapper });
-    expect(screen.getByText('Nenhum filme registrado ainda.')).toBeInTheDocument();
-  });
-
-  it('sinopse e gêneros seguem o idioma', () => {
-    window.history.replaceState(null, '', '/en');
-    render(<FilmsDiary state={ready([film({ meta })])} retry={() => {}} />, { wrapper });
-
-    const row = screen.getByText('Filme de teste').closest('li')!;
-
-    expect(within(row).getByText(/Directed by: Fulana · Drama EN · 100 min/)).toBeInTheDocument();
-    expect(within(row).getByText('Synopsis')).toBeInTheDocument();
   });
 });
 

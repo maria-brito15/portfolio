@@ -179,3 +179,46 @@
 5. CSS novo em `personal.css` (`pe-year*`, `pe-totals`) com tokens existentes; foco do `<summary>` igual ao de `a`/`button` (`--accent`, 3 px).
 
 **Pendente (depende de navegador):** aparência real do `<summary>` (marcador do triângulo, foco visível, contraste), abrir/fechar com Enter/Espaço (jsdom só confirma que o elemento é focável e que o conteúdo está no HTML), responsividade das linhas de totais.
+
+## T3.3 Página de filmes: `FilmRow`, `Films.tsx` e remoção do diário antigo
+
+**Claim:** `FilmRow` mostra título, ano, data por `formatDate`, estrelas e a resenha inteira (no idioma); sem nota nada de estrela, sem data nada de data, sem resenha só o título; sem link por item. `Films.tsx` lê `films.content.ts` direto, agrupa por ano com `YearGroup` (o mais recente aberto), usa `ShelfTotals`, `ShelfFooter` e `EmptyShelf`, sem estado assíncrono. Estados testados: vazio (PT e EN), poucos itens (totais "itens registrados", anos em ordem, "Sem data" por último), ano fechado com a resenha no HTML, perfil como único link externo (com `rel`), `/en/personal/films` em inglês. Os itens dos testes são exemplo, só em teste.
+**Command:** `npx vitest run src/pages/personal src/components/personal src/content src/data`
+**Exit code:** 0
+**Summary:** 72 arquivos, 940 testes passaram (novos: `FilmRow.test.tsx` 4, `Films.test.tsx` 6).
+**Verdict:** PASS
+
+**Claim:** `grep` de importadores ANTES da remoção (`git grep -n -w -E "FilmsDiary|DiaryEntry|FilmPoster|ReviewBlock|StatTile|usePersonalFilms" -- src scripts netlify e2e vite.config.ts package.json netlify.toml`): `FilmsDiary` só em `pages/personal/Films.tsx` e testes (`films`, `pages`, `foundation`); `DiaryEntry` só em `FilmsDiary.tsx` e `pages.test.tsx`; `FilmPoster` em `FilmsDiary`, `DiaryEntry`, **`HubIndex.tsx`** e `foundation.test.tsx`; `ReviewBlock` em `DiaryEntry`, **`BookCard.tsx`** e testes; `StatTile` em `FilmsDiary` e **`BooksShelves.tsx`**; `usePersonalFilms` em `Films.tsx`, **`PersonalHub.tsx`** e `personalView.tsx` (terminal).
+**Command:** `git grep -n -w -E "FilmsDiary|DiaryEntry" -- src scripts netlify e2e vite.config.ts package.json netlify.toml` (DEPOIS) e `git grep -n -w usePersonalFilms -- src/pages/personal/Films.tsx`
+**Exit code:** 1 e 1
+**Summary:** removidos `FilmsDiary.tsx` e `DiaryEntry.tsx`. Nenhuma ocorrência restante. Blocos de teste removidos porque testavam só o código removido: `films.test.tsx` ("página de filmes com dados reais"), `pages.test.tsx` ("FilmsDiary com o mock", "estados do diário", "DiaryEntry", e `/pessoal/filmes` em "páginas inteiras"), `foundation.test.tsx` (3 testes de estatística de filmes). Os testes de `filmsPerYear`/`posterWall`/cliente do navegador ficam (código ainda existe até a T3.8/T3.9).
+**Verdict:** PASS (com a divergência abaixo)
+
+**Divergência do `grep` de verificação da tarefa (a confirmar):** o comando literal da tarefa (`FilmsDiary|DiaryEntry|FilmPoster|usePersonalFilms` em `src/pages/personal src/components/personal`, exit 1) não pode dar 1 hoje por três motivos: (a) `DiaryEntry` casa por substring o tipo `FilmDiaryEntry` (vive até a T3.8/T3.9); (b) `FilmPoster` **não foi removido**, pois `HubIndex.tsx` (que só sai/reescreve na T3.5) ainda o importa, e a regra "o `grep` só pode listar arquivos que saem na mesma tarefa" proíbe apagá-lo agora; (c) `usePersonalFilms` segue em `PersonalHub.tsx` (T3.5). Usei `-w` e limitei a `FilmsDiary|DiaryEntry`, e confirmei que `Films.tsx` não usa `usePersonalFilms`. `ReviewBlock` e `StatTile` ficam (consumidores `BookCard` e `BooksShelves`, que saem na T3.4).
+
+**Claim:** nenhum `fetch` nem URL externa em `Films.tsx` e `FilmRow.tsx`.
+**Command:** `git grep -n -E "fetch\(|https?://" -- src/pages/personal/Films.tsx src/components/personal/FilmRow.tsx`
+**Exit code:** 1
+**Summary:** nenhuma ocorrência (o `perfil` vem do conteúdo).
+**Verdict:** PASS
+
+**Claim:** a trava da 003 (`importers.test.ts`) aceita a página nova como leitora de conteúdo.
+**Command:** `npx vitest run src/content` (dentro do conjunto acima)
+**Exit code:** 0
+**Summary:** `SHELF_READERS = ['src/pages/personal/Films.tsx']` acrescentado, no molde de `CATALOG_READERS`/`RESUME_READERS`; `Books.tsx` entra na T3.4 e `routeStatus.ts`/hub na T3.5.
+**Verdict:** PASS
+
+**Claim:** o repositório inteiro continua verde.
+**Command:** `npm run verify` (também `npx tsc --noEmit` e `eslint --fix`/`prettier --write` nos arquivos tocados antes)
+**Exit code:** 0
+**Summary:** 5 de 5 etapas OK em **163,2 s** (orçamento 180 s; geração 8,9 s).
+**Verdict:** PASS
+
+**Notas de implementação (Recomendação adotada, a confirmar):**
+1. `perfil` de `films.content.ts` **continua ausente**: a PEND-002 (Duda informar o link do Letterboxd) não foi respondida e o valor em `profiles.ts` não é "informado" por ela nesta rodada. Pergunta: "o perfil do Letterboxd é `https://letterboxd.com/dudapbrt/` (valor de `profiles.ts`)? Posso colocá-lo em `perfil`?" Sem isso o rodapé não mostra link. `LETTERBOXD_PROFILE` em `profiles.ts` fica sem uso até a T3.9.
+2. `FilmRow` mostra o `Cover` (bloco tipográfico ou foto) ao lado do título, na coluna `pe-row-poster` já existente; a tarefa não lista a capa em `FilmRow`, mas a T3.1 a criou para isso. Pergunta: "capa em cada linha de filme ou só texto?" (com 500 itens, 500 blocos).
+3. Data da linha: `formatDate` (mês/ano ou só ano); o dia de `assistidoEm` não existe no schema. Resenha em parágrafo simples (`pe-row-text`, classe nova em `personal.css`, só tokens).
+4. A linha da lista usa as classes `pe-diary`/`pe-row*` já existentes; `pe-wall`, `pe-activity` e demais classes dos componentes removidos continuam em `personal.css` até a reescrita do CSS (T3.9).
+5. `Films.test.tsx` troca `films.content` por `vi.mock` para testar os 3 estados, já que o conteúdo real é vazio.
+
+**Pendente (depende de navegador):** aparência real da linha (capa 2:3 ao lado do texto, `<details>` aberto/fechado, foco), rota `/en/personal/films` no navegador e o HTML pré-renderizado (teste só com jsdom); medição de 500 itens na T6.3.

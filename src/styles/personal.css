@@ -714,3 +714,10 @@
   font-size: var(--fs-chrome);
   color: var(--text-2);
 }
+
+/* ---------- Prateleira de filmes: resenha da linha (008, T3.3) ---------- */
+.pe-row-text {
+  max-width: var(--measure);
+  margin-top: var(--space-2);
+  overflow-wrap: anywhere;
+}

@@ -2,12 +2,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import type { Book, FilmDiaryEntry } from '../../data/personal/types';
+import type { Book } from '../../data/personal/types';
 import type { PersonalState } from '../../hooks/usePersonal';
 import { LanguageProvider } from '../../i18n/LanguageContext';
 import { RouterProvider } from '../../router';
 import { mockBooks } from '../../services/integrations/hardcover/mock';
-import { mockFilms } from '../../services/integrations/letterboxd/mock';
 import { MOCK_FETCHED_AT } from '../../services/integrations/source';
 import { renderApp } from '../../test/helpers';
 import BookCard from './BookCard';
@@ -16,7 +15,6 @@ import EditorialDivider from './EditorialDivider';
 import EditorialHeader from './EditorialHeader';
 import EditorialSection from './EditorialSection';
 import FilmPoster from './FilmPoster';
-import FilmsDiary from './FilmsDiary';
 import StaleNotice from './StaleNotice';
 import StatTile, { StatRow } from './StatTile';
 import { Empty, ErrorState, Loading } from './States';
@@ -237,26 +235,7 @@ describe('BookCard e FilmPoster', () => {
   });
 });
 
-describe('estatísticas nas páginas (ReadingStats, FilmStats)', () => {
-  it('Filmes: assistidos no ano, revistos, curtidos e nota média, calculados dos itens', () => {
-    const { container } = render(<FilmsDiary state={ready(mockFilms)} retry={() => {}} />, {
-      wrapper,
-    });
-    const tiles = Object.fromEntries(
-      [...container.querySelectorAll('.pe-stat')].map((t) => [
-        t.querySelector('dt')!.textContent,
-        t.querySelector('dd')!.textContent,
-      ]),
-    );
-
-    expect(tiles).toEqual({
-      'Assistidos em 2026': '6',
-      Revistos: '2',
-      Curtidos: '3',
-      'Nota média': '3,8',
-    });
-  });
-
+describe('estatísticas nas páginas (ReadingStats)', () => {
   it('Livros: lidos no ano, páginas, nota média e lendo agora', () => {
     const { container } = render(<BooksShelves state={ready(mockBooks)} retry={() => {}} />, {
       wrapper,
@@ -274,30 +253,6 @@ describe('estatísticas nas páginas (ReadingStats, FilmStats)', () => {
       'Nota média': '4,5',
       'Lendo agora': '1',
     });
-  });
-
-  it('em inglês: rótulos e média com ponto', () => {
-    window.history.replaceState(null, '', '/en');
-
-    const { container } = render(<FilmsDiary state={ready(mockFilms)} retry={() => {}} />, {
-      wrapper,
-    });
-
-    expect(container.querySelector('.pe-stats')).toHaveTextContent('Watched in 2026');
-    expect(container.querySelector('.pe-stats')).toHaveTextContent('3.8');
-  });
-
-  it('sem itens, nenhum número é mostrado (só o estado vazio)', () => {
-    const { container } = render(
-      <>
-        <FilmsDiary state={ready<FilmDiaryEntry>([])} retry={() => {}} />
-        <BooksShelves state={ready<Book>([])} retry={() => {}} />
-      </>,
-      { wrapper },
-    );
-
-    expect(container.querySelector('.pe-stats')).toBeNull();
-    expect(screen.getByText('Nenhum filme registrado ainda.')).toBeInTheDocument();
   });
 
   it('livros lidos sem páginas: o número fica "—", não zero', () => {
