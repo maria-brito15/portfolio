@@ -136,3 +136,36 @@ Verdict: PASS
 - **R-T1.1-2 (nomes dos comandos):** `candidates` e `closest` precisam dos nomes PT e EN dos oito comandos, mas `commands.next.ts` só nasce na T1.4 (e importaria `match.ts`). Pus a tabela `COMMAND_NAMES` e `COMMAND_IDS` em `blocks.ts` (interface, não conteúdo; nomes de FR-005) para a T1.4 reusar em `Command.names`. Pergunta: "Serve a tabela de nomes em `blocks.ts`, ou prefere que ela nasça na T1.4 e `match.ts` receba os nomes por parâmetro?"
 - **R-T1.1-3 (`RouteId`):** o Data Model cita `RouteId`, mas `routes.ts` tipa o id como `string`. `blocks.ts` declara `type RouteId = string`. Pergunta: "Aceita `RouteId = string` até a tabela de rotas ter um tipo próprio?"
 - **R-T1.1-4 (`closest` devolve `CommandId | null`):** o nome no idioma da rota (para "Quis dizer “projects”?") fica para a T1.4 escolher por `COMMAND_NAMES[id][lang]`.
+
+## T1.2 Texto da interface: bloco `terminal` em `ui.ts` (PT e EN), 2026-11-24
+
+Dependência T0.1: fechada. Arquivos: `src/i18n/ui.ts` (bloco `terminal` novo antes de `notFound`, em `pt` e `en`; bloco `term` antigo intacto), `src/terminal/parity.test.ts` (novo). Terminal antigo intacto. Chaves: `exit`, `title`, `hint`, `intro`, `commandLabel`, `shortcutsLabel`, `usage(name)`, `notFound(text)`, `didYouMean(name)`, `candidates`, `noJs`, `openOn404`, `closeOn404`, `opening`, `openFailed`, `pagesLabel` e `descriptions` (oito, por `CommandId`). Origem dos textos: mockup `Terminal.dc.html` (descrições PT, intro, dica, "Sair do terminal"), design TD-006/TD-009/TD-010/G-03 (erros, noJs, abrir/fechar, opening, openFailed, pagesLabel). EN: tradução das mesmas frases. Sem `bash:`.
+
+```
+Claim: PT e EN do bloco terminal têm as mesmas chaves, nenhum valor vazio, nenhum "bash:", oito descrições, frases com argumento corretas e sem texto de conteúdo
+Command: npx vitest run src/terminal/parity.test.ts src/i18n
+Exit code: 0
+Summary: 6 arquivos, 42 testes passam (5 novos em parity.test.ts; paridade geral de ui.ts da 001 continua verde com o bloco novo).
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0
+Summary: 5 etapas OK, `verify: OK em 142,3 s (orçamento 180 s)`. Aviso do runner: etapa geração +27 % (11,5 s para 14,6 s), ruído de carga.
+Verdict: PASS
+```
+```
+Claim: o JS do 1º acesso continua dentro de 100 KB gzip
+Command: npm run build:prova && node scripts/measureBundle.mjs dist-prova
+Exit code: 1 (measureBundle)
+Summary: 100044 B gzip (100,0 KB) contra o limite de 100000 B: estourou por 44 B. Linha de base da T0.1: 99,6 KB. O bloco novo mora em `ui.ts` (index) e soma ~0,4 KB. O limite não foi editado.
+Verdict: FAIL (medição) · PENDENTE: decisão da Duda
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T1.2-1 (limite de 100 KB do 1º acesso, +44 B):** o bloco `terminal` convive com o `term` antigo até a T3.2, que remove o `term` (e `ui.term` é bem maior que o bloco novo), então a folga volta. Adotei seguir (o `verify` não mede esse limite; só o `measureBundle`). Pergunta exata: "Aceita o estouro transitório de 44 B no 1º acesso entre a T1.2 e a T3.2, a ser conferido de novo na T3.2 e na T5.2, ou prefere que o bloco novo nasça em módulo próprio (`terminalText.ts`, fora do `index`) já agora?" (Mudaria o Interface Contract, que diz `ui.terminal`; por isso não fiz.)
+- **R-T1.2-2 (chaves sem texto no mockup, escolhi o mais neutro):** `shortcutsLabel` = "Atalhos de comandos" / "Command shortcuts"; `candidates` = "Candidatos:" / "Candidates:"; `commandLabel` = "Comando" / "Command" (do mockup, `aria-label="Comando"`). Pergunta exata: "Aceita esses três rótulos?"
+- **R-T1.2-3 (`intro` e `hint` sem nome):** o mockup tem "duda@portfolio — digite “ajuda”…"; como o critério proíbe nome no bloco, `intro` ficou "digite “ajuda” para ver os comandos" e `hint` "dica: digite “ajuda”" (o mockup põe `ajuda` em negrito; a T2.3 decide a marcação). Pergunta exata: "O prefixo `duda@portfolio —` da introdução deve voltar (lido de `portfolio`/conteúdo, na T2.2) ou fica sem?"
+- **R-T1.2-4 (EN do `exit` e `descriptions`):** "Exit the terminal" (o requisito dá só o PT "Sair do terminal") e traduções livres das oito descrições do mockup ("lists the commands", "lists the site sections", "who I am", "lists the projects", "resume summary", "education and courses", "email, GitHub and LinkedIn", "back to the start"); `pagesLabel` EN "Prefer no terminal?". Pergunta exata: "Aprova esses textos em EN?"
+- **R-T1.2-5 (forma das descrições):** as oito vivem em `descriptions` (objeto por `CommandId`), não como oito chaves soltas. Pergunta: "Serve?"
