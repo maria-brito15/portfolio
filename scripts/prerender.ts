@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { build, type InlineConfig } from 'vite';
+import { build, type AliasOptions, type InlineConfig } from 'vite';
 import { projects } from '../src/content/projects.content';
 import { allRoutes, equivalentPath, routeById } from '../src/data/routes';
 import type { AssembleInput, RenderedRoute } from '../src/entry-server';
@@ -130,10 +130,15 @@ export function prerenderPaths(
 const NOT_FOUND_FILE: Record<string, string> = { '/404': '404.html', '/en/404': 'en/404.html' };
 
 /** Config do build de servidor aninhado: sem arquivo de config e sem o plugin de SEO (sem recursão). */
-export function nestedConfig(root: string, define: Record<string, unknown>): InlineConfig {
+export function nestedConfig(
+  root: string,
+  define: Record<string, unknown>,
+  alias: AliasOptions = [],
+): InlineConfig {
   return {
     root,
     configFile: false,
+    resolve: { alias },
     logLevel: 'warn',
     plugins: [react()],
     define,
@@ -153,12 +158,18 @@ export interface PrerenderOptions {
   define: Record<string, unknown>;
   /** Inclui a rota de prova (`/_prova`): só o `vite build --mode prova` liga (T5.1). */
   prova?: boolean;
+  /** Alias do build aninhado (T6.1 da 008: a fixture de 500 só no modo prova). */
+  alias?: AliasOptions;
   /** Costura de teste: por padrão faz o build aninhado e importa o `entry-server`. */
   loadEntry?: (root: string, define: Record<string, unknown>) => Promise<EntryServer>;
 }
 
-async function buildAndImport(root: string, define: Record<string, unknown>): Promise<EntryServer> {
-  await build(nestedConfig(root, define));
+async function buildAndImport(
+  root: string,
+  define: Record<string, unknown>,
+  alias?: AliasOptions,
+): Promise<EntryServer> {
+  await build(nestedConfig(root, define, alias));
 
   return (await import(
     /* @vite-ignore */ pathToFileURL(join(root, '.prerender', 'entry-server.js')).href
@@ -170,7 +181,8 @@ export async function prerenderSite({
   outDir,
   define,
   prova = false,
-  loadEntry = buildAndImport,
+  alias,
+  loadEntry = (r, d) => buildAndImport(r, d, alias),
 }: PrerenderOptions): Promise<string[]> {
   const written: string[] = [];
 

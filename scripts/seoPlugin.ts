@@ -10,7 +10,7 @@
 // Tudo sai de src/data/seo.ts e src/data/routes.ts; o React hidrata a página depois de carregar.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import type { Plugin } from 'vite';
+import type { AliasOptions, Plugin } from 'vite';
 import { bootSource } from '../src/boot/boot';
 import { routes } from '../src/data/routes';
 import { SITE_URL, absoluteUrl } from '../src/data/seo';
@@ -33,9 +33,11 @@ const withHead = (html: string, routeId: string) =>
 export interface SeoPluginOptions {
   /** Pré-renderiza também a rota de prova (`vite build --mode prova`, T5.1). */
   prova?: boolean;
+  /** Alias do build aninhado do pré-render (fixture de 500 da 008, só no modo prova). */
+  alias?: AliasOptions;
 }
 
-export function seoPlugin({ prova = false }: SeoPluginOptions = {}): Plugin {
+export function seoPlugin({ prova = false, alias }: SeoPluginOptions = {}): Plugin {
   let root = process.cwd();
   let outDir = 'dist';
   let define: Record<string, unknown> = {};
@@ -53,7 +55,7 @@ export function seoPlugin({ prova = false }: SeoPluginOptions = {}): Plugin {
       // cinto de segurança contra recursão.
       if (this.environment?.config?.build?.ssr) return;
 
-      await prerenderSite({ root, outDir, define, prova });
+      await prerenderSite({ root, outDir, define, prova, alias });
 
       const write = (file: string, content: string) => {
         mkdirSync(dirname(join(outDir, file)), { recursive: true });

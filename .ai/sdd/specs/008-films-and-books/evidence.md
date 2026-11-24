@@ -433,3 +433,34 @@
 1. `netlify.toml` mantém `[functions] directory = "netlify/functions"`, e a pasta `netlify/functions/` agora está vazia (some do git). Pergunta: "ok manter assim até a T5.1, já que o Netlify só avisa de diretório ausente?"
 2. A palavra "hardcover" em `searchRanking.ts` (busca do site) ficou. Pergunta: "ok manter, ou removo a palavra-chave na T5.1/T6.5 (a varredura V-10 cobre `src`)?"
 3. Lint em 1704 s: causa provável o `.claude/worktrees/` não versionado na raiz sendo varrido, a confirmar. Pergunta: "quer que o `eslint.config` ignore `.claude/`?" (não alterei: fora da spec.)
+
+## T6.1 Build de prova com a fixture de 500 e `checkDist` (TD-014, parte 2)
+Dependências conferidas: T1.4, T3.4 e T3.5 fechadas com PASS neste arquivo. `.status` = `tasks:approved` (`node scripts/status.mjs check 008-films-and-books tasks:approved`, exit 0).
+Implementação: `scripts/provaAlias.ts` (alias do Vite `films.content`/`books.content` para `scripts/fixtures/provaFilms.ts` e `provaBooks.ts`, só com `mode === 'prova'`; `provaRegistry` para o `contentGuard`), ligado em `vite.config.ts` (`resolve.alias`, `contentGuardPlugin`, `seoPlugin({ alias })`), em `scripts/seoPlugin.ts` e em `scripts/prerender.ts` (`nestedConfig` e `prerenderSite` recebem o alias, senão o pré-render de servidor, que usa `configFile: false`, leria o conteúdo vazio). `scripts/checkDist.mjs` ganhou `FIXTURE_MARK` e reprova `FIXTURE-500` em qualquer arquivo de um `dist` que não seja `dist-prova`. `src/content/` intacto.
+
+**Claim:** `build:prova` troca as prateleiras pela fixture de 500 e gera `dist-prova/` com ela
+**Command:** `npm run build:prova`; depois `grep -o FIXTURE-500 dist-prova/pessoal/filmes.html | wc -l` e `node scripts/checkDist.mjs dist-prova`
+**Exit code:** 0 (build); 0 (checkDist)
+**Summary:** build em 17 s. Ocorrências de `FIXTURE-500`: filmes PT 1665 (500 títulos mais resenhas), livros PT 2235, filmes EN 1665; HTML de filmes 948551 bytes. `checkDist: OK (54 páginas)`. O `contentGuard` validou a fixture (o build não caiu).
+**Verdict:** PASS
+
+**Claim:** o `dist/` publicado não tem a fixture e `checkDist` o reprova se tiver
+**Command:** `npm run build`; `node scripts/checkDist.mjs dist`; `grep -rl FIXTURE-500 dist | wc -l`; `git grep -n -c "FIXTURE-500" -- src`; prova negativa: cópia de `dist-prova` em pasta com outro nome e `node scripts/checkDist.mjs <cópia>`
+**Exit code:** build 0; checkDist dist 0; grep dist 0 arquivos; `git grep` src 1 (sem ocorrência); checkDist da cópia 1
+**Summary:** `checkDist: OK (52 páginas)` no publicado; a cópia com a fixture gerou 7 problemas "texto-marca da fixture (FIXTURE-500) no dist publicado". `dist/` e `dist-prova/` estão no `.gitignore`. Observação: `git grep ... -- dist` do `tasks.md` não serve (dist é ignorado e não rastreado), usei `grep -rl`.
+**Verdict:** PASS
+
+**Claim:** testes do alias, das prateleiras reais vazias e do `checkDist`
+**Command:** `npx vitest run scripts/buildConfig.test.ts scripts/checkDist.test.ts scripts/prerenderPlugin.test.ts scripts/contentGuard.test.ts`
+**Exit code:** 0
+**Summary:** `buildConfig.test.ts`: build normal sem alias, prova com 2 (regex casa `./films.content` e `../../content/films.content`, não `./film.content`); adaptadores com 500 itens e marca; `src/content` com 0 itens; `provaRegistry` troca só filmes e livros; `nestedConfig` repassa o alias. `checkDist.test.ts`: marca igual à da fixture, dist sem marca passa, marca plantada em HTML e JS falha, `dist-prova` com marca passa. O teste existente que comparava o resto da config passou a ignorar `resolve` (o alias é conferido à parte).
+**Verdict:** PASS
+
+**Claim:** gate da tarefa
+**Command:** `npm run verify`
+**Exit code:** 0
+**Summary:** `verify: OK em 243,0 s`; suíte 116,5 s. Orçamento excedido (suíte 90 s, total 180 s), máquina ocupada (processos node de agentes anteriores vivos); exit 0, registrado. A medição de tempo com máquina ociosa fica para T6.3.
+**Verdict:** PASS (exit 0, com ressalva de tempo)
+
+**Recomendação adotada, a confirmar:** (1) o alias é uma regex em `resolve.alias` (equivale ao "alias do Vite" do `tasks.md`); `vite.config.ts` agora importa `registry` e a fixture. Pergunta: confirma? (2) `checkDist` não exige a fixture em `dist-prova` (só recusa no publicado, como o design pede); a presença é conferida em T6.2. Pergunta: quer que `checkDist` também exija a marca em `dist-prova/pessoal/filmes.html`? (3) O chunk `index` do `dist-prova` ficou 99,09 kB gzip (publicado 98,18 kB): `measureBundle dist-prova` OK (JS 99,6 KB de 100 KB para `_prova.html`, folga de 0,4 KB); a análise do peso do hub com a fixture é da T6.3. Pergunta: se a T6.3 estourar o limite, aceita o resumo gerado no build para o hub (TD-014)?
+**Pendente (T6.2 a T6.4, navegador negado aqui):** LCP, INP, CLS e Lighthouse.

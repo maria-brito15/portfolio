@@ -2,7 +2,8 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { checkDist, fileForPath, provaValues } from './checkDist.mjs';
+import { checkDist, fileForPath, FIXTURE_MARK, provaValues } from './checkDist.mjs';
+import { FIXTURE_MARK as FIXTURE_SOURCE_MARK } from './fixtures/shelves500';
 
 const BASE = 'https://exemplo.test';
 const page = (
@@ -204,5 +205,51 @@ describe('checkDist: valores do .env.prova (T1.5)', () => {
 
   it('um dist sem valor de prova passa; o dist-prova pode tê-los', () => {
     expect(checkDist(dist(ESSENTIAL), envFile(ENV))).toEqual([]);
+  });
+});
+
+describe('checkDist: texto-marca da fixture de 500 (008, T6.1)', () => {
+  it('o texto-marca é o da fixture', () => {
+    expect(FIXTURE_MARK).toBe(FIXTURE_SOURCE_MARK);
+  });
+
+  it('dist publicado sem o texto-marca passa', () => {
+    expect(checkDist(dist(ESSENTIAL))).toEqual([]);
+  });
+
+  it('reprova o texto-marca plantado no HTML e no JS do dist publicado', () => {
+    const html = page().replace('<div>x</div>', `<div>${FIXTURE_MARK} 0001</div>`);
+    const problems = checkDist(
+      dist({
+        ...ESSENTIAL,
+        'pessoal/filmes.html': html,
+        'static/Films-a.js': `var t="${FIXTURE_MARK}";`,
+      }),
+    );
+
+    expect(problems).toContain(
+      `pessoal/filmes.html: texto-marca da fixture (${FIXTURE_MARK}) no dist publicado`,
+    );
+    expect(problems).toContain(
+      `static/Films-a.js: texto-marca da fixture (${FIXTURE_MARK}) no dist publicado`,
+    );
+  });
+
+  it('o dist-prova pode contê-lo', () => {
+    const root = mkdtempSync(join(tmpdir(), 'checkdist-'));
+    const prova = join(root, 'dist-prova');
+
+    made.push(root);
+    for (const [file, html] of Object.entries({
+      ...ESSENTIAL,
+      '_prova.html': page(),
+      'en/_prova.html': page(),
+      'pessoal/filmes.html': page().replace('<div>x</div>', `<div>${FIXTURE_MARK}</div>`),
+    })) {
+      mkdirSync(dirname(join(prova, file)), { recursive: true });
+      writeFileSync(join(prova, file), html);
+    }
+
+    expect(checkDist(prova)).toEqual([]);
   });
 });

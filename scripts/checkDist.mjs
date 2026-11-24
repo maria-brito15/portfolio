@@ -51,6 +51,10 @@ export function provaValues(file = ENV_PROVA) {
     });
 }
 
+// Texto-marca da fixture de 500 filmes e livros (008, T6.1): só `dist-prova/` pode contê-lo.
+// Igual a `FIXTURE_MARK` de scripts/fixtures/shelves500.ts (checkDist.test.ts confere).
+export const FIXTURE_MARK = 'FIXTURE-500';
+
 function allFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
     const full = join(dir, name);
@@ -97,6 +101,15 @@ export function checkDist(dist, envProva = ENV_PROVA) {
             `${relative(dist, file).split(sep).join('/')}: valor de prova (${name}) no dist publicado`,
           );
     }
+  }
+
+  // A fixture de medição nunca vai para o publicado (008, T6.1, TD-014).
+  if (!prova) {
+    for (const file of allFiles(dist))
+      if (readFileSync(file, 'latin1').includes(FIXTURE_MARK))
+        problems.push(
+          `${relative(dist, file).split(sep).join('/')}: texto-marca da fixture (${FIXTURE_MARK}) no dist publicado`,
+        );
   }
 
   for (const required of REQUIRED)

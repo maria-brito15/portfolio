@@ -5,6 +5,8 @@ import { buildInfo } from './scripts/buildInfo';
 import { castVersions } from './scripts/castVersions';
 import { credits } from './src/content/credits.content';
 import { contentGuardPlugin } from './scripts/contentGuard';
+import { provaAlias, provaRegistry } from './scripts/provaAlias';
+import { registry } from './src/content/registry';
 import { secretGuardPlugin } from './scripts/secretGuard';
 import { emailEnvWarningPlugin } from './scripts/emailEnv';
 
@@ -13,11 +15,13 @@ import { emailEnvWarningPlugin } from './scripts/emailEnv';
 export default defineConfig(({ command, mode }) => ({
   plugins: [
     react(),
-    seoPlugin({ prova: mode === 'prova' }),
-    contentGuardPlugin(),
+    seoPlugin({ prova: mode === 'prova', alias: provaAlias(mode === 'prova') }),
+    contentGuardPlugin(mode === 'prova' ? provaRegistry(registry) : registry),
     secretGuardPlugin(),
     emailEnvWarningPlugin(),
   ],
+  // 008, T6.1 (TD-014): só no modo prova, filmes e livros vêm da fixture de 500; vazio no publicado.
+  resolve: { alias: provaAlias(mode === 'prova') },
   define: {
     // Dados reais do build para o comando `stats` (src/data/build.ts).
     __BUILD__: JSON.stringify(buildInfo(command)),

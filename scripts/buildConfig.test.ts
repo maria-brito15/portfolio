@@ -9,7 +9,7 @@ import config from '../vite.config';
 import { emailEnvWarning, emailEnvWarningPlugin, missingEmailEnv } from './emailEnv';
 import { PUBLIC_BY_DESIGN } from './secretScan';
 import { allRoutes } from '../src/data/routes';
-import { prerenderPaths } from './prerender';
+import { nestedConfig, prerenderPaths } from './prerender';
 
 type Mode = 'production' | 'prova';
 
@@ -59,11 +59,73 @@ describe('configuração do build normal e do build de prova', () => {
   it('as demais chaves da configuração são as mesmas', () => {
     const strip = (cfg: Record<string, unknown>) =>
       Object.fromEntries(
-        Object.entries(cfg).filter(([key]) => !['plugins', 'define', 'build'].includes(key)),
+        Object.entries(cfg).filter(
+          ([key]) => !['plugins', 'define', 'build', 'resolve'].includes(key),
+        ),
       );
 
     expect(strip(prova)).toEqual(strip(normal));
     expect(Object.keys(prova).sort()).toEqual(Object.keys(normal).sort());
+  });
+});
+
+describe('alias da fixture de 500 só no modo prova (008, T6.1)', () => {
+  const aliasOf = (mode: Mode) =>
+    ((resolve(mode).resolve as { alias: { find: RegExp; replacement: string }[] }).alias ?? []) as {
+      find: RegExp;
+      replacement: string;
+    }[];
+
+  it('o build normal não tem alias; o de prova troca films.content e books.content', () => {
+    expect(aliasOf('production')).toEqual([]);
+
+    const prova = aliasOf('prova');
+    const hit = (source: string) => prova.find((a) => a.find.test(source))?.replacement ?? '';
+
+    expect(prova).toHaveLength(2);
+    expect(hit('./films.content')).toMatch(/provaFilms\.ts$/);
+    expect(hit('../../content/films.content')).toMatch(/provaFilms\.ts$/);
+    expect(hit('./books.content')).toMatch(/provaBooks\.ts$/);
+    expect(hit('./film.content')).toBe('');
+    expect(hit('./booksFoo.content')).toBe('');
+  });
+
+  it('os adaptadores exportam films e books com 500 itens com o texto-marca', async () => {
+    const { films } = await import('./fixtures/provaFilms');
+    const { books } = await import('./fixtures/provaBooks');
+
+    expect(films.itens).toHaveLength(500);
+    expect(books.itens).toHaveLength(500);
+    for (const item of [...films.itens, ...books.itens])
+      expect(item.titulo).toContain('FIXTURE-500');
+  });
+
+  it('src/content/ segue sem fixture: as prateleiras reais continuam vazias', async () => {
+    const { films } = await import('../src/content/films.content');
+    const { books } = await import('../src/content/books.content');
+
+    expect(films.itens).toHaveLength(0);
+    expect(books.itens).toHaveLength(0);
+  });
+
+  it('o registro de prova troca só as duas prateleiras, e o guarda do build usa o dele', async () => {
+    const { registry } = await import('../src/content/registry');
+    const { provaRegistry } = await import('./provaAlias');
+    const swapped = provaRegistry(registry);
+
+    expect(swapped).toHaveLength(registry.length);
+    for (const [i, entry] of swapped.entries()) {
+      const same = entry.data === registry[i].data;
+
+      expect(same).toBe(!/(films|books)\.content\.ts$/.test(entry.file));
+    }
+  });
+
+  it('o build aninhado do pré-render recebe o mesmo alias', () => {
+    const alias = aliasOf('prova');
+
+    expect(nestedConfig('/raiz', {}, alias).resolve?.alias).toBe(alias);
+    expect(nestedConfig('/raiz', {}).resolve?.alias).toEqual([]);
   });
 });
 
