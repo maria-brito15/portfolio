@@ -3,11 +3,6 @@
    filetes finos, grade assimétrica, capas grandes e espaço em branco. Sem degradê, sem
    itálico (a fonte hospedada só tem o estilo normal) e nenhuma cor fora de tokens.css. */
 
-.personal-placeholder {
-  margin: var(--space-3) 0;
-  font-size: var(--fs-chrome);
-}
-
 /* ---------- Cabeça de página ---------- */
 .pe-head {
   margin-bottom: var(--space-6);
@@ -76,49 +71,6 @@
 .pe-index a:hover .pe-index-title,
 .pe-index a:focus-visible .pe-index-title {
   color: var(--accent);
-}
-
-/* ---------- Capa / pôster ---------- */
-.pe-cover {
-  margin: 0;
-}
-.pe-cover-frame {
-  aspect-ratio: 2 / 3;
-  width: 100%;
-  overflow: hidden;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-.pe-cover-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.pe-cover-ph {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-sizing: border-box;
-  height: 100%;
-  padding: var(--space-3);
-  border-left: 3px solid var(--tone, var(--warn));
-}
-.pe-cover-ph-title {
-  font-size: var(--fs-mono-sm);
-  font-weight: 700;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-.pe-cover-ph-year {
-  font-size: var(--fs-chrome);
-  color: var(--dim);
-}
-.pe-cover figcaption {
-  margin-top: var(--space-2);
-  font-size: var(--fs-chrome);
-  color: var(--dim);
 }
 
 /* ---------- Capa da prateleira (008, TD-004, Q-D6) ----------
@@ -248,22 +200,7 @@
   margin: 0;
 }
 
-/* ---------- Grade assimétrica 7/5 (uma coluna no celular) ---------- */
-.pe-split {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: var(--space-6);
-}
-.pe-split--flip {
-  grid-template-columns: 5fr 7fr;
-}
-
 @media (max-width: 720px) {
-  .pe-split,
-  .pe-split--flip {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
   .pe-index a {
     grid-template-columns: 2.5rem 1fr;
   }
@@ -328,101 +265,9 @@
   font-size: var(--fs-chrome);
   color: var(--text-2);
 }
-.pe-row-review {
-  margin-top: var(--space-2);
-}
-.pe-row-review summary {
-  min-height: 1.75rem;
-  font-size: var(--fs-chrome);
-  color: var(--accent);
-  cursor: pointer;
-}
-.pe-row-link {
-  display: inline-block;
-  margin-top: var(--space-2);
-  font-size: var(--fs-chrome);
-}
-/* O site não define cor global de link: cada componente usa o acento (AA nos cinco temas). */
-.pe-row-link,
-.pe-review a {
-  color: var(--accent);
-  text-underline-offset: 3px;
-}
-
-/* ---------- Resenha ---------- */
-.pe-review {
-  max-width: var(--measure);
-  margin: var(--space-2) 0 0;
-  padding: var(--space-1) 0 var(--space-1) var(--space-4);
-  border-left: 3px solid var(--tone, var(--warn));
-}
-.pe-review p {
-  margin: 0 0 var(--space-2);
-  overflow-wrap: anywhere;
-}
-.pe-review .pe-kicker {
-  margin-bottom: var(--space-1);
-}
-.pe-review a {
-  font-size: var(--fs-chrome);
-}
-
-/* ---------- Estante ---------- */
-.pe-shelf {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: var(--space-5) var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pe-shelf--lg {
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-}
-.pe-shelf figcaption {
-  display: grid;
-  gap: var(--space-1);
-}
-.pe-book-title {
-  font-weight: 700;
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-.pe-book-by {
-  color: var(--text-2);
-  overflow-wrap: anywhere;
-}
-.pe-book-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  align-items: center;
-}
-.pe-book-note {
-  color: var(--text-2);
-}
-.pe-want {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pe-want li {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-1);
-  padding-left: var(--space-3);
-  border-left: 3px solid var(--border);
-}
-
 @media (max-width: 720px) {
   .pe-row {
     gap: var(--space-3);
-  }
-  .pe-shelf,
-  .pe-shelf--lg {
-    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
   }
 }
 
@@ -512,7 +357,7 @@
   }
 }
 
-/* ---------- Número editorial, estados e estatísticas ---------- */
+/* ---------- Número editorial e estado vazio ---------- */
 .pe-number {
   display: block;
   margin-bottom: var(--space-2);
@@ -523,9 +368,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Os quatro estados (carregando, vazio, erro, vencido) com a mesma geometria: filete à esquerda. */
-.pe-state,
-.pe-stale {
+/* Estado vazio (e o aviso de prateleira vazia): filete à esquerda. */
+.pe-state {
   margin: var(--space-4) 0;
   padding: var(--space-2) var(--space-3);
   font-size: var(--fs-chrome);
@@ -533,103 +377,12 @@
   background: var(--surface-2);
   border-left: 3px solid var(--border-ui);
 }
-.pe-state--error {
-  border-left-color: var(--err);
-}
-.pe-stale {
-  border-left-color: var(--warn);
-}
-
-.pe-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-  gap: var(--space-3);
-  margin: 0 0 var(--space-4);
-}
-.pe-stat {
-  padding: var(--space-2) var(--space-3);
-  border-left: 3px solid var(--tone, var(--warn));
-}
-.pe-stat dd {
-  margin: 0;
-}
-.pe-stat-label {
-  font-size: var(--fs-chrome);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-.pe-stat-value {
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-.pe-stat-hint {
-  font-size: var(--fs-chrome);
-  color: var(--text-2);
-}
 
 .pe-divider {
   height: 0;
   margin: var(--space-5) 0;
   border: 0;
   border-top: 1px solid var(--border);
-}
-
-/* ---------- Andamento, atividade e perfil dos livros ---------- */
-.pe-progress {
-  display: grid;
-  gap: var(--space-1);
-  font-size: var(--fs-chrome);
-  color: var(--text-2);
-}
-.pe-progress progress {
-  width: 100%;
-  height: 0.5rem;
-  accent-color: var(--tone, var(--warn));
-}
-.pe-activity {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pe-activity li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-4);
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--border);
-  font-size: var(--fs-chrome);
-}
-.pe-activity li span:first-child {
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.pe-profile-link {
-  display: inline-block;
-  margin-top: var(--space-4);
-  font-size: var(--fs-chrome);
-  color: var(--accent);
-  text-underline-offset: 3px;
-}
-
-/* ---------- Filmes: parede de pôsteres e créditos ---------- */
-.pe-wall {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pe-row-credits {
-  margin: 0;
-  color: var(--text-2);
-  overflow-wrap: anywhere;
 }
 
 /* ---------- Hub: cartões por seção ---------- */
@@ -640,15 +393,6 @@
 }
 .pe-index li .pe-num {
   color: var(--tone, var(--dim));
-}
-.pe-index-posters {
-  grid-column: 2 / -1;
-  display: flex;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-}
-.pe-index-posters .pe-cover {
-  width: 3.75rem;
 }
 .pe-index-highlight + .pe-index-highlight {
   margin-top: calc(var(--space-1) * -1);

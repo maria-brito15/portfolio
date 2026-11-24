@@ -96,18 +96,23 @@ describe('personal.css (CL-16, CL-17)', () => {
     expect(css).not.toMatch(/font-style\s*:\s*italic/i);
   });
 
-  it('links têm cor própria do acento: o site não define cor global de link', () => {
-    expect(css).toMatch(/\.pe-row-link,\s*\.pe-review a\s*\{[^}]*color:\s*var\(--accent\)/);
-  });
-
   it('não declara família de fonte própria (herda o mono)', () => {
     expect(css).not.toMatch(/font-family/);
   });
 
-  it('títulos usam peso 700 e a grade assimétrica vira coluna única no celular', () => {
+  it('títulos usam peso 700 e a lista editorial vira coluna estreita no celular', () => {
     expect(css).toMatch(/\.pe-title\s*\{[^}]*font-weight:\s*700/);
     expect(css).toMatch(
-      /@media \(max-width: 720px\)[\s\S]*\.pe-split[\s\S]*grid-template-columns: 1fr/,
+      /@media \(max-width: 720px\)[\s\S]*\.pe-entries li[\s\S]*grid-template-columns: 4\.25rem 1fr/,
     );
+  });
+
+  it('animação só dentro de prefers-reduced-motion: no-preference', () => {
+    const marker = '@media (prefers-reduced-motion: no-preference)';
+    const at = css.indexOf(marker);
+
+    expect(at).toBeGreaterThan(-1);
+    expect(css.slice(at)).toMatch(/animation:/);
+    expect(css.slice(0, at)).not.toMatch(/animation:/);
   });
 });

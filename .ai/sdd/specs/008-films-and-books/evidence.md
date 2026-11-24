@@ -403,3 +403,18 @@
 4. `formatDay` de `curation.ts` (Intl, "07 de nov.") coexiste com `formatDay` de `content/dates.ts` ("7 nov 2026", tabela fixa) por terem formatos diferentes e páginas que não podem mudar. Pergunta: "ok unificar os dois formatos de dia numa tarefa futura (muda o que teatro e terminal mostram)?"
 5. Chaves removidas além da lista literal da tarefa (`films.*` e `books.*` sem consumidor, `hub.highlight.films/lastRead`): critério "sem chave de i18n sem uso". Não existe teste automático de chave sem uso na 001; a conferência foi por varredura de consumidores (script no scratchpad), sem teste novo (nada fora da spec). Pergunta: "quer um teste que falhe com chave de `personal.ts` sem consumidor?"
 6. `personal.css` ainda tem classes `pe-*` dos componentes removidos: T3.10.
+
+## T3.10 `personal.css` com os tokens da 002
+
+**Claim:** `personal.css` (723 para 467 linhas) perdeu as classes órfãs dos componentes removidos e segue só com tokens da 002, sem hex, `rgba(`, `gradient(` ou `font-family`; foco visível e `prefers-reduced-motion` preservados. Removidas (nenhum `className` em `src/` as usa, conferido por varredura de `src/**/*.ts(x)` fora de testes, inclusive `pe-shelfcover*`, `pe-row*`, `pe-year*`, `pe-totals`, estrelas e tons, que ficaram): `personal-placeholder`, `pe-cover*`, `pe-split*`, `pe-row-review`, `pe-row-credits`, `pe-row-link`, `pe-review*`, `pe-shelf`/`--lg`, `pe-book-*`, `pe-want`, `pe-stale`, `pe-state--error`, `pe-stats`/`pe-stat*`, `pe-progress`, `pe-activity`, `pe-profile-link`, `pe-wall`, `pe-index-posters`. Teste novo `src/styles/personalOrphans.test.ts`: toda classe `pe-*` do CSS aparece em código de `src/` (fora de testes). `editorial.test.tsx`: removido o teste do link `.pe-row-link/.pe-review a` e trocado o do `.pe-split` pelo da lista `.pe-entries` no celular; novo teste de que `animation:` só existe sob `prefers-reduced-motion: no-preference`.
+**Command:** `npx vitest run src/styles src/components/personal`; `git grep -n -E "#[0-9a-fA-F]{3,8}\b|gradient\(" -- src/styles/personal.css`; `npm run verify`
+**Exit code:** 0 (19 arquivos, 197 testes); 1 (como pedido); 0
+**Summary:** `styles.test.ts` e `contrast.test.ts` passam sem isenção nova. `verify` 5 de 5 OK em 251,5 s (suíte 122,1 s): exit 0 com orçamento estourado (90 s e 180 s) pelo relógio. Uma primeira execução parou no lint (3 erros de espaçamento no teste novo), corrigidos com `eslint --fix`.
+**Verdict:** PASS (com aviso de tempo)
+
+**Pendente (só se prova em navegador):** ausência de rolagem horizontal a 320/390 px, foco visível e contraste renderizado das páginas (T6.4, Playwright/axe/Lighthouse na máquina da Duda). Nenhuma checagem visual foi feita.
+
+**Recomendações adotadas, a confirmar:**
+1. "Reescrever" foi lido como poda: o arquivo já usava só tokens da 002; mantive as regras vivas sem reformular o visual (mudança visual sem referência seria inventar). Pergunta: "ok a poda, ou quer um redesenho visual das páginas /pessoal?"
+2. O arquivo é compartilhado com música, teatro e hub (`pe-entries`, `pe-index`, `pe-cards`, `pe-num`...), por isso essas classes ficaram. Pergunta: "ok?"
+3. Removi dois testes de `editorial.test.tsx` que amarravam o CSS a classes sem uso (`.pe-row-link`, `.pe-split`) e os substituí por equivalentes das classes vivas. Pergunta: "ok?"
