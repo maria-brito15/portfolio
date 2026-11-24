@@ -1,5 +1,3 @@
-import { mockBooks } from '../../services/integrations/hardcover/mock';
-import { mockFilms } from '../../services/integrations/letterboxd/mock';
 import { editorialNumber } from './editorial';
 import { filmStats, formatAverage, readingStats } from './stats';
 import type { Book, FilmDiaryEntry } from './types';
@@ -23,6 +21,28 @@ const film = (over: Partial<FilmDiaryEntry>): FilmDiaryEntry => ({
   provenance: { source: 'mock', fetchedAt: '2026-11-13T12:00:00Z' },
   ...over,
 });
+
+const mockBooks: Book[] = [
+  book({ id: 'b1', status: 'reading', pages: 412, startedAt: '2026-10-28' }),
+  book({ id: 'b2', pages: 288, rating: 4.5, startedAt: '2026-08-30', finishedAt: '2026-09-14' }),
+  book({ id: 'b3', pages: 176, rating: 3, finishedAt: '2025-12-30' }),
+  book({ id: 'b4', rating: 5 }),
+  book({ id: 'b5', status: 'want' }),
+  book({ id: 'b6', status: 'want', pages: 540 }),
+  book({ id: 'b7', status: 'paused', pages: 330, startedAt: '2026-06-02' }),
+  book({ id: 'b8', status: 'dnf', pages: 902, rating: 1.5, startedAt: '2026-03-10' }),
+];
+
+const mockFilms: FilmDiaryEntry[] = [
+  film({ id: 'f1', watchedDate: '2026-11-07', rating: 3.5, liked: true }),
+  film({ id: 'f2', watchedDate: '2026-11-07', rating: 5, rewatch: true, liked: true }),
+  film({ id: 'f3', watchedDate: '2026-09-30', rating: 4, rewatch: true }),
+  film({ id: 'f4', watchedDate: '2026-08-29' }),
+  film({ id: 'f5', kind: 'tv', watchedDate: '2026-08-15', rating: 5, liked: true }),
+  film({ id: 'f6', watchedDate: '2026-08-15', rating: 1.5 }),
+  film({ id: 'f7', rating: 2 }),
+  film({ id: 'f8', watchedDate: '2025-12-31', rating: 0.5 }),
+];
 
 describe('readingStats (ReadingStats)', () => {
   it('recorta no ano do término mais recente e conta lendo e quero ler no total', () => {

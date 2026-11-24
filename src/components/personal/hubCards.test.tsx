@@ -1,7 +1,26 @@
 import { lastFinishedBook, recentFilms } from '../../data/personal/highlights';
-import type { Book } from '../../data/personal/types';
-import { mockFilms } from '../../services/integrations/letterboxd/mock';
-import { MOCK_FETCHED_AT } from '../../services/integrations/source';
+import type { Book, FilmDiaryEntry } from '../../data/personal/types';
+
+const MOCK_FETCHED_AT = '2026-11-13T12:00:00.000Z';
+
+const watched = (id: string, watchedDate?: string): FilmDiaryEntry => ({
+  id,
+  kind: 'movie',
+  title: id,
+  rewatch: false,
+  liked: false,
+  reviewUrl: 'https://letterboxd.com/',
+  watchedDate,
+  provenance: { source: 'mock', fetchedAt: MOCK_FETCHED_AT },
+});
+
+const mockFilms = [
+  watched('f1', '2026-11-07'),
+  watched('f2', '2026-11-07'),
+  watched('f3', '2026-09-30'),
+  watched('f4', '2026-08-29'),
+  watched('f5'),
+];
 
 describe('destaques do hub', () => {
   it('recentFilms: só com data, do mais recente ao mais antigo, no máximo 3', () => {

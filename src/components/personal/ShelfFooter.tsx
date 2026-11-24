@@ -2,7 +2,7 @@ import { formatDay } from '../../content/dates';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePersonalText } from '../../i18n/usePersonalText';
 
-// Rodapé da prateleira (substitui `AttributionFooter`): "Atualizado em" vem da maior `editadoEm`
+// Rodapé da prateleira (substitui o rodapé antigo de fontes): "Atualizado em" vem da maior `editadoEm`
 // dos itens (`latestEdit`, TD-008), nunca do relógio; o link `perfil` (já `https` no schema) abre
 // com `rel="noopener noreferrer"`. Sem itens não há data; sem `perfil` não há link vazio.
 export default function ShelfFooter({

@@ -1,87 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import type { ReactNode } from 'react';
-import { LanguageProvider } from '../../i18n/LanguageContext';
-import { RouterProvider } from '../../router';
+import { render, screen, within } from '@testing-library/react';
 import { renderApp } from '../../test/helpers';
 import EditorialDivider from './EditorialDivider';
 import EditorialHeader from './EditorialHeader';
 import EditorialSection from './EditorialSection';
-import StaleNotice from './StaleNotice';
-import { Empty, ErrorState, Loading } from './States';
-
-const wrapper = ({ children }: { children: ReactNode }) => (
-  <RouterProvider>
-    <LanguageProvider>{children}</LanguageProvider>
-  </RouterProvider>
-);
 
 afterEach(() => window.history.replaceState(null, '', '/'));
-
-describe('os quatro estados, com a mesma aparência', () => {
-  it('carregando, vazio, erro e vencido usam a mesma base visual (pe-state / pe-stale)', () => {
-    const { container } = render(
-      <>
-        <Loading />
-        <Empty>Nada.</Empty>
-        <ErrorState onRetry={() => {}} />
-        <StaleNotice stale updatedAt="2026-11-12T06:00:00Z" />
-      </>,
-      { wrapper },
-    );
-    const classes = [...container.querySelectorAll('p')].map((p) => p.className);
-
-    expect(classes).toHaveLength(4);
-    expect(classes.slice(0, 3).every((c) => c.startsWith('pe-state'))).toBe(true);
-    expect(classes[3]).toBe('pe-stale');
-  });
-
-  it('o CSS dá aos quatro a mesma geometria (um só bloco de regras)', () => {
-    const css = readFileSync(join(process.cwd(), 'src/styles/personal.css'), 'utf8');
-
-    expect(css).toMatch(/\.pe-state,\s*\.pe-stale\s*\{[^}]*border-left:/);
-  });
-
-  it('papéis certos: carregando e vencido são "status"; erro é "alert"; vazio é só texto', () => {
-    render(
-      <>
-        <Loading />
-        <Empty>Nada.</Empty>
-        <ErrorState onRetry={() => {}} />
-        <StaleNotice stale updatedAt="2026-11-12T06:00:00Z" />
-      </>,
-      { wrapper },
-    );
-
-    expect(screen.getAllByRole('status')).toHaveLength(2);
-    expect(screen.getAllByRole('alert')).toHaveLength(1);
-    expect(screen.getByText('Nada.')).not.toHaveAttribute('role');
-  });
-
-  it('o erro oferece "Tentar de novo"', () => {
-    const retry = vi.fn();
-
-    render(<ErrorState onRetry={retry} />, { wrapper });
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
-
-    expect(retry).toHaveBeenCalledTimes(1);
-  });
-
-  it('em inglês', () => {
-    window.history.replaceState(null, '', '/en');
-    render(
-      <>
-        <Loading />
-        <ErrorState onRetry={() => {}} />
-      </>,
-      { wrapper },
-    );
-
-    expect(screen.getByRole('status')).toHaveTextContent('Loading…');
-    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
-  });
-});
 
 describe('EditorialSection, EditorialDivider e EditorialHeader', () => {
   it('a seção é nomeada pelo próprio título', () => {

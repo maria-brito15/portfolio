@@ -5,10 +5,8 @@ import type { MusicData } from '../../data/personal/music';
 import type { TheaterData } from '../../data/personal/theater';
 import { LanguageProvider } from '../../i18n/LanguageContext';
 import { RouterProvider } from '../../router';
-import { mockAlbums, mockVisits } from '../../services/integrations/manual/mock';
-import { MOCK_FETCHED_AT } from '../../services/integrations/source';
 import { renderApp } from '../../test/helpers';
-import AttributionFooter from './AttributionFooter';
+import CuratedFooter from './CuratedFooter';
 import MusicList from './MusicList';
 import SectionIndex from './SectionIndex';
 import TheaterTimeline from './TheaterTimeline';
@@ -20,6 +18,62 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 );
 
 afterEach(() => window.history.replaceState(null, '', '/'));
+
+const mockAlbums: Album[] = [
+  {
+    id: 'a1',
+    title: 'Disco de exemplo 1',
+    artist: 'Artista de exemplo',
+    year: 2024,
+    inRotation: true,
+    note: {
+      pt: 'Nota editorial curta de exemplo (dado fictício).',
+      en: 'Short example editorial note (fictional data).',
+    },
+  },
+  { id: 'a2', title: 'Disco de exemplo 2', artist: 'Banda de exemplo', inRotation: true },
+  {
+    id: 'a3',
+    title: 'Disco de exemplo 3',
+    artist: 'Banda de exemplo',
+    year: 1998,
+    note: {
+      pt: 'Outra nota de exemplo (dado fictício).',
+      en: 'Another example note (fictional data).',
+    },
+  },
+  { id: 'a4', title: 'Disco de exemplo sem ano nem nota', artist: 'Artista solo de exemplo' },
+  {
+    id: 'a5',
+    title: 'Um título de disco de exemplo extremamente longo para testar a quebra de linha',
+    artist: 'Um nome de artista de exemplo também muito longo, com vários integrantes',
+    year: 2011,
+  },
+];
+
+const mockVisits: TheaterVisit[] = [
+  {
+    id: 'v1',
+    title: 'Peça de exemplo 1',
+    company: 'Companhia de exemplo',
+    venue: 'Teatro de exemplo',
+    city: 'Cidade de exemplo',
+    date: '2026-10-18',
+    note: {
+      pt: 'Nota de exemplo sobre a peça (dado fictício).',
+      en: 'Example note about the play (fictional data).',
+    },
+  },
+  { id: 'v2', title: 'Peça de exemplo 2', venue: 'Teatro de exemplo', date: '2026-03-02' },
+  { id: 'v3', title: 'Peça de exemplo 3', company: 'Companhia de exemplo', date: '2025-11-20' },
+  {
+    id: 'v4',
+    title: 'Peça de exemplo sem data',
+    venue: 'Teatro de exemplo',
+    city: 'Cidade de exemplo',
+  },
+  { id: 'v5', title: 'Peça de exemplo sem data, companhia nem local' },
+];
 
 const musicWith = (albums: Album[], updated: string | null = null): MusicData => ({
   updated,
@@ -184,11 +238,9 @@ describe('SectionIndex com destaque', () => {
   });
 });
 
-describe('AttributionFooter com dado manual e várias fontes (CL-12)', () => {
-  it('dado manual: "Atualizado em <dia>", sem hora', () => {
-    render(<AttributionFooter feed={{ source: 'manual', updatedAt: '2026-11-11' }} />, {
-      wrapper,
-    });
+describe('CuratedFooter (curadoria manual)', () => {
+  it('"Atualizado em <dia>", sem hora', () => {
+    render(<CuratedFooter updatedAt="2026-11-11" />, { wrapper });
 
     const foot = screen.getByRole('contentinfo');
 
@@ -198,48 +250,19 @@ describe('AttributionFooter com dado manual e várias fontes (CL-12)', () => {
     expect(foot).not.toHaveTextContent(/Última sincronização/);
   });
 
-  it('dado manual sem data: só a fonte', () => {
-    render(<AttributionFooter feed={{ source: 'manual', updatedAt: '' }} />, { wrapper });
+  it('sem data: só a fonte', () => {
+    render(<CuratedFooter updatedAt="" />, { wrapper });
 
     expect(screen.getByRole('contentinfo')).toHaveTextContent(/^via curadoria da Duda$/);
   });
 
-  it('várias fontes num só rodapé, cada uma com seu rótulo', () => {
-    render(
-      <AttributionFooter
-        entries={[
-          { label: 'Livros', feed: { source: 'hardcover', updatedAt: MOCK_FETCHED_AT } },
-          { label: 'Música', feed: { source: 'manual', updatedAt: '' } },
-        ]}
-      />,
-      { wrapper },
+  it('em inglês', () => {
+    window.history.replaceState(null, '', '/en');
+    render(<CuratedFooter updatedAt="2026-11-11" />, { wrapper });
+
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(
+      /Updated on: Nov 11, 2026 · via Duda's curation/,
     );
-
-    expect(screen.getAllByRole('contentinfo')).toHaveLength(1);
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('Livros: Última sincronização');
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('Música: via curadoria da Duda');
-  });
-});
-
-describe('modo live de música e teatro (D4, CL-02)', () => {
-  afterEach(() => {
-    vi.unstubAllEnvs();
-    vi.resetModules();
-  });
-
-  it('lê a curadoria da Duda, hoje vazia: fonte "manual", sem data, sem itens', async () => {
-    vi.stubEnv('VITE_PERSONAL_SOURCE', 'live');
-    vi.resetModules();
-
-    const { albumsSource, theaterSource } = await import('../../services/integrations/manual');
-
-    for (const source of [albumsSource, theaterSource])
-      expect(await source.load()).toEqual({
-        items: [],
-        updatedAt: '',
-        stale: false,
-        source: 'manual',
-      });
   });
 });
 

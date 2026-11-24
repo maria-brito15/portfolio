@@ -6,10 +6,8 @@ import { formatSyncDate } from '../../data/personal/review';
 import { LanguageProvider } from '../../i18n/LanguageContext';
 import { personalEn, personalPt } from '../../i18n/personal';
 import { RouterProvider } from '../../router';
-import AttributionFooter from './AttributionFooter';
 import EditorialHeader from './EditorialHeader';
 import SectionIndex from './SectionIndex';
-import StaleNotice from './StaleNotice';
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <RouterProvider>
@@ -75,79 +73,6 @@ describe('formatSyncDate', () => {
   it('data inválida vira texto vazio', () => {
     expect(formatSyncDate('ontem', 'pt')).toBe('');
     expect(formatSyncDate('', 'en')).toBe('');
-  });
-});
-
-describe('StaleNotice (CL-11)', () => {
-  it('vencido: avisa e diz de quando é o dado, como status', () => {
-    render(<StaleNotice stale updatedAt="2026-11-12T06:00:00.000Z" />, { wrapper });
-
-    expect(screen.getByRole('status')).toHaveTextContent(/Não foi possível atualizar agora/);
-    expect(screen.getByRole('status')).toHaveTextContent(/2026/);
-  });
-
-  it('em dia: não mostra nada', () => {
-    const { container } = render(<StaleNotice stale={false} updatedAt="2026-11-12T06:00:00Z" />, {
-      wrapper,
-    });
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it('data ilegível não mostra "Invalid Date"', () => {
-    render(<StaleNotice stale updatedAt="???" />, { wrapper });
-
-    expect(screen.getByRole('status')).not.toHaveTextContent(/invalid/i);
-  });
-});
-
-describe('AttributionFooter (CL-12)', () => {
-  it('mostra a fonte e a última sincronização', () => {
-    render(
-      <AttributionFooter feed={{ source: 'hardcover', updatedAt: '2026-11-13T12:00:00Z' }} />,
-      {
-        wrapper,
-      },
-    );
-
-    expect(screen.getByRole('contentinfo')).toHaveTextContent(/Última sincronização/);
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('via Hardcover');
-  });
-
-  it('data ilegível: omite a frase da sincronização, mantém a fonte', () => {
-    render(<AttributionFooter feed={{ source: 'letterboxd', updatedAt: 'x' }} />, { wrapper });
-
-    expect(screen.getByRole('contentinfo')).not.toHaveTextContent(/Última sincronização/);
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('via Letterboxd');
-  });
-
-  it('dado fictício e cópia salva ganham nome próprio', () => {
-    const { rerender } = render(
-      <AttributionFooter feed={{ source: 'mock', updatedAt: '2026-11-13T12:00:00Z' }} />,
-      { wrapper },
-    );
-
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('via dados fictícios');
-
-    rerender(
-      <AttributionFooter feed={{ source: 'snapshot', updatedAt: '2026-11-13T12:00:00Z' }} />,
-    );
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('via cópia salva');
-  });
-
-  it('atribuição do TMDB só quando a página usa o TMDB', () => {
-    const { rerender } = render(<AttributionFooter tmdb />, { wrapper });
-
-    expect(screen.getByRole('contentinfo')).toHaveTextContent(/not endorsed or certified by TMDB/);
-
-    rerender(<AttributionFooter feed={{ source: 'manual', updatedAt: '2026-11-13T12:00:00Z' }} />);
-    expect(screen.getByRole('contentinfo')).not.toHaveTextContent(/TMDB/);
-  });
-
-  it('sem feed e sem TMDB: nada', () => {
-    const { container } = render(<AttributionFooter />, { wrapper });
-
-    expect(container).toBeEmptyDOMElement();
   });
 });
 

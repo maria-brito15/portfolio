@@ -361,3 +361,27 @@
 4. `formatDate` (`mar/2025`) é usado para a data do filme, em vez de `formatDay` (a data do conteúdo não tem dia). Pergunta: "ok?"
 
 **Pendente (depende de navegador):** nenhum; só jsdom foi usado.
+
+## T3.8 Remove o hook, as integrações e os selos de fonte
+
+**Claim:** removidos `hooks/usePersonal(+test)`, `services/integrations/**` (exceto `parseMode.ts`), `FeedState`, `StaleNotice`, `SourceBadge`, `PlaceholderBadge`, `AttributionFooter`, `Loading`/`ErrorState` de `States.tsx`, testes `badges` e `qa`, e `VITE_PERSONAL_SOURCE` do `.env.example` (com `envExample.test.ts` ajustado). Música e teatro ganharam `CuratedFooter.tsx` (substituto simples: "Atualizado em: <dia> · via curadoria da Duda").
+**Command:** `git grep -n -E "usePersonal(Films|Books|Albums|Theater)\b|hooks/usePersonal\b|services/integrations|FeedState|StaleNotice|SourceBadge|PlaceholderBadge|AttributionFooter|VITE_PERSONAL_SOURCE" -- src scripts e2e vite.config.ts .env.example`
+**Exit code:** 0 (a tarefa pede 1)
+**Summary:** divergência registrada: só sobram ocorrências que saem na T3.9: `scripts/personalGuard.ts` e `.test.ts` (importam `parseMode` e citam `VITE_PERSONAL_SOURCE`), uma fixture em `scripts/secretScan.test.ts:191` e o comentário de `parseMode.ts`. Nenhuma ocorrência em `src/` fora de `parseMode.ts`. Nenhum `import.meta.env`/`process.env` de PERSONAL em `src/` além do comentário de `parseMode.ts`.
+**Verdict:** PASS (variante com escopo; literal fecha na T3.9)
+
+**Claim:** typecheck e lint limpos.
+**Command:** `npx tsc --noEmit`; `npx eslint --max-warnings 0 src/components/personal src/data/personal scripts/envExample.test.ts`
+**Exit code:** 0; 0
+**Summary:** corrigidos import duplicado em `hubCards.test.tsx` e `wrapper` sem uso em `foundation.test.tsx`; testes stats/highlights ajustados.
+**Verdict:** PASS
+
+**Claim:** repositório verde.
+**Command:** `npm run verify`
+**Exit code:** 0
+**Summary:** 5 de 5 etapas OK em 253,5 s; suíte 114,7 s (orçamentos 90 s e 180 s excedidos pelo relógio, não por falha).
+**Verdict:** PASS (com aviso de tempo)
+
+**Notas (Recomendação adotada, a confirmar):**
+1. `src/services/integrations/parseMode.ts` NÃO foi apagado: `scripts/personalGuard.ts` ainda o importa e sai na T3.9. Pergunta: "ok mover a remoção de `parseMode.ts` para a T3.9, junto do `personalGuard`?"
+2. `CuratedFooter.tsx` reusa `formatSyncDate` de `review.ts` e as chaves `footer.*` de i18n (até a T3.9). Pergunta: "ok o texto do rodapé de música/teatro continuar 'via curadoria da Duda'?"

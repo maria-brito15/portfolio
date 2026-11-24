@@ -2,7 +2,7 @@ import { theater, type TheaterData } from '../../data/personal/theater';
 import { formatDay, groupByYearOf } from '../../data/personal/review';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePersonalText } from '../../i18n/usePersonalText';
-import AttributionFooter from './AttributionFooter';
+import CuratedFooter from './CuratedFooter';
 import EditorialSection from './EditorialSection';
 import { Empty } from './States';
 
@@ -56,7 +56,7 @@ export default function TheaterTimeline({
               </ol>
             </EditorialSection>
           ))}
-      <AttributionFooter feed={{ updatedAt: data.updated ?? '', source: 'manual' }} />
+      <CuratedFooter updatedAt={data.updated ?? ''} />
     </>
   );
 }

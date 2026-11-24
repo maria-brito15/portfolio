@@ -1,6 +1,7 @@
 import { favoriteBooks, readingActivity } from '../../data/personal/stats';
 import type { Book } from '../../data/personal/types';
-import { MOCK_FETCHED_AT } from '../../services/integrations/source';
+
+const MOCK_FETCHED_AT = '2026-11-13T12:00:00.000Z';
 
 const book = (over: Partial<Book> = {}): Book => ({
   id: 'hc:1',

@@ -2,7 +2,7 @@ import { music, type MusicData } from '../../data/personal/music';
 import type { Album } from '../../data/personal/types';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePersonalText } from '../../i18n/usePersonalText';
-import AttributionFooter from './AttributionFooter';
+import CuratedFooter from './CuratedFooter';
 import EditorialSection from './EditorialSection';
 import { Empty } from './States';
 
@@ -72,7 +72,7 @@ export default function MusicList({
           )}
         </>
       )}
-      <AttributionFooter feed={{ updatedAt: data.updated ?? '', source: 'manual' }} />
+      <CuratedFooter updatedAt={data.updated ?? ''} />
     </>
   );
 }

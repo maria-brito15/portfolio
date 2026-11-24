@@ -1,8 +1,45 @@
-import { mockAlbums, mockVisits } from '../../services/integrations/manual/mock';
-import { mockBooks } from '../../services/integrations/hardcover/mock';
-import { mockFilms } from '../../services/integrations/letterboxd/mock';
 import { currentBook, featuredAlbum, latestFilm, latestPlay } from './highlights';
 import { formatSyncDate, groupByYearOf } from './review';
+import type { Album, Book, FilmDiaryEntry, TheaterVisit } from './types';
+
+const provenance = { source: 'mock', fetchedAt: '2026-11-13T12:00:00.000Z' } as const;
+
+const mockBooks: Book[] = [
+  { id: 'mock:book-1', title: 'L1', authors: ['A'], status: 'reading', provenance },
+  { id: 'mock:book-2', title: 'L2', authors: ['A'], status: 'read', provenance },
+  { id: 'mock:book-3', title: 'L3', authors: ['A'], status: 'paused', provenance },
+];
+
+const film = (id: string, watchedDate?: string): FilmDiaryEntry => ({
+  id,
+  kind: 'movie',
+  title: id,
+  watchedDate,
+  rewatch: false,
+  liked: false,
+  reviewUrl: 'https://letterboxd.com/',
+  provenance,
+});
+
+const mockFilms = [
+  film('mock:film-1', '2026-11-07'),
+  film('mock:film-2', '2026-09-30'),
+  film('mock:film-3'),
+];
+
+const mockAlbums: Album[] = [
+  { id: 'mock:album-1', title: 'D1', artist: 'X', inRotation: true },
+  { id: 'mock:album-2', title: 'D2', artist: 'X', inRotation: true },
+  { id: 'mock:album-3', title: 'D3', artist: 'X' },
+];
+
+const mockVisits: TheaterVisit[] = [
+  { id: 'mock:visit-1', title: 'P1', date: '2026-10-18' },
+  { id: 'mock:visit-2', title: 'P2', date: '2026-03-02' },
+  { id: 'mock:visit-3', title: 'P3', date: '2025-11-20' },
+  { id: 'mock:visit-4', title: 'P4' },
+  { id: 'mock:visit-5', title: 'P5' },
+];
 
 describe('destaques do hub (CL-20)', () => {
   it('livro de agora: o que está "lendo"; sem ele, nada (pausado não conta)', () => {

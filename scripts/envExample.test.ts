@@ -11,7 +11,6 @@ const variables = lines.flatMap((line, i) => {
 const byName = Object.fromEntries(variables.map((v) => [v.name, v]));
 
 const PERSONAL = [
-  'VITE_PERSONAL_SOURCE',
   'HARDCOVER_API_TOKEN',
   'HARDCOVER_USERNAME',
   'TMDB_API_KEY',
@@ -40,13 +39,13 @@ describe('.env.example do espaço cultural', () => {
       expect(name.startsWith('VITE_'), name).toBe(false);
     }
 
-    // só o EmailJS e a origem dos dados podem ter VITE_; nenhum nome sugere segredo
+    // só o EmailJS pode ter VITE_; nenhum nome sugere segredo
     for (const { name } of variables.filter((v) => v.name.startsWith('VITE_')))
       expect(name, name).not.toMatch(/TOKEN|SECRET|PASSWORD|API_KEY|HOOK/);
   });
 
-  it('o modo padrão é "mock" e os nomes de usuário são públicos', () => {
-    expect(byName.VITE_PERSONAL_SOURCE.value).toBe('mock');
+  it('os nomes de usuário são públicos e o modo da fonte não existe mais', () => {
+    expect(variables.filter((v) => v.name.startsWith('VITE_PERSONAL'))).toEqual([]);
     expect(byName.HARDCOVER_USERNAME.value).toBe('dudapbrt');
     expect(byName.LETTERBOXD_USERNAME.value).toBe('dudapbrt');
   });
