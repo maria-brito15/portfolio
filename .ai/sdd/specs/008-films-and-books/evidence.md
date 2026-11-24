@@ -484,3 +484,37 @@ Dependência T6.1 fechada (PASS acima). `.status` = `tasks:approved` (exit 0). I
 
 **Recomendação adotada, a confirmar:** o teste lê o `dist-prova/` existente e só o reconstrói se faltar; um `dist-prova` velho poderia mascarar mudança. Pergunta: "ok, ou prefere que o teste sempre reconstrua (cerca de 17 s a mais)?"
 **Pendente (navegador negado):** conferir no Chrome com JavaScript desligado (T6.4).
+
+## T6.3 Medição com 500 itens: tamanho, LCP, INP e CLS (TD-014, NFR-001) — PARCIAL
+Dependências conferidas: T6.1, T6.2 e T3.10 fechadas neste arquivo. `.status` = `tasks:approved` (exit 0). Feito só o que roda em Node; Chrome é negado neste ambiente. Medida única (não 3 rodadas): o tamanho em bytes é determinístico.
+
+**Claim:** tamanho do JS e CSS (gzip) das páginas de prateleira com a fixture de 500 passa do limite de JS de 100 KB
+**Command:** `npm run build:prova`; `node scripts/measureBundle.mjs dist-prova`; `node scripts/measureBundle.mjs dist-prova --pages pessoal.html,pessoal/filmes.html,pessoal/livros.html,en/personal.html,en/personal/films.html,en/personal/books.html` (limites padrão, nada editado)
+**Exit code:** build 0; `_prova` 0; `--pages` 1 (estourou)
+**Summary:** `_prova` PT e EN: JS 99,6 KB, CSS 13,2 KB (folga JS 0,4 KB). Páginas pessoais (idênticas em PT e EN): hub JS 104 464 B (7 arquivos), filmes 104 965 B (8), livros 105 079 B (8); CSS 13,2 KB nas 3 (limite 20 KB, folga 6,8 KB). Estouro de JS: hub 4,5 KB, filmes 5,0 KB, livros 5,1 KB. Decomposição: chunk `index` 99 103 B na prova (98 186 B no publicado, +0,9 KB); chunks da rota somam só 3,5 a 6,0 KB (Films 771 B, YearGroup 1394 B, `shelf` 783 B, `personal` 1857 B etc.; o hub 1136 B). Ou seja, a fixture de 500 quase não pesa no JS (o conteúdo está no HTML pré-renderizado); o estouro vem do baseline (`index` ~98 KB + chunks da rota), já que o limite de 100 KB foi pensado para `_prova`. No publicado, o hub soma ~103,6 KB (98 186 + chunks), também acima de 100 KB, não só na prova.
+**Verdict:** FAIL contra o limite de 100 KB (parar e perguntar à Duda; limite não editado)
+
+**Claim:** tamanho do HTML das prateleiras com 500 itens
+**Command:** `wc -c` e `gzip -c | wc -c` em `dist-prova/{pessoal/filmes,pessoal/livros,en/personal/films,en/personal/books}.html`
+**Exit code:** 0
+**Summary:** bruto/gzip em bytes: filmes PT 948 551 / 22 236; livros PT 967 187 / 22 946; films EN 947 511 / 21 838; books EN 965 939 / 22 494. O design não fixa limite de HTML; registrado sem veredito.
+**Verdict:** PASS (medido; sem limite definido)
+
+**Claim:** `checkDist` aceita o `dist-prova`
+**Command:** `node scripts/checkDist.mjs dist-prova`
+**Exit code:** 0
+**Summary:** `checkDist: OK (54 páginas)`.
+**Verdict:** PASS
+
+**Claim:** `npm run verify` do estado atual
+**Command:** `npm run verify`
+**Exit code:** 0
+**Summary:** `verify: OK em 108,9 s` (orçamento 180 s respeitado; execução anterior 79,8 s; aviso de aumento de 42 % na geração, 5,2 s para 7,4 s, ruído de máquina). Tempo da suíte isolada e `validateAll` ≤ 5 s não foram remedidos aqui (o `validateAll` com a fixture é coberto pelo `contentGuard` do build de prova, que passou).
+**Verdict:** PASS
+
+**PENDENTE (Chrome negado; rodar na máquina da Duda, depois do `npm run build:prova`):**
+- LCP e CLS (Lighthouse, 3 rodadas, pior valor): `node scripts/lighthouseRun.mjs /pessoal/filmes /pessoal/livros /pessoal /en/personal/films /en/personal/books` (aceita vários caminhos; `/en/...` mede em en-US). Limites: LCP ≤ 2,5 s, CLS ≤ 0,1; T6.4 pede também notas ≥ 95.
+- INP (abrir um `<details>`): `node scripts/inpRun.mjs` hoje mede só `/_prova` e `/en/_prova` (caminhos fixos, sem argumento) e não abre `<details>` de prateleira. Para a T6.3 é preciso estender o script (alterar `scripts/inpRun.mjs`: aceitar caminho e a interação de abrir `<details>`), o que o `tasks.md` não lista em "Arquivos prováveis". Não alterei.
+
+**Pergunta para a Duda (TD-014):** o tamanho estourou o limite de JS de 100 KB (4,5 a 5,1 KB acima). Opções: (a) como nas specs 005 e 006, fixar um limite próprio para as páginas pessoais (por exemplo 110 KB, a estender no `npm run prova`), já que a fixture quase não pesa e o excesso é o `index`; (b) a alternativa do TD-014, resumo gerado no build para o hub (não resolveria sozinha: o hub publicado já passa de 100 KB e a causa é o `index`); (c) reduzir o `index` (fora desta spec). Recomendação: (a), a confirmar. Nada foi decidido nem editado.
+**Recomendação adotada, a confirmar:** tarefa fechada como PARCIAL: tamanho FAIL, navegador PENDENTE.
