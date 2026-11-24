@@ -2,21 +2,14 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import type { Book } from '../../data/personal/types';
-import type { PersonalState } from '../../hooks/usePersonal';
 import { LanguageProvider } from '../../i18n/LanguageContext';
 import { RouterProvider } from '../../router';
-import { mockBooks } from '../../services/integrations/hardcover/mock';
-import { MOCK_FETCHED_AT } from '../../services/integrations/source';
 import { renderApp } from '../../test/helpers';
-import BookCard from './BookCard';
-import BooksShelves from './BooksShelves';
 import EditorialDivider from './EditorialDivider';
 import EditorialHeader from './EditorialHeader';
 import EditorialSection from './EditorialSection';
 import FilmPoster from './FilmPoster';
 import StaleNotice from './StaleNotice';
-import StatTile, { StatRow } from './StatTile';
 import { Empty, ErrorState, Loading } from './States';
 
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -24,11 +17,6 @@ const wrapper = ({ children }: { children: ReactNode }) => (
     <LanguageProvider>{children}</LanguageProvider>
   </RouterProvider>
 );
-
-const ready = <T,>(items: T[]): PersonalState<T> => ({
-  status: 'ready',
-  feed: { items, updatedAt: MOCK_FETCHED_AT, stale: false, source: 'mock' },
-});
 
 afterEach(() => window.history.replaceState(null, '', '/'));
 
@@ -96,33 +84,6 @@ describe('os quatro estados, com a mesma aparência', () => {
   });
 });
 
-describe('StatTile e StatRow', () => {
-  it('rótulo, valor e dica numa lista de definição', () => {
-    const { container } = render(
-      <StatRow>
-        <StatTile label="Lidos em 2026" value={12} hint="até agora" />
-      </StatRow>,
-    );
-
-    expect(container.querySelector('dl.pe-stats')).not.toBeNull();
-    expect(container.querySelector('dt')).toHaveTextContent('Lidos em 2026');
-    expect(container.querySelector('dd.pe-stat-value')).toHaveTextContent('12');
-    expect(container.querySelector('dd.pe-stat-hint')).toHaveTextContent('até agora');
-  });
-
-  it('sem valor mostra travessão, e o zero continua zero', () => {
-    const { container } = render(
-      <StatRow>
-        <StatTile label="A" />
-        <StatTile label="B" value={0} />
-      </StatRow>,
-    );
-    const values = [...container.querySelectorAll('.pe-stat-value')].map((v) => v.textContent);
-
-    expect(values).toEqual(['—', '0']);
-  });
-});
-
 describe('EditorialSection, EditorialDivider e EditorialHeader', () => {
   it('a seção é nomeada pelo próprio título', () => {
     render(
@@ -181,42 +142,7 @@ describe('EditorialSection, EditorialDivider e EditorialHeader', () => {
   });
 });
 
-describe('BookCard e FilmPoster', () => {
-  const book: Book = {
-    id: 'x',
-    title: 'Livro de teste',
-    authors: ['Autora A', 'Autor B'],
-    status: 'read',
-    pages: 200,
-    rating: 4,
-    provenance: { source: 'hardcover', fetchedAt: MOCK_FETCHED_AT },
-  };
-
-  it('BookCard: título, autores, nota, páginas; sem capa usa o placeholder tipográfico', () => {
-    const { container } = render(<BookCard book={book} />, { wrapper });
-
-    expect(screen.getAllByText('Livro de teste')).toHaveLength(2);
-    expect(screen.getByText('de Autora A, Autor B')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'nota 4 de 5' })).toBeInTheDocument();
-    expect(screen.getByText('200 páginas')).toBeInTheDocument();
-    expect(container.querySelector('.pe-cover-ph')).not.toBeNull();
-  });
-
-  it('BookCard: com capa mostra a imagem, com dimensões e carregamento preguiçoso', () => {
-    render(<BookCard book={{ ...book, coverUrl: '/capa.jpg' }} />, { wrapper });
-
-    const img = screen.getByRole('img', { name: 'Livro de teste' });
-
-    expect(img).toHaveAttribute('src', '/capa.jpg');
-    expect(img).toHaveAttribute('loading', 'lazy');
-  });
-
-  it('BookCard: só o dado de fonte real fica sem a marca de fictício', () => {
-    render(<BookCard book={book} />, { wrapper });
-
-    expect(screen.queryByText('fictício')).not.toBeInTheDocument();
-  });
-
+describe('FilmPoster', () => {
   const film = { title: 'Filme de teste', year: 2020, posterUrl: '/p.jpg' };
 
   it('FilmPoster: imagem com título e ano no alt', () => {
@@ -232,48 +158,6 @@ describe('BookCard e FilmPoster', () => {
     render(<FilmPoster entry={{ title: 'Sem ano' }} />, { wrapper });
 
     expect(screen.getByRole('img', { name: 'Sem ano' })).toHaveClass('pe-cover-ph');
-  });
-});
-
-describe('estatísticas nas páginas (ReadingStats)', () => {
-  it('Livros: lidos no ano, páginas, nota média e lendo agora', () => {
-    const { container } = render(<BooksShelves state={ready(mockBooks)} retry={() => {}} />, {
-      wrapper,
-    });
-    const tiles = Object.fromEntries(
-      [...container.querySelectorAll('.pe-stat')].map((t) => [
-        t.querySelector('dt')!.textContent,
-        t.querySelector('dd')!.textContent,
-      ]),
-    );
-
-    expect(tiles).toEqual({
-      'Lidos em 2026': '1',
-      'Páginas lidas': '288',
-      'Nota média': '4,5',
-      'Lendo agora': '1',
-    });
-  });
-
-  it('livros lidos sem páginas: o número fica "—", não zero', () => {
-    const books: Book[] = [
-      {
-        id: 'a',
-        title: 'A',
-        authors: ['X'],
-        status: 'read',
-        finishedAt: '2026-01-01',
-        provenance: { source: 'hardcover', fetchedAt: MOCK_FETCHED_AT },
-      },
-    ];
-    const { container } = render(<BooksShelves state={ready(books)} retry={() => {}} />, {
-      wrapper,
-    });
-    const tile = [...container.querySelectorAll('.pe-stat')].find((t) =>
-      t.textContent?.includes('Páginas lidas'),
-    )!;
-
-    expect(tile.querySelector('dd')).toHaveTextContent('—');
   });
 });
 

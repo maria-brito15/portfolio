@@ -222,3 +222,46 @@
 5. `Films.test.tsx` troca `films.content` por `vi.mock` para testar os 3 estados, já que o conteúdo real é vazio.
 
 **Pendente (depende de navegador):** aparência real da linha (capa 2:3 ao lado do texto, `<details>` aberto/fechado, foco), rota `/en/personal/films` no navegador e o HTML pré-renderizado (teste só com jsdom); medição de 500 itens na T6.3.
+
+## T3.4 Página de livros: `BookRow`, `Books.tsx` e remoção das estantes antigas
+
+**Claim:** `BookRow` mostra título, autores ("de"/"by"), estado em texto (Lendo/Lido/Quero ler/Abandonado, PT e EN), "lendo desde mmm/aaaa" (só `lendo` com `iniciadoEm`), data de `lidoEm` por `formatDate`, estrelas só com nota e a resenha inteira no idioma; sem nota nada de estrela (nunca "0" nem "sem nota"); sem link por item. `Books.tsx` lê `books.content.ts` direto, sem estado assíncrono, agrupa por ano de `lidoEm` com `YearGroup` (o mais recente aberto; livro sem `lidoEm`, como `lendo` e `quero-ler`, cai em "Sem data", por último), usa `ShelfTotals`, uma linha de contagem por estado via `bookCounts` ("Lendo: 1"), `ShelfFooter` e `EmptyShelf`. Testados: vazio (PT e EN), `lendo` com a data, `quero-ler` sem estrelas, `abandonado` com texto, ano fechado com a resenha no HTML, perfil como único link externo, `/en/personal/books` em inglês. Itens dos testes são exemplo, só em teste.
+**Command:** `npx vitest run src/pages/personal src/components/personal src/content src/data`
+**Exit code:** 0
+**Summary:** 73 arquivos, 918 testes passaram (novos: `BookRow.test.tsx` 7, `Books.test.tsx` 6; saíram os testes dos componentes removidos).
+**Verdict:** PASS
+
+**Claim:** removidos só os arquivos sem consumidor depois da reescrita: `BooksShelves`, `BookCard`, `ShelfGrid` (mandados pela tarefa) e `ReviewBlock` e `StatTile` (seção A da lista aprovada; só `BookCard`/`BooksShelves` os usavam, como a T3.3 já registrou). Testes removidos: `pages.test.tsx` inteiro (só cobria `ReviewBlock`, `BooksShelves` e as páginas de livros com o mock); em `books.test.tsx` os blocos `BookCard` e `BooksShelves` (ficam os testes de `readingActivity`/`favoriteBooks`, código vivo até a T3.9); em `foundation.test.tsx` os blocos `StatTile`/`StatRow`, `BookCard` e "estatísticas nas páginas (ReadingStats)" (ficam `FilmPoster` e os demais).
+**Command:** `git grep -n -w -E "BooksShelves|BookCard|ShelfGrid|ReviewBlock|StatTile|StatRow" -- src scripts netlify e2e vite.config.ts package.json netlify.toml` (DEPOIS; ANTES os importadores eram só `Books.tsx`, `BooksShelves`, `BookCard` e os testes `books`, `pages`, `foundation`)
+**Exit code:** 1
+**Summary:** nenhuma ocorrência.
+**Verdict:** PASS
+
+**Divergência do `grep` de verificação da tarefa (a confirmar):** o comando literal (`BooksShelves|BookCard|ShelfGrid|CoverFigure|usePersonalBooks` em `src/pages/personal src/components/personal`, exit 1) não pode dar 1 hoje: (a) **`CoverFigure` não foi removido**: `FilmPoster.tsx` o importa e `FilmPoster` só sai com `HubIndex` na T3.5 (a regra "o `grep` só lista arquivos que saem na mesma tarefa" proíbe apagar agora; `editorial.test.tsx` e `hubCards.test.tsx` o testam e ficam); (b) `usePersonalBooks` segue em `PersonalHub.tsx` (T3.5). Usei `-w` e confirmei os quatro nomes removidos com exit 1; `Books.tsx` não usa `usePersonalBooks` (exit 1). `profiles.ts` fica (T3.9).
+
+**Claim:** nenhum `fetch` nem URL externa em `Books.tsx` e `BookRow.tsx`.
+**Command:** `git grep -n -E "fetch\(|https?://" -- src/pages/personal/Books.tsx src/components/personal/BookRow.tsx`
+**Exit code:** 1
+**Summary:** nenhuma ocorrência (o `perfil` vem do conteúdo).
+**Verdict:** PASS
+
+**Claim:** a trava da 003 aceita a página nova como leitora de conteúdo.
+**Command:** `npx vitest run src/content` (dentro do conjunto acima)
+**Exit code:** 0
+**Summary:** `Books.tsx` acrescentado a `SHELF_READERS` em `importers.test.ts`.
+**Verdict:** PASS
+
+**Notas de implementação (Recomendação adotada, a confirmar):**
+1. `perfil` de `books.content.ts` continua ausente (PEND-002). Pergunta: "qual é o link do perfil de livros? O rótulo `books.profile` ainda diz 'Ver perfil no Hardcover →'; o texto muda?" `HARDCOVER_PROFILE` fica sem uso em `profiles.ts` até a T3.9.
+2. Contagem por estado: `bookCounts` aparece como lista "Lendo: 1", "Lido: 3" (só estados com livro), com os rótulos `shelf.state`; o formato é meu, não vem do design. Pergunta: "esse formato serve, ou prefere outro (ou nada)?"
+3. Grupo "Sem data" reúne `lendo`, `quero-ler` e qualquer livro sem `lidoEm` (inclusive `lido`/`abandonado` sem data); o "lendo agora" não ganhou seção própria nesta tarefa (o destaque "lendo agora: título, desde mmm/aaaa" é do hub, T3.5). Pergunta: "livros `lendo` ficam no grupo 'Sem data' mesmo?"
+4. `BookRow` mostra o `Cover` (bloco tipográfico) ao lado, como o `FilmRow`; sem ano no `Cover` (o schema do livro não tem). Linha usa as classes `pe-row*` existentes; nenhum CSS novo.
+5. `ReviewBlock` e `StatTile` removidos além do que o texto da T3.4 lista (estão na lista aprovada e ficaram sem consumidor). Pergunta: "ok removê-los aqui?"
+
+**Pendente (depende de navegador):** aparência real da linha e do `<details>`, rota `/en/personal/books` no navegador e o HTML pré-renderizado (testes só com jsdom).
+
+**Claim:** o repositório inteiro continua verde.
+**Command:** `npm run verify` (antes: `prettier --write`, `eslint --fix` e `tsc --noEmit` nos arquivos tocados)
+**Exit code:** 0
+**Summary:** 5 de 5 etapas OK em **134,1 s** (orçamento 180 s).
+**Verdict:** PASS

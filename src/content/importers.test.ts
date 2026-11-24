@@ -28,9 +28,9 @@ const CATALOG_READERS = [
 // ler entra aqui (T2.3, T2.4; T2.7: InfoPages.tsx), na mesma regra da 005.
 const RESUME_READERS = ['src/pages/Resume.tsx', 'src/pages/InfoPages.tsx'];
 
-// Spec 008 (T3.3): as páginas da prateleira leem o conteúdo da 008 direto (FR-001). Books.tsx entra
+// Spec 008 (T3.3): as páginas da prateleira leem o conteúdo da 008 direto (FR-001). Books.tsx entrou
 // na T3.4; routeStatus.ts e o hub, na T3.5.
-const SHELF_READERS = ['src/pages/personal/Films.tsx'];
+const SHELF_READERS = ['src/pages/personal/Films.tsx', 'src/pages/personal/Books.tsx'];
 
 interface SourceFile {
   path: string;
