@@ -111,3 +111,28 @@ Trocar "as regras da lista da T0.1" por "toda classe de `terminal.css` usada for
 
 ### Recomendação adotada, a confirmar
 - **R-T0.2-1:** ampliei a lista (t-accent, t-kv, t-group, term-input, sr-only) e usei `shell.css`. Pergunta exata: "Posso manter as classes t-accent, t-kv, t-group, term-input e sr-only na casca (`shell.css`) e emendar o texto da T0.2 como acima? E `term-input` (hoje só citada em `GlobalOverlays` por `closest` e em `responsive.css`) deve continuar existindo depois da T3.3?" Em `responsive.css` ainda há regras de `t-run`, `t-ls`, `term-quick` e `term-input` que só valem para o terminal antigo; ficam para a T3.x.
+
+## T1.1 `blocks.ts` e `match.ts` (TD-004, TD-006), 2026-11-24
+
+Dependência T0.1: fechada (bloco acima). Arquivos novos: `src/terminal/blocks.ts`, `src/terminal/match.ts`, `src/terminal/match.test.ts`. Terminal antigo intacto. Sem DOM, sem importar `src/content`; `match.ts` importa só `fold` de `src/data/routes.ts` (reexportado) e `levenshtein` de `src/utils/suggest.ts`.
+
+```
+Claim: fold, candidates, closest e commonPrefix se comportam como a T1.1 pede
+Command: npx vitest run src/terminal/match.test.ts
+Exit code: 0
+Summary: 1 arquivo, 13 testes passam (Projetos/PROJETOS/projêtos casam; candidatos de "p" em PT e EN com o idioma da rota primeiro; projt sugere projetos; trilhas, xyz, removidos e vazio não sugerem; prefixo comum; vazio não casa).
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0
+Summary: 5 etapas OK, `verify: OK em 154,6 s (orçamento 180 s)`. Aviso do runner: etapa geração +26 % (9,1 s para 11,5 s), ruído de carga; sem relação com a T1.1 (arquivos novos ainda não entram no bundle).
+Verdict: PASS
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T1.1-1 (regra de "mais parecido" não bate com o teste exigido):** a spec manda "distância ≤ 2 e menor que metade do tamanho" e o teste `projt` sugerir `projetos`. Só que `levenshtein("projt","projetos") = 3` (e `"projects"` também 3), então a regra literal reprova o teste. Adotei a opção mais conservadora que cumpre os dois: a distância é o menor valor entre o texto e o nome inteiro e entre o texto e o começo do nome do mesmo tamanho do texto (`projt` x `proje` = 1); a condição é distância ≤ 2 e distância menor que metade do tamanho do **texto digitado**. Pergunta exata: "Posso emendar TD-006/T1.1 para: 'distância ≤ 2 e menor que metade do tamanho do texto, medida contra o nome inteiro ou contra o começo do nome do mesmo tamanho'?" Spec não editada.
+- **R-T1.1-2 (nomes dos comandos):** `candidates` e `closest` precisam dos nomes PT e EN dos oito comandos, mas `commands.next.ts` só nasce na T1.4 (e importaria `match.ts`). Pus a tabela `COMMAND_NAMES` e `COMMAND_IDS` em `blocks.ts` (interface, não conteúdo; nomes de FR-005) para a T1.4 reusar em `Command.names`. Pergunta: "Serve a tabela de nomes em `blocks.ts`, ou prefere que ela nasça na T1.4 e `match.ts` receba os nomes por parâmetro?"
+- **R-T1.1-3 (`RouteId`):** o Data Model cita `RouteId`, mas `routes.ts` tipa o id como `string`. `blocks.ts` declara `type RouteId = string`. Pergunta: "Aceita `RouteId = string` até a tabela de rotas ter um tipo próprio?"
+- **R-T1.1-4 (`closest` devolve `CommandId | null`):** o nome no idioma da rota (para "Quis dizer “projects”?") fica para a T1.4 escolher por `COMMAND_NAMES[id][lang]`.
