@@ -1,0 +1,74 @@
+# 009 Terminal, Evidência
+
+## T0.1 Conferir a base e medir a linha de base (TD-011), 2026-11-24
+
+Pré-condições: `node scripts/status.mjs check 009-terminal tasks:approved` saiu 0. `tasklist` antes de começar: 4 processos `node.exe` pequenos (2 a 5 MB cada, sem vitest/vite rodando); nenhum ocupava a máquina.
+
+### (1) Estado da 003 e da base de conteúdo
+```
+Claim: a 003 está implementada e registrada (gate da 009)
+Command: node scripts/status.mjs read 003-content-migration
+Exit code: 0
+Summary: tasks:approved (o `.status` da 003 não foi promovido; o gate da 009 aceita "implementada", G-01). `src/content/registry.ts` importa e lista os arquivos (projects, projectCatalog, resume, academics, contact, experiences, films, books, now, skills, rubric, credits, case whatsapp-dispatcher). `003/evidence.md` tem a T6.1 com "Verdict: PASS com ressalva" (a 1ª execução do verify estourou por carga da máquina; a 2ª ficou dentro).
+Verdict: PASS
+```
+
+### (2) `git diff src/App.test.tsx` e `git status --short`
+```
+Claim: não há diff alheio em src/App.test.tsx; status só com itens que não são desta tarefa
+Command: git diff src/App.test.tsx | wc -l ; git status --short
+Exit code: 0
+Summary: diff de App.test.tsx = 0 linhas (o diff não commitado citado pela spec em 2026-11-19 não existe mais). `git status --short` antes do evidence.md: " D roadmap-personas-site.md" e "?? .claude/worktrees/" (ambos fora desta tarefa, não tocados).
+Verdict: PASS
+```
+
+### (3) Linha de base de tamanho (`build:prova`, gzip, KB = 1000 bytes)
+```
+Claim: linha de base medida antes de qualquer mudança da 009
+Command: npm run build:prova ; node scripts/measureBundle.mjs dist-prova
+Exit code: 0 (build) e 0 (measureBundle)
+Summary:
+- JS do 1º acesso (`_prova.html` e `en/_prova.html`): 99,6 KB gzip, 2 arquivos (index-Ccj2f9Jo.js 99,10 KB + index-CQgKCrt3.js 1,49 KB). Limite 100 KB: FOLGA DE SÓ ~0,4 KB.
+- CSS do 1º acesso: 13,2 KB gzip, 1 arquivo (index-BCL2yMUD.css, 65,53 KB bruto). Limite 20 KB.
+- Chunk atual de `TerminalPage` (JS): 53,44 KB bruto, 16,23 KB gzip (TerminalPage-Dpn2iafY.js). Fora do 1º acesso (lazy).
+- `terminal.css`: 607 linhas, 11 529 bytes brutos, 3 378 bytes gzip isolado (`gzip -c`). Hoje NÃO é chunk: `src/main.tsx` linha 8 o importa e ele está dentro de index-BCL2yMUD.css (1º acesso). Não existe CSS de chunk do terminal no build.
+- Orçamento TD-011 (DQ-005): chunk do terminal novo <= 10 KB JS e <= 3 KB CSS gzip; lançador <= 1 KB; 1º acesso sem aumento. Linha de base do atual: 16,23 KB JS e 3,38 KB CSS (o novo precisa ficar abaixo).
+Verdict: PASS (medição); orçamentos ainda não comparados (T5.2)
+```
+
+### (4) Classes de `terminal.css` usadas por `NotFound.tsx` e `Prompt.tsx`
+```
+Claim: lista das classes que a 404 e o Prompt pedem a terminal.css
+Command: leitura de src/pages/NotFound.tsx e src/terminal/Prompt.tsx; grep -rn "\.<classe>" src/styles
+Exit code: 0
+Summary: classes e onde são definidas hoje.
+- NotFound.tsx: `term-line` (terminal.css:76; também `.term-entry > *:not(.term-line)` linha 73), `not-found-cmd` (terminal.css:358), `t-input` (:92), `t-err` (:103, e `.not-found .t-err` :364), `t-dim` (:96), `not-found-suggest` (terminal.css: `ul` :499, `li + li` :504, `a` :597, `a:hover` :601, `a:focus-visible` :604). `not-found` e `btn` já estão em `base.css` (:127, :81), fora do terminal.css.
+- Prompt.tsx: `t-prompt` (:82), `t-user` (:85), `t-dim` (:96), `t-path` (:89).
+- União a migrar na T0.2 (para shell.css ou arquivo da 404): term-line, t-prompt, t-user, t-path, t-input, t-dim, t-err, not-found-cmd, `.not-found .t-err`, regras de `.not-found-suggest`.
+- CSS da 404 hoje: não há arquivo próprio; `.not-found` vive em `base.css`. Indicação para a T0.2: `shell.css` já está no 1º acesso (main.tsx linha 9); base.css também (onde `.not-found` já mora, talvez o lugar mais coerente). A Duda/T0.2 escolhe.
+Verdict: PASS
+```
+
+### Divergências entre a base de HOJE e o que tasks.md/design supõem (spec NÃO editada)
+1. **terminal.css é usado fora da 404.** A varredura achou, em componentes carregados no 1º acesso (fora de `src/terminal/`), as classes `t-dim` (CommandPalette, FeaturedProjects, QuickAccess, GithubStats, InfoBodies, GithubPage, Home, InfoPages, Resume, Prova), `t-accent` (CommandPalette, Home), `t-kv` (GithubStats, InfoBodies, InfoPages), `t-group` (InfoBodies, InfoPages) e `term-input` (GlobalOverlays; também em responsive.css). `t-accent`, `t-kv` e `t-group` só existem em `terminal.css`. O design/T0.2 só prevêem mover as classes de `NotFound` e `Prompt`; se a T3.3 tirar `terminal.css` do `main.tsx` assim, `t-accent`, `t-kv`, `t-group` e `term-input` perdem estilo em Home/Info/GitHub. A T0.2 (e o teste `notFoundCss.test.ts`) precisa cobrir essas classes ou a spec precisa dizer o que fazer com elas. Proposta de alteração da spec, a aprovar: ampliar a lista da T0.2 para "toda classe `term-*`/`t-*` usada em componentes carregados fora do chunk do terminal". Nenhuma edição feita.
+2. **O 1º acesso está a ~0,4 KB do teto da 002** (99,6 de 100 KB). O critério "sem aumento no 1º acesso" (TD-011) fica apertado: qualquer acréscimo, mesmo o `lazy()` do lançador no `App`, pode estourar. Planejar a T4.1/T5.2 sabendo disso; se estourar, parar e levar à Duda (limite não editado).
+3. **`src/terminal/extras/personalView.tsx` ainda existe** e agora lê `films`/`books` de `src/content/` (008 T3.7), mas ainda importa `src/data/personal/{curation,shelf,music,theater}`, `src/i18n/personal` e `Rating`. A lista de remoção do design (`extras/` inteira) continua válida e a T3.1/T3.3 apaga o arquivo; porém, ao removê-lo, conferir o que 008 deixou: `src/data/personal/*` e `src/i18n/personal.ts` têm outros consumidores (008) e ficam. O design diz "Os dados de `src/data/personal/*` ficam para a 008": consistente.
+4. **Spec 008 removeu `src/services/integrations/**`, `usePersonal` etc.**: `src/services` só tem `emailService*`. Nenhuma referência a isso na lista de remoção da 009; sem impacto.
+5. **Resíduos que a T3.x removerá, ainda presentes (esperado)**: `terminalUrl`/`CommandCatalog`/`RunButton`/`TerminalProvider` em `appImports.test.ts`(6), `CommandCatalog.tsx`(3), `RunButton.tsx`(1), `routes.test.ts`(3), `routes.ts`(1), `TerminalPage.tsx`(5), `Workspace.test.tsx`(4), `TerminalSession.tsx`(1), `catalog.ts`(2), `extras/personal.test.tsx`(6). Compatível com o design.
+6. **`terminal.css` não é chunk hoje**; o texto "CSS do terminal ≤ 3 KB gzip" parte de 3,38 KB gzip (607 linhas) que vão encolher; não há como comparar chunk a chunk antes da T3.3.
+7. O `.status` da 003 continua `tasks:approved` (nunca foi para `implementation:*`); o gate da 009 (G-01) aceita isso.
+8. Registro: o relatório de `verify` anterior mostrava 108,9 s; esta execução 104,1 s.
+
+### Recomendações adotadas, a confirmar
+- **R-T0.1-1 (classes de terminal.css fora da 404):** adotei a opção conservadora (não mudar nada, só registrar). Pergunta exata para a Duda: "A T0.2 pode ampliar a lista de classes a mover de `terminal.css` para incluir `t-accent`, `t-kv`, `t-group`, `term-input` (usadas por Home, páginas de info, GitHub e overlays), além das da 404 e do Prompt?" Enquanto isso, a T0.2 só pode seguir a lista atual do tasks.md se a Duda confirmar que o resto fica num CSS que não sai do 1º acesso.
+- **R-T0.1-2 (folga de 0,4 KB):** pergunta exata: "Se o `lazy()` do lançador na 404 elevar o JS do 1º acesso acima de 100 KB, prefere subir o teto da 002 ou cortar o código do lançador?" (não decidi; só registrei).
+
+### Fechamento (gate)
+```
+Claim: nenhum arquivo de código foi alterado; só evidence.md novo; verify verde
+Command: npm run verify ; git status --short
+Exit code: 0
+Summary: `verify: OK em 104,1 s (orçamento 180 s)`, 5 etapas OK. `git status --short` mostra apenas `?? .ai/sdd/specs/009-terminal/evidence.md` desta tarefa (mais os dois itens alheios, " D roadmap-personas-site.md" e "?? .claude/worktrees/").
+Verdict: PASS
+```
+Pendências manuais: nenhuma (Playwright/Chrome/Lighthouse não fazem parte da T0.1; ficam para T5.1/T5.2).
