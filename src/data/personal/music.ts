@@ -37,8 +37,7 @@ export const music: MusicData = {
   // TODO (Duda): músicas favoritas; `onRepeat: true` nas que estão em repetição agora.
   songs: [],
 
-  // TODO (Duda): discos; `inRotation: true` nos que está ouvindo agora. `provenance` abaixo:
-  // { source: 'manual', fetchedAt: '<AAAA-MM-DD>' }.
+  // TODO (Duda): discos; `inRotation: true` nos que está ouvindo agora.
   albums: [],
 };
 

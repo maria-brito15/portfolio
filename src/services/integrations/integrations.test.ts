@@ -96,8 +96,10 @@ describe('mocks fictícios e realistas (CL-09, CL-10)', () => {
   const all = [...mockBooks, ...mockFilms, ...mockAlbums, ...mockVisits];
 
   it('todo item é marcado como mock, com id "mock:" único', () => {
+    // Álbum e peça não têm mais `provenance` (T3.6); a marca deles é só o id "mock:".
+    for (const item of [...mockBooks, ...mockFilms]) expect(item.provenance.source).toBe('mock');
+
     for (const item of all) {
-      expect(item.provenance.source).toBe('mock');
       expect(item.id).toMatch(/^mock:/);
     }
 

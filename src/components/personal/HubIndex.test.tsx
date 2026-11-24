@@ -157,8 +157,6 @@ describe('HubIndex (008, T3.5)', () => {
   });
 
   it('música e teatro entram só com item, depois de livros e filmes', () => {
-    const provenance = { source: 'manual', fetchedAt: '2026-11-01' } as const;
-
     render(
       <HubIndex
         films={filmsWith(film(1))}
@@ -169,10 +167,9 @@ describe('HubIndex (008, T3.5)', () => {
             title: 'Disco de exemplo',
             artist: 'Artista de exemplo',
             inRotation: true,
-            provenance,
           },
         ]}
-        plays={[{ id: 'p', title: 'Peça de exemplo', date: '2026-10-18', provenance }]}
+        plays={[{ id: 'p', title: 'Peça de exemplo', date: '2026-10-18' }]}
       />,
       { wrapper },
     );

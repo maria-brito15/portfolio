@@ -1,11 +1,12 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import type { Album, TheaterVisit } from '../../data/personal/types';
-import type { PersonalState } from '../../hooks/usePersonal';
+import type { MusicData } from '../../data/personal/music';
+import type { TheaterData } from '../../data/personal/theater';
 import { LanguageProvider } from '../../i18n/LanguageContext';
 import { RouterProvider } from '../../router';
 import { mockAlbums, mockVisits } from '../../services/integrations/manual/mock';
-import { MOCK_FETCHED_AT, MOCK_STALE_UPDATED_AT } from '../../services/integrations/source';
+import { MOCK_FETCHED_AT } from '../../services/integrations/source';
 import { renderApp } from '../../test/helpers';
 import AttributionFooter from './AttributionFooter';
 import MusicList from './MusicList';
@@ -18,27 +19,29 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   </RouterProvider>
 );
 
-const ready = <T,>(
-  items: T[],
-  over: { stale?: boolean; source?: 'mock' | 'manual' | 'hardcover' } = {},
-): PersonalState<T> => ({
-  status: 'ready',
-  feed: {
-    items,
-    updatedAt: over.stale ? MOCK_STALE_UPDATED_AT : MOCK_FETCHED_AT,
-    stale: over.stale ?? false,
-    source: over.source ?? 'mock',
-  },
+afterEach(() => window.history.replaceState(null, '', '/'));
+
+const musicWith = (albums: Album[], updated: string | null = null): MusicData => ({
+  updated,
+  instruments: [],
+  practice: [],
+  artists: [],
+  songs: [],
+  albums,
 });
 
-const noop = () => {};
-const loading = { status: 'loading' } as const;
-
-afterEach(() => window.history.replaceState(null, '', '/'));
+const theaterWith = (visits: TheaterVisit[], updated: string | null = null): TheaterData => ({
+  updated,
+  visits,
+  experiences: [],
+  favorites: [],
+  observations: [],
+  references: [],
+});
 
 describe('MusicList (CL-23)', () => {
   it('"Em rotação" primeiro e, depois, discos e artistas; sem repetir', () => {
-    render(<MusicList state={ready(mockAlbums)} retry={noop} />, { wrapper });
+    render(<MusicList data={musicWith(mockAlbums)} />, { wrapper });
 
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
       'Em rotação',
@@ -52,14 +55,14 @@ describe('MusicList (CL-23)', () => {
   });
 
   it('a numeração continua da primeira lista para a segunda', () => {
-    const { container } = render(<MusicList state={ready(mockAlbums)} retry={noop} />, { wrapper });
+    const { container } = render(<MusicList data={musicWith(mockAlbums)} />, { wrapper });
     const numbers = [...container.querySelectorAll('.pe-num')].map((n) => n.textContent);
 
     expect(numbers).toEqual(['01', '02', '03', '04', '05']);
   });
 
   it('artista com ano, sem ano, e nota editorial só quando existe', () => {
-    render(<MusicList state={ready(mockAlbums)} retry={noop} />, { wrapper });
+    render(<MusicList data={musicWith(mockAlbums)} />, { wrapper });
 
     expect(screen.getByText('Artista de exemplo · 2024')).toBeInTheDocument();
     expect(screen.getByText('Artista solo de exemplo')).toBeInTheDocument();
@@ -68,16 +71,14 @@ describe('MusicList (CL-23)', () => {
   });
 
   it('título e artista muito longos aparecem inteiros', () => {
-    render(<MusicList state={ready(mockAlbums)} retry={noop} />, { wrapper });
+    render(<MusicList data={musicWith(mockAlbums)} />, { wrapper });
 
     expect(screen.getByText(/extremamente longo/)).toBeInTheDocument();
     expect(screen.getByText(/também muito longo/)).toBeInTheDocument();
   });
 
   it('sem player e sem terceiros: nenhum iframe, áudio ou imagem', () => {
-    const { container } = render(<MusicList state={ready(mockAlbums)} retry={noop} />, {
-      wrapper,
-    });
+    const { container } = render(<MusicList data={musicWith(mockAlbums)} />, { wrapper });
 
     expect(container.querySelector('iframe, audio, video, img')).toBeNull();
   });
@@ -85,42 +86,37 @@ describe('MusicList (CL-23)', () => {
   it('sem nada em rotação, só a lista', () => {
     const none = mockAlbums.map((a) => ({ ...a, inRotation: undefined }));
 
-    render(<MusicList state={ready(none)} retry={noop} />, { wrapper });
+    render(<MusicList data={musicWith(none)} />, { wrapper });
 
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
       'Discos e artistas',
     ]);
   });
 
-  it('selo e rodapé de dados fictícios', () => {
-    render(<MusicList state={ready(mockAlbums)} retry={noop} />, { wrapper });
+  it('sem selo de dado fictício, sem carregando nem erro; rodapé da curadoria', () => {
+    render(<MusicList data={musicWith(mockAlbums, '2026-11-11')} />, { wrapper });
 
-    expect(screen.getByRole('note')).toHaveTextContent('DADOS FICTÍCIOS');
-    expect(screen.getAllByText('fictício')).toHaveLength(mockAlbums.length);
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('via dados fictícios');
+    expect(screen.queryByRole('note')).toBeNull();
+    expect(screen.queryByText('fictício')).toBeNull();
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(/Atualizado em: 11.*nov.*2026/);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('via curadoria da Duda');
   });
 
-  it('carregando, erro com retry, vazio e vencido', () => {
-    const retry = vi.fn();
-    const { rerender } = render(<MusicList state={loading} retry={retry} />, { wrapper });
+  it('vazio: mostra o texto de vazio, ou nada com hideEmpty', () => {
+    const { rerender } = render(<MusicList data={musicWith([])} />, { wrapper });
 
-    expect(screen.getByRole('status')).toHaveTextContent('Carregando…');
-
-    rerender(<MusicList state={{ status: 'error' }} retry={retry} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
-    expect(retry).toHaveBeenCalledTimes(1);
-
-    rerender(<MusicList state={ready<Album>([], { source: 'manual' })} retry={retry} />);
     expect(screen.getByText('Nenhum disco registrado ainda.')).toBeInTheDocument();
 
-    rerender(<MusicList state={ready(mockAlbums, { stale: true })} retry={retry} />);
-    expect(screen.getByRole('status')).toHaveTextContent(/Não foi possível atualizar agora/);
+    rerender(<MusicList data={musicWith([])} hideEmpty />);
+    expect(screen.queryByText('Nenhum disco registrado ainda.')).toBeNull();
   });
 });
 
 describe('TheaterTimeline (CL-24)', () => {
   it('anos do mais recente ao mais antigo, com "Sem data" por último', () => {
-    render(<TheaterTimeline state={ready(mockVisits)} retry={noop} />, { wrapper });
+    render(<TheaterTimeline data={theaterWith(mockVisits)} />, { wrapper });
 
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
       '2026',
@@ -131,7 +127,7 @@ describe('TheaterTimeline (CL-24)', () => {
   });
 
   it('mostra só o que foi informado: companhia, local e cidade', () => {
-    render(<TheaterTimeline state={ready(mockVisits)} retry={noop} />, { wrapper });
+    render(<TheaterTimeline data={theaterWith(mockVisits)} />, { wrapper });
 
     expect(
       screen.getByText('Companhia de exemplo · Teatro de exemplo · Cidade de exemplo'),
@@ -141,7 +137,7 @@ describe('TheaterTimeline (CL-24)', () => {
   });
 
   it('data no formato do idioma e nota editorial', () => {
-    render(<TheaterTimeline state={ready(mockVisits)} retry={noop} />, { wrapper });
+    render(<TheaterTimeline data={theaterWith(mockVisits)} />, { wrapper });
 
     expect(screen.getByText(/^18.*out/)).toBeInTheDocument();
     expect(screen.getByText(/Nota de exemplo sobre a peça/)).toBeInTheDocument();
@@ -149,27 +145,24 @@ describe('TheaterTimeline (CL-24)', () => {
 
   it('em inglês', () => {
     window.history.replaceState(null, '', '/en');
-    render(<TheaterTimeline state={ready(mockVisits)} retry={noop} />, { wrapper });
+    render(<TheaterTimeline data={theaterWith(mockVisits)} />, { wrapper });
 
     expect(screen.getByRole('heading', { name: 'No date' })).toBeInTheDocument();
     expect(screen.getByText(/Example note about the play/)).toBeInTheDocument();
   });
 
-  it('carregando, erro, vazio e vencido', () => {
-    const { rerender } = render(<TheaterTimeline state={loading} retry={noop} />, { wrapper });
+  it('sem selo, carregando nem erro; vazio mostra o texto, ou nada com hideEmpty', () => {
+    const { rerender } = render(<TheaterTimeline data={theaterWith(mockVisits)} />, { wrapper });
 
-    expect(screen.getByRole('status')).toHaveTextContent('Carregando…');
+    expect(screen.queryByRole('note')).toBeNull();
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.queryByRole('alert')).toBeNull();
 
-    rerender(<TheaterTimeline state={{ status: 'error' }} retry={noop} />);
-    expect(screen.getByRole('alert')).toBeInTheDocument();
-
-    rerender(
-      <TheaterTimeline state={ready<TheaterVisit>([], { source: 'manual' })} retry={noop} />,
-    );
+    rerender(<TheaterTimeline data={theaterWith([])} />);
     expect(screen.getByText('Nenhuma peça registrada ainda.')).toBeInTheDocument();
 
-    rerender(<TheaterTimeline state={ready(mockVisits, { stale: true })} retry={noop} />);
-    expect(screen.getByRole('status')).toHaveTextContent(/Não foi possível atualizar agora/);
+    rerender(<TheaterTimeline data={theaterWith([])} hideEmpty />);
+    expect(screen.queryByText('Nenhuma peça registrada ainda.')).toBeNull();
   });
 });
 
@@ -250,19 +243,24 @@ describe('modo live de música e teatro (D4, CL-02)', () => {
   });
 });
 
-describe('páginas inteiras, com o mock real (CL-03, CL-20, CL-23, CL-24)', () => {
-  it('/pessoal/musica', async () => {
+describe('páginas inteiras, lendo o conteúdo real, hoje sem discos nem peças (CL-03, CL-20)', () => {
+  it('/pessoal/musica: instrumentos, sem carregando, sem texto de vazio, com rodapé', async () => {
     renderApp('/pessoal/musica');
 
-    expect(await screen.findByRole('heading', { name: 'Em rotação' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Música' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Música' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Instrumentos que toco' })).toBeInTheDocument();
+    expect(screen.queryByText('Carregando…')).toBeNull();
+    expect(screen.queryByText('Nenhum disco registrado ainda.')).toBeNull();
+    expect(document.querySelector('.pe-foot')).toHaveTextContent(/^via curadoria da Duda$/);
   });
 
-  it('/personal/theater em inglês', async () => {
+  it('/personal/theater em inglês: o texto de vazio, sem carregando, com rodapé', async () => {
     window.history.replaceState(null, '', '/en');
     renderApp('/en/personal/theater');
 
-    expect(await screen.findByRole('heading', { name: '2026' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Theater' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Theater' })).toBeInTheDocument();
+    expect(screen.getByText('No plays logged yet.')).toBeInTheDocument();
+    expect(screen.queryByText('Loading…')).toBeNull();
+    expect(document.querySelector('.pe-foot')).toHaveTextContent(/^via /);
   });
 });

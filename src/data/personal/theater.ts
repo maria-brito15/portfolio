@@ -23,8 +23,7 @@ export interface TheaterData {
 export const theater: TheaterData = {
   updated: null,
 
-  // TODO (Duda): peças que viu. Ex.: { id, title, company?, venue?, city?, date?, note?,
-  // provenance: { source: 'manual', fetchedAt: '<AAAA-MM-DD>' } }.
+  // TODO (Duda): peças que viu. Ex.: { id, title, company?, venue?, city?, date?, note? }.
   visits: [],
 
   // TODO (Duda): vivências com teatro (como ela descrever). Ex.: { id, title: {pt,en}, period?, note? }.

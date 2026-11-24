@@ -1,13 +1,9 @@
+import { music, type MusicData } from '../../data/personal/music';
 import type { Album } from '../../data/personal/types';
-import type { PersonalState } from '../../hooks/usePersonal';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePersonalText } from '../../i18n/usePersonalText';
 import AttributionFooter from './AttributionFooter';
 import EditorialSection from './EditorialSection';
-import FeedState from './FeedState';
-import PlaceholderBadge from './PlaceholderBadge';
-import SourceBadge from './SourceBadge';
-import StaleNotice from './StaleNotice';
 import { Empty } from './States';
 
 // `start`: quantos itens vêm antes, para a numeração continuar entre as duas listas.
@@ -29,7 +25,6 @@ function AlbumList({ albums, start = 0 }: { albums: Album[]; start?: number }) {
                 {album.artist}
                 {album.year !== undefined && ` · ${album.year}`}
               </span>
-              <SourceBadge provenance={album.provenance} />
             </p>
             {album.note && (
               <p className="pe-entry-note">
@@ -44,50 +39,40 @@ function AlbumList({ albums, start = 0 }: { albums: Album[]; start?: number }) {
 }
 
 // Música (CL-23): curadoria manual, sem player nem terceiros. "Em rotação" primeiro, depois a
-// lista de discos e artistas; cada um com uma nota editorial curta quando a Duda escreveu.
+// lista de discos e artistas; cada um com uma nota editorial curta quando a Duda escreveu. Lê
+// `data/personal/music.ts` direto (sem rede, sem carregando nem erro).
 export default function MusicList({
-  state,
-  retry,
+  data = music,
   hideEmpty = false,
 }: {
-  state: PersonalState<Album>;
-  retry: () => void;
+  data?: MusicData;
   // A página já mostra outras seções (instrumentos…): sem discos, não repete "nenhum registrado".
   hideEmpty?: boolean;
 }) {
   const p = usePersonalText();
   const text = p.music;
+  const rotation = data.albums.filter((a) => a.inRotation);
+  const rest = data.albums.filter((a) => !a.inRotation);
 
   return (
-    <FeedState state={state} retry={retry}>
-      {(feed) => {
-        const rotation = feed.items.filter((a) => a.inRotation);
-        const rest = feed.items.filter((a) => !a.inRotation);
-
-        return (
-          <>
-            <PlaceholderBadge source={feed.source} />
-            <StaleNotice stale={feed.stale} updatedAt={feed.updatedAt} />
-            {feed.items.length === 0 ? (
-              !hideEmpty && <Empty>{text.empty}</Empty>
-            ) : (
-              <>
-                {rotation.length > 0 && (
-                  <EditorialSection title={text.rotation}>
-                    <AlbumList albums={rotation} />
-                  </EditorialSection>
-                )}
-                {rest.length > 0 && (
-                  <EditorialSection title={text.all}>
-                    <AlbumList albums={rest} start={rotation.length} />
-                  </EditorialSection>
-                )}
-              </>
-            )}
-            <AttributionFooter feed={feed} />
-          </>
-        );
-      }}
-    </FeedState>
+    <>
+      {data.albums.length === 0 ? (
+        !hideEmpty && <Empty>{text.empty}</Empty>
+      ) : (
+        <>
+          {rotation.length > 0 && (
+            <EditorialSection title={text.rotation}>
+              <AlbumList albums={rotation} />
+            </EditorialSection>
+          )}
+          {rest.length > 0 && (
+            <EditorialSection title={text.all}>
+              <AlbumList albums={rest} start={rotation.length} />
+            </EditorialSection>
+          )}
+        </>
+      )}
+      <AttributionFooter feed={{ updatedAt: data.updated ?? '', source: 'manual' }} />
+    </>
   );
 }

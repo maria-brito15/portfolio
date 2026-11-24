@@ -298,3 +298,32 @@
 3. `FilmPoster` e `CoverFigure` removidos nesta tarefa (saíam com `HubIndex`, ver divergência da T3.3/T3.4); o `grep` literal das T3.3/T3.4 passa a valer para esses nomes.
 
 **Pendente (depende de navegador):** aparência do hub, rota `/pessoal` no navegador e o HTML pré-renderizado.
+
+## T3.6 Música e teatro leem os arquivos direto
+
+**Claim:** `Music.tsx`, `Theater.tsx`, `MusicList` e `TheaterTimeline` leem `music.ts` e `theater.ts` direto (`data` com padrão no arquivo, como `MusicProfile`), sem `usePersonal*`, sem carregando/erro/vencido, sem `SourceBadge`/`PlaceholderBadge`/`StaleNotice`/`FeedState`. `Album` e `TheaterVisit` perderam `provenance` em `types.ts`; `music.ts` e `theater.ts` perderam só o comentário sobre `provenance`. `manual/mock.ts` não vira conteúdo (só deixou de acrescentar `provenance`; sai na T3.8). Testes: `hub.test.tsx` reescrito (lista, numeração, notas, vazio e `hideEmpty`, sem selo/carregando/erro, rodapé da curadoria) e duas páginas inteiras (`/pessoal/musica`, `/en/personal/theater`).
+**Command:** `git grep -n -E "usePersonal(Films|Books|Albums|Theater)\b|hooks/usePersonal\b|SourceBadge|PlaceholderBadge|FeedState|StaleNotice" -- src/pages/personal/Music.tsx src/pages/personal/Theater.tsx src/components/personal/MusicList.tsx src/components/personal/TheaterTimeline.tsx`
+**Exit code:** 1
+**Summary:** nenhuma ocorrência. A variante literal da tarefa (`-- src/pages/personal src/components/personal`) dá exit 0 por **uma** linha: `FeedState.tsx` importa `PersonalState` de `hooks/usePersonal` (arquivo que sai na T3.8, com `FeedState`). Por isso o escopo acima, restrito aos 4 arquivos da T3.6. Divergência registrada.
+**Verdict:** PASS
+
+**Claim:** o HTML pré-renderizado de `/pessoal/musica`, `/pessoal/teatro`, `/en/personal/music` e `/en/personal/theater` foi comparado antes e depois (texto de `<main>`, `vite build` antes e depois).
+**Command:** `npx vite build` (antes de editar e depois), diff do texto de `<main>`
+**Exit code:** 0 e 0
+**Summary:** a única diferença nas 4 páginas é o lugar de "Carregando…"/"Loading…" (estado do hook, que a tarefa manda remover): no lugar entra o estado já carregado, que antes só aparecia no navegador. Música: rodapé "via curadoria da Duda"/"via Duda's curation". Teatro: "Nenhuma peça registrada ainda."/"No plays logged yet." e o mesmo rodapé. Instrumentos, títulos e decks idênticos. Divergência com o critério "não muda em texto visível": o HTML antigo só tinha o carregando; o estado depois de carregar (o que a página mostrava ao usuário) é o que se manteve (vazio, ou nada em música por `hideEmpty`, e rodapé).
+**Verdict:** PASS (com divergência)
+
+**Notas de implementação (Recomendação adotada, a confirmar):**
+1. `AttributionFooter` ("Atualizado em… via curadoria da Duda") continua nas duas páginas, com `{ updatedAt: data.updated ?? '', source: 'manual' }`, para o texto pós-carregamento não mudar. Mas `AttributionFooter` sai na T3.8 e `PersonalFeed`/`Source` na T3.9. Pergunta: "o rodapé 'via curadoria da Duda' de música e teatro deve continuar? Se sim, a T3.8/T3.9 precisa de um substituto simples (ex.: usar só `p.footer`); se não, ele some e o HTML muda de novo".
+2. HTML pré-renderizado agora traz o estado final em vez de "Carregando…" (ver acima). Pergunta: "ok o critério da T3.6 ser lido como 'estado pós-carregamento', e não o texto transitório 'Carregando…'?"
+3. `integrations.test.ts`: a checagem `provenance.source === 'mock'` passou a valer só para livros e filmes (álbum e peça não têm mais o campo); o id `mock:` segue em todos. Sai na T3.8.
+4. `review.ts` (`formatDay`, `groupByYearOf`) segue usado por `TheaterTimeline`; destino na T3.9 ("migram para onde tiver dono").
+5. `src/terminal/extras/personalView.tsx` ainda usa `usePersonalAlbums/Theater` (T3.7, não tocado).
+
+**Pendente (depende de navegador):** aparência real das duas páginas e rotas no navegador (testes só com jsdom e HTML do build).
+
+**Claim:** o repositório inteiro continua verde.
+**Command:** `npm run verify` (antes: `prettier --write`, `eslint --max-warnings 0`, `tsc --noEmit` nos arquivos tocados)
+**Exit code:** 0
+**Summary:** 5 de 5 etapas OK em **235,9 s**; suíte 116,1 s. Os dois orçamentos (90 s e 180 s) foram excedidos pelo relógio, não por falha (mesmo patamar da T3.5, 239,7 s); sem otimizar a suíte, por instrução.
+**Verdict:** PASS (com aviso de tempo)

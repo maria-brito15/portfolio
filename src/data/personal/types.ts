@@ -88,7 +88,6 @@ export interface Album {
   // Entra na seção "Em rotação" (o que a Duda está ouvindo agora). Só ela marca.
   inRotation?: boolean;
   note?: Localized;
-  provenance: Provenance;
 }
 
 // Curadoria manual.
@@ -100,7 +99,6 @@ export interface TheaterVisit {
   city?: string;
   date?: string;
   note?: Localized;
-  provenance: Provenance;
 }
 
 export interface PersonalFeed<T> {

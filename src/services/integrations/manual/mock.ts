@@ -2,17 +2,11 @@
 // tenha ouvido ou visto. Casos incômodos: disco sem ano e sem nota, em rotação sem nota, título e
 // artista muito longos; peça sem data, sem companhia, sem local, com nota e título longo.
 import type { Album, TheaterVisit } from '../../../data/personal/types';
-import { mockProvenance, mockSource } from '../source';
+import { mockSource } from '../source';
 
-const album = (item: Omit<Album, 'provenance'>): Album => ({
-  ...item,
-  provenance: mockProvenance(),
-});
+const album = (item: Album): Album => item;
 
-const visit = (item: Omit<TheaterVisit, 'provenance'>): TheaterVisit => ({
-  ...item,
-  provenance: mockProvenance(),
-});
+const visit = (item: TheaterVisit): TheaterVisit => item;
 
 export const mockAlbums: Album[] = [
   album({
