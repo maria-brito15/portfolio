@@ -242,3 +242,31 @@ Verdict: FAIL (medição) · PENDENTE: decisão da Duda (ver R-T1.2-1 e R-T1.4-1
 - **R-T1.4-5 (formato das linhas):** `projetos` = linhas chave/valor (ano ou mês/ano, nome); `academico` = período (com "(previsão)" quando `expected`) e "curso · instituição"; `ls` = rótulo, descrição da rota (ou o caminho se a rota não tiver `desc`) e link; `curriculo` = frase do sobre, curso atual, contagem de áreas e link para `/curriculo`. O visual final é da T2.2. Pergunta: "Serve o formato?"
 - **R-T1.4-6 (regra "mais parecido"):** usa `closest` da T1.1 com a regra adotada em R-T1.1-1 (menor distância entre o texto e o nome inteiro ou o começo do nome do mesmo tamanho; ≤ 2 e menor que metade do texto), sem mudança.
 - **R-T1.4-7 (descrição do `academico`):** o texto de `ui.terminal.descriptions.academico` ("formação e disciplinas", do mockup) fala em disciplinas, mas a saída do `academico` não mostra disciplinas (design: sem notas nem disciplinas). Pergunta: "Troco a descrição para 'formação' / 'education' ou mostro disciplinas?" (não alterei).
+
+## T2.1 `useTerminal.next.ts`: estado, histórico e Tab (TD-004, TD-005), 2026-11-24
+
+Dependência T1.1: fechada. Arquivos novos: `src/terminal/useTerminal.next.ts` (reducer puro `terminalReducer`, `tabComplete`, `clip`, hook `useTerminal({ lang, onNavigate })`), `src/terminal/useTerminal.test.ts`. Terminal antigo intacto. Nada importa o hook ainda (só o chunk do terminal o fará na T2.2), então o `index` não cresce. Sem `setTimeout`, sem armazenamento, sem `fetch`, sem importar `src/content` (varredura no teste). Texto novo de interface: nenhum (usa `ui.terminal.candidates` e `ui.terminal.opening`, já existentes).
+
+```
+Claim: histórico (↑/↓, rascunho, limite 50, sem vazias, sem repetir a anterior), Enter, Tab (um candidato completa; vários completam até o prefixo comum e listam no registro; sem candidato ou campo vazio devolve "não tratou" sem mudar o estado), corte em 200 e 51ª entrada derruba a mais antiga
+Command: npx vitest run src/terminal/useTerminal.test.ts
+Exit code: 0
+Summary: 1 arquivo, 17 testes passam.
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0
+Summary: 5 etapas OK, `verify: OK em 180,0 s` (orçamento 180 s: no limite, carga da máquina; execução anterior 165,6 s). O chunk `index` caiu de 99,1x para 98,82 KB gzip no build normal (sem relação com a T2.1: o hook não entra no bundle).
+Verdict: PASS (tempo no limite)
+```
+Limitação: o hook (a camada fina de `useReducer`/`useCallback`) não tem teste com DOM nesta tarefa (os testes são `.ts`, ambiente node); o `Terminal.next.test.tsx` da T2.2 cobre a ligação (Enter, Tab, ↑/↓ pela tela, `preventDefault` só quando `tab()` devolve `true`).
+
+### Recomendações adotadas, a confirmar
+- **R-T2.1-1 (linha de candidatos):** a linha do Tab ambíguo é uma `Entry` com `input` = texto digitado (eco com `$`) e saída "Candidatos: a  b", sem entrar no histórico. Pergunta exata: "A linha de candidatos deve ecoar o texto digitado (como um shell) ou aparecer sem eco?"
+- **R-T2.1-2 (`home` no registro):** o comando de navegação entra no registro com a linha "Abrindo…" (`ui.terminal.opening`, tom `dim`) e o hook chama `onNavigate(href)`; o componente da T2.2 decide como navegar. Pergunta: "Serve a linha 'Abrindo…' para `home`?"
+- **R-T2.1-3 (Tab ambíguo sem avanço):** se o prefixo comum não é maior que o digitado (ex.: `c`), o texto fica igual e a lista aparece mesmo assim. Pergunta: "Serve?"
+- **R-T2.1-4 (histórico guarda o texto aparado):** `trim` antes de gravar; entradas com comando desconhecido também entram no histórico (só vazias são excluídas, como na TD-005). Pergunta: "Serve?"
+- **R-T2.1-5 (forma da API):** reducer e `tabComplete` exportados puros; o hook expõe `{ entries, value, change, submit, tab(): boolean, up, down }`. Pergunta: "Serve para a T2.2?"
+- **R-T2.1-6 (`maxLength` e colagem):** o reducer corta em 200 (`clip`); o atributo `maxLength` do campo fica para a T2.2.
