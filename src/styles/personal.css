@@ -679,3 +679,38 @@
     animation-delay: 180ms;
   }
 }
+
+/* ---------- Prateleira: ano, totais (008, T3.2) ---------- */
+.pe-year {
+  margin-bottom: var(--space-4);
+}
+.pe-year-summary {
+  cursor: pointer;
+  padding: var(--space-2) 0;
+  font-size: var(--fs-chrome);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--border);
+}
+.pe-year-summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.pe-year-note {
+  margin: var(--space-2) 0;
+  font-size: var(--fs-chrome);
+  color: var(--dim);
+}
+.pe-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-chrome);
+  color: var(--text-2);
+}

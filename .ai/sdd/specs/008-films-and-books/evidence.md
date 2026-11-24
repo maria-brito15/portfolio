@@ -150,3 +150,32 @@
 6. `RatingStars` também não renderiza para valor `<= 0` (o schema já recusa); nunca mostra "0".
 
 **Pendente (depende de navegador):** aparência real das estrelas (meia estrela por `clipPath`), cor e legibilidade dos 6 tons nos dois temas, `aria-label` lido por leitor de tela e a ordem de foco; só foram verificados por teste de DOM e de contraste calculado (jsdom não aplica o CSS).
+
+## T3.2 `i18n/personal.ts` e blocos da prateleira: `YearGroup`, `ShelfTotals`, `ShelfFooter`, `EmptyShelf`
+
+**Claim:** `YearGroup` (`<details>`/`<summary>` "2024 · 37 itens", `open` por prop, nota de ordem indeterminada, grupo "Sem data"), `ShelfTotals` ("N itens registrados"/"N items logged" com `historicoCompleto: false`; "N filmes/livros" com `true`; linha do ano mais recente; média com 1 casa e a contagem de itens com nota; sem nota a média some), `ShelfFooter` ("Atualizado em" via `formatDay` do `editadoEm` recebido; link `perfil` com `rel="noopener noreferrer"`; sem `perfil` sem link; sem data e sem `perfil` não renderiza) e `EmptyShelf` existem, em PT e EN. Chave nova `shelf` em `i18n/personal.ts` (as chaves de API ficam até a T3.9). Estilos só com tokens da 002, sem hex.
+**Command:** `npx vitest run src/i18n/personal.test.ts src/components/personal/YearGroup.test.tsx src/components/personal/ShelfTotals.test.tsx src/components/personal/ShelfFooter.test.tsx src/components/personal/EmptyShelf.test.tsx`
+**Exit code:** 0
+**Summary:** 5 arquivos, 18 testes passaram (paridade PT/EN incluída).
+**Verdict:** PASS
+
+**Claim:** sem `dangerouslySetInnerHTML` e sem relógio nos componentes.
+**Command:** `git grep -n "dangerouslySetInnerHTML" -- src/components/personal src/pages/personal` e `git grep -n -E "Date\.now|new Date\(\)|Intl\." -- src/components/personal/ShelfTotals.tsx src/components/personal/ShelfFooter.tsx`
+**Exit code:** 1 e 1
+**Summary:** nenhuma ocorrência.
+**Verdict:** PASS
+
+**Claim:** o repositório inteiro continua verde.
+**Command:** `npm run verify` (a primeira execução falhou no lint, linha em branco em 2 testes; corrigido com `eslint --fix` e repetido)
+**Exit code:** 0
+**Summary:** 5 de 5 etapas OK em 142,4 s (orçamento 180 s).
+**Verdict:** PASS
+
+**Notas de implementação (Recomendação adotada, a confirmar):**
+1. Texto do estado vazio: "Nenhum filme/livro registrado ainda. A estante ainda será preenchida." / "No films/books logged yet. The shelf is yet to be filled.". A segunda frase deriva do FR-010; a inglesa é tradução minha. Pergunta: "esse texto serve?"
+2. Textos novos derivados do design/tasks: "Sem data"/"No date", "A ordem dentro do mesmo mês não é registrada.", "lendo desde {mmm/aaaa}"/"reading since", estados do livro "Lendo/Lido/Quero ler/Abandonado" e "Reading/Read/Want to read/Dropped". Pergunta: "a grafia e a versão em inglês estão certas?"
+3. `ShelfFooter` recebe `editadoEm` (saída de `latestEdit`) e `perfilLabel` por prop: o rótulo do link do perfil (`films.profile`, `books.profile`, que ainda cita Hardcover) é escolhido por `Films.tsx`/`Books.tsx` (T3.3, T3.4). Pergunta: "o texto do link do perfil de livros continua 'Hardcover' ou muda (PEND-002)?" Chave `shelf.updated` duplica `footer.updated`, para a T3.9 poder remover o `footer` sem risco.
+4. `ShelfTotals` mostra a linha "N itens registrados em {ano}" (total do ano mais recente com data) e a média como "Nota média 3,7 · média de 200 itens com nota". Formato visual e `StatTile` não usados (lista simples); escolha minha, a confirmar. `YearGroup` usa "itens/items" para filmes e livros.
+5. CSS novo em `personal.css` (`pe-year*`, `pe-totals`) com tokens existentes; foco do `<summary>` igual ao de `a`/`button` (`--accent`, 3 px).
+
+**Pendente (depende de navegador):** aparência real do `<summary>` (marcador do triângulo, foco visível, contraste), abrir/fechar com Enter/Espaço (jsdom só confirma que o elemento é focável e que o conteúdo está no HTML), responsividade das linhas de totais.
