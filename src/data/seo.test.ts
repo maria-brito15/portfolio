@@ -191,8 +191,8 @@ describe('tags do <head>', () => {
   it('páginas em construção têm metadados, mas não entram no sitemap', () => {
     const drafts = routes.filter((r) => isDraft(r.id));
 
-    // só as páginas sem conteúdo (hoje /setup; /agora já tem texto da Duda) e, enquanto a fonte
-    // for mock, o espaço cultural (docs/specs/personal/, CL-02)
+    // só as páginas sem conteúdo (hoje /setup; /agora já tem texto da Duda) e o espaço cultural
+    // sem itens (008, TD-013)
     expect(drafts.filter((r) => !r.id.startsWith('pessoal')).map((r) => r.id)).toEqual(['setup']);
     for (const r of drafts) {
       expect(metaFor(r.id, 'pt').title, r.id).not.toBe(metaFor(NOT_FOUND_ID, 'pt').title);

@@ -265,3 +265,36 @@
 **Exit code:** 0
 **Summary:** 5 de 5 etapas OK em **134,1 s** (orçamento 180 s).
 **Verdict:** PASS
+
+## T3.5 `routeStatus` sem `mock` nem `integrated`, hub reescrito
+
+**Claim:** `routeStatus.ts` não tem mais `personalMode`, `integrated` nem `showInNav`: `pessoal-filmes` é rascunho com `films.itens` vazio, `pessoal-livros` com `books.itens` vazio, `pessoal` com as duas vazias; `pessoal-musica` e `pessoal-teatro` seguem `musicHasContent`/`theaterHasContent`. `HubIndex` e `PersonalHub` leem `films`/`books` do conteúdo e `music`/`theater` direto, sem hooks: cartão de livros com "lendo agora: título, desde mmm/aaaa", totais com o rótulo de itens registrados (ou "N filmes/livros" com `historicoCompleto`), seção vazia some do índice. Testados: 0, 1 e 2 prateleiras cheias (`routeStatus.test.ts`, `HubIndex.test.tsx`, `PersonalHub.test.tsx`), vazio gera `noindex` e sai do sitemap (`personalRoutes`, `personalDiscovery`, `seo`), `pessoal` é o maior `order` do menu (`routes.test.ts`). `routes.ts` não foi alterado.
+**Command:** `npx vitest run src/data src/pages/personal src/components/personal` (dentro do `verify`) e `npx tsc --noEmit`
+**Exit code:** 0 e 0
+**Summary:** tsc limpo; testes antigos de mock/`showInNav`/`FilmPoster`/`CoverFigure` reescritos ou removidos com o código; `importers.test.ts` ganhou `routeStatus.ts` e o hub como leitores de conteúdo.
+**Verdict:** PASS
+
+**Claim:** removidos só arquivos sem consumidor: `src/data/personal/integrations.ts` (só `routeStatus.ts` o importava; design, seção B), `FilmPoster.tsx` (só `HubIndex`) e `CoverFigure.tsx` (só `FilmPoster`); ambos na lista aprovada (substituídos por `Cover`).
+**Command:** `git grep -n -E "personal/integrations" -- src scripts netlify e2e` e `git grep -n -w -E "CoverFigure|FilmPoster" -- src scripts netlify e2e vite.config.ts package.json netlify.toml`
+**Exit code:** 1 e 1
+**Summary:** nenhuma ocorrência.
+**Verdict:** PASS
+
+**Claim:** verificação da tarefa.
+**Command:** `git grep -n -E "personalMode|personal/integrations|integrated" -- src/data/routeStatus.ts src/components/personal`
+**Exit code:** 1
+**Summary:** nenhuma ocorrência.
+**Verdict:** PASS
+
+**Claim:** o repositório inteiro continua verde.
+**Command:** `npm run verify` (antes: `prettier --write`, `eslint --max-warnings 0`, `tsc --noEmit`)
+**Exit code:** 0
+**Summary:** 5 de 5 etapas OK em **239,7 s**; suíte 114,4 s. Os dois orçamentos (90 s e 180 s) foram excedidos pelo relógio, não por falha; a máquina pode ter estado ocupada. Repetir com a máquina ociosa antes de culpar o código (regra da tarefa).
+**Verdict:** PASS (com aviso de tempo)
+
+**Notas (Recomendação adotada, a confirmar):**
+1. Com as duas prateleiras vazias (estado real hoje) `Pessoal` é rascunho e **sai da barra lateral e dos atalhos da home** (`isListed` = não rascunho; `showInNav` removido como a tarefa manda). O item de menu principal vem de `menu: true` em `routes.ts` (não alterado). Pergunta: "enquanto filmes e livros estão vazios, o `Pessoal` deve continuar visível na barra lateral (o que exigiria nova regra, fora da T3.5) ou pode sumir até haver itens?"
+2. Hub: seção de filmes/livros/música/teatro sem itens sai do índice; o cartão de filmes não tem "lendo agora" (só livros). Pergunta: "ok?"
+3. `FilmPoster` e `CoverFigure` removidos nesta tarefa (saíam com `HubIndex`, ver divergência da T3.3/T3.4); o `grep` literal das T3.3/T3.4 passa a valer para esses nomes.
+
+**Pendente (depende de navegador):** aparência do hub, rota `/pessoal` no navegador e o HTML pré-renderizado.

@@ -103,15 +103,34 @@ describe('routes.ts sem dados da 008 (TD-025 (b))', () => {
     expect(routes.every((r) => !('draft' in r) && !('showInNav' in r))).toBe(true);
   });
 
-  it('o estado de rascunho sai de routeStatus: agora/setup por conteúdo, pessoal por dado fictício', async () => {
+  it('o estado de rascunho sai de routeStatus: agora/setup por conteúdo, pessoal por prateleira vazia', async () => {
     const { routeStatus, isDraft, isListed, navRoutes } = await import('./routeStatus');
 
     expect(isDraft('home')).toBe(false);
     expect(isDraft('notFound')).toBe(false);
-    expect(routeStatus('pessoal')).toEqual({ draft: true, showInNav: true });
-    expect(isListed(routeById('pessoal')!)).toBe(true);
+    expect(routeStatus('pessoal')).toEqual({ draft: true });
+    expect(isListed(routeById('pessoal')!)).toBe(false);
     expect(isListed(routeById('pessoal-livros')!)).toBe(false);
-    expect(navRoutes('personal').map((r) => r.id)).toContain('pessoal');
+    expect(navRoutes('personal').map((r) => r.id)).not.toContain('pessoal');
+  });
+
+  // 008, T3.5 (G-09, US-001): `Pessoal` é o último item do menu principal; a tarefa não o move.
+  it('`pessoal` é o maior `order` do menu', () => {
+    const menu = routes.filter((r) => r.menu);
+    const maior = Math.max(...menu.map((r) => r.order ?? 0));
+
+    expect(routeById('pessoal')?.menu).toBe(true);
+    expect(routeById('pessoal')?.order).toBe(maior);
+    expect(menu.filter((r) => r.order === maior).map((r) => r.id)).toEqual(['pessoal']);
+  });
+
+  it('routeStatus não importa modo de integração nem integrations.ts (008, TD-013)', () => {
+    const source = readFileSync(join(process.cwd(), 'src/data/routeStatus.ts'), 'utf8')
+      .split(String.fromCharCode(10))
+      .filter((line) => !line.trimStart().startsWith('//'))
+      .join(String.fromCharCode(10));
+
+    expect(source).not.toMatch(/integrations|personalMode|\bintegrated\b|showInNav/);
   });
 });
 

@@ -1,24 +1,14 @@
-import type { Album, Book, FilmDiaryEntry, TheaterVisit } from '../../data/personal/types';
-import {
-  currentBook,
-  featuredAlbum,
-  lastFinishedBook,
-  latestFilm,
-  latestPlay,
-  recentFilms,
-} from '../../data/personal/highlights';
+import type { ContentBookShelf } from '../../content/schema/book';
+import type { ContentFilmShelf } from '../../content/schema/film';
+import { formatDate } from '../../content/dates';
+import { featuredAlbum, latestPlay } from '../../data/personal/highlights';
+import { shelfTotals, type DateOf } from '../../data/personal/shelf';
+import type { Album, TheaterVisit } from '../../data/personal/types';
 import { routeById } from '../../data/routes';
-import { routeStatus } from '../../data/routeStatus';
 import type { Tone } from '../../data/tones';
-import type { PersonalState } from '../../hooks/usePersonal';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePersonalText } from '../../i18n/usePersonalText';
-import AttributionFooter from './AttributionFooter';
-import FilmPoster from './FilmPoster';
-import PlaceholderBadge from './PlaceholderBadge';
 import SectionIndex, { type SectionIndexItem } from './SectionIndex';
-
-type Highlight = SectionIndexItem['highlight'];
 
 // Cor de cada seção; a do hub (âmbar) vem do grupo "personal".
 const SECTION_TONE: Record<string, Tone> = {
@@ -28,130 +18,113 @@ const SECTION_TONE: Record<string, Tone> = {
   'pessoal-teatro': 'pink',
 };
 
-// Uma seção de curadoria manual sem nenhum item não tem o que mostrar: sai do índice, em vez de
-// levar a uma página vazia.
-const isEmptyManual = <T,>(state: PersonalState<T>) =>
-  state.status === 'ready' && state.feed.items.length === 0 && state.feed.source === 'manual';
-
-// Hub (CL-20): índice numerado das seções, com o destaque de cada uma (livro de agora, último
-// filme, disco em rotação, última peça) e, no rodapé, a fonte e a data de cada seção.
+// Hub (008, T3.5): índice numerado das seções que têm o que mostrar. Filmes e livros leem a
+// prateleira recebida (total com o rótulo de "itens registrados", itens do ano mais recente; livros
+// com "lendo agora: título, desde mmm/aaaa"); música e teatro, as listas da curadoria. Seção sem
+// nenhum item sai do índice, em vez de levar a uma página vazia. Nada é calculado pelo relógio.
 export default function HubIndex({
-  books,
   films,
+  books,
   albums,
   plays,
 }: {
-  books: PersonalState<Book>;
-  films: PersonalState<FilmDiaryEntry>;
-  albums: PersonalState<Album>;
-  plays: PersonalState<TheaterVisit>;
+  films: ContentFilmShelf;
+  books: ContentBookShelf;
+  albums: readonly Album[];
+  plays: readonly TheaterVisit[];
 }) {
   const { lang } = useLanguage();
   const p = usePersonalText();
   const text = p.hub;
 
-  // Uma entrada do índice: rota, feed (se já carregou) e o destaque calculado dele.
-  function entry<T>(
+  const entry = (
     routeId: string,
-    state: PersonalState<T>,
-    pick: (items: T[]) => Highlight,
-    extra?: (items: T[]) => SectionIndexItem['extra'],
-  ) {
+    parts: Pick<SectionIndexItem, 'highlight' | 'extra'>,
+  ): SectionIndexItem => {
     const route = routeById(routeId)!;
 
-    // Fora do índice: curadoria manual vazia e, no ar, seção em rascunho (sem conteúdo ou sem
-    // integração). Na prévia com dados fictícios (`showInNav` do hub), todas aparecem.
-    if (isEmptyManual(state)) return undefined;
-    if (routeStatus(routeId).draft && !routeStatus('pessoal').showInNav) return undefined;
-
-    const feed = state.status === 'ready' ? state.feed : undefined;
-
     return {
-      feed,
-      label: route.label[lang],
-      item: {
-        to: route.path,
-        title: route.label[lang],
-        hint: route.desc?.[lang],
-        tone: SECTION_TONE[routeId],
-        highlight: feed ? pick(feed.items) : undefined,
-        extra: feed ? extra?.(feed.items) : undefined,
-      } satisfies SectionIndexItem,
+      to: route.path,
+      title: route.label[lang],
+      hint: route.desc?.[lang],
+      tone: SECTION_TONE[routeId],
+      ...parts,
     };
+  };
+
+  // "N itens registrados" (ou "N filmes"/"N livros" com `historicoCompleto`) e, quando há data, o
+  // mesmo rótulo para o ano mais recente.
+  const totalsLine = <T extends { nota?: number }>(
+    itens: readonly T[],
+    dateOf: DateOf<T>,
+    historicoCompleto: boolean,
+    kind: 'films' | 'books',
+  ) => {
+    const totals = shelfTotals(itens, dateOf);
+    const label = (n: number) =>
+      historicoCompleto
+        ? kind === 'films'
+          ? p.shelf.films(n)
+          : p.shelf.books(n)
+        : p.shelf.logged(n);
+
+    return (
+      <span className="pe-index-highlight">
+        {totals.anoRecente === undefined
+          ? label(totals.total)
+          : `${label(totals.total)} · ${p.shelf.inYear(label(totals.noAnoRecente), totals.anoRecente)}`}
+      </span>
+    );
+  };
+
+  const items: SectionIndexItem[] = [];
+
+  if (books.itens.length > 0) {
+    const reading = books.itens.find((b) => b.estado === 'lendo');
+    const since = reading?.iniciadoEm
+      ? `, ${p.shelf.readingSince(formatDate(reading.iniciadoEm, lang))}`
+      : '';
+
+    items.push(
+      entry('pessoal-livros', {
+        highlight: reading && { label: text.highlight.books, text: `${reading.titulo}${since}` },
+        extra: totalsLine(books.itens, (b) => b.lidoEm, books.historicoCompleto, 'books'),
+      }),
+    );
   }
 
-  const entries = [
-    entry(
-      'pessoal-livros',
-      books,
-      (items) => {
-        const book = currentBook(items);
+  if (films.itens.length > 0) {
+    items.push(
+      entry('pessoal-filmes', {
+        extra: totalsLine(films.itens, (f) => f.assistidoEm, films.historicoCompleto, 'films'),
+      }),
+    );
+  }
 
-        return book && { label: text.highlight.books, text: book.title };
-      },
-      (items) => {
-        const book = lastFinishedBook(items);
+  const album = featuredAlbum([...albums]);
 
-        return (
-          book && (
-            <span className="pe-index-highlight">
-              <span className="pe-kicker">{text.highlight.lastRead}</span> {book.title}
-            </span>
-          )
-        );
-      },
-    ),
-    entry(
-      'pessoal-filmes',
-      films,
-      (items) => {
-        const film = latestFilm(items);
-
-        return (
-          film && {
-            label: text.highlight.films,
-            text: film.year === undefined ? film.title : `${film.title} (${film.year})`,
-          }
-        );
-      },
-      (items) => {
-        const films = recentFilms(items);
-
-        return (
-          films.length > 0 && (
-            <div className="pe-index-posters">
-              {films.map((film) => (
-                <FilmPoster key={film.id} entry={film} width={60} height={90} />
-              ))}
-            </div>
-          )
-        );
-      },
-    ),
-    entry('pessoal-musica', albums, (items) => {
-      const album = featuredAlbum(items);
-
-      return (
-        album && {
+  if (albums.length > 0) {
+    items.push(
+      entry('pessoal-musica', {
+        highlight: album && {
           label: album.inRotation ? text.highlight.music : p.music.all,
           text: `${album.title} — ${album.artist}`,
-        }
-      );
-    }),
-    entry('pessoal-teatro', plays, (items) => {
-      const play = latestPlay(items);
+        },
+      }),
+    );
+  }
 
-      return play && { label: text.highlight.theater, text: play.title };
-    }),
-  ].filter((e) => e !== undefined);
+  const play = latestPlay([...plays]);
 
-  const feeds = entries.flatMap((e) => (e.feed ? [{ label: e.label, feed: e.feed }] : []));
+  if (plays.length > 0) {
+    items.push(
+      entry('pessoal-teatro', {
+        highlight: play && { label: text.highlight.theater, text: play.title },
+      }),
+    );
+  }
 
-  return (
-    <>
-      <PlaceholderBadge source={feeds.some((f) => f.feed.source === 'mock') ? 'mock' : undefined} />
-      <SectionIndex label={text.indexLabel} items={entries.map((e) => e.item)} />
-      <AttributionFooter entries={feeds} />
-    </>
-  );
+  if (items.length === 0) return null;
+
+  return <SectionIndex label={text.indexLabel} items={items} />;
 }

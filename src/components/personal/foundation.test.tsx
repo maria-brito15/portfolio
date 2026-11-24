@@ -8,7 +8,6 @@ import { renderApp } from '../../test/helpers';
 import EditorialDivider from './EditorialDivider';
 import EditorialHeader from './EditorialHeader';
 import EditorialSection from './EditorialSection';
-import FilmPoster from './FilmPoster';
 import StaleNotice from './StaleNotice';
 import { Empty, ErrorState, Loading } from './States';
 
@@ -139,25 +138,6 @@ describe('EditorialSection, EditorialDivider e EditorialHeader', () => {
     const { container } = render(<EditorialHeader kicker="K" title="T" />);
 
     expect(container.querySelector('.pe-number')).toBeNull();
-  });
-});
-
-describe('FilmPoster', () => {
-  const film = { title: 'Filme de teste', year: 2020, posterUrl: '/p.jpg' };
-
-  it('FilmPoster: imagem com título e ano no alt', () => {
-    render(<FilmPoster entry={film} />, { wrapper });
-
-    expect(screen.getByRole('img', { name: 'Filme de teste (2020)' })).toHaveAttribute(
-      'src',
-      '/p.jpg',
-    );
-  });
-
-  it('FilmPoster: sem imagem, placeholder; sem ano, alt só com o título', () => {
-    render(<FilmPoster entry={{ title: 'Sem ano' }} />, { wrapper });
-
-    expect(screen.getByRole('img', { name: 'Sem ano' })).toHaveClass('pe-cover-ph');
   });
 });
 

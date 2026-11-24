@@ -1,13 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { formatSyncDate } from '../../data/personal/review';
 import { LanguageProvider } from '../../i18n/LanguageContext';
 import { personalEn, personalPt } from '../../i18n/personal';
 import { RouterProvider } from '../../router';
 import AttributionFooter from './AttributionFooter';
-import CoverFigure from './CoverFigure';
 import EditorialHeader from './EditorialHeader';
 import SectionIndex from './SectionIndex';
 import StaleNotice from './StaleNotice';
@@ -62,63 +61,6 @@ describe('SectionIndex (CL-19, CL-20)', () => {
     expect(links[0]).toHaveTextContent('01');
     expect(links[1]).toHaveTextContent('02');
     expect(screen.getByText('o que leio')).toBeInTheDocument();
-  });
-});
-
-describe('CoverFigure (CL-18)', () => {
-  it('com imagem: width, height, lazy e alt', () => {
-    render(<CoverFigure src="/c.jpg" alt="Capa de Exemplo" title="Exemplo" />, { wrapper });
-
-    const img = screen.getByRole('img', { name: 'Capa de Exemplo' });
-
-    expect(img).toHaveAttribute('src', '/c.jpg');
-    expect(img).toHaveAttribute('width', '200');
-    expect(img).toHaveAttribute('height', '300');
-    expect(img).toHaveAttribute('loading', 'lazy');
-  });
-
-  it('sem imagem: placeholder tipográfico com título e ano, e o mesmo nome acessível', () => {
-    render(<CoverFigure alt="Exemplo (2024)" title="Exemplo" year={2024} />, { wrapper });
-
-    const ph = screen.getByRole('img', { name: 'Exemplo (2024)' });
-
-    expect(ph).toHaveTextContent('Exemplo');
-    expect(ph).toHaveTextContent('2024');
-    expect(ph.querySelector('img')).toBeNull();
-  });
-
-  it('sem ano, o placeholder só mostra o título', () => {
-    const { container } = render(<CoverFigure alt="x" title="Só título" />, { wrapper });
-
-    expect(container.querySelector('.pe-cover-ph-year')).toBeNull();
-  });
-
-  it('imagem quebrada cai no placeholder em vez do ícone de imagem quebrada', () => {
-    const { container } = render(<CoverFigure src="/quebrada.jpg" alt="Capa" title="Título" />, {
-      wrapper,
-    });
-
-    fireEvent.error(container.querySelector('img')!);
-
-    expect(container.querySelector('img')).toBeNull();
-    expect(container.querySelector('.pe-cover-ph')).toHaveTextContent('Título');
-  });
-
-  it('trocar a URL depois de uma falha tenta a nova imagem', () => {
-    const { container, rerender } = render(<CoverFigure src="/a.jpg" alt="Capa" title="T" />, {
-      wrapper,
-    });
-
-    fireEvent.error(container.querySelector('img')!);
-    rerender(<CoverFigure src="/b.jpg" alt="Capa" title="T" />);
-
-    expect(container.querySelector('img')).toHaveAttribute('src', '/b.jpg');
-  });
-
-  it('legenda opcional', () => {
-    render(<CoverFigure alt="x" title="T" caption="Legenda" />, { wrapper });
-
-    expect(screen.getByText('Legenda').tagName).toBe('FIGCAPTION');
   });
 });
 

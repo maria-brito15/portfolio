@@ -27,27 +27,31 @@ describe('o espaço pessoal (D6, CL-06)', () => {
 describe('home com o espaço no ar (CL-02, CL-06)', () => {
   const pages = PAGE_IDS.map((id) => routeStatus(id));
   const original = pages.map((r) => r.draft);
-  const hub = routeStatus('pessoal');
-  const originalShowInNav = hub.showInNav;
 
   afterEach(() => {
     pages.forEach((r, i) => (r.draft = original[i]));
-    hub.showInNav = originalShowInNav;
   });
 
-  // "No ar": nenhuma rota é rascunho e o hub deixa de depender do `showInNav` da prévia.
+  // "No ar": nenhuma rota é rascunho.
   const publish = () => {
     pages.forEach((r) => (r.draft = false));
-    hub.showInNav = false;
   };
   const block = () => document.querySelector('[aria-labelledby="personal-title"]');
+  // O menu principal sempre tem `Pessoal` (`menu: true`); o atalho da home é o que depende do rascunho.
   const personalLinks = () =>
-    screen.queryAllByRole('link').filter((a) => a.getAttribute('href') === '/pessoal');
+    [...document.querySelectorAll('.quick-grid a')].filter(
+      (a) => a.getAttribute('href') === '/pessoal',
+    );
+  const menuLinks = () =>
+    screen
+      .queryAllByRole('link')
+      .filter((a) => a.getAttribute('href') === '/pessoal' && !a.closest('.quick-grid'));
 
-  it('na prévia com dados fictícios (mock) o atalho aparece nos acessos rápidos', () => {
+  it('com as prateleiras vazias (rascunho) o atalho não aparece nos acessos rápidos (TD-013)', () => {
     renderApp('/');
 
-    expect(personalLinks().length).toBeGreaterThan(0);
+    expect(personalLinks()).toHaveLength(0);
+    expect(menuLinks().length).toBeGreaterThan(0);
     expect(block()).toBeNull();
   });
 

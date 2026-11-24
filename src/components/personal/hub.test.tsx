@@ -1,16 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import type { Album, Book, FilmDiaryEntry, TheaterVisit } from '../../data/personal/types';
+import type { Album, TheaterVisit } from '../../data/personal/types';
 import type { PersonalState } from '../../hooks/usePersonal';
 import { LanguageProvider } from '../../i18n/LanguageContext';
 import { RouterProvider } from '../../router';
-import { mockBooks } from '../../services/integrations/hardcover/mock';
-import { mockFilms } from '../../services/integrations/letterboxd/mock';
 import { mockAlbums, mockVisits } from '../../services/integrations/manual/mock';
 import { MOCK_FETCHED_AT, MOCK_STALE_UPDATED_AT } from '../../services/integrations/source';
 import { renderApp } from '../../test/helpers';
 import AttributionFooter from './AttributionFooter';
-import HubIndex from './HubIndex';
 import MusicList from './MusicList';
 import SectionIndex from './SectionIndex';
 import TheaterTimeline from './TheaterTimeline';
@@ -176,112 +173,6 @@ describe('TheaterTimeline (CL-24)', () => {
   });
 });
 
-describe('HubIndex (CL-20)', () => {
-  const mocks = {
-    books: ready(mockBooks),
-    films: ready(mockFilms),
-    albums: ready(mockAlbums),
-    plays: ready(mockVisits),
-  };
-
-  it('índice numerado das quatro seções, na ordem, com o caminho de cada uma', () => {
-    render(<HubIndex {...mocks} />, { wrapper });
-
-    const links = screen.getAllByRole('link');
-
-    expect(links.map((a) => a.getAttribute('href'))).toEqual([
-      '/pessoal/livros',
-      '/pessoal/filmes',
-      '/pessoal/musica',
-      '/pessoal/teatro',
-    ]);
-    ['01', '02', '03', '04'].forEach((n, i) => expect(links[i]).toHaveTextContent(n));
-    expect(links[0]).toHaveTextContent('Livros');
-    expect(links[2]).toHaveTextContent('Música');
-  });
-
-  it('um destaque de cada seção', () => {
-    render(<HubIndex {...mocks} />, { wrapper });
-
-    expect(screen.getByText('Lendo agora').parentElement).toHaveTextContent(
-      'Lendo agora Livro de exemplo 1',
-    );
-    expect(screen.getByText('Último filme').parentElement).toHaveTextContent(
-      'Filme de exemplo 1 (2026)',
-    );
-    expect(screen.getByText('Em rotação').parentElement).toHaveTextContent(
-      'Disco de exemplo 1 — Artista de exemplo',
-    );
-    expect(screen.getByText('Última peça').parentElement).toHaveTextContent('Peça de exemplo 1');
-  });
-
-  it('um só selo de dados fictícios e um rodapé com a fonte de cada seção', () => {
-    render(<HubIndex {...mocks} />, { wrapper });
-
-    expect(screen.getAllByRole('note')).toHaveLength(1);
-
-    const foot = screen.getByRole('contentinfo');
-
-    expect(screen.getAllByRole('contentinfo')).toHaveLength(1);
-    for (const label of ['Livros', 'Filmes', 'Música', 'Teatro'])
-      expect(foot).toHaveTextContent(`${label}: Última sincronização`);
-    expect(foot).toHaveTextContent('via dados fictícios');
-  });
-
-  it('carregando: o índice já aparece, sem destaque, sem selo e sem rodapé', () => {
-    render(<HubIndex books={loading} films={loading} albums={loading} plays={loading} />, {
-      wrapper,
-    });
-
-    expect(screen.getAllByRole('link')).toHaveLength(4);
-    expect(screen.queryByText('Lendo agora')).not.toBeInTheDocument();
-    expect(screen.queryByRole('note')).not.toBeInTheDocument();
-    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
-  });
-
-  it('uma fonte com erro não derruba as outras: a seção fica, só sem destaque', () => {
-    render(<HubIndex {...mocks} books={{ status: 'error' }} />, { wrapper });
-
-    expect(screen.getAllByRole('link')).toHaveLength(4);
-    expect(screen.queryByText('Lendo agora')).not.toBeInTheDocument();
-    expect(screen.getByText('Último filme')).toBeInTheDocument();
-  });
-
-  it('curadoria manual sem nenhum item sai do índice (não leva a página vazia)', () => {
-    render(
-      <HubIndex
-        books={ready<Book>(mockBooks, { source: 'hardcover' })}
-        films={ready<FilmDiaryEntry>(mockFilms, { source: 'hardcover' })}
-        albums={ready<Album>([], { source: 'manual' })}
-        plays={ready<TheaterVisit>([], { source: 'manual' })}
-      />,
-      { wrapper },
-    );
-
-    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
-      '/pessoal/livros',
-      '/pessoal/filmes',
-    ]);
-    expect(screen.getAllByRole('link')[1]).toHaveTextContent('02');
-    expect(screen.queryByRole('note')).not.toBeInTheDocument();
-  });
-
-  it('fonte real e vazia de mock, sem destaque quando não há o que destacar', () => {
-    render(
-      <HubIndex
-        books={ready<Book>([], { source: 'hardcover' })}
-        films={ready<FilmDiaryEntry>([], { source: 'hardcover' })}
-        albums={loading}
-        plays={loading}
-      />,
-      { wrapper },
-    );
-
-    expect(screen.queryByText('Lendo agora')).not.toBeInTheDocument();
-    expect(screen.queryByText('Último filme')).not.toBeInTheDocument();
-  });
-});
-
 describe('SectionIndex com destaque', () => {
   it('mostra o destaque quando existe e nada quando não existe', () => {
     render(
@@ -357,36 +248,9 @@ describe('modo live de música e teatro (D4, CL-02)', () => {
         source: 'manual',
       });
   });
-
-  it('só o teatro, sem conteúdo da Duda, continua em construção (a música já tem instrumentos)', async () => {
-    vi.stubEnv('VITE_PERSONAL_SOURCE', 'live');
-    vi.resetModules();
-
-    const live = await import('../../data/routeStatus');
-
-    expect(live.routeStatus('pessoal-musica').draft).toBe(false);
-    expect(live.routeStatus('pessoal-teatro').draft).toBe(true);
-    expect(live.routeStatus('pessoal-livros').draft).toBe(false);
-    // Letterboxd + TMDB integrados (data/personal/integrations.ts)
-    expect(live.routeStatus('pessoal-filmes').draft).toBe(false);
-    expect(live.routeStatus('pessoal').draft).toBe(false);
-  });
 });
 
 describe('páginas inteiras, com o mock real (CL-03, CL-20, CL-23, CL-24)', () => {
-  it('/pessoal: hub com o índice das quatro seções e os destaques', async () => {
-    renderApp('/pessoal');
-
-    expect(await screen.findByText('Lendo agora')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Pessoal' })).toBeInTheDocument();
-    expect(screen.getByText('Cultura · Interesses · Cotidiano')).toBeInTheDocument();
-    expect(screen.getByText('001')).toBeInTheDocument();
-    expect(
-      screen.getByRole('navigation', { name: 'Seções do espaço pessoal' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('note')).toHaveTextContent('DADOS FICTÍCIOS');
-  });
-
   it('/pessoal/musica', async () => {
     renderApp('/pessoal/musica');
 

@@ -71,40 +71,30 @@ describe('rotas do espaço cultural (CL-01)', () => {
   });
 });
 
-describe('rascunho enquanto houver mock (CL-02)', () => {
-  it('nos testes (modo mock) as cinco rotas são rascunho, mas só o hub aparece no menu', () => {
-    for (const p of PAGES) expect(routeStatus(p.id).draft, p.id).toBe(true);
+describe('rascunho por prateleira vazia (TD-013)', () => {
+  it('com filmes e livros vazios, filmes, livros, hub e teatro são rascunho; a música já tem instrumentos', () => {
+    for (const p of PAGES) expect(routeStatus(p.id).draft, p.id).toBe(p.id !== 'pessoal-musica');
 
-    // o hub tem `showInNav`: entra na barra lateral mesmo como rascunho (prévia com dados fictícios)
-    expect(routeStatus('pessoal').showInNav).toBe(true);
-    expect(navRoutes('personal').map((r) => r.id)).toContain('pessoal');
-    // as subpáginas são ocultas: nunca entram na barra
-    expect(navRoutes('personal').some((r) => r.id.startsWith('pessoal-'))).toBe(false);
+    // `showInNav` deixou de existir; rascunho fica fora da barra, e as subpáginas são ocultas
+    expect(routeStatus('pessoal')).toEqual({ draft: true });
+    expect(navRoutes('personal').some((r) => r.id.startsWith('pessoal'))).toBe(false);
+  });
+
+  it('o menu principal continua com `Pessoal`, o último item, mesmo com o hub em rascunho', () => {
+    const menu = routes.filter((r) => r.menu).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+    expect(routeStatus('pessoal').draft).toBe(true);
+    expect(menu.at(-1)?.id).toBe('pessoal');
   });
 
   it('rascunho sai com noindex, e o alias aponta o canonical para o caminho principal', () => {
-    for (const p of PAGES) {
+    for (const p of PAGES.filter((page) => routeStatus(page.id).draft)) {
       const { tags } = headTags(p.id, 'pt');
       const get = (key: string) => tags.find((t) => Object.values(t.attrs).includes(key));
 
       expect(get('robots')?.attrs.content, p.id).toContain('noindex');
       expect(get('canonical')?.attrs.href, p.id).toBe(`${SITE_URL}${p.pt}`);
     }
-  });
-
-  it('com a fonte em "live" saem do rascunho as rotas com conteúdo e integração; só o teatro não (a música já tem instrumentos)', async () => {
-    vi.stubEnv('VITE_PERSONAL_SOURCE', 'live');
-    vi.resetModules();
-
-    const live = await import('./routeStatus');
-
-    // teatro é curadoria manual da Duda: sem itens, continua em construção; a música já tem os instrumentos
-    // manual e vazio (teatro): segue em rascunho
-    const manual = ['pessoal-teatro'];
-
-    for (const p of PAGES) expect(live.routeStatus(p.id).draft, p.id).toBe(manual.includes(p.id));
-    expect(live.navRoutes('personal').map((r) => r.id)).toContain('pessoal');
-    expect(live.navRoutes('personal').some((r) => r.id.startsWith('pessoal-'))).toBe(false);
   });
 });
 
