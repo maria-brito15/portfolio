@@ -270,3 +270,31 @@ Limitação: o hook (a camada fina de `useReducer`/`useCallback`) não tem teste
 - **R-T2.1-4 (histórico guarda o texto aparado):** `trim` antes de gravar; entradas com comando desconhecido também entram no histórico (só vazias são excluídas, como na TD-005). Pergunta: "Serve?"
 - **R-T2.1-5 (forma da API):** reducer e `tabComplete` exportados puros; o hook expõe `{ entries, value, change, submit, tab(): boolean, up, down }`. Pergunta: "Serve para a T2.2?"
 - **R-T2.1-6 (`maxLength` e colagem):** o reducer corta em 200 (`clip`); o atributo `maxLength` do campo fica para a T2.2.
+
+## T2.3 `hint.ts`: dica de primeira visita (TD-012), 2026-11-24
+
+Dependência T0.1: fechada. Arquivos novos: `src/terminal/hint.ts`, `src/terminal/hint.test.ts` (jsdom pela diretiva `// @vitest-environment jsdom`, prevista em `vite.config.ts`). Terminal antigo intacto. Nada importa `hint.ts` ainda (T2.4 o ligará dentro do chunk do terminal/da página lazy), então o `index` não cresce. Texto de interface novo: nenhum (a T1.2 já tem `ui.terminal.hint`).
+
+API: `HINT_KEY = 'portfolio-terminal-hint'`, `readHintSeen()`, `markHintSeen()` (ambos em try/catch; `localStorage` indefinido, vazio ou que lança vale "não vista"), `useTerminalHint(markOnOpen = true): boolean` (`true` = já vista, esconder). `useSyncExternalStore` com snapshot de servidor `false`; o snapshot do cliente é lido uma vez e guardado por módulo (uma visita), e o store nunca notifica; a marca é gravada no `useEffect` de abertura direto em `localStorage`. A 404 chama com `markOnOpen = false`.
+
+```
+Claim: 1ª visita mostra e 2ª não; dica continua visível após a gravação na mesma visita; 404 não grava; localStorage que lança (ou indefinido, ou getter que lança) mostra em toda visita sem lançar; snapshot de servidor é "não vista"; nenhum outro arquivo do terminal usa armazenamento
+Command: npx vitest run src/terminal/hint.test.ts
+Exit code: 0
+Summary: 1 arquivo, 7 testes passam.
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0 (uma 1ª execução parou no lint por uma linha em branco no teste, corrigida com eslint --fix)
+Summary: 5 etapas OK, `verify: OK em 176,8 s` (orçamento 180 s, no limite por carga; testes 70,0 s, dentro dos 90 s).
+Verdict: PASS (tempo no limite)
+```
+Medição do JS do 1º acesso: não rodada (a tarefa não muda o `index`: `hint.ts` não é importado por ninguém; o estouro transitório de ~174 B segue como registrado em R-T1.2-1 e R-T1.4-1).
+
+### Recomendações adotadas, a confirmar
+- **R-T2.3-1 (snapshot por módulo):** o snapshot é guardado no módulo, então, dentro de uma mesma sessão de página (SPA), sair de `/terminal` e voltar ainda mostra a dica (a visita é a carga da página); só uma nova carga a esconde. Alternativa seria reler a cada montagem, o que faria a dica sumir ao voltar. Pergunta exata: "Serve 'visita = carga da página', ou a dica deve sumir quando o visitante volta ao `/terminal` na mesma sessão?"
+- **R-T2.3-2 (forma da API):** hook único `useTerminalHint(markOnOpen)` que devolve "já vista" (esconder) e grava no efeito; `markOnOpen = false` na 404. Pergunta: "Serve, ou prefere dois hooks separados (leitura e gravação) na T2.4/T4.1?"
+- **R-T2.3-3 (valor gravado):** a marca é a string `'1'` (só a presença da chave importa). Pergunta: "Serve, ou prefere gravar a data da 1ª abertura?" (adotei `'1'`: sem dado pessoal nem data.)
+- **R-T2.3-4 (teste em jsdom no `.test.ts`):** `hint.test.ts` usa jsdom pela diretiva de arquivo, para manter o nome pedido pela tarefa. Pergunta: "Serve, ou prefere `hint.test.tsx` no projeto `dom`?"
