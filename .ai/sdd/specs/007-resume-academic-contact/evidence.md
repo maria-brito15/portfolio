@@ -274,3 +274,31 @@ Summary:    verify OK em 178,7 s (formatação 13,9; lint 35,9; tipos 27,3; test
 Verdict:    PASS
 ```
 **PENDENTE (decisão da Duda):** o comando literal `git grep -n -E "data/(now|uses)" -- src/pages` não dá exit 1 porque `Home.tsx` (spec 004, fora de escopo) importa `data/now` e o teste de equivalência exigido pela tarefa cita o caminho. Sugestão de ajuste na spec: restringir o grep a `src/pages/InfoPages.tsx`. Sem CSS/navegador novo nesta tarefa (a marcação e as classes são as de antes).
+
+---
+
+## T4.1 `print.css` e migração dos `@media print` antigos (TD-006, Q-D4): PASS (com pendências de navegador)
+**Entregue:** `src/styles/print.css` novo (`@page` A4 com 16 mm; `@media print` com 10,5 pt, entrelinha 1,4, `orphans`/`widows` 3; preto sobre branco por palavras-chave `white`/`black`, sem hex; oculta `.deco-stripe`, `.skip-link`, `.lang-offer`, `.hdr`, `.credits`, `.doc-toc`, `.doc-actions`, `.expandable-more`, `.no-print`, `.overlay`, `.palette` e `button`; links sublinhados em preto; `a[href^='https']::after` com o endereço (Q-D4); `.chip` sem fundo e com borda fina; cartões sem fundo/filete; `break-inside: avoid` em `.xp-card` (experiência, formação, reconhecimento) e `.doc-entry` (projeto em destaque); `break-after: avoid` em `h2`/`h3`; recolhidos abrem). `Resume.tsx` importa `print.css`. Removidos os 3 `@media print` de currículo de `resume.css` (o bloco da casca, o de `.xp-card`/`.sk-all`/`.aw-count` e o do `ExpandableText`). Removida a isenção (ii) de hex da impressão do currículo em `styles.test.ts` (sobra só a do lightbox de `services.css`). Novo `src/styles/print.test.ts` e um teste em `styles.test.ts` que planta um hex em `@media print` de `resume.css` e mostra que ele reprovaria.
+**Decisões e observações:** (1) `.site-top` e `footer` (seletores do `@media print` antigo) e `.sk-all`/`.aw-count` já não existem no código: não migraram. (2) `.doc-sec { break-inside: avoid-page }` antigo não migrou (impediria seções longas de quebrar; o pedido é por item). (3) Como `print.css` vive no chunk do currículo, `/academico` (que usa `DocPage`) deixa de ter a impressão limpa que o `resume.css` global lhe dava; FR-003 trata só do currículo. Se a Duda quiser a impressão do acadêmico, é decisão de spec.
+```
+Claim:      print.css existe com @page, seletores ocultos presentes no código, break-inside, sem hex, endereço do link; styles.test.ts sem a isenção (ii), verde, e o hex plantado reprovaria
+Command:    npx vitest run src/styles/print.test.ts src/styles/styles.test.ts
+Exit code:  0
+Summary:    2 arquivos, 25 testes passando
+Verdict:    PASS
+```
+```
+Claim:      nenhum @media print de currículo fora de print.css
+Command:    git grep -n "@media print" -- src/styles   (print.css é novo e ainda não rastreado na hora do grep; o print.test.ts o confere por leitura de arquivo)
+Exit code:  0
+Summary:    resume.css sem ocorrência. Restam fora do currículo: tokens.css:264 (tokens de impressão da 002), ui.css:66 (`.card` genérico, usado também por Serviços), ui.css:186 (`.data-table` min-width, tabelas), sections.css:921 (`.gh-section`, GitHub stats), contrast.test.ts:19 e styles.test.ts:142 (testes).
+Verdict:    PASS
+```
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify OK em 162,3 s (orçamento 180 s), 5 etapas.
+Verdict:    PASS
+```
+**PENDENTE (CSS/navegador, Playwright/Chrome/Lighthouse negados):** impressão real, aparência (preto sobre branco, fundo branco com o site em tema escuro, `break-inside` sem item cortado, tamanho 10,5 pt, endereço depois de cada link externo, recolhidos abertos, `@page` A4 efetivo) e PDF aberto e lido: T5.3. O CSS não roda no vitest; aqui só se provou o texto do CSS.

@@ -48,16 +48,10 @@ function find(file: string, source: string, pattern: RegExp): Hit[] {
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
 const GRADIENT = /gradient\(/gi;
 
-// Isenções do código antigo que ainda não saiu (tasks.md, T1.1 v1.2). Cada uma tem dono e um teto:
+// Isenções do código antigo que ainda não saiu (tasks.md, T1.1 v1.2; a do currículo saiu na T4.1 da 007). Cada uma tem dono e um teto:
 // o teste falha se uma delas crescer ou se aparecer outra.
 const selectorParts = (hit: Hit) => (hit.stack.at(-1) ?? '').split(',').map((s) => s.trim());
 const EXEMPT = [
-  {
-    // dono: spec 007 (currículo): blocos @media print com #fff, #000 e #333
-    name: 'resume.css @media print',
-    match: (h: Hit) => h.file === 'resume.css' && h.stack.some((s) => s.startsWith('@media print')),
-    max: 7,
-  },
   {
     // dono: spec da página de serviços: lightbox com texto e contorno brancos sobre fundo escuro
     name: 'services.css lightbox',
@@ -143,6 +137,15 @@ describe('fonte única de cor e sem degradê (FR-001, FR-002, TD-017)', () => {
     expect(find('novo.css', planted, HEX).map((h) => h.value)).toEqual(['#123456']);
     expect(find('novo.css', planted, GRADIENT)).toHaveLength(1);
     expect(EXEMPT.some((e) => e.match(find('novo.css', planted, HEX)[0]))).toBe(false);
+  });
+
+  it('sem a isenção do currículo, um hex plantado em @media print de resume.css reprova (T4.1)', () => {
+    const planted = '@media print { .doc { color: #000; } }';
+    const [hit] = find('resume.css', planted, HEX);
+
+    expect(hit.value).toBe('#000');
+    expect(EXEMPT.some((e) => e.match(hit))).toBe(false);
+    expect(EXEMPT.map((e) => e.name)).toEqual(['services.css lightbox']);
   });
 
   it('o hex de tokens.css só aparece nos blocos de tema e de impressão', () => {

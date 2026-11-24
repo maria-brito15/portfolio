@@ -375,53 +375,6 @@
   }
 }
 
-/* Impressão: o currículo vira um documento limpo, sem navegação. */
-@media print {
-  .site-top,
-  footer,
-  .doc-toc,
-  .doc-actions,
-  .no-print {
-    display: none !important;
-  }
-  html,
-  body {
-    background: #fff !important;
-    color: #000 !important;
-  }
-  .doc {
-    padding: 0;
-    max-width: none;
-  }
-  .doc-layout {
-    display: block;
-  }
-  .doc-sec {
-    padding: 1rem 0 0.2rem;
-    break-inside: avoid-page;
-  }
-  .doc-entry {
-    border: 0;
-    padding: 0.4rem 0;
-    background: none;
-    break-inside: avoid;
-  }
-  .doc-muted,
-  .doc-kv dd,
-  .doc-entry ul,
-  .doc-date {
-    color: #333 !important;
-  }
-  .doc a {
-    color: #000;
-    text-decoration: none;
-  }
-  .doc-num,
-  .doc-headline {
-    color: #000;
-  }
-}
-
 .ac-year + p {
   margin-top: 1.2rem;
 }
@@ -606,24 +559,9 @@
     margin-left: calc(0.9rem + 2ch);
   }
 }
-@media print {
-  .xp-card {
-    border: 0;
-    padding: 0.3rem 0;
-    background: none;
-    break-inside: avoid;
-  }
-  .sk-all {
-    display: none;
-  }
-  .aw-count {
-    -webkit-text-fill-color: #000;
-    color: #000;
-  }
-}
 
 /* ExpandableText (TD-007): recorte e botão só depois da hidratação (`[data-ready]`); sem ele, texto
-   inteiro e sem botão. Na impressão a lista sai inteira e sem botão. */
+   inteiro e sem botão. A impressão (lista inteira, sem botão) está em print.css. */
 .expandable-more {
   display: none;
 }
@@ -642,16 +580,6 @@
   color: var(--accent);
   cursor: pointer;
   font-size: 0.82rem;
-}
-@media print {
-  .expandable[data-ready] .expandable-body.clamped {
-    display: block;
-    -webkit-line-clamp: unset;
-    overflow: visible;
-  }
-  .expandable[data-ready] .expandable-more {
-    display: none;
-  }
 }
 
 .ac-program-name {

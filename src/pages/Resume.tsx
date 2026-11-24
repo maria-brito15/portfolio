@@ -19,6 +19,7 @@ import { skillGroups as realSkillGroups } from '../content/skills.content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Link } from '../router';
+import '../styles/print.css';
 
 // Currículo (spec 007, T2.2, FR-001, FR-002, FR-006, FR-013). Só lê o conteúdo da 003; o texto de interface
 // vem de `ui.ts`. Os ids das seções são fixos: os redirecionamentos da T3.1 apontam para `#sobre`,
