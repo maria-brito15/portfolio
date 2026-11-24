@@ -19,11 +19,13 @@ const EXPECTED = [
   'src/content/rubric.content.ts',
   'src/content/projectCatalog.content.ts',
   'src/content/cases/whatsapp-dispatcher.content.ts',
+  'src/content/films.content.ts',
+  'src/content/books.content.ts',
 ];
 
 describe('registro de conteúdo', () => {
-  it('tem 12 entradas: credits, os 8 migrados, os 2 do catálogo (spec 005) e o caso (spec 006), cada uma com o caminho certo', () => {
-    expect(registry).toHaveLength(12);
+  it('tem 14 entradas: credits, os 8 migrados, os 2 do catálogo (spec 005), o caso (spec 006) e as 2 prateleiras (spec 008), cada uma com o caminho certo', () => {
+    expect(registry).toHaveLength(14);
     expect(registry.map((entry) => entry.file).sort()).toEqual([...EXPECTED].sort());
   });
 

@@ -3,20 +3,24 @@
 // Um `*.content.ts` que existe no disco e não está aqui é problema de verificação (EC-10).
 import type { ZodType } from 'zod';
 import { whatsappDispatcherCase } from './cases/whatsapp-dispatcher.content';
+import { books } from './books.content';
 import { credits } from './credits.content';
 import { academics } from './academics.content';
 import { contact } from './contact.content';
 import { experienceGroups } from './experiences.content';
+import { films } from './films.content';
 import { now } from './now.content';
 import { projectCatalog } from './projectCatalog.content';
 import { projects } from './projects.content';
 import { resume } from './resume.content';
 import { rubric } from './rubric.content';
+import { BooksSchema } from './schema/book';
 import { CreditsSchema } from './schema/credits';
 import { AcademicsSchema } from './schema/academics';
 import { makeCaseSchema } from './schema/case';
 import { ContactSchema } from './schema/contact';
 import { ExperienceGroupsSchema } from './schema/experience';
+import { FilmsSchema } from './schema/film';
 import { NowSchema, UsesSchema } from './schema/now';
 import { ProjectsSchema } from './schema/project';
 import { makeProjectCatalogSchema } from './schema/projectCatalog';
@@ -65,4 +69,8 @@ export const registry: RegistryEntry[] = [
     schema: makeCaseSchema({ projectIds: projects.map((project) => project.id) }),
     data: whatsappDispatcherCase,
   },
+  // Spec 008: as prateleiras de filmes e livros. A regra entre itens (slug, letterboxdUri,
+  // colchetesPermitidos, marcador de exemplo) é da fábrica da prateleira.
+  { file: 'src/content/films.content.ts', schema: FilmsSchema, data: films },
+  { file: 'src/content/books.content.ts', schema: BooksSchema, data: books },
 ];

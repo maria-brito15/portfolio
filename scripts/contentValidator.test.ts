@@ -229,3 +229,31 @@ describe('validateAll: carga', () => {
     expect(seconds).toBeLessThanOrEqual(5);
   });
 });
+
+describe('validateAll: prateleiras de filmes e livros (008, T1.2)', () => {
+  it('as duas prateleiras estão no registry real e passam vazias, sem arquivo órfão', async () => {
+    const { registry } = await import('../src/content/registry');
+    const files = registry.map((e) => e.file);
+
+    expect(files).toContain('src/content/films.content.ts');
+    expect(files).toContain('src/content/books.content.ts');
+
+    const problems = validateAll(registry, {
+      publicDir: join(process.cwd(), 'public'),
+      contentDir: join(process.cwd(), 'src', 'content'),
+    });
+
+    expect(problems.map(problemLine)).toEqual([]);
+  });
+
+  it('os arquivos entregues têm itens vazios, historicoCompleto false e nenhum perfil', async () => {
+    const { films } = await import('../src/content/films.content');
+    const { books } = await import('../src/content/books.content');
+
+    for (const shelf of [films, books]) {
+      expect(shelf.itens).toEqual([]);
+      expect(shelf.historicoCompleto).toBe(false);
+      expect(shelf.perfil).toBeUndefined();
+    }
+  });
+});

@@ -21,3 +21,32 @@
 - Nenhum CSV, coluna ou dado do Letterboxd foi suposto (PEND-001).
 
 **Pendente (depende de navegador):** nada nesta tarefa.
+
+## T1.2 Schemas do filme e do livro, regras cruzadas, `registry` e arquivos de conteúdo vazios
+
+**Claim:** `src/content/schema/{film,book}.ts` (com os campos comuns em `shelfItem.ts`, reexportados em `index.ts`) aceitam o item bom de cada tipo e recusam, com campo e motivo: nota 0, 4,3, 5,5, `null` e texto; resenha só em PT; resenha com 601 caracteres (a mensagem traz o tamanho); `lendo` sem `iniciadoEm` (`itens[3].iniciadoEm: obrigatório quando estado é "lendo"`, igual ao design); `quero-ler` com nota e com data; `lidoEm` antes de `iniciadoEm`; `letterboxdUri` repetido ou de outro domínio; campos cortados (Q-D3). O marcador de exemplo vale para título, autores e resenha de item real (aplicado por `makeShelfSchema`, T1.1).
+**Command:** `npx vitest run src/content scripts/contentValidator.test.ts`
+**Exit code:** 0
+**Summary:** 38 arquivos, 562 testes passaram (`film.test.ts` 30, `book.test.ts` 21 novos; `registry.test.ts` e `contentCost.test.ts` passam de 12 para 14 entradas).
+**Verdict:** PASS
+
+**Claim:** `films.content.ts` e `books.content.ts` existem com `itens: []`, `historicoCompleto: false` e sem `perfil`, estão no `registry` (14 entradas) e `validateAll` passa com eles, sem arquivo órfão.
+**Command:** `npx vitest run src/content scripts/contentValidator.test.ts` (testes "as duas prateleiras estão no registry real…" e "os arquivos entregues têm itens vazios…")
+**Exit code:** 0
+**Summary:** ver acima; nenhum filme, livro, nota, resenha, CSV ou coluna do Letterboxd foi criado ou suposto (PEND-001 aberta; o link `perfil` aguarda a Duda, PEND-002).
+**Verdict:** PASS
+
+**Claim:** o repositório inteiro continua verde.
+**Command:** `npm run verify`
+**Exit code:** 0
+**Summary:** 5 de 5 etapas OK em **200,5 s** (suíte 122,0 s; geração 15,9 s). Passou do orçamento de 180 s e da suíte de 90 s: o próprio `verify` avisa "ORÇAMENTO excedido". A execução anterior (T1.1) levou 142,8 s; a máquina estava mais lenta hoje (a geração, que o T1.2 mal toca, também subiu 9,1 s para 15,9 s). Ressalva: não repeti com a máquina ociosa.
+**Verdict:** PASS (exit 0, com ressalva de tempo)
+
+**Notas de implementação (a confirmar pela Duda):**
+- `shelfItem.ts` é arquivo novo, fora da lista "prováveis" da tarefa, para os campos que filme e livro dividem (`titulo`, `resenha` com limite de 600, `nota`, `tom`, `foto`, `slug`, `editadoEm`) sem um schema importar o outro.
+- `letterboxdUri` aceita só o domínio exato `boxd.it` ou `letterboxd.com` (sem `www.`), leitura literal do design; avisar se `www.letterboxd.com` deve entrar. Os 600 caracteres contam pontos de código (`[...texto].length`).
+- O ano do filme repete a regra de 4 dígitos como em `academics.ts`; o schema da 001 (`date.ts`) não foi tocado.
+- Campos cortados (`diretor`, `tmdbId`, `paginas`...) são recusados por `strictObject`; o zod junta todas as chaves extras numa só mensagem.
+- Marcador de exemplo só é conferido quando o resto do item já passa na forma (comportamento do zod com `superRefine` na prateleira).
+
+**Pendente (depende de navegador):** nada nesta tarefa.

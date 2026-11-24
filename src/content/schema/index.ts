@@ -80,3 +80,19 @@ export {
   type ShelfTone,
 } from './shelf';
 export { itemMarkerProblems, markerProblem, type MarkerOptions } from './marker';
+export { MAX_REVIEW_LENGTH, ReviewSchema, TitleSchema } from './shelfItem';
+export {
+  FilmSchema,
+  FilmsSchema,
+  letterboxdUriProblem,
+  type ContentFilm,
+  type ContentFilmShelf,
+} from './film';
+export {
+  BOOK_STATES,
+  BookSchema,
+  BooksSchema,
+  type BookState,
+  type ContentBook,
+  type ContentBookShelf,
+} from './book';
