@@ -327,3 +327,37 @@
 **Exit code:** 0
 **Summary:** 5 de 5 etapas OK em **235,9 s**; suíte 116,1 s. Os dois orçamentos (90 s e 180 s) foram excedidos pelo relógio, não por falha (mesmo patamar da T3.5, 239,7 s); sem otimizar a suíte, por instrução.
 **Verdict:** PASS (com aviso de tempo)
+
+## T3.7 Terminal: comando `pessoal` lê o conteúdo
+
+**Claim:** `src/terminal/extras/personalView.tsx` lê `films.content.ts` e `books.content.ts` (e `music.ts`/`theater.ts` direto) sem `usePersonal*`, `PlaceholderBadge` nem estado de carregando/erro. Prateleira vazia mostra `nada registrado ainda.` e `mostrando 0 de 0 · ver tudo na página:` (a saída anterior de feed vazio, sem o selo); filmes por ano de `assistidoEm` (mais recente primeiro), livros com `lendo` antes de `lido` por ano e o resto depois. `personal.tsx` não mudou (continua carregando a visão por `lazy`).
+**Command:** `npx vitest run src/terminal`
+**Exit code:** 0
+**Summary:** 12 arquivos, 145 testes OK. `personal.test.tsx`: as expectativas de dado fictício ("Livro de exemplo 1", "DADOS FICTÍCIOS") saíram; entram estado vazio nas 4 seções (PT e EN), filme e livro de teste lidos do conteúdo (itens empurrados no teste e desfeitos em `afterEach`), limite de 8 linhas com `mostrando 8 de 10`, música e teatro lendo os arquivos.
+**Verdict:** PASS
+
+**Claim:** nenhum resíduo do hook ou do selo no terminal.
+**Command:** `git grep -n -E "usePersonal(Films|Books|Albums|Theater)\b|hooks/usePersonal\b|PlaceholderBadge" -- src/terminal`
+**Exit code:** 1
+**Summary:** nenhuma ocorrência (grep literal da tarefa, sem variante).
+**Verdict:** PASS
+
+**Claim:** só os arquivos autorizados mudaram em `src/terminal/`.
+**Command:** `git diff --stat -- src/terminal`
+**Exit code:** 0
+**Summary:** `extras/personal.test.tsx` e `extras/personalView.tsx`; `personal.tsx` e o resto do terminal intactos.
+**Verdict:** PASS
+
+**Claim:** o repositório inteiro continua verde.
+**Command:** `npm run verify` (antes: `prettier --write`, `eslint src/terminal --max-warnings 0`, `tsc --noEmit`)
+**Exit code:** 0
+**Summary:** 5 de 5 etapas OK em **208,9 s**; suíte 101,7 s (orçamentos 90 s e 180 s excedidos pelo relógio, não por falha; sem otimizar a suíte, por instrução). Uma primeira execução falhou só em `contentCost.test.ts` ("import frio ... 7973 ms, limite 5000 ms") sob máquina ocupada (suíte 141 s); o mesmo arquivo isolado passou (3 de 3) e o `verify` repetido deu exit 0. Registrado como possível flake de carga do teste de custo (NFR-001), a investigar se repetir com a máquina ociosa.
+**Verdict:** PASS (com aviso de tempo)
+
+**Notas (Recomendação adotada, a confirmar):**
+1. Chaves `term.loading` e `term.error` de `src/i18n/personal.ts` ficaram sem uso no terminal; não foram removidas aqui (arquivo fora dos 3 autorizados). Saem na T3.9 ("chaves de API de `i18n/personal.ts`"). Pergunta: "ok remover `term.loading`/`term.error` na T3.9?"
+2. Com os dados de música e teatro vazios (como na T3.6), `pessoal musica|teatro` agora mostram o estado vazio, não mais "Disco/Peça de exemplo" do modo mock. Pergunta: "ok?"
+3. A nota é convertida com `as Rating` para `formatRating` (`data/personal/review.ts`), porque o schema já a restringe a meia em meia estrela; `review.ts` segue com destino na T3.9. Pergunta: "ok manter `formatRating` com dono até a T3.9?"
+4. `formatDate` (`mar/2025`) é usado para a data do filme, em vez de `formatDay` (a data do conteúdo não tem dia). Pergunta: "ok?"
+
+**Pendente (depende de navegador):** nenhum; só jsdom foi usado.

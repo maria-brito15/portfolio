@@ -1,25 +1,19 @@
 // Visão em terminal do espaço cultural (comando `pessoal`, ver `personal.tsx`). Fica em arquivo
-// próprio, carregado sob demanda: o comando entra no JS inicial, mas esta visão, que traz o hook,
-// as fontes de dados e os formatadores, só é baixada quando alguém roda `pessoal`.
+// próprio, carregado sob demanda: o comando entra no JS inicial, mas esta visão, que traz as
+// fontes de dados e os formatadores, só é baixada quando alguém roda `pessoal`. Lê o conteúdo
+// direto (008, TD-012): sem hook, sem carregando nem erro.
 import type { ReactNode } from 'react';
 import type { Lang } from '../../types';
 import { personalEn, personalPt } from '../../i18n/personal';
 import { routeById, routeSegment, routes, type Route } from '../../data/routes';
-import {
-  formatDay,
-  formatRating,
-  groupByMonth,
-  groupByYear,
-  groupByYearOf,
-} from '../../data/personal/review';
-import type { PersonalState } from '../../hooks/usePersonal';
-import {
-  usePersonalAlbums,
-  usePersonalBooks,
-  usePersonalFilms,
-  usePersonalTheater,
-} from '../../hooks/usePersonal';
-import PlaceholderBadge from '../../components/personal/PlaceholderBadge';
+import { films } from '../../content/films.content';
+import { books } from '../../content/books.content';
+import { formatDate } from '../../content/dates';
+import { formatDay, formatRating, groupByYearOf } from '../../data/personal/review';
+import { groupByYear } from '../../data/personal/shelf';
+import type { Rating } from '../../data/personal/types';
+import { music } from '../../data/personal/music';
+import { theater } from '../../data/personal/theater';
 import { ActionLine } from '../outputs';
 import { RunCommand } from '../pageIndex';
 
@@ -56,41 +50,12 @@ function Index({ lang, error }: { lang: Lang; error?: string }) {
   );
 }
 
-// Carregando e erro (com o comando para tentar de novo); pronto entrega o feed.
-function Lines<T>({
-  state,
-  routeId,
-  lang,
-  lines,
-}: {
-  state: PersonalState<T>;
-  routeId: string;
-  lang: Lang;
-  lines: (items: T[]) => ReactNode[];
-}) {
+// Linhas da seção; sem linha, o estado vazio de sempre.
+function Lines({ lang, rows }: { lang: Lang; rows: ReactNode[] }) {
   const text = termText(lang);
-  const route = routeById(routeId) as Route;
-
-  if (state.status === 'loading') return <p className="t-dim">{text.loading}</p>;
-
-  if (state.status === 'error')
-    return (
-      <p className="t-err">
-        {text.error}{' '}
-        <RunCommand
-          command={`${lang === 'pt' ? 'pessoal' : 'personal'} ${routeSegment(route, lang)}`}
-        >
-          {routeSegment(route, lang)}
-        </RunCommand>
-      </p>
-    );
-
-  const { feed } = state;
-  const rows = lines(feed.items);
 
   return (
     <div>
-      <PlaceholderBadge source={feed.source} />
       {rows.length === 0 ? (
         <p className="t-dim">{text.empty}</p>
       ) : (
@@ -107,102 +72,85 @@ function Lines<T>({
   );
 }
 
+// A nota do conteúdo já foi validada pelo schema (meia em meia estrela, de 0,5 a 5).
+const stars = (nota: number, lang: Lang) => formatRating(nota as Rating, lang).stars;
+
 const dim = (text: string) => <span className="t-dim">{text}</span>;
 
 function Books({ lang }: { lang: Lang }) {
-  const { state } = usePersonalBooks();
+  const items = books.itens;
+  const read = groupByYear(
+    items.filter((b) => b.estado === 'lido'),
+    (b) => b.lidoEm,
+  ).flatMap((g) => g.itens);
+  const ordered = [
+    ...items.filter((b) => b.estado === 'lendo'),
+    ...read,
+    ...items.filter((b) => b.estado !== 'lendo' && b.estado !== 'lido'),
+  ];
 
   return (
     <Lines
-      state={state}
-      routeId="pessoal-livros"
       lang={lang}
-      lines={(items) => {
-        const read = groupByYear(items.filter((b) => b.status === 'read')).flatMap((g) => g.items);
-        const ordered = [
-          ...items.filter((b) => b.status === 'reading'),
-          ...read,
-          ...items.filter((b) => b.status !== 'reading' && b.status !== 'read'),
-        ];
-
-        return ordered.map((b) => (
-          <>
-            {b.title} {dim(`— ${b.authors.join(', ')}`)}
-            {b.rating !== undefined && ` ${formatRating(b.rating, lang).stars}`}
-          </>
-        ));
-      }}
+      rows={ordered.map((b) => (
+        <>
+          {b.titulo} {dim(`— ${b.autores.join(', ')}`)}
+          {b.nota !== undefined && ` ${stars(b.nota, lang)}`}
+        </>
+      ))}
     />
   );
 }
 
 function Films({ lang }: { lang: Lang }) {
-  const { state } = usePersonalFilms();
+  const ordered = groupByYear(films.itens, (f) => f.assistidoEm).flatMap((g) => g.itens);
 
   return (
     <Lines
-      state={state}
-      routeId="pessoal-filmes"
       lang={lang}
-      lines={(items) =>
-        groupByMonth(items)
-          .flatMap((g) => g.items)
-          .map((f) => {
-            const day = f.watchedDate ? formatDay(f.watchedDate, lang) : '';
-
-            return (
-              <>
-                {f.rating === undefined ? '—' : formatRating(f.rating, lang).stars} {f.title}
-                {f.year !== undefined && ` (${f.year})`} {day && dim(`· ${day}`)}
-              </>
-            );
-          })
-      }
+      rows={ordered.map((f) => (
+        <>
+          {f.nota === undefined ? '—' : stars(f.nota, lang)} {f.titulo} ({f.ano}){' '}
+          {f.assistidoEm && dim(`· ${formatDate(f.assistidoEm, lang)}`)}
+        </>
+      ))}
     />
   );
 }
 
 function Music({ lang }: { lang: Lang }) {
-  const { state } = usePersonalAlbums();
+  const items = music.albums;
 
   return (
     <Lines
-      state={state}
-      routeId="pessoal-musica"
       lang={lang}
-      lines={(items) =>
-        [...items.filter((a) => a.inRotation), ...items.filter((a) => !a.inRotation)].map((a) => (
+      rows={[...items.filter((a) => a.inRotation), ...items.filter((a) => !a.inRotation)].map(
+        (a) => (
           <>
             {a.title} {dim(`— ${a.artist}${a.year === undefined ? '' : ` (${a.year})`}`)}
           </>
-        ))
-      }
+        ),
+      )}
     />
   );
 }
 
 function Theater({ lang }: { lang: Lang }) {
-  const { state } = usePersonalTheater();
-
   return (
     <Lines
-      state={state}
-      routeId="pessoal-teatro"
       lang={lang}
-      lines={(items) =>
-        groupByYearOf(items, (v) => v.date)
-          .flatMap((g) => g.items)
-          .map((v) => {
-            const where = [v.company, v.venue, v.city].filter(Boolean).join(' · ');
-            const day = v.date ? formatDay(v.date, lang) : '';
+      rows={groupByYearOf(theater.visits, (v) => v.date)
+        .flatMap((g) => g.items)
+        .map((v) => {
+          const where = [v.company, v.venue, v.city].filter(Boolean).join(' · ');
+          const day = v.date ? formatDay(v.date, lang) : '';
 
-            return (
-              <>
-                {v.title} {dim([where, day].filter(Boolean).join(' · '))}
-              </>
-            );
-          })
-      }
+          return (
+            <>
+              {v.title} {dim([where, day].filter(Boolean).join(' · '))}
+            </>
+          );
+        })}
     />
   );
 }
