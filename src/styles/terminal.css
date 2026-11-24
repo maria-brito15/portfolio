@@ -1,19 +1,8 @@
-/* Terminal: texto, cores e saídas dos comandos. Serve ao terminal da página
+/* Terminal: texto, cores e saídas dos comandos. As classes que páginas fora do terminal também usam
+   (t-*, term-line, term-input, sr-only, not-found-*) foram para shell.css (spec 009, T0.2). Serve ao terminal da página
    inicial e ao painel de saída da barra de comandos (ambos têm a classe
    `.term`). A moldura é da Window (shell.css); as cores e tamanhos vêm de
    tokens.css. */
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
 
 .term {
   font-family: var(--font-mono);
@@ -73,36 +62,6 @@
 .term-entry > *:not(.term-line) {
   margin-top: 0.25rem;
 }
-.term-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.55rem;
-}
-.t-prompt {
-  white-space: nowrap;
-}
-.t-user {
-  color: var(--ok);
-  font-weight: 500;
-}
-.t-path {
-  color: var(--info);
-}
-.t-input {
-  color: var(--text);
-  word-break: break-word;
-}
-.t-dim {
-  color: var(--dim);
-}
-.t-accent {
-  color: var(--accent);
-  font-weight: 500;
-}
-.t-err {
-  color: var(--err);
-}
 .t-ok {
   color: var(--ok);
 }
@@ -123,43 +82,18 @@
   text-decoration-color: currentColor;
 }
 
-.term-input {
-  flex: 1;
-  min-width: 8ch;
-  font: inherit;
-  color: var(--text);
-  background: transparent;
-  border: 0;
-  outline: none;
-  caret-color: var(--accent);
-  padding: 0;
-}
-.term-input::placeholder {
-  color: var(--dim);
-  opacity: 0.7;
-}
-
 /* Saídas dos comandos */
-.t-help dl,
-.t-kv {
+.t-help dl {
   display: grid;
   gap: var(--space-2);
   margin: 0.35rem 0;
 }
-.t-help dl > div,
-.t-kv > div {
+.t-help dl > div {
   display: grid;
   grid-template-columns: 15ch 1fr;
   gap: 1rem;
 }
-.t-kv > div {
-  grid-template-columns: 22ch 1fr;
-}
-.t-kv dt {
-  color: var(--tone, var(--accent));
-}
-.t-help dd,
-.t-kv dd {
+.t-help dd {
   margin: 0;
 }
 .t-ls,
@@ -197,9 +131,6 @@
 }
 .t-table li > span:last-child a + a {
   margin-left: 0.8rem;
-}
-.t-group + .t-group {
-  margin-top: 0.4rem;
 }
 .t-suggest {
   display: flex;
@@ -326,13 +257,11 @@
     font-size: 0.9rem;
   }
   .t-help dl > div,
-  .t-kv > div,
   .t-ls li {
     grid-template-columns: 1fr;
     gap: 0;
   }
-  .t-help dl > div,
-  .t-kv > div {
+  .t-help dl > div {
     margin-bottom: 0.3rem;
   }
   .t-table li {
@@ -353,16 +282,6 @@
   .t-index-list .t-run > :nth-child(3) {
     grid-column: 2;
   }
-}
-
-.not-found-cmd {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  justify-content: center;
-  word-break: break-all;
-}
-.not-found .t-err {
-  margin-bottom: 1.5rem;
 }
 
 /* Experiências: período no fim da linha (alguns são longos, como "2º semestre…"). */
@@ -495,16 +414,6 @@
   margin: 0;
 }
 
-/* 404: sugestões de páginas parecidas */
-.not-found-suggest ul {
-  list-style: none;
-  margin: 0.2rem 0 var(--space-3);
-  padding: 0;
-}
-.not-found-suggest li + li {
-  margin-top: var(--space-1);
-}
-
 /* Campo minado: só tokens; o número sempre aparece como dígito (a cor é reforço). */
 .ms {
   --ms-cell: 1.9rem;
@@ -593,15 +502,4 @@
 }
 .ms-status {
   margin: var(--space-2) 0 0;
-}
-.not-found-suggest a {
-  color: var(--accent);
-  text-underline-offset: 3px;
-}
-.not-found-suggest a:hover {
-  text-decoration-thickness: 2px;
-}
-.not-found-suggest a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }

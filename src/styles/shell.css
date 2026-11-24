@@ -2,6 +2,120 @@
    créditos e as ações "ver no terminal / página própria". Só usa as variáveis de tokens.css.
    Os estilos da casca antiga (barra de comandos, janela, barra lateral, barra de tarefas) saíram na T3.4. */
 
+/* ---------- Classes de terminal usadas fora do terminal (spec 009, T0.2) ----------
+   Vieram de terminal.css sem mudar o visual (404, Prompt, Home, páginas de informação, GitHub,
+   barra de comandos e sobreposições). Ficam aqui para que terminal.css possa sair do 1º acesso. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.term-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.55rem;
+}
+.t-prompt {
+  white-space: nowrap;
+}
+.t-user {
+  color: var(--ok);
+  font-weight: 500;
+}
+.t-path {
+  color: var(--info);
+}
+.t-input {
+  color: var(--text);
+  word-break: break-word;
+}
+.t-dim {
+  color: var(--dim);
+}
+.t-accent {
+  color: var(--accent);
+  font-weight: 500;
+}
+.t-err {
+  color: var(--err);
+}
+.term-input {
+  flex: 1;
+  min-width: 8ch;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  outline: none;
+  caret-color: var(--accent);
+  padding: 0;
+}
+.term-input::placeholder {
+  color: var(--dim);
+  opacity: 0.7;
+}
+.t-kv {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0.35rem 0;
+}
+.t-kv > div {
+  display: grid;
+  grid-template-columns: 22ch 1fr;
+  gap: 1rem;
+}
+.t-kv dt {
+  color: var(--tone, var(--accent));
+}
+.t-kv dd {
+  margin: 0;
+}
+.t-group + .t-group {
+  margin-top: 0.4rem;
+}
+@media (max-width: 720px) {
+  .t-kv > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 0.3rem;
+  }
+}
+.not-found-cmd {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  justify-content: center;
+  word-break: break-all;
+}
+.not-found .t-err {
+  margin-bottom: 1.5rem;
+}
+.not-found-suggest ul {
+  list-style: none;
+  margin: 0.2rem 0 var(--space-3);
+  padding: 0;
+}
+.not-found-suggest li + li {
+  margin-top: var(--space-1);
+}
+.not-found-suggest a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.not-found-suggest a:hover {
+  text-decoration-thickness: 2px;
+}
+.not-found-suggest a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* ---------- Ações "[ ver no terminal ]  [ página própria ]" ---------- */
 .view-actions {
   display: inline-flex;

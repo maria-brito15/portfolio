@@ -72,3 +72,42 @@ Summary: `verify: OK em 104,1 s (orçamento 180 s)`, 5 etapas OK. `git status --
 Verdict: PASS
 ```
 Pendências manuais: nenhuma (Playwright/Chrome/Lighthouse não fazem parte da T0.1; ficam para T5.1/T5.2).
+
+## T0.2 Mover para o CSS da casca as classes de terminal.css usadas fora do terminal, 2026-11-24
+
+### O que mudou
+- Destino: `src/styles/shell.css` (início do arquivo, antes das regras da casca; ele já está no 1º acesso e vinha depois de `terminal.css` no `main.tsx`, então a ordem de cascata entre o movido e o `shell.css` não muda).
+- Movidas de `terminal.css` (sem mudar valor, só tokens existentes, sem hex nem degradê): `.sr-only`, `.term-line`, `.t-prompt`, `.t-user`, `.t-path`, `.t-input`, `.t-dim`, `.t-accent`, `.t-err`, `.term-input` (+`::placeholder`), `.t-kv` (base, `> div`, `dt`, `dd`, regra `max-width: 720px`), `.t-group + .t-group`, `.not-found-cmd`, `.not-found .t-err`, regras de `.not-found-suggest` (`ul`, `li + li`, `a`, `a:hover`, `a:focus-visible`).
+- Os seletores agrupados de `.t-help dl` e `.t-kv` foram separados: `.t-help` ficou em `terminal.css` e `.t-kv` foi para a casca (mesmos valores). `.t-neofetch .t-kv` e `.term-entry > *:not(.term-line)` ficam em `terminal.css` (são do terminal).
+- `.sr-only` também foi movida: é usada por `DecisionsTable.tsx` e `GithubPage.tsx` e só existia em `terminal.css` (achado novo, além dos de T0.1).
+- Fora do 1º acesso não há mudança: `NotFound.tsx` e `Prompt.tsx` não foram editados; `main.tsx` não foi editado (a remoção do import é a T3.3).
+- Teste novo `src/styles/notFoundCss.test.ts` (4 testes).
+
+### Evidência
+```
+Claim: cada classe movida não está mais só em terminal.css (o teste falha sem a mudança e passa com ela)
+Command: git stash push src/styles/shell.css src/styles/terminal.css ; npx vitest run src/styles/notFoundCss.test.ts ; git stash pop ; npx vitest run src/styles/notFoundCss.test.ts src/styles/styles.test.ts
+Exit code: antes da mudança: 1 (4 testes falharam); depois: 0
+Summary: depois da mudança, 2 arquivos, 18 testes passam (notFoundCss 4, styles.test sem hex fora de tokens.css e sem `gradient(`).
+Verdict: PASS
+```
+```
+Claim: verify verde
+Command: npm run verify
+Exit code: 0 (uma 1ª execução parou no lint por 9 erros de estilo do teste novo, corrigidos com eslint --fix; a 2ª ficou verde)
+Summary: 5 etapas OK. ORÇAMENTO excedido por carga da máquina: suíte 114,8 s (limite 90 s), total 234,6 s (limite 180 s); a T0.1 mediu 104,1 s no total e a 1ª execução desta tarefa parou em 59,9 s. Limites não editados. Reexecutar com a máquina ociosa.
+Verdict: PASS com ressalva (tempo)
+```
+```
+Claim: o visual não mudou na 404, Home, InfoPages, GitHub e overlays
+Command: nenhum (o CSS não roda no vitest; Playwright/Chrome/Lighthouse negados)
+Exit code: n/a
+Summary: verificação por diff de regras: valores idênticos, só mudou o arquivo; ordem relativa ao shell.css preservada. Limitação: não houve comparação visual nem e2e da 404 da 002.
+Verdict: PENDENTE (conferência visual e e2e da 404 em Chrome)
+```
+
+### Proposta de emenda do texto da T0.2 (tasks.md NÃO editado)
+Trocar "as regras da lista da T0.1" por "toda classe de `terminal.css` usada fora de `src/terminal/` (404, Prompt, Home, páginas de informação, GitHub, barra de comandos, sobreposições e `DecisionsTable`)", destino `shell.css`, e o teste `notFoundCss.test.ts` por "toda classe de `terminal.css` citada fora de `src/terminal/` está definida fora dele".
+
+### Recomendação adotada, a confirmar
+- **R-T0.2-1:** ampliei a lista (t-accent, t-kv, t-group, term-input, sr-only) e usei `shell.css`. Pergunta exata: "Posso manter as classes t-accent, t-kv, t-group, term-input e sr-only na casca (`shell.css`) e emendar o texto da T0.2 como acima? E `term-input` (hoje só citada em `GlobalOverlays` por `closest` e em `responsive.css`) deve continuar existindo depois da T3.3?" Em `responsive.css` ainda há regras de `t-run`, `t-ls`, `term-quick` e `term-input` que só valem para o terminal antigo; ficam para a T3.x.
