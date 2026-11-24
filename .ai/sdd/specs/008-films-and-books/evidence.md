@@ -464,3 +464,23 @@ Implementação: `scripts/provaAlias.ts` (alias do Vite `films.content`/`books.c
 
 **Recomendação adotada, a confirmar:** (1) o alias é uma regex em `resolve.alias` (equivale ao "alias do Vite" do `tasks.md`); `vite.config.ts` agora importa `registry` e a fixture. Pergunta: confirma? (2) `checkDist` não exige a fixture em `dist-prova` (só recusa no publicado, como o design pede); a presença é conferida em T6.2. Pergunta: quer que `checkDist` também exija a marca em `dist-prova/pessoal/filmes.html`? (3) O chunk `index` do `dist-prova` ficou 99,09 kB gzip (publicado 98,18 kB): `measureBundle dist-prova` OK (JS 99,6 KB de 100 KB para `_prova.html`, folga de 0,4 KB); a análise do peso do hub com a fixture é da T6.3. Pergunta: se a T6.3 estourar o limite, aceita o resumo gerado no build para o hub (TD-014)?
 **Pendente (T6.2 a T6.4, navegador negado aqui):** LCP, INP, CLS e Lighthouse.
+
+## T6.2 HTML sem JavaScript com 500 itens (FR-014, FR-015, V-12)
+Dependência T6.1 fechada (PASS acima). `.status` = `tasks:approved` (exit 0). Implementação: `scripts/pessoalHtml.test.ts`, que lê `dist-prova/` (só roda `vite build --mode prova` em `beforeAll` se o HTML faltar) nas 4 páginas (filmes e livros, PT e EN), com os `<script>` removidos do HTML antes de contar.
+
+**Claim:** o HTML pré-renderizado das prateleiras com a fixture de 500 mostra a lista sem JavaScript
+**Command:** `npx vitest run scripts/pessoalHtml.test.ts src/i18n/personal.test.ts`
+**Exit code:** 0
+**Summary:** 2 arquivos, 25 testes. Em cada uma das 4 páginas: 500 `<li class="pe-row">` (um por item); os 500 títulos presentes; `pe-row-text` igual ao número de itens com resenha da fixture e o texto de cada resenha no idioma da página; um `<details>` por ano, todos com linhas dentro (soma 500), só o primeiro com `open` e o primeiro é o ano mais recente; `<html lang>` `pt-BR`/`en`; `hreflang` pt-BR, en e x-default, um de cada. Medição avulsa (só contagens): 11 `<details>`, 1 `open`, 133 resenhas em filmes e 147 em livros.
+**Verdict:** PASS
+
+**Claim:** gate da tarefa
+**Command:** `npm run verify`
+**Exit code:** 0
+**Summary:** 5 de 5 etapas OK em 79,8 s (orçamento 180 s respeitado). Uma primeira execução parou no lint (1 erro de linha em branco no teste novo), corrigido com `eslint --fix`.
+**Verdict:** PASS
+
+**Divergência do critério (a confirmar):** o critério "`grep -c` de `FIXTURE-500` em `dist-prova/pessoal/filmes/index.html` = 500" não bate: o arquivo é `dist-prova/pessoal/filmes.html` (sem `/index.html`), o HTML tem uma linha só (`grep -c` conta linhas, daria 1) e a marca aparece 1665 vezes (500 títulos mais resenhas). Recomendação adotada, a confirmar: contagem estrutural de 500 elementos `pe-row` por página, em vez de `grep`. Proposta exata de emenda em `tasks.md` (T6.2, Critérios de aceitação): trocar "`grep -c` de `FIXTURE-500` em `dist-prova/pessoal/filmes/index.html` = 500; sem `<script>` necessário para ver a lista." por "`dist-prova/pessoal/filmes.html` e `livros.html` (PT) e `en/personal/films.html` e `books.html` (EN) têm 500 `<li class="pe-row">` cada, resenhas e `<details>` por ano no HTML, contados com os `<script>` removidos." Pergunta: "aprova a emenda?"
+
+**Recomendação adotada, a confirmar:** o teste lê o `dist-prova/` existente e só o reconstrói se faltar; um `dist-prova` velho poderia mascarar mudança. Pergunta: "ok, ou prefere que o teste sempre reconstrua (cerca de 17 s a mais)?"
+**Pendente (navegador negado):** conferir no Chrome com JavaScript desligado (T6.4).
