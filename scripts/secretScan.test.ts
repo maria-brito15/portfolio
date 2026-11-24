@@ -188,11 +188,11 @@ describe('variáveis públicas (VITE_*)', () => {
       'VITE_EMAILJS_PUBLIC_KEY',
     ]);
     expect(publicEnvFindings(PUBLIC_BY_DESIGN)).toEqual([]);
-    expect(publicEnvFindings(['VITE_PERSONAL_SOURCE', 'VITE_APP_NAME', 'MODE'])).toEqual([]);
+    expect(publicEnvFindings(['VITE_FEATURE_FLAG', 'VITE_APP_NAME', 'MODE'])).toEqual([]);
   });
 
   it('variável sem VITE_ não vai ao navegador: fica fora desta regra', () => {
-    expect(publicEnvFindings(['HARDCOVER_API_TOKEN', 'PERSONAL_SECRET'])).toEqual([]);
+    expect(publicEnvFindings(['SERVICE_API_TOKEN', 'PERSONAL_SECRET'])).toEqual([]);
   });
 
   it('a lista de exceções é a mesma de SECRETS_SCAN_OMIT_KEYS do netlify.toml', () => {

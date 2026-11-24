@@ -1,4 +1,4 @@
-import { formatSyncDate } from '../../data/personal/review';
+import { formatSyncDate } from '../../data/personal/curation';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePersonalText } from '../../i18n/usePersonalText';
 

@@ -20,7 +20,7 @@ describe('guardProblems (função pura)', () => {
       guardProblems({
         publicEnvNames: ['VITE_APP_NAME', 'VITE_EMAILJS_PUBLIC_KEY'],
         files: [{ fileName: 'dist/static/a.js', text: 'console.log("oi")' }],
-        env: { NODE_ENV: 'production', HARDCOVER_API_TOKEN: 'curto' },
+        env: { NODE_ENV: 'production', SERVICE_API_TOKEN: 'curto' },
       }),
     ).toEqual([]);
   });
@@ -41,11 +41,11 @@ describe('guardProblems (função pura)', () => {
     const problems = guardProblems({
       ...clean,
       files: [{ fileName: 'dist/static/index-ab12.js', text: `fetch("${fakeToken}")` }],
-      env: { HARDCOVER_API_TOKEN: fakeToken },
+      env: { SERVICE_API_TOKEN: fakeToken },
     });
 
     expect(problems).toEqual([
-      'segredo: dist/static/index-ab12.js — valor da variável secreta HARDCOVER_API_TOKEN apareceu no bundle.',
+      'segredo: dist/static/index-ab12.js — valor da variável secreta SERVICE_API_TOKEN apareceu no bundle.',
     ]);
     expect(problems.join('')).not.toContain(fakeToken);
   });
@@ -90,7 +90,7 @@ describe('guardProblems (função pura)', () => {
   });
 });
 
-describe('plugin secretGuard (no molde do personalGuard)', () => {
+describe('plugin secretGuard', () => {
   const plugin = secretGuardPlugin();
   // `envDir` é uma pasta temporária vazia: o `loadEnv` real não lê o `.env` da máquina de quem roda.
   const envDir = mkdtempSync(join(tmpdir(), 'secret-guard-'));
@@ -158,12 +158,12 @@ describe('plugin secretGuard (no molde do personalGuard)', () => {
     const dir = mkdtempSync(join(tmpdir(), 'secret-guard-env-'));
 
     try {
-      writeFileSync(join(dir, '.env.production'), `HARDCOVER_API_TOKEN=${fakeToken}\n`);
+      writeFileSync(join(dir, '.env.production'), `SERVICE_API_TOKEN=${fakeToken}\n`);
       resolve({}, dir);
 
       expect(() =>
         generate({ a: { type: 'chunk', fileName: 'static/a.js', code: `x("${fakeToken}")` } }),
-      ).toThrow(/valor da variável secreta HARDCOVER_API_TOKEN apareceu no bundle/);
+      ).toThrow(/valor da variável secreta SERVICE_API_TOKEN apareceu no bundle/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

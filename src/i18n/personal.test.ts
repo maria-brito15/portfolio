@@ -39,14 +39,8 @@ describe('textos do espaço cultural em PT e EN (CL-26)', () => {
   });
 
   it('PT e EN diferem (nada ficou copiado de um idioma para o outro)', () => {
-    // exceções legítimas: nomes próprios e o aviso do TMDB, que é em inglês nos dois idiomas
-    const same = new Set([
-      'footer.via',
-      'footer.tmdb',
-      'footer.sources.hardcover',
-      'footer.sources.letterboxd',
-      'footer.sources.tmdb',
-    ]);
+    // exceção legítima: "via" é a mesma palavra nos dois idiomas
+    const same = new Set(['footer.via']);
 
     for (const key of pt) {
       const a = get(personalPt, key);

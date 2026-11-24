@@ -1,7 +1,9 @@
 // Modelo normalizado do espaço cultural (/pessoal). Toda fonte (Hardcover, Letterboxd, TMDB,
 // curadoria manual e o mock da Fase 1) converte o que recebe para estes tipos; as páginas só
 // conhecem eles. Campo que a fonte não informa fica `undefined`: nunca se presume um valor
-// (mesma regra de `ProjectDate.month`). Ver docs/specs/personal/README.md, seção 7.
+// (mesma regra de `ProjectDate.month`). Desde a 008 (T3.9) as páginas só usam `Album`, `TheaterVisit`,
+// `Rating` e os tipos da curadoria; `Book`, `FilmDiaryEntry`, `FilmMeta`, `Provenance`, `PersonalFeed`
+// e `Source` ficam só porque `netlify/personal/` ainda os importa (sai na T5.1).
 import type { Localized } from '../../types';
 
 // `mock` marca dado fictício da Fase 1: ele nunca vai à produção (CL-13 a CL-15).
@@ -183,25 +185,3 @@ export interface VisualReference {
 // Nomes de domínio das curadorias manuais (a música e o teatro da Duda).
 export type MusicItem = Album;
 export type TheaterItem = TheaterVisit;
-
-// Números derivados dos itens carregados (nunca digitados à mão). Campo ausente = a fonte não
-// tem o dado (sem páginas, sem nota): a interface mostra "—", não zero.
-export interface ReadingStats {
-  // Ano do recorte (o do término mais recente); ausente = nenhum livro lido tem data de término
-  // e os números valem para todos os lidos.
-  year?: number;
-  booksRead: number;
-  pagesRead?: number;
-  averageRating?: number;
-  currentlyReading: number;
-  wantToRead: number;
-}
-
-export interface FilmStats {
-  // Ano do recorte (o da exibição mais recente); ausente = nenhuma entrada tem data.
-  year?: number;
-  filmsWatched: number;
-  rewatches: number;
-  liked: number;
-  averageRating?: number;
-}

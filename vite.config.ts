@@ -4,7 +4,6 @@ import { seoPlugin } from './scripts/seoPlugin';
 import { buildInfo } from './scripts/buildInfo';
 import { castVersions } from './scripts/castVersions';
 import { credits } from './src/content/credits.content';
-import { personalGuardPlugin } from './scripts/personalGuard';
 import { contentGuardPlugin } from './scripts/contentGuard';
 import { secretGuardPlugin } from './scripts/secretGuard';
 import { emailEnvWarningPlugin } from './scripts/emailEnv';
@@ -15,7 +14,6 @@ export default defineConfig(({ command, mode }) => ({
   plugins: [
     react(),
     seoPlugin({ prova: mode === 'prova' }),
-    personalGuardPlugin(),
     contentGuardPlugin(),
     secretGuardPlugin(),
     emailEnvWarningPlugin(),

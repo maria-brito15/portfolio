@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { Linter } from 'eslint';
 import tseslint from 'typescript-eslint';
 import type { Plugin } from 'vite';
+import { FilmsSchema } from '../src/content/schema/film';
 import { ExampleListSchema, makeExampleItems } from '../src/content/__fixtures__/example.fixture';
 import type { RegistryEntry } from '../src/content/registry';
 import { assertContentValid, contentGuardPlugin } from './contentGuard';
@@ -150,5 +151,33 @@ describe('regra de importação em *.content.ts', () => {
     const other = join(process.cwd(), 'src', 'content', 'outro.ts');
 
     expect(await lint("import { z } from 'zod';\nexport const a = z;\n", other)).toHaveLength(0);
+  });
+});
+
+// T3.9 (008): o guard antigo do espaço pessoal saiu; a garantia contra texto de preenchimento no conteúdo de filmes
+// e livros é `markerProblem` (nos schemas) + este plugin, que derruba o `vite build`.
+describe('contentGuard: marcador de preenchimento derruba o build (008, FR-011)', () => {
+  const filmEntry = (titulo: string): RegistryEntry => ({
+    file: 'src/content/films.content.ts',
+    schema: FilmsSchema,
+    data: {
+      historicoCompleto: false,
+      itens: [{ slug: 'um-filme-2001', titulo, ano: 2001, editadoEm: '2026-11-19' }],
+    },
+  });
+
+  it('[PREENCHER] plantado no título faz o buildStart falhar; sem ele o build segue', () => {
+    const root = project();
+
+    expect(() =>
+      runBuildStart(contentGuardPlugin([filmEntry('Um filme [PREENCHER]')]), root),
+    ).toThrow('contentGuard:');
+    expect(() =>
+      runBuildStart(contentGuardPlugin([filmEntry('Um filme [PREENCHER]')]), root),
+    ).toThrow('src/content/films.content.ts › itens[0].titulo');
+
+    writeFileSync(join(root, 'src', 'content', 'films.content.ts'), 'export {}');
+
+    expect(() => runBuildStart(contentGuardPlugin([filmEntry('Um filme')]), root)).not.toThrow();
   });
 });

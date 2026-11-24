@@ -1,5 +1,5 @@
 import { theater, type TheaterData } from '../../data/personal/theater';
-import { formatDay, groupByYearOf } from '../../data/personal/review';
+import { formatDay, groupByYearOf } from '../../data/personal/curation';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePersonalText } from '../../i18n/usePersonalText';
 import CuratedFooter from './CuratedFooter';

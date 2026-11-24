@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { formatSyncDate } from '../../data/personal/review';
+import { formatSyncDate } from '../../data/personal/curation';
 import { LanguageProvider } from '../../i18n/LanguageContext';
 import { personalEn, personalPt } from '../../i18n/personal';
 import { RouterProvider } from '../../router';
@@ -81,9 +81,7 @@ describe('textos PT e EN completos (CL-26)', () => {
     expect(Object.keys(personalEn.footer.sources).sort()).toEqual(
       Object.keys(personalPt.footer.sources).sort(),
     );
-    expect(personalPt.stale.notice('x')).toContain('x');
-    expect(personalEn.stale.notice('x')).toContain('x');
-    expect(personalPt.rating.none).not.toBe(personalEn.rating.none);
+    expect(personalPt.rating.label('3')).not.toBe(personalEn.rating.label('3'));
   });
 });
 

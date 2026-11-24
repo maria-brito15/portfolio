@@ -9,7 +9,7 @@ import { routeById, routeSegment, routes, type Route } from '../../data/routes';
 import { films } from '../../content/films.content';
 import { books } from '../../content/books.content';
 import { formatDate } from '../../content/dates';
-import { formatDay, formatRating, groupByYearOf } from '../../data/personal/review';
+import { formatDay, formatRating, groupByYearOf } from '../../data/personal/curation';
 import { groupByYear } from '../../data/personal/shelf';
 import type { Rating } from '../../data/personal/types';
 import { music } from '../../data/personal/music';

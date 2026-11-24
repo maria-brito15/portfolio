@@ -1,7 +1,7 @@
 import type { ContentBookShelf } from '../../content/schema/book';
 import type { ContentFilmShelf } from '../../content/schema/film';
 import { formatDate } from '../../content/dates';
-import { featuredAlbum, latestPlay } from '../../data/personal/highlights';
+import { featuredAlbum, latestPlay } from '../../data/personal/curation';
 import { shelfTotals, type DateOf } from '../../data/personal/shelf';
 import type { Album, TheaterVisit } from '../../data/personal/types';
 import { routeById } from '../../data/routes';
