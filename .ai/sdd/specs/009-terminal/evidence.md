@@ -205,3 +205,40 @@ Verdict: PASS
 - **R-T1.3-4 (canais):** só e-mail, GitHub e LinkedIn; `servicesEmail` omitido (é do contato de serviços). Rótulos "E-mail", "GitHub", "LinkedIn" são nomes próprios fixos em `sources.ts`. Pergunta: "Inclui o e-mail de serviços no `contato`?"
 - **R-T1.3-5 (ordem dos projetos):** mais recente primeiro (como a página de projetos); itens sem ordem determinável mantêm a ordem do conteúdo. Pergunta: "Serve?"
 - **R-T1.3-6 (links de projeto):** `projectLines` não traz link por projeto (o design manda link só para `/projetos`). Pergunta: "O terminal deve linkar cada projeto para `/projetos/<slug>`?"
+
+## T1.4 `commands.next.ts`: os oito comandos (TD-002, TD-006, TD-007), 2026-11-24
+
+Dependências T1.1, T1.2, T1.3: fechadas (blocos acima). Arquivos: `src/terminal/commands.next.ts`, `src/terminal/commands.test.ts`, `src/terminal/removed.test.ts` (novos); `src/i18n/ui.ts` (seis chaves novas em `ui.terminal`, PT e EN). Terminal antigo intacto. Nada importa `commands.next.ts` ainda (chunk próprio quando a T2.2 o ligar). Conteúdo só via `sources.ts`; `commands.next.ts` não importa `src/content`.
+
+API: `runCommand(input, lang): RunResult | null`, com `RunResult = { output: (lang) => Block[] } | { navigate: string }`. `output` é pura e re-chamável por idioma (TD-002); `home` devolve `{ navigate: pageHref('home', lang) }`; vazio devolve `null`. Tabela `commands: Command[]` (ordem de `COMMAND_IDS`; `routeId` em whoami, projetos, curriculo, academico, contato; `ajuda`, `ls` e `home` sem `routeId`).
+
+```
+Claim: oito comandos em PT e EN (caixa, acento, espaços), uso:, desconhecido por idioma, quis dizer, entrada hostil como texto, sem fetch/eval, inventário exato e removidos desconhecidos, routeId na tabela e href por pathInLang
+Command: npx vitest run src/terminal/commands.test.ts src/terminal/removed.test.ts src/terminal/equivalence.test.ts src/terminal/parity.test.ts src/i18n
+Exit code: 0
+Summary: 9 arquivos, 92 testes passam (inclui commands.test.ts e removed.test.ts novos, equivalence e paridade verdes com as chaves novas).
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0
+Summary: 5 etapas OK, `verify: OK em 165,6 s (orçamento 180 s)`. Aviso do runner: geração +35 % (12,2 s para 16,5 s), ruído de carga.
+Verdict: PASS
+```
+```
+Claim: o JS do 1º acesso continua dentro de 100 KB gzip
+Command: npm run build:prova && node scripts/measureBundle.mjs dist-prova
+Exit code: 0 no build; measureBundle imprimiu "ESTOUROU a meta" (o exit code do measureBundle não foi capturado: a saída passou por `tail`; o resultado vale pela mensagem)
+Summary: 100174 B gzip contra o limite de 100000 B (+174 B). Antes da T1.4: 100044 B (T1.2). As 6 chaves novas de `ui.terminal` somam ~130 B no `index` (ui.ts). Limite não editado.
+Verdict: FAIL (medição) · PENDENTE: decisão da Duda (ver R-T1.2-1 e R-T1.4-1)
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T1.4-1 (chaves novas em `ui.terminal`, resposta à pergunta da T1.3 / R-T1.3-2):** acrescentei seis chaves PT/EN, derivadas do design (tabela "Saída de cada comando") e da TD-006: `helpHint` ("Digite “ajuda”." / "Type “help”."; dica depois de `uso:`, G-03), `detailsPrefix` ("Para ver os detalhes, abra" / "For the details, open"; frase do design), `expectedMark` ("previsão" / "expected"; marcador `expected`), `currentProgramLabel` ("curso atual" / "current program"), `skillAreasLabel` ("áreas de competência" / "skill areas"; campos do `curriculo` fixados na T1.3), `contactFormLabel` ("formulário de contato" / "contact form"; "link para o formulário"). Consequência: `ui.ts` fica no `index` e o 1º acesso passou de 100 044 B para 100 174 B (estouro de 174 B contra o teto da 002). Pergunta exata: "Aprova as seis chaves e os textos PT/EN? E, como o `ui.terminal` já estoura o teto de 100 KB do 1º acesso (+174 B), prefere (a) esperar a T3.2, que remove o `ui.term` antigo e devolve a folga, ou (b) mover o bloco `terminal` para um módulo fora do `index` já agora (muda o Interface Contract, que diz `ui.terminal`)?" Não editei o limite nem o contrato.
+- **R-T1.4-2 (forma do retorno):** `runCommand` devolve `{ output }`/`{ navigate }`/`null`, não `Block[]` direto, para o `Entry.output(lang)` poder redesenhar erros (`uso:`, desconhecido) por idioma sem reexecutar. Pergunta: "Serve esse formato para a T2.1/T2.2?"
+- **R-T1.4-3 (desconhecido ecoa só o 1º token):** `abrir x y` responde "abrir: comando não encontrado..." e o "quis dizer" usa o 1º token. Pergunta: "Prefere ecoar a linha inteira digitada?"
+- **R-T1.4-4 (rótulo dos links de página):** o `label` do link é o próprio caminho (`/projetos`, `/en/projects`), como o design ("abra /projetos"), vindo de `pageHref`; o link do formulário usa `contactFormLabel`. Pergunta: "Serve o caminho como texto do link?"
+- **R-T1.4-5 (formato das linhas):** `projetos` = linhas chave/valor (ano ou mês/ano, nome); `academico` = período (com "(previsão)" quando `expected`) e "curso · instituição"; `ls` = rótulo, descrição da rota (ou o caminho se a rota não tiver `desc`) e link; `curriculo` = frase do sobre, curso atual, contagem de áreas e link para `/curriculo`. O visual final é da T2.2. Pergunta: "Serve o formato?"
+- **R-T1.4-6 (regra "mais parecido"):** usa `closest` da T1.1 com a regra adotada em R-T1.1-1 (menor distância entre o texto e o nome inteiro ou o começo do nome do mesmo tamanho; ≤ 2 e menor que metade do texto), sem mudança.
+- **R-T1.4-7 (descrição do `academico`):** o texto de `ui.terminal.descriptions.academico` ("formação e disciplinas", do mockup) fala em disciplinas, mas a saída do `academico` não mostra disciplinas (design: sem notas nem disciplinas). Pergunta: "Troco a descrição para 'formação' / 'education' ou mostro disciplinas?" (não alterei).
