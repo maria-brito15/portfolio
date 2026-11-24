@@ -79,3 +79,36 @@
 5. Nenhum CSV, coluna ou dado do Letterboxd foi suposto (PEND-001).
 
 **Pendente (depende de navegador):** nada nesta tarefa.
+
+## T1.4 Fixture de 500 filmes e 500 livros e teste de validação
+
+**Claim:** `scripts/fixtures/shelves500.ts` gera, de forma determinística (semente fixa, sem relógio), 500 filmes e 500 livros em 10 anos (2015 a 2024), cerca de 30% com resenha PT/EN de 400+ caracteres, cerca de 20% sem nota, cerca de 10% sem data, alguns sem mês, 3 livros `lendo`, todo título com `FIXTURE-500`; passa em `FilmsSchema` e `BooksSchema` via `validateAll` sem nenhum problema.
+**Command:** `npx vitest run scripts/shelves500.test.ts`
+**Exit code:** 0
+**Summary:** 1 arquivo, 6 testes passaram (500+500 com marca, determinismo, forma, schema, tempo, `registry.ts` sem import de `scripts/`).
+**Verdict:** PASS
+
+**Claim:** `validateAll` sobre a fixture fica muito abaixo de 5 s (TD-014).
+**Command:** `npx vitest run scripts/shelves500.test.ts --reporter=verbose` (3 execuções, cada uma com 3 rodadas internas)
+**Exit code:** 0 (as 3)
+**Summary:** pior valor por execução: 72 ms, 102 ms, 79 ms (rodadas de 36 a 102 ms). **Pior valor geral: 102 ms** contra o limite de 5000 ms. Medido só o validador (sem navegador); LCP, INP e CLS são da T6.3.
+**Verdict:** PASS
+
+**Claim:** nenhum item da fixture está em `src/content/`.
+**Command:** `git grep -n "FIXTURE-500" -- src`
+**Exit code:** 1
+**Summary:** nenhuma ocorrência.
+**Verdict:** PASS
+
+**Claim:** o repositório inteiro continua verde.
+**Command:** `npm run verify`
+**Exit code:** 0 (a primeira execução falhou no lint, `padding-line-between-statements` na fixture; corrigido com `eslint --fix` e repetido)
+**Summary:** 5 de 5 etapas OK em **214,4 s** (suíte 120,3 s; geração 12,0 s). O próprio `verify` avisa "ORÇAMENTO excedido" (suíte 90 s, total 180 s): mesmo excesso já registrado em T1.2 e T1.3; os testes novos da T1.4 pesam cerca de 2 s.
+**Verdict:** PASS (exit 0, com ressalva de tempo)
+
+**Notas de implementação (a confirmar pela Duda):**
+1. A fixture é dado de exemplo para medição, nunca real; `letterboxdUri` e `foto` ficam fora dela (a tarefa não pede), então a fixture não exercita a unicidade de `letterboxdUri`. Recomendação adotada, a confirmar: "a fixture deve incluir `letterboxdUri` únicos (ex.: `https://boxd.it/...` inventados) para exercitar a regra em escala?"
+2. "10 anos" é o ano do filme (`ano`, 2015 a 2024) e a data de `assistidoEm`/`lidoEm` usa o mesmo ano; itens sem data caem no grupo "sem data". Os 3 livros `lendo` começam em 2026 (mês 1 a 3). Livros `quero-ler` e `abandonado` entram em proporção pequena (4% cada) para exercitar os estados; a tarefa não os pede.
+3. O teste de tempo roda o `validateAll` sem `contentDir` (só schema e arquivos de imagem; a fixture não tem imagem). O `contentGuard` com alias é da T6.1.
+
+**Pendente (depende de navegador):** nada nesta tarefa (LCP, INP e CLS com 500 itens ficam na T6.3).
