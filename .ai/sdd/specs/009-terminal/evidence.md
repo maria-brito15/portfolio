@@ -663,3 +663,70 @@ Verdict: PENDENTE (T5.1 e T5.2)
 - **R-T4.1-5 (mock de teste):** o teste de falha troca o mock global de `lazyPages` (setup.ts) só nesse arquivo e usa `fireEvent.click` (o `userEvent` dispara foco/ponteiro e gasta a falha no prefetch, pois o vitest refaz o import de um mock que lançou). O 404 pré-renderizado compara só "texto da 002 + div vazio", não com um HTML de referência salvo da 002 (não existe). Pergunta: "Serve?"
 - **R-T4.1-6 (prerender não pré-carrega o lançador):** `LAZY_SOURCE` em `scripts/prerender.ts` mapeia rotas, e a 404 não é rota; o chunk do lançador não entra no `modulepreload` da 404 (o React o baixa após o `index`). Pergunta: "Quer que a 404 pré-carregue `NotFoundTerminal` (mais um preload na 404 e mudança no `prerender`)?"
 - **Herdadas sem resposta:** todas as anteriores (R-T0.1 a R-T3.3); R-T2.2-6 passa a respondida por R-T4.1-1.
+
+## T5.2 Orçamento de JS e CSS do terminal (TD-011, DQ-005), 2026-11-24 (PARCIAL: falta o navegador)
+
+Dependências T3.3, T4.1 e T0.1: fechadas (blocos acima). `node scripts/status.mjs check 009-terminal tasks:approved` saiu 0. Sem Chrome nesta sessão: LCP, CLS, Lighthouse e INP ficam PENDENTES.
+
+### Feito
+- `scripts/measureBundle.mjs`: nova flag `--terminal` (sem valor) e exports `TERMINAL_LIMITS` (10 000 / 3 000 / 1 000 B, os números da spec, não editados), `measureTerminal` e `mainImportsTerminalCss`. Mede em gzip: JS do terminal = `TerminalPage-*.js` + `Terminal-*.js` que `terminal.html` referencia (sem `index`, sem chunks de conteúdo); CSS = `Terminal-*.css`; lançador = `static/NotFoundTerminal-*.js`; reprova se `src/main.tsx` importar `terminal.css`. Limites existentes (`LIMITS`, `--max-js`, `--max-css`) e o comportamento sem a flag não mudaram. `scripts/measureBundle.d.mts` atualizado.
+- `scripts/measureBundle.test.ts`: bloco novo "--terminal" com 7 testes (limites da spec, só os chunks do terminal contam, acima reprova com mensagem por item, limite exato passa e +1 B falha, ausência vira problema, `parseArgs`, `main.tsx` real não importa `terminal.css`).
+- `package.json`, script `prova`: acrescentado `node scripts/measureBundle.mjs dist-prova --terminal` antes do `checkDist`. Nenhum outro passo mudou.
+
+```
+Claim: JS do 1º acesso <= 100 KB e sem aumento contra a linha de base (V-15)
+Command: npm run build:prova ; node scripts/measureBundle.mjs dist-prova ; node scripts/measureBundle.mjs dist-prova --pages 404.html
+Exit code: 0 ; 0 ; 0
+Summary: 1º acesso (`_prova` e `en/_prova`): JS 98,5 KB gzip (linha de base T0.1: 99,6 KB; -1,1 KB), CSS 12,0 KB (base 13,2 KB; -1,2 KB). 404.html: JS 98,1 KB, CSS 12,0 KB (o lançador não entra no 1º acesso). Limites 100/20 KB, não editados.
+Verdict: PASS
+```
+```
+Claim: chunk do terminal <= 10 KB JS, CSS <= 3 KB, lançador <= 1 KB (gzip); main.tsx não importa terminal.css
+Command: node scripts/measureBundle.mjs dist-prova --terminal ; git grep -n "terminal.css" -- src/main.tsx
+Exit code: 0 ; 1 (sem ocorrência, como a spec espera)
+Summary: terminal JS 4518 B (2 arquivos: TerminalPage 708 B + Terminal ~3,8 KB; limite 10 000), CSS 539 B (limite 3 000), lançador 743 B (limite 1 000). Com `gzip -c`: 4564 B, 562 B e 771 B. Linha de base T0.1: 16,23 KB JS e 3,38 KB CSS (no 1º acesso); agora 4,5 KB e 0,54 KB, e o CSS saiu do 1º acesso.
+Verdict: PASS
+```
+```
+Claim: páginas do terminal medidas por página (para registro)
+Command: node scripts/measureBundle.mjs dist-prova --pages terminal.html,en/terminal.html (com o limite padrão) e de novo com --max-js 115000 --max-css 20000
+Exit code: 1 (limite padrão) ; 0 (com os limites explícitos)
+Summary: terminal.html e en/terminal.html: JS 109,9 KB gzip (6 arquivos), CSS 12,6 KB (2 arquivos). Com o limite padrão de 100 KB "estoura", mas o número soma o `index` (98,5 KB) com os chunks lazy da página: terminal ~4,5 KB e chunks de conteúdo (`resume.content`, `dates`, `projects.content`, ~6,9 KB) que o `sources.ts` puxa. Esse total NÃO é um orçamento da spec (o orçamento é por chunk, DQ-005); a spec 005 usa `--max-js` por classe de página (110 000 e 135 000), então o limite padrão não vale para estas páginas. Não adotei nenhum limite novo para elas (ver pergunta R-T5.2-1). Nenhum limite editado.
+Verdict: PASS (informativo; sem limite de spec para o total da página)
+```
+```
+Claim: o teste de limites cobre a checagem (excedido reprova, dentro passa)
+Command: npx vitest run scripts/measureBundle.test.ts
+Exit code: 0
+Summary: 1 arquivo, 17 testes passam (10 anteriores intactos + 7 novos).
+Verdict: PASS
+```
+```
+Claim: dist válido, 404 incluída
+Command: node scripts/checkDist.mjs dist-prova
+Exit code: 0
+Summary: `checkDist: OK (54 páginas)`.
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0
+Summary: 5 etapas OK, `verify: OK em 167,7 s` (orçamento 180 s).
+Verdict: PASS
+```
+```
+Claim: LCP <= 2,5 s, CLS <= 0,1 (inclui os 44 px do lançador), Lighthouse >= 95 de /terminal, /en/terminal e da 404 (G-11) e INP
+Command: (a Duda roda, com Chrome) npm run build:prova ; node scripts/lighthouseRun.mjs /terminal /en/terminal /nao-existe ; node scripts/inpRun.mjs
+Exit code: n/a (não rodado: Chrome negado nesta sessão)
+Summary: nada medido. `lighthouseRun.mjs` já aceita caminhos (`/terminal` mede em pt-BR, `/en/terminal` em en-US; `/nao-existe` cai na 404 do `serveDist`, conferir que ele devolve a 404 e não a home). Ele mede LCP, CLS, acessibilidade e boas práticas, mas NÃO a categoria SEO (a tarefa pede SEO >= 95; ver R-T5.2-2). `inpRun.mjs` só mede `/_prova` e `/en/_prova` (lista fixa nas linhas 34 e 35), então não cobre o terminal sem edição.
+Verdict: PENDENTE (Chrome)
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T5.2-1 (total da página do terminal):** o orçamento da spec é por chunk; o total da página (109,9 KB) inclui o `index` e chunks de conteúdo compartilhados. Pergunta exata: "Aceita que o orçamento de V-15 siga só por chunk (terminal, CSS, lançador, 1º acesso), sem teto de total por página, ou quer um `--max-js` para `terminal.html` como o da 005 (110 000) e o da 006 (135 000)? Sugestão: 115 000 B." Não incluí nenhum no `prova`.
+- **R-T5.2-2 (SEO do Lighthouse):** `lighthouseRun.mjs` não pede a categoria `seo`. Pergunta exata: "Estendo o `lighthouseRun.mjs` para incluir `seo` (>= 95) em todas as páginas, ou a meta de SEO fica só para o Lighthouse manual da Duda?" Não alterei (muda script da 002).
+- **R-T5.2-3 (INP do terminal):** `inpRun.mjs` não aceita caminhos. Pergunta exata: "Estendo `inpRun.mjs` para aceitar `/terminal` por argumento, como o `lighthouseRun.mjs`?" Não alterei.
+- **R-T5.2-4 (`--terminal` no `prova`):** acrescentei o passo ao `npm run prova` (G-11 manda estender a lista; os passos de Lighthouse e INP não foram incluídos porque o `prova` usa as listas padrão e a 005/006 chamam os caminhos à mão). Pergunta: "Serve, ou prefere os caminhos do terminal e da 404 também dentro do `prova`?"
+- **R-T5.2-5 (medida do lançador sem preload):** o lançador é achado por nome em `dist/static`, pois a 404 não o referencia (R-T4.1-6). Se o nome do arquivo mudar, o teste reprova por "não encontrado".
+- **Ainda sem medição:** CLS do terminal (dica com `hidden` e altura do terminal sem reserva, R-T2.4-2/R-T2.4-3) e altura do botão `.btn` da 404 contra os 44 px (R-T4.1-3); só o Chrome decide.

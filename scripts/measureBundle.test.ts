@@ -1,9 +1,18 @@
 // T5.3: `measureBundle` conta o gzip do JS e do CSS que o HTML da /_prova referencia e falha ao estourar.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { judge, LIMITS, measureBundle, parseArgs, referencedAssets } from './measureBundle.mjs';
+import {
+  judge,
+  LIMITS,
+  mainImportsTerminalCss,
+  measureBundle,
+  measureTerminal,
+  parseArgs,
+  referencedAssets,
+  TERMINAL_LIMITS,
+} from './measureBundle.mjs';
 
 const HTML = `<html><head>
 <script id="boot">inline()</script>
@@ -142,5 +151,88 @@ describe('--pages, --max-js e --max-css (spec 005, T5.2)', () => {
     expect(measureBundle(root, { pages: ['a.html', 'b.html'] }).problems.join(' ')).toContain(
       'b.html: página pedida não existe',
     );
+  });
+});
+
+describe('--terminal (spec 009, T5.2, TD-011)', () => {
+  const PAGE = `<link rel="modulepreload" href="/static/TerminalPage-1.js" />
+<link rel="modulepreload" href="/static/Terminal-1.js" />
+<link rel="modulepreload" href="/static/resume.content-1.js" />
+<link rel="stylesheet" href="/static/Terminal-1.css" />
+<script type="module" src="/static/index-1.js"></script>
+<link rel="stylesheet" href="/static/index-1.css">`;
+
+  function terminalDist(sizes: { js: string; css: string; launcher: string }) {
+    const root = mkdtempSync(join(tmpdir(), 'measure-term-'));
+
+    made.push(root);
+    write(root, 'terminal.html', PAGE);
+    write(root, 'static/TerminalPage-1.js', sizes.js);
+    write(root, 'static/Terminal-1.js', sizes.js);
+    write(root, 'static/resume.content-1.js', noisy(30_000));
+    write(root, 'static/index-1.js', noisy(30_000));
+    write(root, 'static/Terminal-1.css', sizes.css);
+    write(root, 'static/index-1.css', noisy(30_000));
+    write(root, 'static/NotFoundTerminal-1.js', sizes.launcher);
+
+    return root;
+  }
+
+  it('os limites são os da spec: 10 KB de JS, 3 KB de CSS, 1 KB do lançador', () => {
+    expect(TERMINAL_LIMITS).toEqual({ js: 10_000, css: 3_000, launcher: 1_000 });
+  });
+
+  it('dentro dos limites passa; conta só TerminalPage, Terminal, o CSS do terminal e o lançador', () => {
+    const small = 'a.b(1);'.repeat(50);
+    const { result, problems } = measureTerminal(
+      terminalDist({ js: small, css: '.a{x:1}', launcher: small }),
+    );
+
+    expect(problems).toEqual([]);
+    expect(result.files.js).toEqual(['/static/TerminalPage-1.js', '/static/Terminal-1.js']);
+    expect(result.js).toBe(gzipSync(small).length * 2);
+    expect(result.files.css).toEqual(['/static/Terminal-1.css']);
+    expect(result.launcher).toBe(gzipSync(small).length);
+  });
+
+  it('JS, CSS ou lançador acima do limite reprova, cada um com a sua mensagem', () => {
+    const big = noisy(30_000);
+    const { problems } = measureTerminal(terminalDist({ js: big, css: big, launcher: big }));
+
+    expect(problems.join(' ')).toMatch(/terminal: JS/);
+    expect(problems.join(' ')).toMatch(/terminal: CSS/);
+    expect(problems.join(' ')).toMatch(/lançador/);
+  });
+
+  it('no limite exato passa e um byte acima falha (limites passados à função)', () => {
+    const body = noisy(2_000);
+    const size = gzipSync(body).length;
+    const root = terminalDist({ js: 'x', css: 'x', launcher: body });
+    const at = { js: 10_000, css: 3_000, launcher: size };
+
+    expect(measureTerminal(root, at).problems).toEqual([]);
+    expect(measureTerminal(root, { ...at, launcher: size - 1 }).problems.join(' ')).toMatch(
+      /lançador/,
+    );
+  });
+
+  it('chunk, CSS ou lançador ausente vira problema, não silêncio', () => {
+    const root = mkdtempSync(join(tmpdir(), 'measure-term-empty-'));
+
+    made.push(root);
+    expect(measureTerminal(root).problems).toHaveLength(3);
+  });
+
+  it('parseArgs aceita --terminal sozinho ou junto de outras flags', () => {
+    expect(parseArgs(['d', '--terminal']).terminal).toBe(true);
+    expect(parseArgs(['d', '--terminal', '--max-js', '5']).limits.js).toBe(5);
+    expect(parseArgs(['d', '--max-js', '5', '--terminal']).terminal).toBe(true);
+    expect(parseArgs(['d']).terminal).toBeUndefined();
+  });
+
+  it('detecta import de terminal.css em main.tsx; o main.tsx real não importa', () => {
+    expect(mainImportsTerminalCss("import './styles/terminal.css';")).toBe(true);
+    expect(mainImportsTerminalCss("import './styles/shell.css';")).toBe(false);
+    expect(mainImportsTerminalCss(readFileSync('src/main.tsx', 'utf8'))).toBe(false);
   });
 });

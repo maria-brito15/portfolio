@@ -15,10 +15,24 @@ export interface MeasureOptions {
   pages?: string[];
   limits?: { js: number; css: number };
 }
+export const TERMINAL_LIMITS: { js: number; css: number; launcher: number };
+export interface TerminalMeasure {
+  js: number;
+  css: number;
+  launcher: number;
+  files: { js: string[]; css: string[]; launcher: string[] };
+}
+export function measureTerminal(
+  dir: string,
+  limits?: { js: number; css: number; launcher: number },
+  page?: string,
+): { result: TerminalMeasure; problems: string[] };
+export function mainImportsTerminalCss(source: string): boolean;
 export function parseArgs(argv: string[]): {
   dir: string;
   pages: string[];
   limits: { js: number; css: number };
+  terminal?: boolean;
 };
 export function measureBundle(
   dir: string,

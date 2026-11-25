@@ -4,12 +4,15 @@
 // Uso: `node scripts/measureBundle.mjs dist-prova [--pages a.html,b.html] [--max-js N] [--max-css N]`
 // (spec 005, T5.2: `--pages` mede as páginas do catálogo; os limites, em bytes, só se passam
 // explicitamente, nunca são editados em silêncio).
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 export const LIMITS = { js: 100_000, css: 20_000 };
+// Spec 009, T5.2 (TD-011, DQ-005): código do terminal (gzip, sem React nem chunks compartilhados),
+// CSS do terminal e lançador da 404. Os números são os da spec; só mudam com a Duda.
+export const TERMINAL_LIMITS = { js: 10_000, css: 3_000, launcher: 1_000 };
 const PAGES = ['_prova.html', 'en/_prova.html'];
 
 /** Arquivos locais (`/static/…`) que o HTML pede, por tipo, sem repetição. */
@@ -57,6 +60,51 @@ export function judge(results, limits = LIMITS) {
   return problems;
 }
 
+/**
+ * Mede o que é do terminal (spec 009, T5.2) em `dir` (`dist-prova`): JS = `TerminalPage-*.js` e
+ * `Terminal-*.js` que `terminal.html` referencia; CSS = `Terminal-*.css` dessa página; lançador =
+ * `static/NotFoundTerminal-*.js`. Chunks de conteúdo e compartilhados ficam de fora.
+ */
+export function measureTerminal(dir, limits = TERMINAL_LIMITS, page = 'terminal.html') {
+  const problems = [];
+  const base = (href) => href.split('/').pop();
+  const assets = existsSync(join(dir, page))
+    ? referencedAssets(readFileSync(join(dir, page), 'utf8'))
+    : { js: [], css: [] };
+  const sum = (list) => list.reduce((total, href) => total + gz(join(dir, href)), 0);
+  const jsFiles = assets.js.filter((h) => /^(TerminalPage|Terminal)-[^/]*\.js$/.test(base(h)));
+  const cssFiles = assets.css.filter((h) => /^Terminal-[^/]*\.css$/.test(base(h)));
+  const staticDir = join(dir, 'static');
+  const launcherFiles = existsSync(staticDir)
+    ? readdirSync(staticDir)
+        .filter((f) => /^NotFoundTerminal-[^/]*\.js$/.test(f))
+        .map((f) => `/static/${f}`)
+    : [];
+  const result = {
+    js: sum(jsFiles),
+    css: sum(cssFiles),
+    launcher: sum(launcherFiles),
+    files: { js: jsFiles, css: cssFiles, launcher: launcherFiles },
+  };
+
+  if (jsFiles.length === 0) problems.push(`${page}: chunk do terminal não encontrado`);
+  if (cssFiles.length === 0) problems.push(`${page}: CSS do terminal não encontrado`);
+  if (launcherFiles.length === 0)
+    problems.push('lançador da 404 (NotFoundTerminal) não encontrado');
+  if (result.js > limits.js) problems.push(`terminal: JS ${result.js} B gzip > ${limits.js} B`);
+  if (result.css > limits.css)
+    problems.push(`terminal: CSS ${result.css} B gzip > ${limits.css} B`);
+  if (result.launcher > limits.launcher)
+    problems.push(`lançador: ${result.launcher} B gzip > ${limits.launcher} B`);
+
+  return { result, problems };
+}
+
+/** `main.tsx` não pode importar `terminal.css` (ele vive no chunk do terminal). */
+export function mainImportsTerminalCss(source) {
+  return /import\s+['"][^'"]*terminal\.css['"]/.test(source);
+}
+
 /** Lê `--pages`, `--max-js` e `--max-css` depois do diretório. Valor inválido lança. */
 export function parseArgs(argv) {
   const [dir = 'dist-prova', ...rest] = argv;
@@ -65,6 +113,12 @@ export function parseArgs(argv) {
   for (let i = 0; i < rest.length; i += 2) {
     const flag = rest[i];
     const value = rest[i + 1];
+
+    if (flag === '--terminal') {
+      options.terminal = true;
+      i -= 1;
+      continue;
+    }
 
     if (value === undefined) throw new Error(`${flag}: falta o valor`);
     if (flag === '--pages') options.pages = value.split(',').filter(Boolean);
@@ -99,8 +153,26 @@ export function measureBundle(dir, { pages = PAGES, limits = LIMITS } = {}) {
 const isMain = Boolean(process.argv[1]) && pathToFileURL(process.argv[1]).href === import.meta.url;
 
 if (isMain) {
-  const { dir, pages, limits } = parseArgs(process.argv.slice(2));
-  const { results, problems } = measureBundle(dir, { pages, limits });
+  const { dir, pages, limits, terminal } = parseArgs(process.argv.slice(2));
+  const { results, problems } = terminal
+    ? { results: [], problems: [] }
+    : measureBundle(dir, { pages, limits });
+
+  if (terminal) {
+    const t = measureTerminal(dir);
+    const mainSource = readFileSync('src/main.tsx', 'utf8');
+
+    console.log(
+      `measureBundle: terminal: JS ${t.result.js} B gzip (${t.result.files.js.length} arquivos), CSS ${t.result.css} B gzip, lançador ${t.result.launcher} B gzip (limites ${TERMINAL_LIMITS.js}, ${TERMINAL_LIMITS.css}, ${TERMINAL_LIMITS.launcher} B)`,
+    );
+    problems.push(...t.problems);
+    if (mainImportsTerminalCss(mainSource)) problems.push('src/main.tsx importa terminal.css');
+    console.log(
+      problems.length ? 'measureBundle: terminal ESTOUROU' : 'measureBundle: terminal OK',
+    );
+    for (const p of problems) console.error(`measureBundle: ${p}`);
+    process.exit(problems.length ? 1 : 0);
+  }
 
   for (const r of results) {
     console.log(
