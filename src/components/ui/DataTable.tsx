@@ -16,6 +16,8 @@ interface DataTableProps<T> {
   rows: T[];
   rowKey: (row: T) => string;
   empty?: ReactNode;
+  // `<caption>` da tabela (nome acessível e título visível).
+  caption?: ReactNode;
   footer?: ReactNode;
   stack?: boolean;
   className?: string;
@@ -26,6 +28,7 @@ export default function DataTable<T>({
   rows,
   rowKey,
   empty,
+  caption,
   footer,
   stack = false,
   className = '',
@@ -39,6 +42,7 @@ export default function DataTable<T>({
           .filter(Boolean)
           .join(' ')}
       >
+        {caption && <caption>{caption}</caption>}
         <thead>
           <tr>
             {columns.map((col) => (

@@ -140,6 +140,37 @@ export const ui = {
       since: (year: number, source: string) => `desde ${year} (${source})`,
       academicsLink: 'Ver a trajetória acadêmica completa →',
     },
+    // Texto de interface do acadêmico (spec 007, T2.3). O conteúdo vem de src/content (003).
+    academics: {
+      title: 'Trajetória acadêmica',
+      intro: 'A formação em ordem: o que estudo, o que fiz em cada ano e as disciplinas cursadas.',
+      sections: {
+        programs: 'Formação',
+        timeline: 'Linha do tempo',
+        years: 'O que fiz em cada ano',
+        courses: 'Disciplinas e notas',
+      },
+      // Q-D3 (decisão da Duda, 2026-11-19): escala de 0 a 100 e só disciplinas aprovadas. A frase não
+      // existe no conteúdo da 003 (T1.1), então vive aqui; texto do mockup Academico.dc.html.
+      gradeScale: 'Só disciplinas aprovadas · nota de 0 a 100.',
+      programDone: (end: number) => `cursado até ${end}`,
+      programOngoing: (end: number) => `em andamento · previsão ${end}`,
+      kinds: {
+        project: 'Projeto',
+        academic: 'Acadêmico',
+        learning: 'Curso / competição',
+        awards: 'Reconhecimento',
+      },
+      activityCols: { activity: 'Atividade', type: 'Tipo', period: 'Período' },
+      courseCols: { name: 'Disciplina', hours: 'Horas', modality: 'Modalidade', grade: 'Nota' },
+      modality: { presencial: 'Presencial', hibrida: 'Híbrida', virtual: 'Virtual' },
+      absent: '—',
+      inProgress: 'em andamento',
+      emptySemester: 'Nenhuma disciplina concluída ainda neste semestre.',
+      average: (value: string, count: number) =>
+        `média ${value} · ${count} ${count === 1 ? 'disciplina' : 'disciplinas'}`,
+      resumeLink: 'Ver o currículo →',
+    },
     shell: {
       back: '← Voltar',
       backLabel: 'Voltar à página anterior',
@@ -360,6 +391,34 @@ export const ui = {
       expected: 'expected',
       since: (year: number, source: string) => `since ${year} (${source})`,
       academicsLink: 'See the full academic record →',
+    },
+    academics: {
+      title: 'Academic record',
+      intro: 'My education in order: what I study, what I did each year and the courses taken.',
+      sections: {
+        programs: 'Degrees',
+        timeline: 'Timeline',
+        years: 'What I did each year',
+        courses: 'Courses and grades',
+      },
+      gradeScale: 'Approved courses only · grades from 0 to 100.',
+      programDone: (end: number) => `studied through ${end}`,
+      programOngoing: (end: number) => `in progress · expected ${end}`,
+      kinds: {
+        project: 'Project',
+        academic: 'Academic',
+        learning: 'Course / competition',
+        awards: 'Recognition',
+      },
+      activityCols: { activity: 'Activity', type: 'Type', period: 'Period' },
+      courseCols: { name: 'Course', hours: 'Hours', modality: 'Modality', grade: 'Grade' },
+      modality: { presencial: 'In person', hibrida: 'Hybrid', virtual: 'Online' },
+      absent: '—',
+      inProgress: 'in progress',
+      emptySemester: 'No courses completed yet this semester.',
+      average: (value: string, count: number) =>
+        `average ${value} · ${count} ${count === 1 ? 'course' : 'courses'}`,
+      resumeLink: 'See the resume →',
     },
     shell: {
       back: '← Back',

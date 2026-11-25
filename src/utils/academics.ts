@@ -1,6 +1,9 @@
-import type { Academics, Course, Semester } from '../data/academics';
+import type { Academics, Course } from '../data/academics';
 import type { ExperienceGroup } from '../data/experiences';
 import type { Project } from '../data/projects';
+import type { ContentAcademics } from '../content/schema/academics';
+import type { ContentExperienceGroup } from '../content/schema/experience';
+import type { ContentProject } from '../content/schema/project';
 import type { Lang, Localized, ProjectDate } from '../types';
 import { formatProjectDate, parsePeriodStart, projectPeriod, sortByDateDesc } from './projectDate';
 
@@ -25,7 +28,7 @@ export function summarizeSemester(courses: Pick<Course, 'hours' | 'grade'>[]) {
 // notas lançadas, uma casa, meia para cima, sobre inteiros (soma*10/quantidade)
 // para não depender de ponto flutuante. Sem nota lançada devolve `null`, nunca 0.
 // Disciplina sem nota fica fora da média. Nenhuma média vive em conteúdo.
-export function semesterAverage(courses: Pick<Course, 'grade'>[]): number | null {
+export function semesterAverage(courses: { grade?: number | null }[]): number | null {
   const grades = courses
     .map((c) => c.grade)
     .filter((g): g is number => typeof g === 'number' && Number.isFinite(g));
@@ -36,27 +39,6 @@ export function semesterAverage(courses: Pick<Course, 'grade'>[]): number | null
   const tenths = Math.floor((sum * 10 * 2 + grades.length) / (grades.length * 2));
 
   return tenths / 10;
-}
-
-// Carga horária e modalidade são opcionais (ver regras-de-dados.md): enquanto a
-// Duda não informa, ficam ausentes em toda disciplina. Mostrar a coluna cheia de
-// "—" só atrapalha a leitura, então cada tabela de semestre a esconde até que
-// pelo menos uma disciplina DAQUELE semestre tenha o dado.
-export function courseColumnsVisible(courses: Pick<Course, 'hours' | 'modality'>[]) {
-  return {
-    hours: courses.some((c) => typeof c.hours === 'number'),
-    modality: courses.some((c) => Boolean(c.modality)),
-  };
-}
-
-// Posição de `today` entre o início do primeiro ano e o fim do último, em %.
-// É uma estimativa pelo calendário, não pela carga horária cumprida.
-export function yearProgress(startYear: number, endYear: number, today = new Date()) {
-  const start = new Date(startYear, 0, 1).getTime();
-  const end = new Date(endYear, 11, 31, 23, 59, 59).getTime();
-  const ratio = (today.getTime() - start) / (end - start);
-
-  return Math.round(Math.min(1, Math.max(0, ratio)) * 100);
 }
 
 const pickText = (value: string | Localized, lang: Lang) =>
@@ -140,8 +122,71 @@ export function activitiesByYear(academics: Academics, sources: ActivitySources,
 }
 
 // Semestres do mais recente ao mais antigo, pelo rótulo "MM/AAAA".
-export function semestersDesc(semesters: Semester[]) {
+export function semestersDesc<S extends { label: Localized }>(semesters: S[]) {
   return sortByDateDesc(
     semesters.map((s) => ({ ...s, date: parsePeriodStart(s.label.pt) ?? { year: 0 } })),
   );
+}
+
+// Atividades por ano lendo o conteúdo da 003 (spec 007, T2.3): mesma regra de `activitiesByYear`, sobre os
+// tipos de `src/content`. Só tipos são importados aqui; quem passa o conteúdo é a página. Referência que
+// não existe é descartada (o teste de referências da 003 já a reprova no conteúdo).
+export interface ContentActivitySources {
+  projects: ContentProject[];
+  experienceGroups: ContentExperienceGroup[];
+}
+
+function contentActivityRow(
+  entry: { kind: string; id: string },
+  lang: Lang,
+  { projects, experienceGroups }: ContentActivitySources,
+): ActivityRow | null {
+  if (entry.kind === 'project') {
+    const p = projects.find((x) => x.id === entry.id);
+
+    if (!p) return null;
+
+    return {
+      key: p.id,
+      date: p.start,
+      period: p.dateLabel?.[lang] ?? formatProjectDate(p.start),
+      title: p.name[lang],
+      detail: p.badge?.[lang],
+      kind: 'project',
+      to: '/projetos',
+    };
+  }
+  for (const group of experienceGroups) {
+    const item = group.items.find((i) => i.id === entry.id);
+
+    if (!item) continue;
+
+    return {
+      key: item.id,
+      date: item.period.start,
+      period: item.period.label[lang],
+      title: item.role[lang],
+      detail: item.org[lang],
+      kind: group.id,
+    };
+  }
+
+  return null;
+}
+
+export function contentActivitiesByYear(
+  academics: Pick<ContentAcademics, 'years'>,
+  sources: ContentActivitySources,
+  lang: Lang,
+) {
+  return [...academics.years]
+    .sort((a, b) => b.year - a.year)
+    .map(({ year, items }) => ({
+      year,
+      rows: sortByDateDesc(
+        items
+          .map((e) => contentActivityRow(e, lang, sources))
+          .filter((r): r is ActivityRow => r !== null),
+      ),
+    }));
 }

@@ -45,36 +45,32 @@ describe('acadêmico', () => {
         'Bacharelado em Engenharia de Software',
       ),
     ).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /2029: Previsão de conclusão/ })).toBeInTheDocument();
+    expect(
+      within(document.getElementById('trajetoria')!).getByText('Previsão de conclusão'),
+    ).toBeInTheDocument();
 
-    const tables = screen.getAllByRole('table');
+    const years = within(document.getElementById('por-ano')!).getAllByRole('table');
 
-    expect(tables).toHaveLength(6);
+    expect(years).toHaveLength(2);
     // anos do mais recente ao mais antigo
-    expect(within(tables[0]).getByText(/Monitoria/)).toBeInTheDocument();
-    expect(within(tables[1]).getByText('Planoriza')).toBeInTheDocument();
+    expect(within(years[0]).getByText(/Monitoria/)).toBeInTheDocument();
+    expect(within(years[1]).getByText('Planoriza')).toBeInTheDocument();
+  });
 
-    // quatro semestres como placeholder, ainda sem disciplinas nem notas
+  it('lista os semestres com disciplinas e notas do conteúdo; reprovações não entram', () => {
+    renderApp('/academico');
+
     const grades = document.getElementById('disciplinas')!;
 
-    expect(within(grades).getByText('01/2025')).toBeInTheDocument();
-    expect(within(grades).getByText('02/2025')).toBeInTheDocument();
-    expect(within(grades).getByText('01/2026')).toBeInTheDocument();
-    expect(within(grades).getByText('02/2026')).toBeInTheDocument();
-    expect(within(grades).getAllByText('Disciplinas e notas a preencher.')).toHaveLength(1);
+    expect(within(grades).getAllByRole('table')).toHaveLength(4);
     expect(within(grades).getByText('Desenvolvimento de Interfaces Web')).toBeInTheDocument();
-    // reprovações não entram no histórico publicado
     expect(within(grades).queryByText('Cálculo II')).toBeNull();
     expect(within(grades).queryByText('Linguagens de Programação')).toBeNull();
     expect(within(grades).queryByText('Arquitetura de Computadores I')).toBeNull();
-    expect(within(grades).getAllByText('Bacharelado em Ciência da Computação')).toHaveLength(3);
     expect(within(grades).getByText('em andamento')).toBeInTheDocument();
-    // carga horária e modalidade ainda não foram informadas: as colunas ficam
-    // escondidas (nada de "—" repetido); só disciplina e nota aparecem.
-    expect(within(grades).queryByText('C.H.')).toBeNull();
-    expect(within(grades).queryByText('Modalidade')).toBeNull();
-    expect(within(grades).getAllByText('Nota').length).toBeGreaterThan(0);
-    expect(within(grades).getByText('92')).toBeInTheDocument();
+    expect(within(grades).getAllByText('Nota')).toHaveLength(4);
+    expect(within(grades).getAllByText('Horas')).toHaveLength(4);
+    expect(within(grades).getAllByText('Modalidade')).toHaveLength(4);
   });
 });
 
@@ -88,7 +84,7 @@ describe('acadêmico: ordem decrescente', () => {
   it('mostra primeiro o ano mais recente e, dentro dele, o mês mais recente', () => {
     renderApp('/academico');
 
-    const [y2026, y2025] = screen.getAllByRole('table');
+    const [y2026, y2025] = within(document.getElementById('por-ano')!).getAllByRole('table');
 
     expect(periods(y2026).slice(0, 3)).toEqual(['02/2026', '01/2026', '01/2026']);
     expect(periods(y2026).at(-1)).toMatch(/2026/); // sem mês, por último
@@ -103,8 +99,8 @@ describe('acadêmico: ordem decrescente', () => {
     renderApp('/academico');
 
     const labels = within(document.getElementById('disciplinas')!)
-      .getAllByRole('heading', { level: 3 })
-      .map((h) => h.firstChild!.textContent);
+      .getAllByRole('table')
+      .map((t) => t.querySelector('caption')!.firstChild!.textContent);
 
     expect(labels).toEqual(['02/2026', '01/2026', '02/2025', '01/2025']);
   });

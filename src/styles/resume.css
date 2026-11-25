@@ -211,91 +211,31 @@
 }
 
 /* ---------- Acadêmico ---------- */
-.ac-stats {
-  list-style: none;
-  padding: 0;
-  margin: 1.4rem 0 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.8rem;
-}
-.ac-stats li {
-  display: grid;
-}
-.ac-stats strong {
-  font-family: var(--font-mono);
-  font-size: 1.6rem;
-  color: var(--accent);
-  line-height: 1.2;
-}
-.ac-stats span {
-  font-size: 0.82rem;
-  color: var(--text-2);
-}
-
-.ac-track {
-  padding: 2rem 0 4.2rem;
-  margin: 0 0.5rem 0.5rem;
-}
-.ac-bar {
-  position: relative;
-  height: 8px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-3);
-}
-.ac-fill {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--accent);
-}
-.ac-today {
-  position: absolute;
-  top: -1.9rem;
-  transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--accent);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.ac-today::after {
-  content: '';
-  width: 2px;
-  height: 1.6rem;
-  background: var(--accent);
-  margin-top: 2px;
-}
-.ac-marks {
+.ac-timeline {
   list-style: none;
   padding: 0;
   margin: 0;
-  position: relative;
-}
-.ac-marks li {
-  position: absolute;
-  top: 0.4rem;
   display: grid;
-  font-size: 0.75rem;
-  color: var(--text-2);
-  max-width: 11rem;
-  padding-left: 0.5rem;
-  border-left: 1px solid var(--border);
+  gap: 0.5rem;
 }
-.ac-marks li::before {
-  content: '';
-  position: absolute;
-  left: -5px;
-  top: -0.85rem;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--accent);
+.ac-timeline li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: baseline;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--border);
 }
-.ac-marks strong {
+.ac-timeline strong {
   font-family: var(--font-mono);
   color: var(--text);
+}
+.ac-timeline span {
+  color: var(--text-2);
+}
+.data-table caption {
+  text-align: left;
+  padding: 0 0 0.5rem;
+  font-weight: 600;
 }
 
 .ac-programs {
@@ -313,15 +253,6 @@
 }
 .ac-grade {
   font-family: var(--font-mono);
-}
-.ac-dev-hint {
-  margin-top: 1.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--warn);
-  border: 1px dashed currentColor;
-  border-radius: 8px;
-  padding: 0.7rem 0.9rem;
 }
 
 @media (max-width: 860px) {
@@ -356,56 +287,13 @@
     flex-direction: column;
     gap: 0.2rem;
   }
-  .ac-stats {
-    grid-template-columns: 1fr;
-  }
-  .ac-stats li {
-    grid-template-columns: auto 1fr;
-    align-items: baseline;
-    gap: 0.7rem;
-  }
   .ac-programs {
     grid-template-columns: 1fr;
-  }
-  .ac-marks li {
-    max-width: 6.5rem;
-  }
-  .ac-marks li:last-child {
-    transform: translateX(-60%);
   }
 }
 
 .ac-year + p {
   margin-top: 1.2rem;
-}
-/* Celular: marcos da linha do tempo em lista e tabelas de atividades em cartões. */
-@media (max-width: 600px) {
-  .ac-track {
-    padding-bottom: 1rem;
-  }
-  .ac-marks {
-    margin-top: 1.4rem;
-    display: grid;
-    gap: 0.5rem;
-  }
-  .ac-marks li,
-  .ac-marks li:last-child {
-    position: static;
-    transform: none;
-    max-width: none;
-    display: flex;
-    gap: 0.6rem;
-    padding-left: 0.9rem;
-    border-left: 0;
-  }
-  .ac-marks li::before {
-    left: 0;
-    top: 0.45rem;
-  }
-  .ac-marks li {
-    position: relative !important;
-    left: auto !important;
-  }
 }
 
 /* ---------- Currículo no estilo azal.im: skills com tempo, cards numerados ---------- */

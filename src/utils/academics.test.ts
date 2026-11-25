@@ -4,11 +4,14 @@ import {
   semestersDesc,
   summarizeSemester,
   terseActivityPeriod,
-  yearProgress,
+  contentActivitiesByYear,
 } from './academics';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { academics } from '../data/academics';
+import { academics as contentAcademics } from '../content/academics.content';
+import { projects as contentProjects } from '../content/projects.content';
+import { experienceGroups as contentGroups } from '../content/experiences.content';
 import { projects } from '../data/projects';
 import { experienceGroups } from '../data/experiences';
 
@@ -29,14 +32,6 @@ describe('summarizeSemester', () => {
       total: 60,
       average: null,
     });
-  });
-});
-
-describe('yearProgress', () => {
-  it('fica entre 0 e 100 e cresce com o tempo', () => {
-    expect(yearProgress(2025, 2029, new Date(2024, 5, 1))).toBe(0);
-    expect(yearProgress(2025, 2029, new Date(2031, 0, 1))).toBe(100);
-    expect(yearProgress(2025, 2029, new Date(2027, 6, 2))).toBe(50);
   });
 });
 
@@ -62,6 +57,34 @@ describe('activitiesByYear', () => {
   });
   it('cada item fica no ano em que a data diz que ele pertence', () => {
     for (const y of years) for (const r of y.rows) expect(r.date.year).toBe(y.year);
+  });
+});
+
+describe('contentActivitiesByYear (conteúdo da 003)', () => {
+  const sources = { projects: contentProjects, experienceGroups: contentGroups };
+
+  it('dá as mesmas linhas, na mesma ordem, que a versão sobre os dados antigos', () => {
+    for (const lang of ['pt', 'en'] as const) {
+      const novo = contentActivitiesByYear(contentAcademics, sources, lang);
+      const antigo = activitiesByYear(academics, { projects, experienceGroups }, lang);
+
+      expect(novo.map((y) => y.year)).toEqual(antigo.map((y) => y.year));
+      for (const [i, y] of novo.entries()) {
+        const pick = (r: { key: string; period: string; title: string; kind: string }) =>
+          `${r.key}|${r.period}|${r.title}|${r.kind}`;
+
+        expect(y.rows.map(pick)).toEqual(antigo[i].rows.map(pick));
+      }
+    }
+  });
+  it('descarta referência inexistente', () => {
+    const rows = contentActivitiesByYear(
+      { years: [{ year: 2026, items: [{ kind: 'project', id: 'nao-existe' }] }] },
+      sources,
+      'pt',
+    );
+
+    expect(rows).toEqual([{ year: 2026, rows: [] }]);
   });
 });
 
@@ -96,7 +119,7 @@ describe('semestersDesc', () => {
 });
 
 describe('semesterAverage', () => {
-  const closed = academics.semesters.filter((s) => !s.inProgress);
+  const closed = contentAcademics.semesters.filter((s) => !s.inProgress);
   // Expectativa calculada por fora da função, em ponto flutuante, sobre as notas reais.
   const expected = (grades: number[]) =>
     Math.round((grades.reduce((a, g) => a + g, 0) / grades.length) * 10) / 10;
@@ -104,14 +127,14 @@ describe('semesterAverage', () => {
   it('média de cada semestre concluído = soma das notas ÷ quantidade, calculada sobre o conteúdo', () => {
     expect(closed.length).toBeGreaterThan(0);
     for (const s of closed) {
-      const grades = s.courses.map((c) => c.grade).filter((g): g is number => g !== null);
+      const grades = s.courses.map((c) => c.grade).filter((g): g is number => g !== undefined);
 
       expect(semesterAverage(s.courses)).toBe(expected(grades));
     }
   });
   it('bate com os valores do mockup (82,0; 85,4; 71,8) para 2025-1, 2025-2 e 2026-1', () => {
     const byId = (id: string) =>
-      semesterAverage(academics.semesters.find((s) => s.id === id)!.courses);
+      semesterAverage(contentAcademics.semesters.find((s) => s.id === id)!.courses);
 
     expect([byId('2025-1'), byId('2025-2'), byId('2026-1')]).toEqual([82, 85.4, 71.8]);
   });
@@ -136,7 +159,9 @@ describe('semesterAverage', () => {
   it('sem nota é null, nunca 0', () => {
     expect(semesterAverage([])).toBeNull();
     expect(semesterAverage([{ grade: null }, { grade: null }])).toBeNull();
-    expect(semesterAverage(academics.semesters.find((s) => s.inProgress)!.courses)).toBeNull();
+    expect(
+      semesterAverage(contentAcademics.semesters.find((s) => s.inProgress)!.courses),
+    ).toBeNull();
   });
   it('disciplina sem nota fica fora da média', () => {
     expect(semesterAverage([{ grade: 90 }, { grade: null }, { grade: 80 }])).toBe(85);
@@ -150,10 +175,10 @@ describe('semesterAverage', () => {
 
 describe('varredura do conteúdo da 003 (Q-D3, FR-004)', () => {
   it('toda grade é inteiro de 0 a 100', () => {
-    const grades = academics.semesters.flatMap((s) => s.courses.map((c) => c.grade));
+    const grades = contentAcademics.semesters.flatMap((s) => s.courses.map((c) => c.grade));
 
     for (const g of grades) {
-      if (g === null) continue;
+      if (g === undefined) continue;
       expect(Number.isInteger(g)).toBe(true);
       expect(g).toBeGreaterThanOrEqual(0);
       expect(g).toBeLessThanOrEqual(100);

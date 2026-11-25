@@ -1,140 +1,62 @@
-import type { Course } from '../data/academics';
-import type { Lang, Localized } from '../types';
-import type { ActivityRow } from '../utils/academics';
+import type { Lang } from '../types';
+import type { ActivityRow, ContentActivitySources } from '../utils/academics';
 import DocPage, { DocSection } from '../components/DocPage';
 import Card from '../components/ui/Card';
 import Chip from '../components/ui/Chip';
 import DataTable, { type Column } from '../components/ui/DataTable';
-import { Link } from '../router';
-import { academics } from '../data/academics';
-import { projects } from '../data/projects';
-import { experienceGroups } from '../data/experiences';
-import { useLanguage } from '../i18n/LanguageContext';
+import { academics as realAcademics } from '../content/academics.content';
+import { experienceGroups as realExperienceGroups } from '../content/experiences.content';
+import { projects as realProjects } from '../content/projects.content';
+import type { ContentAcademics, ContentCourse } from '../content/schema/academics';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import {
-  activitiesByYear,
-  courseColumnsVisible,
-  semestersDesc,
-  summarizeSemester,
-  yearProgress,
-} from '../utils/academics';
+import { useLanguage } from '../i18n/LanguageContext';
+import { Link } from '../router';
+import { contentActivitiesByYear, semesterAverage, semestersDesc } from '../utils/academics';
 
-const pick = (value: string | Localized, lang: Lang) =>
-  typeof value === 'string' ? value : value[lang];
+// Acadêmico (spec 007, T2.3, FR-004, FR-005, FR-013). Só lê o conteúdo da 003; o texto de interface vem
+// de `ui.ts`. A média vem só de `semesterAverage` (função pura); ausente é "—", nunca estimado.
+export const ACADEMICS_SECTION_IDS = {
+  programs: 'formacao-academica',
+  timeline: 'trajetoria',
+  years: 'por-ano',
+  courses: 'disciplinas',
+} as const;
 
-const TEXT = {
-  pt: {
-    title: 'Trajetória acadêmica',
-    intro:
-      'Formação na PUC Minas, de Ciência da Computação a Engenharia de Software, com os projetos, monitorias e atividades de cada ano.',
-    sections: {
-      path: 'Linha do tempo',
-      programs: 'Formação',
-      years: 'Atividades por ano',
-      courses: 'Disciplinas e notas',
-    },
-    today: 'hoje',
-    progress: (pct: number, end: number) =>
-      `${pct}% do caminho até a previsão de conclusão (${end})`,
-    progressNote: 'Estimativa pelo calendário, não pela carga horária cumprida.',
-    expected: 'previsão',
-    stats: {
-      finalist: 'vezes finalista',
-      academic: 'atividades acadêmicas',
-      learning: 'cursos e competições',
-    },
-    kinds: {
-      project: 'Projeto',
-      academic: 'Acadêmico',
-      learning: 'Curso / competição',
-      awards: 'Reconhecimento',
-    },
-    cols: { period: 'Período', activity: 'Atividade', type: 'Tipo' },
-    courseCols: { name: 'Disciplina', hours: 'C.H.', modality: 'Modalidade', grade: 'Nota' },
-    modality: { presencial: 'Presencial', hibrida: 'Híbrida', virtual: 'Virtual' },
-    inProgress: 'em andamento',
-    emptySemester: 'Disciplinas e notas a preencher.',
-    totals: (done: number, total: number, avg: number | null) =>
-      `${total ? `Carga horária: ${done}/${total}h · ` : ''}Média: ${avg ?? '—'}`,
-    devHint:
-      'Só no modo de desenvolvimento: preencha `semesters` em src/data/academics.ts com o histórico oficial para exibir as tabelas de disciplinas e notas.',
-    resume: 'Ver o currículo →',
-  },
-  en: {
-    title: 'Academic record',
-    intro:
-      'Studies at PUC Minas, from Computer Science to Software Engineering, with the projects, TA work and activities of each year.',
-    sections: {
-      path: 'Timeline',
-      programs: 'Degrees',
-      years: 'Activities by year',
-      courses: 'Courses and grades',
-    },
-    today: 'today',
-    progress: (pct: number, end: number) => `${pct}% of the way to expected graduation (${end})`,
-    progressNote: 'Estimated from the calendar, not from completed credit hours.',
-    expected: 'expected',
-    stats: {
-      finalist: 'times finalist',
-      academic: 'academic activities',
-      learning: 'courses and competitions',
-    },
-    kinds: {
-      project: 'Project',
-      academic: 'Academic',
-      learning: 'Course / competition',
-      awards: 'Recognition',
-    },
-    cols: { period: 'Period', activity: 'Activity', type: 'Type' },
-    courseCols: { name: 'Course', hours: 'Hours', modality: 'Modality', grade: 'Grade' },
-    modality: { presencial: 'In person', hibrida: 'Hybrid', virtual: 'Online' },
-    inProgress: 'in progress',
-    emptySemester: 'Courses and grades to be added.',
-    totals: (done: number, total: number, avg: number | null) =>
-      `${total ? `Hours: ${done}/${total} · ` : ''}Average: ${avg ?? '—'}`,
-    devHint:
-      'Development mode only: fill `semesters` in src/data/academics.ts with the official transcript to show the course and grade tables.',
-    resume: 'See the resume →',
-  },
-};
-
-function programName(id: string, lang: Lang) {
-  return academics.programs.find((p) => p.id === id)?.degree[lang] ?? '';
+export interface AcademicsContent extends ContentActivitySources {
+  academics: ContentAcademics;
 }
 
-export default function Academics() {
-  const { lang } = useLanguage();
-  const c = TEXT[lang];
+const realContent: AcademicsContent = {
+  academics: realAcademics,
+  projects: realProjects,
+  experienceGroups: realExperienceGroups,
+};
 
-  useDocumentMeta('academico');
+// Uma casa decimal; vírgula em PT e ponto em EN.
+const formatAverage = (value: number, lang: Lang) =>
+  lang === 'pt' ? value.toFixed(1).replace('.', ',') : value.toFixed(1);
 
-  const first = academics.timeline[0].year;
-  const last = (academics.timeline.at(-1) as { year: number }).year;
-  const pct = yearProgress(first, last);
-  const span = last + 1 - first;
-  const pos = (year: number) => `${((year - first) / span) * 100}%`;
-
-  const finalists = projects.filter((p) => /^Finalista/.test(p.pt.badge ?? '')).length;
-  const count = (id: string) => experienceGroups.find((g) => g.id === id)?.items.length ?? 0;
-  const stats = [
-    [`${finalists}×`, c.stats.finalist],
-    [count('academic'), c.stats.academic],
-    [count('learning'), c.stats.learning],
-  ];
-
-  const sections = [
-    { id: 'trajetoria', title: c.sections.path },
-    { id: 'formacao-academica', title: c.sections.programs },
-    { id: 'por-ano', title: c.sections.years },
-  ];
+export function AcademicsView({ content }: { content: AcademicsContent }) {
+  const { lang, t } = useLanguage();
+  const a = t.academics;
+  const { academics } = content;
+  const ids = ACADEMICS_SECTION_IDS;
   const showCourses = academics.semesters.length > 0;
 
-  if (showCourses) sections.push({ id: 'disciplinas', title: c.sections.courses });
+  const sections = [
+    { id: ids.programs, title: a.sections.programs },
+    { id: ids.timeline, title: a.sections.timeline },
+    { id: ids.years, title: a.sections.years },
+    ...(showCourses ? [{ id: ids.courses, title: a.sections.courses }] : []),
+  ];
+
+  const programName = (id: string) =>
+    academics.programs.find((p) => p.id === id)?.degree[lang] ?? '';
 
   const activityColumns: Column<ActivityRow>[] = [
     {
       key: 'activity',
-      label: c.cols.activity,
+      label: a.activityCols.activity,
       render: (row) => (
         <>
           {row.to ? <Link to={row.to}>{row.title}</Link> : <strong>{row.title}</strong>}
@@ -144,137 +66,109 @@ export default function Academics() {
     },
     {
       key: 'type',
-      label: c.cols.type,
+      label: a.activityCols.type,
       size: 'l',
-      render: (row) => <Chip>{(c.kinds as Record<string, string>)[row.kind]}</Chip>,
+      render: (row) => <Chip>{(a.kinds as Record<string, string>)[row.kind]}</Chip>,
     },
-    { key: 'period', label: c.cols.period, size: 'm', className: 'doc-date' },
+    { key: 'period', label: a.activityCols.period, size: 'm', className: 'doc-date' },
   ];
-  // Carga horária e modalidade só aparecem quando ao menos uma disciplina do
-  // semestre as tiver preenchidas (ver utils/academics.ts).
-  const buildCourseColumns = (courses: Course[]): Column<Course>[] => {
-    const visible = courseColumnsVisible(courses);
 
-    return [
-      { key: 'name', label: c.courseCols.name, render: (course) => pick(course.name, lang) },
-      ...(visible.hours
-        ? [
-            {
-              key: 'hours',
-              label: c.courseCols.hours,
-              size: 's' as const,
-              render: (course: Course) => (course.hours ? '' + course.hours : '—'),
-            },
-          ]
-        : []),
-      ...(visible.modality
-        ? [
-            {
-              key: 'modality',
-              label: c.courseCols.modality,
-              render: (course: Course) =>
-                (course.modality && (c.modality as Record<string, string>)[course.modality]) || '—',
-            },
-          ]
-        : []),
-      {
-        key: 'grade',
-        label: c.courseCols.grade,
-        size: 's',
-        className: 'ac-grade',
-        render: (course) => course.grade ?? '—',
-      },
-    ];
-  };
+  // As quatro colunas aparecem sempre; ausente é "—" (Q-001). O comportamento antigo, que escondia a
+  // coluna vazia, saiu (TD-008).
+  const courseColumns: Column<ContentCourse>[] = [
+    { key: 'name', label: a.courseCols.name, render: (course) => course.name[lang] },
+    {
+      key: 'hours',
+      label: a.courseCols.hours,
+      size: 's',
+      render: (course) => (course.hours === undefined ? a.absent : String(course.hours)),
+    },
+    {
+      key: 'modality',
+      label: a.courseCols.modality,
+      render: (course) => (course.modality ? a.modality[course.modality] : a.absent),
+    },
+    {
+      key: 'grade',
+      label: a.courseCols.grade,
+      size: 's',
+      className: 'ac-grade',
+      render: (course) => (course.grade === undefined ? a.absent : String(course.grade)),
+    },
+  ];
+
+  const rowsByYear = contentActivitiesByYear(academics, content, lang);
 
   return (
     <DocPage sections={sections}>
       <header className="doc-head">
-        <h1>{c.title}</h1>
-        <p className="doc-muted">{c.intro}</p>
-        <ul className="ac-stats">
-          {stats.map(([value, label]) => (
-            <Card as="li" key={label}>
-              <strong>{value}</strong>
-              <span>{label}</span>
-            </Card>
-          ))}
-        </ul>
+        <h1>{a.title}</h1>
+        <p className="doc-muted">{a.intro}</p>
       </header>
 
-      <DocSection id="trajetoria" index={1} title={c.sections.path}>
-        <div
-          className="ac-track"
-          role="img"
-          aria-label={`${academics.timeline.map((m) => `${m.year}: ${m.label[lang]}`).join('; ')}. ${c.progress(pct, last)}`}
-        >
-          <div className="ac-bar">
-            <div className="ac-fill" style={{ width: `${pct}%` }}></div>
-            <div className="ac-today" style={{ left: `${pct}%` }}>
-              <span>{c.today}</span>
-            </div>
-          </div>
-          <ol className="ac-marks" aria-hidden="true">
-            {academics.timeline.map((m) => (
-              <li key={m.year} style={{ left: pos(m.year) }}>
-                <strong>{m.year}</strong>
-                <span>{m.label[lang]}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <p>{c.progress(pct, last)}</p>
-        <p className="doc-muted">{c.progressNote}</p>
-      </DocSection>
-
-      <DocSection id="formacao-academica" index={2} title={c.sections.programs}>
+      <DocSection id={ids.programs} index={1} title={a.sections.programs}>
         <div className="ac-programs">
           {[...academics.programs].reverse().map((p) => (
             <Card as="article" key={p.id} className="ac-program">
               <span className="doc-date">
                 {p.start}–{p.end}
-                {p.expected ? ` (${c.expected})` : ''}
               </span>
               <h3>{p.degree[lang]}</h3>
               <p className="doc-muted">{p.institution}</p>
+              <p>{p.expected ? a.programOngoing(p.end) : a.programDone(p.end)}</p>
             </Card>
           ))}
         </div>
       </DocSection>
 
-      <DocSection id="por-ano" index={3} title={c.sections.years}>
-        {activitiesByYear(academics, { projects, experienceGroups }, lang).map((y) => (
+      <DocSection id={ids.timeline} index={2} title={a.sections.timeline}>
+        <ol className="ac-timeline">
+          {academics.timeline.map((m) => (
+            <li key={m.year}>
+              <strong>{m.year}</strong>
+              <span>{m.label[lang]}</span>
+            </li>
+          ))}
+        </ol>
+      </DocSection>
+
+      <DocSection id={ids.years} index={3} title={a.sections.years}>
+        {rowsByYear.map((y) => (
           <div className="ac-year" key={y.year}>
             <h3 className="doc-group-title">{y.year}</h3>
             <DataTable columns={activityColumns} rows={y.rows} rowKey={(row) => row.key} stack />
           </div>
         ))}
-        {!showCourses && import.meta.env.DEV && <p className="ac-dev-hint">{c.devHint}</p>}
         <p>
-          <Link to="/curriculo">{c.resume}</Link>
+          <Link to="/curriculo">{a.resumeLink}</Link>
         </p>
       </DocSection>
 
       {showCourses && (
-        <DocSection id="disciplinas" index={4} title={c.sections.courses}>
+        <DocSection id={ids.courses} index={4} title={a.sections.courses} summary={a.gradeScale}>
           {semestersDesc(academics.semesters).map((s) => {
-            const totals = summarizeSemester(s.courses);
+            const average = semesterAverage(s.courses);
 
             return (
               <div className="ac-year" key={s.id}>
-                <h3 className="doc-group-title">
-                  {s.label[lang]}
-                  <span className="ac-program-name">{programName(s.program, lang)}</span>
-                  {s.inProgress && <Chip tone="live">{c.inProgress}</Chip>}
-                </h3>
                 <DataTable
-                  columns={buildCourseColumns(s.courses)}
+                  caption={
+                    <>
+                      {s.label[lang]}
+                      <span className="ac-program-name"> · {programName(s.program)}</span>
+                      {s.inProgress && <Chip tone="live">{a.inProgress}</Chip>}
+                    </>
+                  }
+                  columns={courseColumns}
                   rows={s.courses}
-                  rowKey={(course) => pick(course.name, 'pt')}
-                  empty={c.emptySemester}
+                  rowKey={(course) => course.name.pt}
+                  empty={a.emptySemester}
                   footer={
-                    s.courses.length > 0
-                      ? c.totals(totals.done, totals.total, totals.average)
+                    s.courses.length > 0 && !s.inProgress
+                      ? a.average(
+                          average === null ? a.absent : formatAverage(average, lang),
+                          s.courses.length,
+                        )
                       : null
                   }
                 />
@@ -285,4 +179,10 @@ export default function Academics() {
       )}
     </DocPage>
   );
+}
+
+export default function Academics() {
+  useDocumentMeta('academico');
+
+  return <AcademicsView content={realContent} />;
 }

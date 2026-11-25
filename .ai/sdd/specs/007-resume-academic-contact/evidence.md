@@ -90,7 +90,7 @@ Verdict:    PASS
 
 ---
 
-## T1.3 `semesterAverage`, remoção do que sai e varredura de notas (TD-008, Q-D3, Q-001): PARCIAL
+## T1.3 `semesterAverage`, remoção do que sai e varredura de notas (TD-008, Q-D3, Q-001): PASS (fechada na T2.3; ver o fim deste arquivo)
 **Entregue:** `semesterAverage(courses)` em `src/utils/academics.ts` (soma×10 em inteiros, uma casa, meia para cima, `null` sem nota, disciplina sem nota fora da média). `academics.test.ts`: médias calculadas sobre as notas reais (82,0; 85,4; 71,8 conferidas), `.x5` para cima, `null`, coincidência com `summarizeSemester` (terminal), varredura (toda `grade` é inteiro de 0 a 100; nenhum `average`/`media` em `src/content/*.content.ts`). Q-D3: a frase da escala não está no conteúdo (T1.1); fica para `ui.ts` na T2.3.
 
 **NÃO entregue (parei, decisão da Duda):** remover `courseColumnsVisible` e `yearProgress`. O critério `git grep ... (exit 1)` conflita com leitores vivos: `src/pages/Academics.tsx` (reescrita só na T2.3, que depende da T1.3) e `src/terminal/sectionViews.tsx` (linhas 18, 22, 192, 266; terminal é da 009; design linha 226 só garante que `summarizeSemester`/`activitiesByYear` ficam, e a G-05 só autoriza ajuste mínimo de destino de rota). Remover agora quebra o `tsc` e a página, ou exige editar o terminal. Sugestão: mover a remoção (e os testes de `yearProgress`) para a T2.3 (Academics) e tratar `sectionViews` com ajuste mínimo registrado, ou deixar para a 009; a Duda decide e a spec é emendada.
@@ -302,3 +302,43 @@ Summary:    verify OK em 162,3 s (orçamento 180 s), 5 etapas.
 Verdict:    PASS
 ```
 **PENDENTE (CSS/navegador, Playwright/Chrome/Lighthouse negados):** impressão real, aparência (preto sobre branco, fundo branco com o site em tema escuro, `break-inside` sem item cortado, tamanho 10,5 pt, endereço depois de cada link externo, recolhidos abertos, `@page` A4 efetivo) e PDF aberto e lido: T5.3. O CSS não roda no vitest; aqui só se provou o texto do CSS.
+
+---
+
+## T2.3 Acadêmico reescrito: tabelas por semestre e média (TD-008, Q-D3): PASS (com pendências de navegador); fecha também a T1.3
+**Entregue:** `src/pages/Academics.tsx` reescrito no lugar, só lendo o conteúdo da 003 (`academics`, `projects`, `experienceGroups`); `AcademicsView({ content })` recebe o conteúdo por parâmetro (o teste injeta semestres de fixture) e `Academics` (default, já no `lazyPages.ts`) passa o real. Seções com os ids de antes (`formacao-academica`, `trajetoria`, `por-ano`, `disciplinas`), na ordem do design: formação (cartões; estado em texto "cursado até 2026" / "em andamento · previsão 2029"), linha do tempo (`<ol>`), "O que fiz em cada ano" (tipo em texto) e "Disciplinas e notas": uma `<table>` por semestre com `<caption>` (semestre · curso, mais o selo "em andamento" em texto), colunas Disciplina, Horas, Modalidade e Nota sempre presentes (ausente = "—"; nota 0 lançada aparece como 0), rodapé "média 82,0 · 7 disciplinas" (vírgula em PT, ponto em EN, uma casa) só em semestre concluído, "média — · N disciplinas" se concluído sem nenhuma nota, e a nota de rodapé "Nenhuma disciplina concluída ainda neste semestre." quando vazio. A média vem só de `semesterAverage`. Saíram a barra `yearProgress`, os totais `done/total`, as três estatísticas (finalista etc.), o aviso de modo de desenvolvimento e o texto fixo de conteúdo que estava no componente (introdução com "PUC Minas"). Texto de interface em `ui.ts` (`academics`, PT e EN, paridade verde).
+**Apoio:** `src/utils/academics.ts`: `contentActivitiesByYear` (mesma regra de `activitiesByYear`, sobre os tipos de `src/content`, só `import type`); `semesterAverage` aceita `grade?: number | null`; `semestersDesc` virou genérico. `DataTable` ganhou a prop opcional `caption` (retrocompatível). `resume.css`: removidas as regras mortas (`.ac-stats`, `.ac-track`, `.ac-bar`, `.ac-fill`, `.ac-today`, `.ac-marks`, `.ac-dev-hint`) e acrescentadas `.ac-timeline` e o estilo do `caption`. `importers.test.ts`: `Academics.tsx` entrou em `RESUME_READERS` (molde das T2.2/T2.7).
+**Testes:** `Academics.test.tsx` novo (17): PT e EN com um `h1`, quatro seções e ids; frase da escala; formação e linha do tempo; uma tabela por semestre com `<caption>` e os quatro cabeçalhos; média de cada semestre concluído igual a `semesterAverage` sobre o conteúdo (rodapé exato); "—" em horas e modalidade; semestre atual com selo, sem média e com a nota; nenhuma barra de progresso; fixtures: concluído com disciplina sem nota (média só das lançadas, rodapé conta todas as linhas), média em EN, concluído sem nota ("—", nunca 0), nota 0, em andamento com nota sem média. `DocPages.test.tsx` (parte acadêmico) reescrito para a nova marcação. `academics.test.ts`: o teste de `yearProgress` saiu; as médias e a varredura de notas agora rodam sobre `src/content`; novo teste de equivalência de `contentActivitiesByYear` com `activitiesByYear` nos dois idiomas.
+
+```
+Claim:      a página lê só o conteúdo da 003; média igual à calculada em PT e EN; "—" nas colunas ausentes; semestre atual "em andamento" sem média; semestre concluído com disciplina sem nota usa só as lançadas e o rodapé conta todas as linhas; <caption> e cabeçalhos; frase da escala; nenhuma barra de progresso
+Command:    npx vitest run src/utils/academics.test.ts src/pages/Academics.test.tsx src/pages/DocPages.test.tsx src/content/importers.test.ts scripts/parity.test.ts
+Exit code:  0
+Summary:    5 arquivos passando (Academics.test.tsx: 17 testes; sem erros não tratados, o teste espera o título por causa do import sob demanda do SEO)
+Verdict:    PASS
+```
+```
+Claim:      T1.3 fechada: courseColumnsVisible e yearProgress não existem mais em src nem em scripts (nem as funções, nem o teste de yearProgress, nem leitores)
+Command:    git grep -n -E "courseColumnsVisible|yearProgress" -- src scripts
+Exit code:  1
+Summary:    nenhuma ocorrência. A contradição registrada na T1.3 (Academics.tsx e o terminal antigo `src/terminal/sectionViews.tsx` ainda as usavam) se resolveu assim: o terminal antigo foi removido pela spec 009 (T3.1, commit 2b7ca70) e Academics.tsx foi reescrita aqui. `summarizeSemester`, `activitiesByYear` e `academicTimeline.ts` ficam (o teste de `experiences.test.ts` e o de equivalência ainda os usam; a 009/010 decide). Nenhuma emenda de spec necessária: o critério literal da T1.3 foi cumprido.
+Verdict:    PASS (T1.3: PARCIAL passa a PASS)
+```
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify: OK em 168,8 s (orçamento 180 s; execução anterior 175,2 s); formatação 19,1, lint 43,0, tipos 31,4, testes 59,2 (orçamento 90 s), geração 16,1; as 5 etapas OK. Máquina lenta, mas dentro do orçamento.
+Verdict:    PASS
+```
+
+### Recomendações adotadas, a confirmar (T2.3)
+1. **Frase da escala (Q-D3).** Não existe no conteúdo da 003 (T1.1); está em `ui.ts` (`academics.gradeScale`) com comentário citando a decisão da Duda de 2026-11-19. PT = texto do mockup `Academico.dc.html` ("só disciplinas aprovadas · nota de 0 a 100", com maiúscula inicial e ponto final); **EN não existe em lugar nenhum e é tradução minha**: "Approved courses only · grades from 0 to 100." *Pergunta:* a Duda aprova esse EN e a pontuação, ou prefere mover a frase para o conteúdo da 003?
+2. **Introdução da página.** O texto antigo trazia fatos de conteúdo no componente; adotei a frase do mockup ("A formação em ordem: o que estudo, o que fiz em cada ano e as disciplinas cursadas.") como texto de interface. **EN é tradução minha**: "My education in order: what I study, what I did each year and the courses taken." *Pergunta:* aprova o EN?
+3. **Nota de rodapé do semestre vazio.** PT do mockup ("Nenhuma disciplina concluída ainda neste semestre."); **EN é tradução minha**: "No courses completed yet this semester." *Pergunta:* aprova?
+4. **Estado das formações.** O design dá os exemplos PT ("cursado até 2026", "em andamento · previsão 2029"); EN é tradução minha ("studied through 2026", "in progress · expected 2029"). Regra adotada: `expected` = "em andamento · previsão {fim}", senão "cursado até {fim}". *Pergunta:* a regra e o EN estão certos?
+5. **Semestre concluído sem nenhuma nota** (não ocorre no conteúdo real): mostro "média — · N disciplinas" (o Edge Cases pede "—"); a spec não dá o texto exato. *Pergunta:* prefere esconder a linha nesse caso?
+6. **Itens que saíram da página antiga sem pedido de spec** (as três estatísticas, a barra de progresso, os totais de carga horária): o design só manda sair `yearProgress` e os totais; as estatísticas (finalista, atividades, cursos) não estão nos FRs nem no mockup, então saíram ("nada fora da spec"). *Pergunta:* alguma delas deve voltar?
+7. **Impressão do acadêmico:** sem mudança (já registrada na T4.1: o `print.css` é só do currículo).
+
+**PENDENTE (CSS/navegador, Playwright/Chrome/Lighthouse negados):** aparência da linha do tempo (`.ac-timeline`), do `caption` das tabelas, do selo e do rodapé; tabela sem rolagem horizontal em 360 px (T5.2); contraste e axe (T5.4); acadêmico sem JavaScript no HTML pré-renderizado (T5.2, `prerender.test.ts` cobre só o que já existe). Aqui só se provou DOM, conteúdo e texto do CSS.

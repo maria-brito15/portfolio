@@ -25,8 +25,12 @@ const CATALOG_READERS = [
 ];
 
 // Spec 007 (T2.2): a página do currículo lê o conteúdo da 003 (FR-001). Cada página nova da 007 que o
-// ler entra aqui (T2.3, T2.4; T2.7: InfoPages.tsx), na mesma regra da 005.
-const RESUME_READERS = ['src/pages/Resume.tsx', 'src/pages/InfoPages.tsx'];
+// ler entra aqui (T2.3: Academics.tsx; T2.4; T2.7: InfoPages.tsx), na mesma regra da 005.
+const RESUME_READERS = [
+  'src/pages/Resume.tsx',
+  'src/pages/InfoPages.tsx',
+  'src/pages/Academics.tsx',
+];
 
 // Spec 008 (T3.3): as páginas da prateleira leem o conteúdo da 008 direto (FR-001). Books.tsx entrou
 // na T3.4; routeStatus.ts e o hub, na T3.5.
