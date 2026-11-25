@@ -614,3 +614,52 @@ Verdict: PENDENTE (T5.1)
 - **R-T3.3-2 (`terminalUrl` e `?cmd=`):** removidos como manda a tarefa. O `?cmd=` não é lido por nada; `/?cmd=x` vai a `/terminal`.
 - **R-T3.3-3 (cabeçalho de `routes.ts`):** retirei só a linha do `command` no comentário de topo; as demais linhas (que ainda falam de `cd`/`ls`) ficam. Pergunta: "Posso atualizar o resto do comentário de topo de `routes.ts`, que ainda cita `cd`/`ls`/autocompletar do terminal antigo?"
 - **Herdadas sem resposta:** R-T3.2-2 (`ui.cmdbar.*`, `ws.home.terminal*` sem leitor), R-T3.2-3/R-T3.1-6 (regras mortas `t-run`, `t-ls`, `term-quick` em `responsive.css`), R-T3.2-4.
+
+## T4.1 `NotFoundTerminal` e o lançador `lazy` (TD-010), 2026-11-24
+
+Dependências T3.1 e T0.2: fechadas (blocos acima). `node scripts/status.mjs check 009-terminal tasks:approved` saiu 0. `src/App.test.tsx` não foi tocado (regra do diff alheio: teste novo em arquivo próprio). `NotFound.tsx` e os textos da 002 não mudaram; o status 404 não foi tocado.
+
+### Feito
+- `src/terminal/NotFoundTerminal.tsx` (chunk próprio): botão só após a hidratação (`useSyncExternalStore`, servidor `false`); no servidor sai só `<div class="not-found-terminal"></div>`; `import('./Terminal')` antecipado no foco e no ponteiro e no clique (`aria-busy`, "Abrindo…"); ao montar, `Terminal` com foco na linha; "Fechar o terminal" é o primeiro item e devolve o foco ao botão; falha de import mostra `openFailed` e mantém o botão (nova tentativa possível). Textos só de `ui.terminal` (`openOn404`, `closeOn404`, `opening`, `openFailed`); nenhuma chave nova.
+- `src/terminal/Terminal.tsx`: prop opcional `autoFocus` (falsa por padrão; em `/terminal` segue sem autofoco). Ver R-T4.1-1.
+- `src/pages/lazyPages.ts` exporta `NotFoundTerminal` (lazy); `src/App.tsx` devolve `<NotFound />` mais `<Suspense fallback={null}><NotFoundTerminal /></Suspense>` no `default`; `src/test/setup.ts` ganhou a entrada `NotFoundTerminal` no mock de `lazyPages` (mesmo molde das demais).
+- `src/styles/shell.css`: `.not-found-terminal` (min-height 44px reservado; largura e margem). Ver R-T4.1-2.
+- Testes novos: `src/terminal/NotFoundTerminal.test.tsx` (13), `src/terminal/NotFoundTerminal.failed.test.tsx` (2), `scripts/prerenderNotFound.test.ts` (2). A 404 não grava a dica: o `Terminal` não usa `hint.ts` (só a `TerminalPage`); o teste confere que `portfolio-terminal-hint` continua ausente depois de abrir e rodar `ajuda`. Nenhuma trava da 003 (`importers.test.ts`) exigiu leitor: o lançador não importa conteúdo.
+
+```
+Claim: 404 mantém texto/sugestões/links; botão ausente no HTML do servidor (só a altura); abrir monta o terminal com foco na linha; "Fechar" é o 1º item e devolve o foco; sete comandos rodam e home navega para a página inicial; oito atalhos; 404 não grava a dica; PT e EN; trocar o idioma com o terminal aberto redesenha sem fechar nem perder o foco; falha de import mostra openFailed (PT e EN); HTML pré-renderizado da 404 (PT e EN) = 002 mais só o div reservado
+Command: npx vitest run src/terminal/NotFoundTerminal scripts/prerenderNotFound.test.ts scripts/prerender.test.ts scripts/prerenderPlugin.test.ts
+Exit code: 0
+Summary: todos os testes passam (15 em jsdom nos dois arquivos NotFoundTerminal, mais 2 do prerender da 404; prerender.test e prerenderPlugin.test, que varre `lazyPages`, seguem verdes).
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0 (1ª execução parou no lint por falta de linha em branco num teste, 2ª no prettier de outro; corrigidos com --fix/--write; 3ª verde)
+Summary: 5 etapas OK, 167 arquivos e 2042 testes passam; `verify: OK em 202,2 s`: ORÇAMENTO excedido (180 s) por carga da máquina (T3.2 teve 227 s, T3.3 157 s). Limites não editados; exit 0.
+Verdict: PASS com ressalva (tempo)
+```
+```
+Claim: o lançador sai do `index`, cabe em 1 KB gzip, e o 1º acesso não cresce
+Command: npm run build:prova ; node scripts/measureBundle.mjs dist-prova ; gzip -c dist-prova/static/NotFoundTerminal-*.js | wc -c ; node scripts/checkDist.mjs dist
+Exit code: 0 ; 0 ("measureBundle: OK (limites JS 100 KB, CSS 20 KB)") ; 0 ; 0 ("checkDist: OK (52 páginas)")
+Summary: JS do 1º acesso 98,5 KB gzip (igual ao antes: T3.2/T3.3 também 98,5 KB; limite 100 KB), CSS 12,0 KB gzip (igual). Lançador `NotFoundTerminal-*.js`: 1431 B bruto, 771 B gzip (meta 1 KB: dentro). `Terminal-*.js` 3856 B gzip e `Terminal-*.css` próprios (chunk compartilhado por `TerminalPage` e pelo lançador; `TerminalPage-*.js` 708 B gzip). `dist/404.html` contém o `div` reservado. Limites não editados.
+Verdict: PASS
+```
+```
+Claim: 404 no navegador: sem CLS (44 px reservados), hidratação, foco visível, axe, contraste, Lighthouse, e a ordem de foco com a casca real
+Command: nenhum (Playwright/Chrome/Lighthouse negados)
+Exit code: n/a
+Summary: só jsdom e CSS lido. O jsdom não mede layout: a reserva de 44 px é conferida só por regra no CSS (`min-height: 44px`). O botão `.btn` pode ter altura diferente de 44 px (não medido): se for maior, há deslocamento ao hidratar.
+Verdict: PENDENTE (T5.1 e T5.2)
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T4.1-1 (prop `autoFocus` no `Terminal`):** respondi "sim" à pergunta da T2.2 (R-T2.2-6): `Terminal({ autoFocus = false })`, efeito `focus()` na montagem. Pergunta exata: "Aceita a prop `autoFocus` opcional, falsa por padrão, no `Terminal`, e que a T2.2/design registrem que o 'sem autofoco' vale para `/terminal`?"
+- **R-T4.1-2 (CSS no `shell.css`, não em `terminal.css`):** a reserva de 44 px precisa existir antes de qualquer chunk (HTML estático), então a regra `.not-found-terminal` vive no CSS do 1º acesso (poucas dezenas de bytes de CSS; JS do `index` não mudou). Alternativa: `style` em linha (sem CSS novo). Pergunta exata: "Serve a regra em `shell.css`, ou prefere `style={{ minHeight: 44 }}` em linha?"
+- **R-T4.1-3 (altura do botão):** o botão usa `.btn` da 002 sem tamanho mínimo próprio; a reserva é do contêiner. Pergunta: "Posso dar `min-height: 44px` ao botão de abrir/fechar na 404 (alvo AA) se a T5.1/T5.2 medir menos?"
+- **R-T4.1-4 (import antecipado e nova tentativa):** o prefetch (foco/ponteiro) engole a falha; no clique o `import()` é refeito, e em falha o botão volta com `openFailed` ao lado (nova tentativa possível). Não cacheio promessa rejeitada. Pergunta: "Serve, ou `openFailed` deve substituir o botão?"
+- **R-T4.1-5 (mock de teste):** o teste de falha troca o mock global de `lazyPages` (setup.ts) só nesse arquivo e usa `fireEvent.click` (o `userEvent` dispara foco/ponteiro e gasta a falha no prefetch, pois o vitest refaz o import de um mock que lançou). O 404 pré-renderizado compara só "texto da 002 + div vazio", não com um HTML de referência salvo da 002 (não existe). Pergunta: "Serve?"
+- **R-T4.1-6 (prerender não pré-carrega o lançador):** `LAZY_SOURCE` em `scripts/prerender.ts` mapeia rotas, e a 404 não é rota; o chunk do lançador não entra no `modulepreload` da 404 (o React o baixa após o `index`). Pergunta: "Quer que a 404 pré-carregue `NotFoundTerminal` (mais um preload na 404 e mudança no `prerender`)?"
+- **Herdadas sem resposta:** todas as anteriores (R-T0.1 a R-T3.3); R-T2.2-6 passa a respondida por R-T4.1-1.

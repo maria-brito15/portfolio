@@ -10,7 +10,9 @@ import { COMMAND_IDS, COMMAND_NAMES } from './blocks';
 import TerminalOutput from './TerminalOutput';
 import { MAX_INPUT, useTerminal } from './useTerminal';
 
-export default function Terminal() {
+// `autoFocus` (falso por padrão) só é ligado pela 404, que abre o terminal por pedido do visitante
+// e leva o foco para a linha de comando (TD-010). Em `/terminal` continua sem autofoco.
+export default function Terminal({ autoFocus = false }: { autoFocus?: boolean }) {
   const { lang, t } = useLanguage();
   const { navigate } = useRouter();
   const { entries, value, change, submit, tab, up, down } = useTerminal({
@@ -24,6 +26,10 @@ export default function Terminal() {
   // função do Enter, e devolve o foco à linha de comando.
   const pendingShortcut = useRef(false);
   const lastId = entries.at(-1)?.id;
+
+  useEffect(() => {
+    if (autoFocus) inputRef.current?.focus();
+  }, [autoFocus]);
 
   useEffect(() => {
     if (!pendingShortcut.current) return;

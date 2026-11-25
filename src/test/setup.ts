@@ -17,6 +17,7 @@ vi.mock('../pages/lazyPages', async () => ({
   Projects: (await import('../pages/Projects')).default,
   ProjectDetail: (await import('../pages/ProjectDetail')).default,
   GithubPage: (await import('../pages/GithubPage')).default,
+  NotFoundTerminal: (await import('../terminal/NotFoundTerminal')).default,
   TerminalPage: (await import('../pages/TerminalPage')).default,
   PersonalHub: (await import('../pages/personal/PersonalHub')).default,
   PersonalBooks: (await import('../pages/personal/Books')).default,

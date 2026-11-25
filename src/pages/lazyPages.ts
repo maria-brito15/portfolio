@@ -14,6 +14,9 @@ export const Projects = lazy(() => import('./Projects'));
 export const ProjectDetail = lazy(() => import('./ProjectDetail'));
 export const GithubPage = lazy(() => import('./GithubPage'));
 export const TerminalPage = lazy(() => import('./TerminalPage'));
+// Lançador do terminal na 404 (TD-010): chunk próprio e minúsculo; o terminal é outro chunk,
+// baixado só no foco, no ponteiro ou no clique do botão.
+export const NotFoundTerminal = lazy(() => import('../terminal/NotFoundTerminal'));
 export const PersonalHub = lazy(() => import('./personal/PersonalHub'));
 export const PersonalBooks = lazy(() => import('./personal/Books'));
 export const PersonalFilms = lazy(() => import('./personal/Films'));

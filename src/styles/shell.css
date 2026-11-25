@@ -620,3 +620,16 @@ main#conteudo {
 .hdr-nav a[aria-current] {
   text-decoration: underline;
 }
+
+/* Terminal sob demanda na 404 (spec 009, T4.1): a altura de 44 px fica reservada desde o HTML
+   estático, para o botão aparecer sem empurrar o rodapé (CLS). */
+.not-found-terminal {
+  min-height: 44px;
+  width: min(100%, 48rem);
+  margin: 0 auto var(--space-5);
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+.not-found-terminal .terminal {
+  margin-top: var(--space-3);
+}

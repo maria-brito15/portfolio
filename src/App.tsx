@@ -7,6 +7,7 @@ import {
   Academics,
   CaseStudy,
   GithubPage,
+  NotFoundTerminal,
   PersonalBooks,
   PersonalFilms,
   PersonalHub,
@@ -68,7 +69,14 @@ function Page({ id }: { id?: string }) {
     case 'whatsapp-dispatcher':
       return <CaseStudy />;
     default:
-      return <NotFound />;
+      return (
+        <>
+          <NotFound />
+          <Suspense fallback={null}>
+            <NotFoundTerminal />
+          </Suspense>
+        </>
+      );
   }
 }
 
