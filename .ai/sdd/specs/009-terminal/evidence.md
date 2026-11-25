@@ -730,3 +730,56 @@ Verdict: PENDENTE (Chrome)
 - **R-T5.2-4 (`--terminal` no `prova`):** acrescentei o passo ao `npm run prova` (G-11 manda estender a lista; os passos de Lighthouse e INP não foram incluídos porque o `prova` usa as listas padrão e a 005/006 chamam os caminhos à mão). Pergunta: "Serve, ou prefere os caminhos do terminal e da 404 também dentro do `prova`?"
 - **R-T5.2-5 (medida do lançador sem preload):** o lançador é achado por nome em `dist/static`, pois a 404 não o referencia (R-T4.1-6). Se o nome do arquivo mudar, o teste reprova por "não encontrado".
 - **Ainda sem medição:** CLS do terminal (dica com `hidden` e altura do terminal sem reserva, R-T2.4-2/R-T2.4-3) e altura do botão `.btn` da 404 contra os 44 px (R-T4.1-3); só o Chrome decide.
+
+## T5.1 `e2e/terminal.e2e.ts`: teclado, axe, 404 e INP (PARCIAL: escrito, NÃO executado), 2026-11-24
+
+Dependências T3.3 e T4.1: fechadas (blocos acima). `node scripts/status.mjs check 009-terminal tasks:approved` saiu 0. Playwright, Chrome e Lighthouse negados nesta sessão: nenhum e2e foi rodado e nenhum navegador foi aberto.
+
+### Feito
+- `e2e/terminal.e2e.ts` (projeto `shell`, sobre o `dist-prova`, molde de `catalog.e2e.ts`/`case.e2e.ts`; registrado em `testMatch` de `playwright.config.ts`). 2 temas x 2 idiomas, `/terminal` e `/en/terminal`:
+  - só teclado: 1º Tab em "Sair do terminal" (sem autofoco), 2º no campo, anel de foco (outline != none, >= 2 px), Tab completa (`cur`/`res`), Enter, ↑ e ↓ (rascunho), Tab com campo vazio e Tab sem candidato saem do campo, Shift+Tab volta ao "Sair", atalho por Enter devolve o foco ao campo, `home` leva à página inicial no idioma; Enter em "Sair" leva à página inicial;
+  - oito atalhos (44 px), `role="log"` com `aria-live="polite"` e vazio antes do 1º comando;
+  - axe (`wcag2a/aa`, `wcag21a/aa`, o que cobre contraste 4,5:1) antes de comandos e com saída longa (sete comandos) e erro (`xyz`, `projetos xyz`);
+  - console limpo (inclui hidratação) e tudo da mesma origem; sem rolagem horizontal em 390 px, com e sem saída; INP <= 200 ms (`PerformanceObserver` de `event`, `interactionId`) digitando e dando Enter em `ajuda`/`help` e `projetos`/`projects`;
+  - 404 (`/nao-existe`, `/en/nao-existe`): status 404; o chunk `Terminal-*.js/css` não é baixado no 1º acesso e o texto da 404 independe dele; abrir foca o campo; "Fechar o terminal" é o 1º item (Shift+Tab do campo) e Fechar devolve o foco ao botão; sete comandos e erro; `home` navega; idioma com o terminal aberto (entradas redesenhadas, terminal aberto, foco no mesmo campo); axe fechado e aberto; console limpo e 390 px.
+  - Capturas em `e2e/shots/terminal-{1280,390,404}-*.png` (a 002 já usa `e2e/shots`, `case.e2e.ts`); só existirão quando a Duda rodar.
+- `src/terminal/terminalE2e.test.ts` (10 testes em Node): o arquivo existe e está no `testMatch` do `shell`; os grupos `axe`, `404` e `INP` existem pelos títulos; os seletores (`.terminal-entry`, `.t-input`, `.terminal`, `role="log"`, `aria-live`, grupo de atalhos, rótulo do campo) existem em `Terminal.tsx`; "Sair", `h1` e o lançador existem; toda chave `ui.terminal.*` e `ui.notFound.*` citada no e2e existe, não vazia, em PT e EN; os prefixos `cur` e `res` casam um só comando; nomes vêm de `blocks.ts`. Os nomes de chunk do regex do e2e (`Terminal-*.js`, `Terminal-*.css`, sem casar `NotFoundTerminal-`/`TerminalPage-`) conferidos em `dist-prova/static` (arquivos existem).
+
+```
+Claim: o e2e existe, está registrado, e seus seletores e textos existem no código e em ui.terminal (PT e EN)
+Command: npx vitest run src/terminal/terminalE2e.test.ts
+Exit code: 0
+Summary: 1 arquivo, 10 testes passam.
+Verdict: PASS
+```
+```
+Claim: o arquivo novo passa no lint e no formato
+Command: npx eslint e2e/terminal.e2e.ts src/terminal/terminalE2e.test.ts playwright.config.ts --max-warnings 0 ; npx prettier --check e2e/terminal.e2e.ts src/terminal/terminalE2e.test.ts playwright.config.ts
+Exit code: 0 ; 0
+Summary: sem avisos; "All matched files use Prettier code style".
+Verdict: PASS
+```
+```
+Claim: teclado, axe (dois temas e idiomas), 404 (abrir, fechar, foco, idioma, home), console limpo, 390 px e INP <= 200 ms no navegador (V-08, V-13, V-16, V-18)
+Command: (a Duda roda, com Chrome) npm run build:prova && npx playwright test --project=shell e2e/terminal.e2e.ts
+         depois por grupo: npx playwright test --project=shell e2e/terminal.e2e.ts -g axe ; -g 404 ; -g INP
+Exit code: n/a (não executado: Playwright/Chrome negados nesta sessão)
+Summary: escrito e verificado só por lint, prettier, tsc (verify) e o teste em Node acima; as asserções de foco, layout, axe e INP nunca rodaram, então podem precisar de ajuste na 1ª execução. Capturas saem em e2e/shots/.
+Verdict: PENDENTE (escrito, não executado)
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T5.1-1 (idioma na 404 pelo seletor da casca):** `LanguageSwitch` usa `pathInLang(path, code)` e, para endereço inexistente, `pathInLang` devolve `/` ou `/en` (a home), então o seletor real tira o visitante da 404 e o cenário G-08 ("trocar o idioma pelo seletor da casca, o terminal continua aberto") não ocorre por esse caminho. O e2e dispara a mesma navegação do roteador por `pushState` + `popstate` para `/en/nao-existe`, como o teste jsdom da T4.1 (`goToEnglish`), e não clica no seletor. Não verifiquei no navegador se o seletor aparece na 404. Pergunta exata: "A spec quer que, na 404, o seletor de idioma da casca preserve o endereço inexistente (alteração em `pathInLang`/`LanguageSwitch`, código da 002), ou o cenário G-08 fica provado só por troca de rota via roteador?"
+- **R-T5.1-2 (foco da 404 e do "Sair" no 1º Tab):** o e2e supõe que em `/terminal` o 1º Tab cai em "Sair do terminal" (FR-002, sem link de pular na variante `bare`). Se a casca `bare` tiver outro item antes, o teste falha e o texto da spec decide.
+- **R-T5.1-3 (INP):** medido com a API `event` (todas as interações, inclusive teclas digitadas) e `durationThreshold: 16`; o INP real do Chrome é o p98, aqui é o máximo das interações da página (mais rígido). Sem alterar `scripts/inpRun.mjs`, como pede a tarefa.
+- **R-T5.1-4 (chunk não baixado no 1º acesso da 404):** a asserção "o terminal não é baixado" confere requisições `Terminal-*.js/css` até `networkidle`. Se a 404 passar a pré-carregar o chunk (R-T4.1-6), o teste reprova de propósito.
+- **R-T5.1-5 (sem verificação da altura do botão da 404):** o e2e não afirma 44 px do botão de abrir/fechar (R-T4.1-3) nem mede CLS; isso fica com o Lighthouse da T5.2. Pergunta: "Quer uma asserção de altura >= 44 px do botão da 404 no e2e?"
+- **Herdadas sem resposta:** todas as anteriores (R-T0.1 a R-T5.2-5).
+
+```
+Claim: repositório verde com o e2e novo (inclui `tsc` sobre `e2e/terminal.e2e.ts`)
+Command: npm run verify
+Exit code: 0 (1ª execução parou em tipos: `durationThreshold` não existe em `PerformanceObserverInit`; corrigido com cast; 2ª verde)
+Summary: 5 etapas OK, `verify: OK em 172,3 s` (orçamento 180 s).
+Verdict: PASS
+```

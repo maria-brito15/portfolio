@@ -25,7 +25,13 @@ export default defineConfig({
     },
     {
       name: 'shell',
-      testMatch: ['shell.e2e.ts', 'prova.e2e.ts', 'catalog.e2e.ts', 'case.e2e.ts'],
+      testMatch: [
+        'shell.e2e.ts',
+        'prova.e2e.ts',
+        'catalog.e2e.ts',
+        'case.e2e.ts',
+        'terminal.e2e.ts',
+      ],
       use: { baseURL: `http://localhost:${PROVA_PORT}` },
     },
   ],
