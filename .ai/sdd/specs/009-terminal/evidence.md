@@ -783,3 +783,64 @@ Exit code: 0 (1ª execução parou em tipos: `durationThreshold` não existe em 
 Summary: 5 etapas OK, `verify: OK em 172,3 s` (orçamento 180 s).
 Verdict: PASS
 ```
+
+## T5.3 Fechamento: resíduos, `verify` e leitor de tela (FR-011, NFR-003), 2026-11-24 (PARCIAL: falta o navegador e o leitor de tela)
+
+`node scripts/status.mjs check 009-terminal tasks:approved` saiu 0. Dependências T5.1 e T5.2: escritas/medidas em Node, mas a parte de navegador de ambas está PENDENTE (Chrome, Playwright e Lighthouse negados; nada foi rodado). Isso NÃO bloqueou o que roda em Node. Nenhum código de produção foi alterado nesta tarefa (a T5.3 não lista remoção; ver abaixo).
+
+### (1) Varredura de resíduos (V-12)
+```
+Claim: nenhum resíduo de produção; o que sobra é dado de teste
+Command: git grep -n -i -E "neofetch|fortune|BootSequence|TerminalProvider|RunButton|CommandCatalog|terminalUrl" -- src e2e ':!src/terminal/removed.test.ts'
+Exit code: 0 (há resultado; a spec espera 1)
+Summary: 4 linhas, todas dado de teste: appImports.test.ts:11 (regex que PROÍBE TerminalProvider), routes.test.ts:87,89 (prova que terminalUrl não existe), notFoundCss.test.ts:120 (comentário sobre `.t-neofetch`), match.test.ts:60 (nomes desconhecidos, "neofetch"/"fortunes"). Nenhum arquivo de produção.
+Verdict: PASS com ressalva (literal não zera)
+```
+```
+Claim: com os testes que citam os nomes como dado excluídos, a varredura zera
+Command: git grep -n -i -E "neofetch|fortune|BootSequence|TerminalProvider|RunButton|CommandCatalog|terminalUrl" -- src e2e ':!src/terminal/removed.test.ts' ':!src/appImports.test.ts' ':!src/terminal/match.test.ts' ':!src/data/routes.test.ts' ':!src/styles/notFoundCss.test.ts'
+Exit code: 1 (conferido: as exclusões sozinhas são as 4 linhas acima; nada mais casa)
+Summary: sem saída. Nota: ao rodar a variante com só 3 exclusões, sobram routes.test.ts e notFoundCss.test.ts (testes da T3.3 e da T0.2).
+Verdict: PASS
+```
+Sem arquivos `*.next.*` em `src/` (`git ls-files "src/**/*.next.*"` vazio); `src/terminal/` só tem arquivos do terminal novo.
+
+### (2) Inventário dos oito comandos e atalhos
+`removed.test.ts`, `commands.test.ts`, `Terminal.test.tsx` e `equivalence.test.ts` rodam dentro da suíte do `verify` abaixo (exit 0). Atalhos clicáveis no navegador: PENDENTE (T5.1).
+
+### (3) `npm run verify`
+```
+Claim: repositório verde no fechamento
+Command: npm run verify
+Exit code: 0
+Summary: 5 etapas OK, `verify: OK em 175,2 s` (orçamento 180 s: dentro, por 4,8 s). Formatação 18,7 s, lint 45,3 s, tipos 35,0 s, testes 62,6 s (limite 90 s), geração 13,6 s. Aviso conhecido do Vite sobre `seoHead.ts` (import dinâmico e estático), sem relação com a 009.
+Verdict: PASS
+```
+
+### (4) Leitor de tela (NVDA e VoiceOver): PENDENTE, a Duda executa
+Não foi executado e nenhum resultado foi inventado. Roteiro (tasks.md, T5.3, item 4): em `/terminal` e `/en/terminal` (e na 404 com o terminal aberto), com NVDA (Windows) e com VoiceOver (macOS/iOS), registrar em cada leitor: (a) anúncio por comando: digitar cada um dos oito comandos (`ajuda`/`help`, `projetos`/`projects`, etc.) e conferir se a saída é anunciada de forma educada (região `role="log"`, `aria-live="polite"`), sem repetir a saída anterior nem interromper a fala; (b) ordem do foco: 1º Tab em "Sair do terminal", 2º no campo de comando, depois os atalhos; Tab nunca fica preso; Shift+Tab volta; (c) saída longa (rodar vários comandos em sequência): a navegação com as setas do leitor percorre a saída e o foco permanece no campo. Anotar o resultado por leitor (OK/problema). Se algum leitor não estiver disponível, nomear a pendência e a Duda decide (Readiness Check: sem Duda/dispositivo a T5.3 fica PENDENTE e não é fechada).
+```
+Claim: o terminal é utilizável com leitor de tela (NFR-003)
+Command: nenhum (verificação manual, não realizada)
+Exit code: n/a
+Summary: pendente da Duda.
+Verdict: PENDENTE
+```
+
+### (5) `.ai/sdd/INDEX.md`
+Não alterado: o `.status` segue `tasks:approved` (a promoção para `implementation:done` é da Duda, após o leitor de tela e o e2e). Proposta: depois disso, o painel passa a dizer "implementada".
+
+### (6) Arquivos removidos pela spec (consolidado, das T3.1 a T3.3)
+- T3.1: `src/terminal/extras/*` (todos), `commands.tsx`, `TerminalSession.tsx`, `sessionContext.ts`, `outputs.tsx`, `views.tsx`, `sectionViews.tsx`, `sectionsHelpers.ts`, `pageIndex.tsx`, `catalog.ts`, `CommandInput.tsx`, `deadCode.test.ts`, `redirect.test.tsx`, `sections.*.test.tsx`; `src/components/CommandCatalog.tsx` e `RunButton.tsx`; o `terminal.css`, `Terminal.tsx`, `TerminalOutput.tsx`, `useTerminal.ts`, `Terminal.test.tsx` e `TerminalPage.tsx` antigos (substituídos pelos `.next` renomeados).
+- T3.2: `src/data/fortunes.ts`; blocos `ui.term` e `ws.terminal`; teste "comando stats" de `e2e/site.e2e.ts`.
+- T3.3: `terminalUrl`, campo `command` das rotas, `sectionCommand`, import de `terminal.css` em `main.tsx`.
+
+### Recomendações adotadas, a confirmar
+- **R-T5.3-1 (varredura literal da T5.3 não zera):** adotei a opção conservadora: NÃO reescrevi os testes que citam os nomes como dado; a varredura exclui `appImports.test.ts`, `match.test.ts`, `routes.test.ts` e `notFoundCss.test.ts` (além de `removed.test.ts`). Pergunta exata: "Aceita emendar o comando de verificação da T3.2/T5.3 para excluir esses quatro arquivos de teste, ou prefere que eu reescreva as citações (comentário, regex, lista de nomes) para a varredura literal dar exit 1?" Emenda proposta (tasks.md NÃO editado): acrescentar `':!src/appImports.test.ts' ':!src/terminal/match.test.ts' ':!src/data/routes.test.ts' ':!src/styles/notFoundCss.test.ts'`.
+- **R-T5.3-2 (resíduos fora da lista da T5.3, NÃO removidos):** a T5.3 não lista remoção; por isso não removi: `ui.cmdbar.*` (ui.ts:149 e 370, sem leitor de TSX; `--cmdbar-h` em tokens.css é outra coisa e fica), `ws.home.terminalText|terminalOpen|terminalTry` (ws.ts:46-49, 111-113, sem leitor), regras mortas `t-run`, `t-ls`, `term-quick` em `responsive.css` (linhas 109-173; `term-input` fica, é usada), o comentário "Remover na 009" em `InfoPages.test.tsx:75` (inexato, ver R-T3.1-7). Pergunta exata: "Autoriza uma tarefa pequena de limpeza que remova `ui.cmdbar.*`, `ws.home.terminal*` (PT e EN), as regras `t-run`/`t-ls`/`term-quick` de `responsive.css` e o comentário de `InfoPages.test.tsx`, com emenda no texto da T5.3/FR-011?" Cada remoção exigiria grep e tsc antes (já conferidos acima como sem leitor, mas não testados removendo).
+- **R-T5.3-3 (verify no limite):** 175,2 s contra 180 s; a máquina oscilou entre 157 e 227 s nas tarefas anteriores. Nada de limite editado.
+- **R-T5.3-4 (INDEX.md):** não atualizado, ver item (5). Pergunta: "Atualizo o painel para 'implementada' só quando você promover o `.status`?"
+- **Herdadas sem resposta:** todas as anteriores (R-T0.1 a R-T5.2-5, R-T5.1-1 a R-T5.1-5).
+
+### Estado da T5.3
+PARCIAL: varredura de resíduos (com ressalva R-T5.3-1) e `verify` PASS; leitor de tela, e2e (T5.1) e Lighthouse/CLS/LCP (T5.2) PENDENTES da Duda. A T5.3 não está fechada e o `.status` não foi tocado.
