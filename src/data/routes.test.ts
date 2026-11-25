@@ -12,8 +12,8 @@ import {
   routeById,
   routeName,
   routeSegment,
+  legacyCommandTarget,
   routes,
-  terminalUrl,
   windowPath,
 } from './routes';
 
@@ -84,9 +84,29 @@ describe('tabela de rotas', () => {
     expect(windowPath(routeById('home'), 'pt')).toBe('~');
   });
 
-  it('"ver no terminal" aponta para o terminal com o comando da página', () => {
-    expect(terminalUrl(routeById('academico')!)).toBe('/terminal?cmd=academico');
-    expect(terminalUrl(routeById('whatsapp-dispatcher')!)).toBe('/terminal?cmd=projetos');
+  it('nenhuma rota carrega `command` e `terminalUrl` não existe mais (spec 009, TD-013)', async () => {
+    expect(routes.some((r) => 'command' in r)).toBe(false);
+    expect('terminalUrl' in (await import('./routes'))).toBe(false);
+  });
+
+  it('o terminal é bare, fora do menu e de `ls`, e /en/terminal existe (spec 009, V-01)', () => {
+    const terminal = routeById('terminal');
+
+    expect(terminal?.bare).toBe(true);
+    expect(terminal?.menu).toBeUndefined();
+    expect(directories.some((d) => d.id === 'terminal')).toBe(false);
+    expect(findDirectory('terminal')).toBeUndefined();
+    expect(terminal?.path).toBe('/terminal');
+    expect(terminal?.enPath).toBe('/en/terminal');
+    expect(findPageByPath('/en/terminal')?.id).toBe('terminal');
+  });
+
+  it('/?cmd=… leva a /terminal, sem query (spec 009, TD-013)', () => {
+    expect(legacyCommandTarget('/', '?cmd=ajuda')).toBe('/terminal');
+    expect(legacyCommandTarget('/', '?cmd=projetos%20x&a=1')).toBe('/terminal');
+    expect(legacyCommandTarget('/', '')).toBeUndefined();
+    expect(legacyCommandTarget('/', '?outra=1')).toBeUndefined();
+    expect(legacyCommandTarget('/projetos', '?cmd=ajuda')).toBeUndefined();
   });
 });
 

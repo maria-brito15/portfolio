@@ -45,7 +45,7 @@ describe('página inicial', () => {
   it('os endereços antigos /?cmd=… continuam valendo: levam ao terminal, sem a query', async () => {
     renderApp('/?cmd=curriculo');
     await waitFor(() => expect(window.location.pathname).toBe('/terminal'));
-    // A query só some quando a T3.3 simplificar `legacyCommandTarget`; até lá a sessão antiga não a limpa mais.
+    expect(window.location.search).toBe('');
   });
 
   it('cada página tem ids únicos', () => {

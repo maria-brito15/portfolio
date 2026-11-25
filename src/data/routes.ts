@@ -7,7 +7,6 @@
 // - `path`: onde a página própria mora;
 // - `kind`: sempre "page" (a home é o painel; o terminal mora em `/terminal`);
 // - `group`: grupo da barra lateral (rota sem grupo não aparece nela);
-// - `command`: comando que mostra a visão em terminal (`/terminal?cmd=<command>`);
 // - `parent`: id da rota-mãe no breadcrumb.
 
 // O estado de rascunho (`draft`) e `showInNav` não vivem aqui: ficam em `routeStatus.ts`, para esta
@@ -28,7 +27,7 @@ export const NAV_GROUPS: NavGroup[] = [
   'personal',
 ];
 
-// O terminal é uma página própria (antes era a home); o `/?cmd=` antigo é redirecionado para cá.
+// O terminal é uma página própria (antes era a home); o `/?cmd=` antigo é redirecionado para cá, sem a query.
 export const TERMINAL_PATH = '/terminal';
 
 export interface Route {
@@ -51,7 +50,6 @@ export interface Route {
   bare?: true;
   name?: string;
   alias?: string;
-  command?: string;
   label: Localized;
   desc?: Localized;
   parent?: string;
@@ -144,7 +142,6 @@ const baseRoutes: Route[] = [
     path: '/sobre',
     name: 'sobre',
     alias: 'about',
-    command: 'sobre',
     label: L('Sobre', 'About'),
     desc: L('quem sou', 'who I am'),
   },
@@ -164,7 +161,6 @@ const baseRoutes: Route[] = [
     path: '/habilidades',
     name: 'habilidades',
     alias: 'skills',
-    command: 'habilidades',
     label: L('Habilidades', 'Skills'),
     desc: L('stack e ferramentas', 'stack and tools'),
   },
@@ -186,7 +182,6 @@ const baseRoutes: Route[] = [
     path: '/projetos',
     name: 'projetos',
     alias: 'projects',
-    command: 'projetos',
     label: L('Projetos', 'Projects'),
     desc: L('linha do tempo de projetos', 'project timeline'),
   },
@@ -206,7 +201,6 @@ const baseRoutes: Route[] = [
     path: '/experiencias',
     name: 'experiencias',
     alias: 'experience',
-    command: 'experiencias',
     label: L('Experiências', 'Experience'),
     desc: L('além da sala de aula', 'beyond the classroom'),
   },
@@ -228,7 +222,6 @@ const baseRoutes: Route[] = [
     path: '/contato',
     name: 'contato',
     alias: 'contact',
-    command: 'contato',
     label: L('Contato', 'Contact'),
     desc: L('e-mail, LinkedIn, GitHub', 'email, LinkedIn, GitHub'),
   },
@@ -250,7 +243,6 @@ const baseRoutes: Route[] = [
     path: '/curriculo',
     name: 'curriculo',
     alias: 'resume',
-    command: 'curriculo',
     label: L('Currículo', 'Resume'),
     desc: L('currículo em uma página', 'one-page resume'),
   },
@@ -272,7 +264,6 @@ const baseRoutes: Route[] = [
     path: '/academico',
     name: 'academico',
     alias: 'academics',
-    command: 'academico',
     label: L('Acadêmico', 'Academics'),
     desc: L('formação e trajetória', 'education and record'),
   },
@@ -292,7 +283,6 @@ const baseRoutes: Route[] = [
     path: '/servicos',
     name: 'servicos',
     alias: 'services',
-    command: 'servicos',
     label: L('Serviços', 'Services'),
     desc: L('sites e landing pages', 'websites and landing pages'),
   },
@@ -334,7 +324,6 @@ const baseRoutes: Route[] = [
     path: '/github',
     name: 'github',
     alias: 'gh',
-    command: 'stats',
     group: 'development',
     label: L('GitHub', 'GitHub'),
     desc: L('números e repositórios', 'numbers and repositories'),
@@ -353,7 +342,6 @@ const baseRoutes: Route[] = [
     path: '/agora',
     name: 'agora',
     alias: 'now',
-    command: 'agora',
     label: L('Agora', 'Now'),
     desc: L('no que estou focada agora', 'what I am focused on now'),
   },
@@ -371,7 +359,6 @@ const baseRoutes: Route[] = [
     path: '/setup',
     name: 'setup',
     alias: 'uses',
-    command: 'setup',
     label: L('Setup', 'Setup'),
     desc: L('ferramentas do dia a dia', 'everyday tools'),
   },
@@ -396,7 +383,6 @@ const baseRoutes: Route[] = [
     segment: L('pessoal', 'personal'),
     name: 'pessoal',
     alias: 'personal',
-    command: 'pessoal',
     label: L('Pessoal', 'Personal'),
     desc: L('livros, filmes, música e teatro', 'books, films, music and theater'),
   },
@@ -416,7 +402,6 @@ const baseRoutes: Route[] = [
     parent: 'pessoal',
     segment: L(pt, en),
     // Visão em terminal da subpágina: `pessoal livros` (o comando `pessoal` aceita o argumento).
-    command: `pessoal ${pt}`,
     label: L(labelPt, labelEn),
     desc: L(descPt, descEn),
     hidden: true,
@@ -440,7 +425,6 @@ const baseRoutes: Route[] = [
     parent: 'projetos',
     pattern: true,
     segment: L('projeto', 'project'),
-    command: 'projetos',
     label: L('Projeto', 'Project'),
     hidden: true,
   },
@@ -460,7 +444,6 @@ const baseRoutes: Route[] = [
     path: '/estudos-de-caso/whatsapp-dispatcher',
     parent: 'projetos',
     segment: L('whatsapp-dispatcher', 'whatsapp-dispatcher'),
-    command: 'projetos',
     label: L('Estudo de caso', 'Case study'),
     hidden: true,
   },
@@ -627,10 +610,6 @@ export function windowPath(route: Route | undefined | null, lang: Lang) {
   return `~${parts.length ? `/${parts.join('/')}` : ''}`;
 }
 
-// URL da home que já executa o comando da página (visão em terminal).
-export const terminalUrl = (route: Route, command = route.command) =>
-  `${TERMINAL_PATH}?cmd=${encodeURIComponent(command ?? route.id)}`;
-
 // `isListed` e `navRoutes` (rotas da barra lateral, sem rascunhos) dependem do estado de rascunho e
 // ficam em routeStatus.ts.
 
@@ -665,10 +644,10 @@ export function legacyTarget(path: string, hash: string) {
   return legacyHashes[fold(decoded)];
 }
 
-// Endereço antigo `/?cmd=…` (quando a home era o terminal): vale como `/terminal?cmd=…`. Resolvido
-// no roteador, porque a sessão do terminal só existe dentro de `/terminal` (T3.5).
+// Endereço antigo `/?cmd=…` (quando a home era o terminal): vale como `/terminal`, sem a query
+// (o terminal novo não lê `?cmd=`, spec 009 TD-013). Resolvido no roteador.
 export function legacyCommandTarget(path: string, search: string) {
   if (normalizePath(path) !== '/' || !new URLSearchParams(search).has('cmd')) return undefined;
 
-  return TERMINAL_PATH + search;
+  return TERMINAL_PATH;
 }

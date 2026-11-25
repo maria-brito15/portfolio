@@ -5,7 +5,6 @@ import './styles/base.css';
 import './styles/services.css';
 import './styles/sections.css';
 import './styles/responsive.css';
-import './styles/terminal.css';
 import './styles/shell.css';
 import './styles/personal.css';
 import './styles/resume.css';

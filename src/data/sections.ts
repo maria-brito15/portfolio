@@ -253,8 +253,4 @@ export function resolveTarget(args: string[]): Target {
 export const targetPath = (route: Route, section?: Section) =>
   section?.anchor ? `${route.path}#${section.anchor}` : route.path;
 
-// Comando que mostra a seção no terminal: `curriculo competencias`.
-export const sectionCommand = (route: Route, section?: Section) =>
-  section ? `${route.command} ${section.name}` : route.command;
-
 export { routeById };

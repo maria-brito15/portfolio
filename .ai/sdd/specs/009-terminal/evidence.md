@@ -552,3 +552,65 @@ Verdict: PENDENTE (T5.1)
 - **R-T3.2-3 (`responsive.css`):** regras de `t-run`, `t-ls`, `term-quick` e `term-input` seguem (R-T3.1-6, sem resposta; fora do escopo escrito). `term-input` ainda é usada (`shell.css`, `GlobalOverlays`). Pergunta exata: "Removo as regras mortas `t-run`, `t-ls`, `term-quick` de `responsive.css`, mantendo `term-input`?"
 - **R-T3.2-4 (comentário "Remover na 009" em `InfoPages.test.tsx`):** a T3.2 não manda mexer; não alterei (R-T3.1-7 segue aberto). Pergunta: "Posso apagar só o comentário e a equivalência 'descartável'?"
 - **R-T3.2-5 (`.term-*` em `legacyHashes.test.tsx` e `e2e`):** `legacyHashes.test.tsx:61` checa `.term-screen` nulo (continua válido). Nada a fazer.
+
+## T3.3 Limpar `routes.ts` e `main.tsx`, sem `?cmd=` (TD-013, DQ-006), 2026-11-24
+
+Dependências T3.1 e T0.2: fechadas (blocos acima). `node scripts/status.mjs check 009-terminal tasks:approved` saiu 0. `git diff src/App.test.tsx` estava vazio antes de editar: o único diff do arquivo é meu (a checagem `search === ''`, que a T3.1 tinha tirado).
+
+### Mapa de consumidores (antes de apagar)
+- `terminalUrl`: só `routes.test.ts` o lia (sem leitor de produção). Removido junto com o teste "ver no terminal".
+- campo `command` (15 rotas + tipo `Route` + comentário de cabeçalho): leitores eram `terminalUrl` e `sectionCommand` em `sections.ts`. `sectionCommand` não tem nenhum leitor (`git grep` só a definição); removida (é o "uso" que a nota v1.1 manda tirar). `git grep` por `.command`/`command:` em `src`, `scripts`, `e2e`, `netlify` não achou outro leitor de rota; `tsc` exit 0.
+- `legacyCommandTarget`: fica, simplificada (devolve `/terminal`, sem query); `router.tsx` não mudou.
+- `import './styles/terminal.css'` de `main.tsx`: removido; `Terminal.tsx` o importa (chunk da página). `router.tsx` não importa CSS.
+
+### Feito
+`src/data/routes.ts` (sem `terminalUrl`, sem `command`, `legacyCommandTarget` sem query), `src/data/sections.ts` (sem `sectionCommand`), `src/main.tsx` (sem o import), `src/data/routes.test.ts` (3 testes novos: sem `command`/`terminalUrl`; terminal `bare`, fora do menu e de `ls`, `/en/terminal` existe; `/?cmd=` leva a `/terminal` sem query), `src/App.test.tsx` (recolocada `search === ''`). Nenhum texto de spec editado.
+
+```
+Claim: nenhum resíduo de terminalUrl/command nos três arquivos
+Command: git grep -n -E "terminalUrl|command:|\.command\b" -- src/data/routes.ts src/data/sections.ts src/router.tsx
+Exit code: 1
+Summary: sem saída.
+Verdict: PASS
+```
+```
+Claim: rotas, SEO, sitemap, 404 e o redirecionamento sem query
+Command: npx vitest run src/data src/App.test.tsx src/styles scripts/prerender.test.ts scripts/prerenderTerminal.test.ts
+Exit code: 0
+Summary: 26 arquivos, 450 testes passam (inclui notFoundCss.test.ts, que prova que as classes da 404 estão fora de terminal.css).
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0 (1ª execução: falhou na etapa de testes em 224,0 s com a máquina carregada; `npx vitest run` sozinho passou 164 arquivos/2025 testes; 2ª execução verde)
+Summary: 5 etapas OK, `verify: OK em 157,3 s` (orçamento 180 s; testes 72,8 s, dentro dos 90 s).
+Verdict: PASS
+```
+```
+Claim: dist válido
+Command: node scripts/checkDist.mjs dist (dist do build do verify)
+Exit code: 0
+Summary: `checkDist: OK (52 páginas)`.
+Verdict: PASS
+```
+```
+Claim: o 1º acesso não piorou e terminal.css saiu dele
+Command: npm run build:prova && node scripts/measureBundle.mjs dist-prova
+Exit code: 0 e 0 ("measureBundle: OK (limites JS 100 KB, CSS 20 KB)")
+Summary: JS 98,5 KB gzip (igual à T3.2), CSS 12,0 KB gzip (antes 12,2 KB). Limites não editados.
+Verdict: PASS
+```
+```
+Claim: a 404 mantém o estilo sem terminal.css no main.tsx (visual)
+Command: nenhum (Playwright/Chrome negados)
+Exit code: n/a
+Summary: só por teste de CSS (`notFoundCss.test.ts`, definição das classes fora de terminal.css); sem comparação visual nem e2e da 404.
+Verdict: PENDENTE (T5.1)
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T3.3-1 (`sectionCommand` removida):** a nota v1.1 diz que `sections.ts` usa `route.command`; o único uso era `sectionCommand`, sem nenhum leitor. Removi a função inteira. Pergunta exata: "Serve remover `sectionCommand` (em vez de mantê-la sem o campo)?"
+- **R-T3.3-2 (`terminalUrl` e `?cmd=`):** removidos como manda a tarefa. O `?cmd=` não é lido por nada; `/?cmd=x` vai a `/terminal`.
+- **R-T3.3-3 (cabeçalho de `routes.ts`):** retirei só a linha do `command` no comentário de topo; as demais linhas (que ainda falam de `cd`/`ls`) ficam. Pergunta: "Posso atualizar o resto do comentário de topo de `routes.ts`, que ainda cita `cd`/`ls`/autocompletar do terminal antigo?"
+- **Herdadas sem resposta:** R-T3.2-2 (`ui.cmdbar.*`, `ws.home.terminal*` sem leitor), R-T3.2-3/R-T3.1-6 (regras mortas `t-run`, `t-ls`, `term-quick` em `responsive.css`), R-T3.2-4.
