@@ -342,3 +342,41 @@ Verdict:    PASS
 7. **Impressão do acadêmico:** sem mudança (já registrada na T4.1: o `print.css` é só do currículo).
 
 **PENDENTE (CSS/navegador, Playwright/Chrome/Lighthouse negados):** aparência da linha do tempo (`.ac-timeline`), do `caption` das tabelas, do selo e do rodapé; tabela sem rolagem horizontal em 360 px (T5.2); contraste e axe (T5.4); acadêmico sem JavaScript no HTML pré-renderizado (T5.2, `prerender.test.ts` cobre só o que já existe). Aqui só se provou DOM, conteúdo e texto do CSS.
+
+---
+
+## T2.4 `Contact.tsx` e canais (FR-007; remove a `Contact` antiga): PASS (com pendências de navegador)
+**Entregue:** `src/pages/Contact.tsx` novo (`ContactView({ content })` para o teste injetar fixture; `Contact` default lê `contact` da 003): `<h1>` com o título, frase de abertura, seção "Canais diretos" (`id="canais"`, `aria-labelledby`) com `ContactChannels` e a nota "Respondo por e-mail", e o `ContactForm` atual. `src/components/ContactChannels.tsx` novo: lê só `contact.email/github/linkedin` (3 links; e-mail `mailto:` simples sem `target`/`rel`; GitHub e LinkedIn com `target="_blank"` e `rel="noopener noreferrer"`; sem emoji; sem `profile`; sem o e-mail de serviços; o endereço mostrado é o `href` sem o esquema, como no mockup). Texto de interface em `ui.ts` (`contact`, PT e EN, paridade verde): título "Vamos conversar?" e frase de abertura migrados sem alteração de `contact` em `src/data/portfolio.tsx` (design G-02c); rótulos dos canais; nota de resposta. `Contact` registrada em `lazyPages.ts` (e no mock de `src/test/setup.ts`), `App.tsx` (`contato` deixou de passar por `SectionPage`) e `scripts/prerender.ts` (`LAZY_SOURCE.contato`). `SectionPage.tsx`: entrada `contato` e import removidos (`sobre` fica para a T3.1). `src/sections/portfolio/Contact.tsx` removido. `importers.test.ts`: `Contact.tsx` em `RESUME_READERS` (molde T2.2/T2.3/T2.7). `Services.tsx` e `ContactLinks.tsx` sem diff; `portfolio.tsx` (`contact`) fica porque Serviços o lê. `servicesEmail` não aparece em `Contact.tsx` nem em `ContactChannels.tsx` (teste de varredura, inclusive nos comentários).
+**Testes:** `Contact.test.tsx` novo (12): PT e EN com um `<h1>`, frase e nota; três canais com os endereços do conteúdo, nesta ordem; `rel`/`target` só nos externos; sem `servicesEmail` no HTML nem emoji; `ContactView` com contato de fixture; varredura de código (sem `servicesEmail`, sem emoji); chaves PT = EN.
+
+```
+Claim:      /contato mostra título, frase, os três canais do conteúdo (rel nos externos, mailto simples), nota de resposta, sem servicesEmail nem emoji, em PT e EN; ContactForm, Overlays, importers, paridade, prerender e Workspace seguem verdes
+Command:    npx vitest run src/pages/Contact.test.tsx src/components/ContactForm.test.tsx src/components/Overlays.test.tsx src/pages/Workspace.test.tsx src/content/importers.test.ts scripts/parity.test.ts scripts/prerender.test.ts
+Exit code:  0
+Summary:    arquivos passando (Contact.test.tsx 12 testes; a 1ª rodada achou 1 falha no meu teste de varredura, que pegava a palavra em comentário: corrigido)
+Verdict:    PASS
+```
+```
+Claim:      critérios da tarefa: nada importa a Contact antiga; Services.tsx e ContactLinks.tsx sem diff
+Command:    git grep -n "sections/portfolio/Contact" -- src ; git diff --quiet src/pages/Services.tsx src/components/ContactLinks.tsx
+Exit code:  1 ; 0
+Summary:    sem ocorrência; os dois arquivos sem alteração
+Verdict:    PASS
+```
+```
+Claim:      a tarefa não deixa o repositório quebrado (gate)
+Command:    npm run verify
+Exit code:  0
+Summary:    verify: OK em 389,6 s; 5 etapas OK (formatação, lint, tipos 113,5 s, testes 114,3 s, geração 32,5 s). Orçamento de tempo estourado (suíte 114,3 s > 90 s; total 389,6 s > 180 s): a máquina estava muito lenta (tipos 71 s -> 113 s entre rodadas), sem outro vitest em paralelo; não atribuído ao código. A 1ª tentativa (419,0 s) parou nos testes: 11 testes de `ContactForm.test.tsx` e `Overlays.test.tsx` abriam `/contato` para achar o formulário; corrigido mantendo o formulário atual na página (ver "a confirmar" 2).
+Verdict:    PASS (com ressalva de orçamento de tempo)
+```
+
+### Recomendações adotadas, a confirmar (T2.4)
+1. **Nota "Respondo por e-mail" em EN (pendência T1.1/T2.4).** PT = mockup `Contato.dc.html` linha 59, sem alteração: "Respondo por e-mail. O formulário ao lado envia a mesma mensagem para a minha caixa de entrada." **EN é tradução minha, simples e fiel:** "I reply by email. The form next to this sends the same message to my inbox." *Pergunta:* a Duda aprova esse EN? (Obs.: "ao lado / next to this" supõe formulário ao lado dos canais; no celular ele fica abaixo. Prefere "o formulário" sem posição, em PT e EN?)
+2. **O que fica no lugar do formulário até a T2.5.** A tarefa pede "espaço reservado sem lógica". Adotei manter o `ContactForm` atual (sem nenhuma mudança) na página: tirá-lo deixaria o site sem formulário até a T2.5 e quebraria 11 testes que o alcançam por `/contato` (`ContactForm.test.tsx`, `Overlays.test.tsx`), que a T2.5 reescreve de qualquer forma. *Pergunta:* aprova, ou prefere o espaço vazio e os testes apontando para o componente direto?
+3. **Título como texto simples.** O `title` de `contact` em `portfolio.tsx` é JSX com `<em>` ("Vamos <em>conversar?</em>"); em `ui.ts` virou string "Vamos conversar?" / "Let's talk?" (sem o destaque). O rótulo-eyebrow "Contato"/"Contact" do mockup não foi migrado (a spec não o pede). *Pergunta:* quer o destaque em itálico/cor na segunda palavra e o eyebrow?
+4. **Rótulos e endereço mostrado.** Rótulos "E-mail/Email", "GitHub", "LinkedIn" e o título "Canais diretos / Direct channels" (mockup: "CANAIS DIRETOS", PT; EN é tradução minha). O endereço visível é o `href` sem `mailto:`/`https://` (como no mockup). *Pergunta:* aprova o EN "Direct channels" e "Email" (o site já usa "Email" em EN)?
+5. **Marcação sem CSS próprio.** As classes `contact-page`, `contact-channels`, `contact-channel-label/value` ainda não têm CSS: o `contact.css` é da T2.5 (arquivos prováveis). Até lá a página aparece com o estilo genérico. Registrado, não é lacuna de spec.
+6. **Fora do que a T2.4 mexe:** `legacyHashes`/`sections.ts` e a entrada `contato` de `LEGACY_PAGES` em `routes.ts` não foram tocados (T3.1 trata `sobre`/`experiencias`/`habilidades`).
+
+**PENDENTE (CSS/navegador, Playwright/Chrome/Lighthouse negados):** aparência dos canais e da página sem CSS próprio (T2.5 cria `contact.css`); alvo de toque ≥ 44 px dos links; axe e Lighthouse de `/contato` (T5.4); `/contato` sem JavaScript com os canais no HTML pré-renderizado (T5.2; o HTML vem do `Contact` agora e `prerender.test.ts` passou, mas não confere o `mailto:` por rota, isso é da T2.6).

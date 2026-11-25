@@ -141,6 +141,20 @@ export const ui = {
       academicsLink: 'Ver a trajetória acadêmica completa →',
     },
     // Texto de interface do acadêmico (spec 007, T2.3). O conteúdo vem de src/content (003).
+    // Spec 007, T2.4 (FR-007, FR-013). Texto de interface, não conteúdo: título e frase de abertura vêm
+    // sem alteração de `contact` em src/data/portfolio.tsx (design G-02c); a nota de resposta é a do mockup
+    // Contato.dc.html.
+    contact: {
+      title: 'Vamos conversar?',
+      intro:
+        'Se tiver alguma oportunidade, colaboração ou projeto que ache que combina comigo, me chama.',
+      channelsTitle: 'Canais diretos',
+      channelEmail: 'E-mail',
+      channelGithub: 'GitHub',
+      channelLinkedin: 'LinkedIn',
+      replyNote:
+        'Respondo por e-mail. O formulário ao lado envia a mesma mensagem para a minha caixa de entrada.',
+    },
     academics: {
       title: 'Trajetória acadêmica',
       intro: 'A formação em ordem: o que estudo, o que fiz em cada ano e as disciplinas cursadas.',
@@ -391,6 +405,17 @@ export const ui = {
       expected: 'expected',
       since: (year: number, source: string) => `since ${year} (${source})`,
       academicsLink: 'See the full academic record →',
+    },
+    contact: {
+      title: "Let's talk?",
+      intro:
+        "If you've got an opportunity, a collaboration, or a project that seems like a fit, reach out.",
+      channelsTitle: 'Direct channels',
+      channelEmail: 'Email',
+      channelGithub: 'GitHub',
+      channelLinkedin: 'LinkedIn',
+      // EN não existe em lugar nenhum: tradução proposta, a confirmar com a Duda (evidence.md, T2.4).
+      replyNote: 'I reply by email. The form next to this sends the same message to my inbox.',
     },
     academics: {
       title: 'Academic record',

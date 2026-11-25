@@ -40,7 +40,7 @@ const LAZY_SOURCE: Record<string, string> = {
   projetos: 'src/pages/Projects.tsx',
   projeto: 'src/pages/ProjectDetail.tsx',
   experiencias: 'src/pages/SectionPage.tsx',
-  contato: 'src/pages/SectionPage.tsx',
+  contato: 'src/pages/Contact.tsx',
   curriculo: 'src/pages/Resume.tsx',
   academico: 'src/pages/Academics.tsx',
   servicos: 'src/pages/Services.tsx',

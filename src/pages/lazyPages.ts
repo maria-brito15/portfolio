@@ -9,6 +9,7 @@ export const Services = lazy(() => import('./Services'));
 export const CaseStudy = lazy(() => import('./CaseStudy'));
 export const Resume = lazy(() => import('./Resume'));
 export const Academics = lazy(() => import('./Academics'));
+export const Contact = lazy(() => import('./Contact'));
 export const SectionPage = lazy(() => import('./SectionPage'));
 export const Projects = lazy(() => import('./Projects'));
 export const ProjectDetail = lazy(() => import('./ProjectDetail'));
