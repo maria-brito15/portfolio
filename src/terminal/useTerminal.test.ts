@@ -10,7 +10,7 @@ import {
   terminalReducer,
   type TerminalAction,
   type TerminalState,
-} from './useTerminal.next';
+} from './useTerminal';
 
 const run = (state: TerminalState, ...actions: TerminalAction[]) =>
   actions.reduce(terminalReducer, state);
@@ -165,7 +165,7 @@ describe('limite de 200 caracteres', () => {
 });
 
 describe('módulo', () => {
-  const source = readFileSync('src/terminal/useTerminal.next.ts', 'utf8');
+  const source = readFileSync('src/terminal/useTerminal.ts', 'utf8');
 
   it('sem timer de digitação, sem armazenamento, sem fetch, sem conteúdo', () => {
     expect(source).not.toMatch(/setTimeout|setInterval|requestAnimationFrame/);

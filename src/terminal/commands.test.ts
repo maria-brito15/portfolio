@@ -5,7 +5,7 @@ import { ui } from '../i18n/ui';
 import { pathInLang, routeById } from '../data/routes';
 import { LANGS, type Lang } from '../types';
 import { COMMAND_IDS, COMMAND_NAMES, type Block } from './blocks';
-import { commands, runCommand, type RunResult } from './commands.next';
+import { commands, runCommand, type RunResult } from './commands';
 import { projectLines } from './sources';
 
 const LANG_LIST: readonly Lang[] = LANGS;
@@ -35,7 +35,7 @@ const PAGE_ROUTE: Partial<Record<(typeof COMMAND_IDS)[number], string>> = {
   whoami: 'curriculo',
 };
 
-describe('commands.next: os oito comandos (V-04)', () => {
+describe('commands: os oito comandos (V-04)', () => {
   it.each(LANG_LIST)(
     'cada comando tem saída não vazia (%s), por nome PT e EN, com caixa e acento',
     (lang) => {
@@ -166,7 +166,7 @@ describe('commands.next: os oito comandos (V-04)', () => {
   });
 });
 
-describe('commands.next: erros (FR-004, G-03)', () => {
+describe('commands: erros (FR-004, G-03)', () => {
   it('argumento extra: uso + dica no idioma', () => {
     expect(flat(blocks(runCommand('projetos xyz', 'pt'), 'pt'))).toBe(
       `${ui.pt.terminal.usage('projetos')}\nDigite “ajuda”.`,
@@ -199,7 +199,7 @@ describe('commands.next: erros (FR-004, G-03)', () => {
   });
 });
 
-describe('commands.next: entrada hostil é só texto (V-17, NFR-002)', () => {
+describe('commands: entrada hostil é só texto (V-17, NFR-002)', () => {
   it.each(['<img src=x onerror=alert(1)>', 'javascript:alert(1)', '{{7*7}}'])(
     '%s sai como texto, sem virar link',
     (hostile) => {
@@ -212,7 +212,7 @@ describe('commands.next: entrada hostil é só texto (V-17, NFR-002)', () => {
   );
 
   it('nenhum fetch, eval, Function nem innerHTML no módulo', () => {
-    const source = readFileSync(join(process.cwd(), 'src/terminal/commands.next.ts'), 'utf8')
+    const source = readFileSync(join(process.cwd(), 'src/terminal/commands.ts'), 'utf8')
       .split('\n')
       .filter((line) => !line.trim().startsWith('//'))
       .join('\n');

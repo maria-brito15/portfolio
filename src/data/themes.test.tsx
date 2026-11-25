@@ -1,17 +1,10 @@
-import { screen, within } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { bootSource, resolveTheme } from '../boot/boot';
 import { renderApp } from '../test/helpers';
 import { DEFAULT_THEME, findTheme, isTheme, themeName, themes } from './themes';
 
-const input = () =>
-  screen.getByRole('textbox', { name: /Linha de comando do terminal|terminal command line/i });
-const log = () => document.querySelector<HTMLElement>('.term-log')!;
 const attr = () => document.documentElement.getAttribute('data-theme');
-
-async function run(user: ReturnType<typeof userEvent.setup>, line: string) {
-  await user.type(input(), `${line}{Enter}`);
-}
 
 beforeEach(() => {
   sessionStorage.clear();
@@ -69,68 +62,6 @@ describe('tabela de temas', () => {
   it('cada tema declara o esquema de cor certo', () => {
     expect(themes.find((t) => t.id === 'dark')?.scheme).toBe('dark');
     expect(themes.find((t) => t.id === 'light')?.scheme).toBe('light');
-  });
-});
-
-describe('comando tema (TB-01, TB-02, TB-03)', () => {
-  it('sem argumento continua alternando claro/escuro', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await run(user, 'tema');
-    expect(attr()).toBe('light');
-    await run(user, 'tema');
-    expect(attr()).toBe('dark');
-  });
-
-  it('tema <nome> aplica e salva, em PT ou EN', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await run(user, 'tema claro');
-    expect(attr()).toBe('light');
-    expect(localStorage.getItem('portfolio-theme')).toBe('light');
-    expect(log()).toHaveTextContent('tema: claro');
-    await run(user, 'theme dark');
-    expect(attr()).toBe('dark');
-    expect(localStorage.getItem('portfolio-theme')).toBe('dark');
-  });
-
-  it('nome inválido não muda o tema e lista só os dois válidos (erro que reensina)', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await run(user, 'tema rosa');
-    expect(attr()).toBe('dark');
-    expect(log()).toHaveTextContent('tema: rosa: tema não encontrado');
-    for (const t of themes) expect(within(log()).getByText(t.names.pt)).toBeInTheDocument();
-    expect(log().querySelectorAll('.t-index-list li')).toHaveLength(2);
-    await run(user, 'tema dracula');
-    expect(attr()).toBe('dark');
-    expect(log()).toHaveTextContent('tema: dracula: tema não encontrado');
-  });
-
-  it('tema ls lista com o atual marcado, e cada nome é um botão que aplica', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await run(user, 'tema claro');
-    await run(user, 'tema ls');
-
-    const items = [...log().querySelectorAll('.t-index-list li')];
-
-    expect(items).toHaveLength(themes.length);
-    expect(items).toHaveLength(2);
-    expect(log().querySelector('.t-index-list li:nth-child(2)')).toHaveTextContent(/●\s*claro/);
-    expect(log()).toHaveTextContent('atual');
-    await user.click(within(log()).getByRole('button', { name: /escuro/ }));
-    expect(attr()).toBe('dark');
-  });
-
-  it('o replay do histórico não reaplica o tema', () => {
-    sessionStorage.setItem('portfolio-terminal', JSON.stringify(['tema claro']));
-    renderApp();
-    expect(attr()).toBe('dark');
   });
 });
 

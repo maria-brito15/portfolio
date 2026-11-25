@@ -7,8 +7,6 @@ import { PALETTE_KINDS, filterItems, paletteItems } from './paletteItems';
 import { projects } from '../data/projects';
 
 const palette = () => screen.findByRole('dialog', { name: 'Paleta de comandos' });
-const terminalInput = () => screen.getByRole('textbox', { name: 'Linha de comando do terminal' });
-const log = () => document.querySelector<HTMLElement>('.term-log')!;
 
 const ctrlK = (user: ReturnType<typeof userEvent.setup>) => user.keyboard('{Control>}k{/Control}');
 
@@ -187,17 +185,5 @@ describe('lista de atalhos (JA-08, JA-09)', () => {
     }
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).toBeNull();
-  });
-
-  it('o comando atalhos e a dica da ajuda leem a mesma tabela', async () => {
-    const user = userEvent.setup();
-
-    renderApp('/terminal');
-    await user.type(terminalInput(), 'atalhos{Enter}');
-    for (const s of shortcuts) expect(within(log()).getByText(s.desc.pt)).toBeInTheDocument();
-    await user.type(terminalInput(), 'ajuda{Enter}');
-    expect(log()).toHaveTextContent(
-      'Dica: Ctrl+K abre a paleta de comandos, ? mostra esta lista de atalhos',
-    );
   });
 });

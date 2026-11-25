@@ -1,96 +1,124 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
-import type { PortfolioContent } from '../data/portfolio';
+// O terminal novo (009, TD-003, TD-014): introdução (fora do registro), registro `role="log"`
+// que só recebe entradas novas, linha de comando e atalhos. Sem autofoco, sem Ctrl+L/Ctrl+C/Esc.
+// Importa o próprio CSS (chunk do terminal, fora do `index`). Renomeado para `Terminal.tsx` na T3.1.
+import { useEffect, useId, useRef, type FormEvent, type KeyboardEvent } from 'react';
+import '../styles/terminal.css';
 import { useLanguage } from '../i18n/LanguageContext';
-import { ui } from '../i18n/ui';
-import { useTerminalSession } from './sessionContext';
-import { quickCommands } from './commands';
+import { useRouter } from '../router';
 import { prefersReducedMotion } from '../utils/env';
-import CommandInput from './CommandInput';
+import { COMMAND_IDS, COMMAND_NAMES } from './blocks';
 import TerminalOutput from './TerminalOutput';
-import BootSequence, { markBooted, shouldBoot } from './extras/Boot';
+import { MAX_INPUT, useTerminal } from './useTerminal';
 
-// Conteúdo da janela do terminal da página inicial (a Window é do SiteShell):
-// banner, a última entrada (cada comando limpa a anterior), a linha de comando
-// e os atalhos clicáveis. O estado vive na sessão compartilhada.
-export default function Terminal({ content }: { content: PortfolioContent['hero'] }) {
-  const { lang } = useLanguage();
-  const { entry, inputs, execute, busy } = useTerminalSession();
-  const term = ui[lang].term;
-  // Primeira visita: ainda não há nenhum comando no histórico da sessão.
-  const firstVisit = inputs.length === 0;
-  // Placeholder que ensina: "experimente: curriculo" (a página com mais conteúdo).
-  const example = lang === 'pt' ? 'curriculo' : 'resume';
+export default function Terminal() {
+  const { lang, t } = useLanguage();
+  const { navigate } = useRouter();
+  const { entries, value, change, submit, tab, up, down } = useTerminal({
+    lang,
+    onNavigate: navigate,
+  });
+  const text = t.terminal;
+  const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
-  const screenRef = useRef<HTMLDivElement>(null);
-  const entryId = entry?.id;
-  // Boot só na primeira visita ao site (flag salva) e com a tela ainda vazia.
-  const [booting, setBooting] = useState(() => inputs.length === 0 && shouldBoot());
-  const endBoot = useCallback(() => setBooting(false), []);
+  // Atalho clicado: grava o nome no campo e executa na renderização seguinte, pela mesma
+  // função do Enter, e devolve o foco à linha de comando.
+  const pendingShortcut = useRef(false);
+  const lastId = entries.at(-1)?.id;
 
-  // Primeira saída encerra o boot de vez (um `limpar` depois não o traz de volta).
-  if (booting && entry) setBooting(false);
-
-  const showBoot = booting && !entry;
-
-  // A marca é gravada ao começar: recarregar no meio do boot não o repete.
   useEffect(() => {
-    if (booting) markBooted();
-  }, [booting]);
+    if (!pendingShortcut.current) return;
+    pendingShortcut.current = false;
+    submit();
+    inputRef.current?.focus();
+  });
 
-  // Cada comando novo começa no topo da tela (o banner volta com `limpar`).
+  // Depois de cada comando a linha de comando entra na tela, sem animação se o visitante pediu.
   useEffect(() => {
-    if (screenRef.current) screenRef.current.scrollTop = 0;
-  }, [entryId]);
+    if (lastId === undefined) return;
+    inputRef.current?.scrollIntoView?.({
+      block: 'nearest',
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
+  }, [lastId]);
 
-  // Clicar em qualquer ponto vazio da janela foca a linha de comando,
-  // sem atrapalhar a seleção de texto nem os links.
-  function focusInput(event: MouseEvent<HTMLDivElement>) {
-    if ((event.target as HTMLElement).closest('a, button, input')) return;
-    if (window.getSelection()?.toString()) return;
-    inputRef.current?.focus({ preventScroll: true });
+  function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    submit();
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+    if (event.key === 'Tab') {
+      // Só intercepta quando há o que completar; Shift+Tab e Tab sem candidato seguem o foco.
+      if (!event.shiftKey && tab()) event.preventDefault();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      up();
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      down();
+    }
+  }
+
+  function runShortcut(name: string) {
+    pendingShortcut.current = true;
+    change(name);
   }
 
   return (
-    <>
-      <div className="term-screen" ref={screenRef} onClick={focusInput}>
-        {showBoot && <BootSequence lang={lang} instant={prefersReducedMotion()} onDone={endBoot} />}
-        {/* O banner some da tela quando há uma saída, mas o título continua na página. */}
-        <header className={`term-banner${entry ? ' sr-only' : ''}`}>
-          <p className="t-dim">{content.terminal.boot}</p>
-          <h1 id="inicio-title" className="term-name">
-            <span className="t-accent">{content.terminal.name}</span>
-          </h1>
-          <p className="term-roles">
-            {content.terminal.roles.map((role, i) => (
-              <span key={role}>
-                {i > 0 && <span className="t-dim"> · </span>}
-                {role}
-              </span>
-            ))}
-          </p>
-          <p className="term-sub">{content.sub}</p>
-          <p className="t-dim">{firstVisit ? term.firstVisit : content.terminal.hint}</p>
-        </header>
+    <section aria-label={text.title} className="terminal">
+      <p className="terminal-intro t-dim">{text.intro}</p>
 
-        <div className="term-log" aria-live="polite">
-          <TerminalOutput />
-        </div>
-
-        <CommandInput
-          label={content.terminal.inputLabel}
-          placeholder={entry || busy ? '' : `${term.try} ${example}`}
-          inputRef={inputRef}
-        />
+      <div role="log" aria-live="polite" className="terminal-log">
+        {entries.map((entry) => (
+          <div key={entry.id} className="terminal-entry">
+            <p className="terminal-line">
+              <span className="t-prompt t-accent" aria-hidden="true">
+                $
+              </span>{' '}
+              <span className="t-input">{entry.input}</span>
+            </p>
+            <TerminalOutput blocks={entry.output(lang)} />
+          </div>
+        ))}
       </div>
 
-      <div className="term-quick" role="group" aria-label={content.terminal.quickLabel}>
-        {quickCommands[lang].map((cmd) => (
-          <button type="button" key={cmd} onClick={() => execute(cmd)} disabled={busy}>
-            <span aria-hidden="true">$ </span>
-            {cmd}
+      <form className="terminal-form" onSubmit={onSubmit}>
+        <label htmlFor={inputId} className="sr-only">
+          {text.commandLabel}
+        </label>
+        <span className="t-prompt t-accent" aria-hidden="true">
+          $
+        </span>
+        <input
+          ref={inputRef}
+          id={inputId}
+          className="terminal-input"
+          type="text"
+          value={value}
+          maxLength={MAX_INPUT}
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          enterKeyHint="send"
+          onChange={(event) => change(event.target.value)}
+          onKeyDown={onKeyDown}
+        />
+      </form>
+
+      <div role="group" aria-label={text.shortcutsLabel} className="terminal-shortcuts">
+        {COMMAND_IDS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            className="terminal-shortcut"
+            onClick={() => runShortcut(COMMAND_NAMES[id][lang])}
+          >
+            {COMMAND_NAMES[id][lang]}
           </button>
         ))}
       </div>
-    </>
+    </section>
   );
 }

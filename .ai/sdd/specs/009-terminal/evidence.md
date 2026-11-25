@@ -401,3 +401,90 @@ Verdict: PENDENTE (T3.1: hidratação com a rota real; T5.1/T5.2: CLS, axe, foco
 - **R-T2.4-6 (teste em `.ts` com `createElement`):** o teste é `.ts` (projeto `unit`, Node, sem jsdom, como `prerender.test.ts`) e usa `createElement` com `children` por prop, com `eslint-disable react/no-children-prop` só nesse trecho (necessário porque o tipo do provedor exige `children` e a regra proíbe a forma de argumentos extra com os overloads). Pergunta: "Serve, ou prefere o teste em `.tsx` no projeto `dom` (jsdom, mais lento)?"
 - **R-T2.4-7 (estilo da página):** classes novas `tpage*` em `terminal.next.css` (fora do `terminal.css` antigo, ainda carregado no `main.tsx`); layout simples (uma coluna de até 48 rem), alvos ≥ 44 px, foco visível de 3 px. Visual não conferido em navegador. Pergunta: "O visual da página (coluna única, lista de páginas abaixo do terminal) segue o mockup `Terminal.dc.html`?"
 - **Pendente herdado:** estouro transitório do 1º acesso (R-T1.2-1, R-T1.4-1); `useTerminalHint(true)` grava a marca ao montar a página (não ao montar o `Terminal`), igual a DQ-008 ("ao abrir").
+
+## T3.1 Trocar o terminal e remover `src/terminal/` antigo (TD-001), 2026-11-24
+
+Dependências T2.2, T2.4, T1.4 e a 003: fechadas (blocos acima; 003 implementada, G-01). `node scripts/status.mjs check 009-terminal tasks:approved` saiu 0. `git diff src/App.test.tsx` estava vazio antes de editar (regra do diff alheio): as edições do arquivo nesta tarefa são todas minhas.
+
+### Mapa de consumidores (fora de `src/terminal/`), antes de apagar
+- `src/pages/TerminalPage.tsx` (antigo): importava `Terminal`, `TerminalSession`, `CommandCatalog`. Substituído por `TerminalPage.next.tsx` renomeado. `lazyPages.ts` não mudou (`./TerminalPage`), `App.tsx` e `routes.ts` não mudaram.
+- `src/components/CommandCatalog.tsx` (importava `terminal/catalog`) e `RunButton.tsx` (importava `terminal/sessionContext`): só o `TerminalPage` antigo os usava.
+- Testes que dirigiam o terminal antigo: `App.test.tsx`, `appImports.test.ts`, `Overlays.test.tsx`, `InfoPages.test.tsx`, `Workspace.test.tsx`, `components/shell/SiteShell.test.tsx`, `data/themes.test.tsx`, e `src/styles/notFoundCss.test.ts` (achado: `TerminalPage` passou a contar como "fora de src/terminal").
+- Sem consumidor de produção: `Home`, palette, overlays, `NotFound` (só `Prompt`, que fica), `sections`, `main.tsx`, `router.tsx`. `sectionViews`, `commands.tsx`, `TerminalProvider`, `CommandInput`, `catalog` e `extras/*` só eram usados dentro de `src/terminal/` e pelo `TerminalPage` e `CommandCatalog` antigos. `terminalUrl` e `fortunes.ts` não têm mais leitor de produção (ficam para T3.3 e T3.2).
+- `importers.test.ts`: a lista de leitores nunca citou arquivo do terminal antigo; `TERMINAL_READERS = ['src/terminal/sources.ts']` segue valendo e passa. Nada a tirar.
+
+### Feito
+- Renomeados (git mv): `commands.next.ts` para `commands.ts`; `useTerminal.next.ts` para `useTerminal.ts`; `Terminal.next.tsx` para `Terminal.tsx`; `TerminalOutput.next.tsx` para `TerminalOutput.tsx`; `Terminal.next.test.tsx` para `Terminal.test.tsx`; `src/pages/TerminalPage.next.tsx` para `TerminalPage.tsx`; `src/styles/terminal.next.css` para `terminal.css` (substitui o `terminal.css` antigo de 607 linhas; o novo tem 116). Imports e comentários dos testes atualizados.
+- Removidos (lista aprovada DQ-010, dentro de `src/terminal/`): `extras/` inteira (`Boot.test.tsx`, `Boot.tsx`, `Matrix.tsx`, `ascii.test.ts`, `ascii.ts`, `extras.test.tsx`, `fun.tsx`, `gitlog.tsx`, `index.ts`, `neofetch.tsx`, `pages.tsx`, `personal.test.tsx`, `personal.tsx`, `personalView.tsx`, `phase3.test.tsx`, `stats.tsx`), `commands.tsx`, `TerminalSession.tsx`, `sessionContext.ts`, `outputs.tsx`, `views.tsx`, `sectionViews.tsx`, `sectionsHelpers.ts`, `pageIndex.tsx`, `catalog.ts`, `CommandInput.tsx`, `deadCode.test.ts`, `redirect.test.tsx`, `sections.index.test.tsx`, `sections.nav.test.tsx`, `sections.pagesA.test.tsx`, `sections.pagesB.test.tsx`; mais os `Terminal.tsx`, `TerminalOutput.tsx`, `useTerminal.ts`, `Terminal.test.tsx`, `TerminalPage.tsx` e `terminal.css` antigos (substituídos pelos renomeados).
+- Removidos fora da lista da T3.1, antecipados da T3.2 por obrigação: `src/components/CommandCatalog.tsx` e `src/components/RunButton.tsx` (ver R-T3.1-1).
+- Ajustados (só testes): `appImports.test.ts` (o caso da sessão/RunButton virou "TerminalPage é lazy e monta o Terminal"); `App.test.tsx` (rótulo "Comando", página nova, `/?cmd=` sem a checagem de query); `Overlays.test.tsx` (tirado o caso `atalhos`/`ajuda` no terminal antigo e os helpers); `InfoPages.test.tsx` (tirados os casos `setup`, `agora`, `ls`/`cd` no terminal antigo e o teste de comandos `agora`/`setup`); `Workspace.test.tsx` (tirados `github` e o catálogo de comandos); `SiteShell.test.tsx` (nenhum `nav` fora do `main`; o novo `nav` "Prefere sem terminal?" fica dentro dele); `themes.test.tsx` (tirado o bloco do comando `tema`, agora desconhecido); `notFoundCss.test.ts` (`TerminalPage.tsx` fora da varredura de "fora do terminal", pois está no chunk do `Terminal`); `Terminal.test.tsx` (teste dos 50 com `xyz`, ver R-T3.1-5).
+- `removed.test.ts` ganhou a varredura da T3.1: nenhum arquivo de produção de `src/` com `neofetch|fortune|BootSequence` (exceto `src/data/fortunes.ts`, que a T3.2 remove, com comentário), nenhum `*.next.*` em `src/`, nenhum `setTimeout`/`setInterval`/`requestAnimationFrame` em `src/terminal/`, CSS do terminal sem `animation`/`transition`.
+- Não tocados: `src/main.tsx` (ainda importa `./styles/terminal.css`, agora o CSS novo; a T3.3 tira), `routes.ts`, `sections.ts`, `ui.ts` (`ui.term` e `ws.terminal.*` ficam para a T3.2), `fortunes.ts`, `terminalUrl`, `router.tsx`, `NotFound.tsx`, `Prompt.tsx`, spec 008, `.status`.
+
+### Evidência
+```
+Claim: nenhum arquivo *.next.* sobra
+Command: git ls-files "src/terminal/*.next.*" "src/**/*.next.*"
+Exit code: 0
+Summary: saída vazia (0 arquivos).
+Verdict: PASS
+```
+```
+Claim: tipos limpos com o terminal antigo removido (o tsc pegou só testes que importavam o antigo, corrigidos)
+Command: npx tsc --noEmit
+Exit code: 0
+Summary: sem erro.
+Verdict: PASS
+```
+```
+Claim: V-05, V-11, CSS, resíduos e paridade com o terminal novo na rota
+Command: npx vitest run (dentro do verify) e, à parte, npx vitest run src/terminal/Terminal.test.tsx src/data/themes.test.tsx src/components/shell/SiteShell.test.tsx src/App.test.tsx
+Exit code: 0
+Summary: suíte inteira verde no verify; os 4 arquivos mais afetados, à parte: 75 testes passam. A 1ª execução do verify falhou em 8 testes (3 arquivos que dirigiam o terminal antigo, SiteShell, themes, App `?cmd=` e o teste de 50 entradas, que estourou 20 s sob carga); corrigidos, ver "Feito".
+Verdict: PASS
+```
+```
+Claim: varredura de resíduo (variante com escopo: fortunes.ts, terminalUrl e as chaves de ui são da T3.2/T3.3)
+Command: git grep -n -i -E "neofetch|fortune|BootSequence|TerminalProvider|RunButton|CommandCatalog" -- src e2e ':!src/terminal/removed.test.ts'
+Exit code: 0 (há resultado)
+Summary: em produção só sobra src/data/fortunes.ts (T3.2). O resto são dados de teste: notFoundCss.test.ts (comentário sobre `.t-neofetch`), match.test.ts (lista de nomes desconhecidos) e appImports.test.ts (a regex proíbe TerminalProvider). A expressão literal da T5.3, que inclui terminalUrl, só zera depois da T3.2 e da T3.3.
+Verdict: PASS (escopo da T3.1)
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0 (1ª execução: 1 em testes, 8 falhas, 264,1 s com a máquina carregada; 2ª, depois das correções)
+Summary: 5 etapas OK, `verify: OK em 158,4 s` (orçamento 180 s; testes 72,4 s, dentro dos 90 s).
+Verdict: PASS
+```
+```
+Claim: o 1º acesso não piorou e voltou a caber no limite da 002
+Command: npm run build:prova && node scripts/measureBundle.mjs dist-prova
+Exit code: 0 e 0
+Summary: JS do 1º acesso 99,9 KB gzip (2 arquivos; limite 100 KB; antes 100 174 B, estouro de 174 B nas T1.4 a T2.4), CSS do 1º acesso 12,2 KB gzip (antes 13,2 KB; limite 20 KB). Chunk `TerminalPage` 10 597 B bruto, 4 158 B gzip (antes 16,23 KB gzip; meta do terminal novo 10 KB: dentro). `terminal.css` novo: 2 555 B bruto, 840 B gzip isolado (meta 3 KB; hoje ainda dentro do CSS do 1º acesso porque o `main.tsx` o importa até a T3.3). Limites não editados. A queda vem de saírem o `Terminal` e a página antigos; o `ui.term` ainda existe (sai na T3.2).
+Verdict: PASS
+```
+```
+Claim: o HTML pré-renderizado real de /terminal e /en/terminal (build prova) é a página nova
+Command: grep -o em dist-prova/terminal.html e dist-prova/en/terminal.html (h1, "Sair do terminal", noscript, form)
+Exit code: 0
+Summary: nos dois: 1 `h1`, "Sair do terminal" presente, 1 `noscript`, 0 `form`; `hreflang` alternate e x-default presentes. `scripts/prerenderTerminal.test.ts` segue renderizando o `TerminalPage` direto (agora o componente real da rota).
+Verdict: PASS
+```
+```
+Claim: `/terminal` funciona no navegador (hidratação real, foco, visual, contraste, CLS)
+Command: nenhum (Playwright/Chrome/Lighthouse negados)
+Exit code: n/a
+Summary: coberto só por jsdom (`App.test.tsx` abre a rota e acha o campo "Comando"; `mount.test.tsx` da 002 verde no verify).
+Verdict: PENDENTE (T5.1 e T5.2)
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T3.1-1 (CommandCatalog e RunButton saíram na T3.1, não na T3.2):** a T3.1 manda apagar `catalog.ts` e `sessionContext.ts` e o `tsc` precisa passar no mesmo commit; `CommandCatalog` importa `catalog` e `RunButton` importa `sessionContext`, e só o `TerminalPage` antigo os usava. Mantê-los quebraria o repositório. Pergunta exata: "Aceita que `CommandCatalog.tsx` e `RunButton.tsx` saiam já na T3.1 (a T3.2 fica só com `fortunes.ts`, `ui.term`/`ws.terminal.*` e o e2e), e que eu emende a T3.1 e a T3.2 no texto?" Emenda proposta (tasks.md NÃO editado): T3.1 passa a listar os dois; a verificação da T3.2 perde esses nomes.
+- **R-T3.1-2 (testes ajustados na T3.1, não na T3.2):** `App.test.tsx`, `Overlays.test.tsx`, `InfoPages.test.tsx`, `Workspace.test.tsx`, `appImports.test.ts`, e também `SiteShell.test.tsx` e `themes.test.tsx` (estes dois não estavam na lista da T3.2) tinham de mudar aqui, senão o `verify` quebra. Nenhum texto de spec mudou. Pergunta exata: "Aceita a antecipação, e que a T3.2 considere esses ajustes feitos?" Emenda proposta: incluir `SiteShell.test.tsx` e `themes.test.tsx` na lista; o bloco do comando `tema` de `themes.test.tsx` saiu porque `tema` agora é desconhecido (FR-005).
+- **R-T3.1-3 (`/?cmd=` até a T3.3):** `/?cmd=x` leva a `/terminal?cmd=x`; antes, a sessão antiga limpava a query. Agora a query fica na barra até a T3.3 simplificar `legacyCommandTarget`. Tirei só a checagem `search === ''` do `App.test.tsx`; a T3.3 precisa recolocá-la (já está nos testes dela). Pergunta exata: "Serve esperar a T3.3 para limpar a query?"
+- **R-T3.1-4 (`terminal.css` no 1º acesso até a T3.3):** o `main.tsx` ainda importa `./styles/terminal.css`, agora o CSS novo (840 B gzip), e o `Terminal` o importa também. A T3.3 tira a linha do `main.tsx`. Só registro.
+- **R-T3.1-5 (teste de 50 entradas):** estourou 20 s sob carga no 1º `verify` desta tarefa (31,6 s). Troquei `ls`/`ajuda` por `xyz` (mesmo caminho do reducer e do log, saída curta). Não mexi em timeout. Pergunta exata: "Serve, ou prefere que o limite de 50 seja testado só no reducer (já coberto por `useTerminal.test.ts`) e o teste de tela fique com menos iterações?"
+- **R-T3.1-6 (resíduos de CSS e texto, sem remover):** `responsive.css` ainda tem regras de `t-run`, `t-ls`, `term-quick` e `term-input` que valiam só para o terminal antigo (R-T0.2-1); `fortunes.ts` e `terminalUrl` ficam para T3.2/T3.3; `ui.term`, `ws.terminal.*` e `t.ws.terminal.catalog*` ficam sem leitor até a T3.2. Pergunta: "A T3.2 deve também limpar as regras mortas de `responsive.css`?" (fora do escopo escrito; nada feito sem aprovação.)
+- **R-T3.1-7 (comentário inexato em InfoPages.test.tsx):** o comentário "Remover na 009: some junto com data/now.ts e data/uses.ts, que só o terminal ainda lê" ficou inexato: `Home.tsx`, `InfoBodies.tsx` e `routeStatus.ts` ainda leem `data/now` e `data/uses`. Não removi nada. Pergunta exata: "`data/now.ts` e `data/uses.ts` ficam (lidos por Home e routeStatus), e eu apago só o comentário e a equivalência 'descartável'?"
+- **Herdado:** R-T1.2-1 e R-T1.4-1 (estouro transitório de 174 B do 1º acesso) ficaram resolvidos por esta troca (99,9 KB), sem editar limite; a Duda só precisa dar ciência. As perguntas das T0.1 a T2.4 seguem em aberto, sem alteração.

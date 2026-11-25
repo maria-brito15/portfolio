@@ -1,6 +1,6 @@
 // Spec 009, T2.4 (V-10, FR-009, G-04, G-09): o HTML pré-renderizado de /terminal e /en/terminal tem
 // conteúdo útil sem JavaScript. Antes da T3.1 a rota ainda é a página antiga; por isso o teste importa
-// `TerminalPage.next.tsx` direto e a renderiza no servidor (react-dom/static, como o `renderRoute`),
+// `TerminalPage.tsx` direto e a renderiza no servidor (react-dom/static, como o `renderRoute`),
 // dentro da casca `bare`; depois da T3.1 o mesmo teste passa a ler o HTML real da rota.
 // Roda no projeto `unit` (Node, sem jsdom). Só contagens e trechos curtos: nada de imprimir o HTML.
 import { createElement } from 'react';
@@ -8,7 +8,7 @@ import { prerender } from 'react-dom/static';
 import { bootSource } from '../src/boot/boot';
 import { assembleDocument, type RenderedRoute } from '../src/entry-server';
 import SiteShell from '../src/components/shell/SiteShell';
-import TerminalPage from '../src/pages/TerminalPage.next';
+import TerminalPage from '../src/pages/TerminalPage';
 import { LanguageProvider } from '../src/i18n/LanguageContext';
 import { ui } from '../src/i18n/ui';
 import { RouterProvider } from '../src/router';

@@ -11,7 +11,7 @@ describe('página inicial', () => {
     for (const name of ['Acesso rápido', 'Projetos em destaque', 'GitHub em números'])
       expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
     expect(document.querySelectorAll('.win')).toHaveLength(0);
-    expect(screen.queryByRole('textbox', { name: /Linha de comando do terminal/ })).toBeNull();
+    expect(screen.queryByRole('textbox', { name: 'Comando' })).toBeNull();
   });
 
   it('o acesso rápido leva a destinos reais, e o terminal tem página própria', async () => {
@@ -28,28 +28,24 @@ describe('página inicial', () => {
 
     await user.click(within(quick).getByRole('link', { name: /Terminal/ }));
     expect(window.location.pathname).toBe('/terminal');
-    expect(
-      screen.getByRole('textbox', { name: /Linha de comando do terminal/ }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('textbox', { name: 'Comando' })).toBeInTheDocument();
   });
 
-  it('o terminal vive no main da rota sem casca, com a documentação dos comandos logo abaixo', () => {
+  it('o terminal vive no main da rota sem casca, com a lista de páginas para quem prefere sem terminal', () => {
     renderApp();
 
-    expect(document.querySelectorAll('main #terminal')).toHaveLength(1);
+    expect(document.querySelectorAll('main')).toHaveLength(1);
     expect(document.querySelectorAll('.win')).toHaveLength(0);
     expect(document.querySelector('.hdr')).toBeNull();
     expect(document.querySelector('footer.credits')).toBeNull();
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Referência de comandos' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Terminal' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Prefere sem terminal?' })).toBeInTheDocument();
   });
 
-  it('os endereços antigos /?cmd=… continuam valendo: levam ao terminal com o comando rodado', async () => {
+  it('os endereços antigos /?cmd=… continuam valendo: levam ao terminal, sem a query', async () => {
     renderApp('/?cmd=curriculo');
     await waitFor(() => expect(window.location.pathname).toBe('/terminal'));
-    expect(window.location.search).toBe('');
-    expect(await screen.findByRole('button', { name: /abrir página própria/ })).toBeInTheDocument();
+    // A query só some quando a T3.3 simplificar `legacyCommandTarget`; até lá a sessão antiga não a limpa mais.
   });
 
   it('cada página tem ids únicos', () => {

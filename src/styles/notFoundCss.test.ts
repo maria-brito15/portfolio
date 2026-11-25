@@ -48,7 +48,13 @@ function classesOf(source: string): string[] {
 const outsideTerminalFiles = walk(join(root, 'src')).filter((f) => {
   const rel = f.split('\\').join('/');
 
-  return /\.tsx$/.test(rel) && !/\.test\./.test(rel) && !rel.includes('/src/terminal/');
+  return (
+    /\.tsx$/.test(rel) &&
+    !/\.test\./.test(rel) &&
+    !rel.includes('/src/terminal/') &&
+    // a página do terminal vive no mesmo chunk do Terminal, que importa terminal.css (T3.1)
+    !rel.endsWith('/src/pages/TerminalPage.tsx')
+  );
 });
 
 describe('classes de terminal.css usadas fora do terminal', () => {

@@ -118,7 +118,8 @@ describe('rota sem casca (FR-041, TD-024)', () => {
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(document.querySelector('.hdr')).toBeNull();
     expect(document.querySelector('footer.credits')).toBeNull();
-    expect(document.querySelector('nav')).toBeNull();
+    // a lista "Prefere sem terminal?" é um nav, mas dentro do main (spec 009, T2.4); fora dele não há nav
+    expect([...document.querySelectorAll('nav')].filter((n) => !n.closest('main'))).toHaveLength(0);
     expect(document.querySelector('.skip-link')).toBeNull();
     expect(screen.queryByRole('region', { name: /idioma|language/i })).not.toBeInTheDocument();
     vi.restoreAllMocks();

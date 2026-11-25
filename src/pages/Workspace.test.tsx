@@ -2,8 +2,6 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderApp } from '../test/helpers';
 import { projects } from '../data/projects';
-import { CATEGORIES, categoryOf, commandCatalog } from '../terminal/catalog';
-import { commandInventory } from '../terminal/commands';
 
 beforeEach(() => sessionStorage.clear());
 
@@ -63,49 +61,6 @@ describe('página do GitHub', () => {
         .getAllByRole('link')
         .map((a) => a.getAttribute('href')),
     ).toEqual(withRepo.map((p) => p.repo));
-  });
-
-  it('o comando github (apelido de stats) existe', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await user.type(
-      screen.getByRole('textbox', { name: /Linha de comando do terminal/ }),
-      'github{Enter}',
-    );
-    expect(
-      await within(document.querySelector<HTMLElement>('.term-log')!).findByText('commits'),
-    ).toBeInTheDocument();
-  });
-});
-
-describe('catálogo de comandos do terminal', () => {
-  it('todo comando visível tem categoria; nenhum oculto aparece', () => {
-    const visible = commandInventory().filter((c) => !c.hidden);
-
-    for (const c of visible) expect(categoryOf(c.id), `${c.id} sem categoria`).toBeDefined();
-    expect(commandCatalog().map((c) => c.id)).toEqual(visible.map((c) => c.id));
-    expect(CATEGORIES.every((c) => commandCatalog().some((e) => e.category === c))).toBe(true);
-    for (const hidden of ['cowsay', 'matrix', 'rm', 'boot', 'sudo'])
-      expect(commandCatalog().map((c) => c.id)).not.toContain(hidden);
-  });
-
-  it('cada botão roda o comando na própria sessão do terminal, sem outro interpretador', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-
-    const catalog = screen
-      .getByRole('heading', { level: 2, name: 'Referência de comandos' })
-      .closest('section')!;
-
-    await user.click(within(catalog).getByRole('button', { name: 'atalhos' }));
-    expect(
-      within(document.querySelector<HTMLElement>('.term-log')!).getByText(/abre a paleta/),
-    ).toBeInTheDocument();
-    // comando com argumento obrigatório não vira botão
-    expect(within(catalog).queryByRole('button', { name: 'cd' })).toBeNull();
-    expect(within(catalog).getByText('cd')).toBeInTheDocument();
   });
 });
 

@@ -1,9 +1,11 @@
 // Inventário dos oito comandos e dos nomes removidos (009, T1.4, V-05, FR-005).
 // Os nomes removidos aparecem aqui como dado: a varredura de resíduo da T3.1 exclui este arquivo.
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
 import { pathInLang, routeById } from '../data/routes';
 import { LANGS, type Lang } from '../types';
 import { COMMAND_IDS, type Block } from './blocks';
-import { commands, runCommand } from './commands.next';
+import { commands, runCommand } from './commands';
 
 const LANG_LIST: readonly Lang[] = LANGS;
 
@@ -76,5 +78,63 @@ describe('o conjunto de comandos é exatamente os oito (V-05)', () => {
         expect(hrefs).toContain(pathInLang(route!.path, lang));
       }
     }
+  });
+});
+
+// T3.1 (V-05, V-11, FR-010, FR-011): varredura de resíduo no código de produção de src/.
+// Este arquivo fica de fora (os nomes removidos são dado aqui).
+describe('resíduos do terminal antigo (T3.1)', () => {
+  const root = process.cwd();
+  // `src/data/fortunes.ts` sai na T3.2 (CommandCatalog, RunButton e fortunes); a T3.2 tira esta exceção.
+  const PENDING_T3_2 = ['src/data/fortunes.ts'];
+
+  function walk(dir: string, out: string[] = []): string[] {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name);
+
+      if (statSync(full).isDirectory()) walk(full, out);
+      else out.push(full);
+    }
+
+    return out;
+  }
+
+  const production = walk(join(root, 'src'))
+    .map((f) => relative(root, f).split(sep).join('/'))
+    .filter((f) => /\.(ts|tsx|css)$/.test(f) && !/\.test\.(ts|tsx)$/.test(f));
+
+  it('nenhum arquivo de produção de src/ cita neofetch, fortune ou BootSequence', () => {
+    const hits = production
+      .filter((f) => !PENDING_T3_2.includes(f))
+      .filter((f) => /neofetch|fortune|BootSequence/i.test(readFileSync(join(root, f), 'utf8')));
+
+    expect(hits).toEqual([]);
+  });
+
+  it('não sobra arquivo *.next.* em src/', () => {
+    expect(production.filter((f) => /\.next\./.test(f))).toEqual([]);
+  });
+
+  it('nenhum timer de digitação no terminal (setTimeout, setInterval, requestAnimationFrame)', () => {
+    const files = production.filter((f) => f.startsWith('src/terminal/'));
+
+    expect(files.length).toBeGreaterThan(0);
+
+    for (const f of files) {
+      const code = readFileSync(join(root, f), 'utf8')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/^\s*\/\/.*$/gm, '');
+
+      expect(code, f).not.toMatch(/setTimeout|setInterval|requestAnimationFrame/);
+    }
+  });
+
+  it('o CSS do terminal não tem animation nem transition (FR-010 vale por construção)', () => {
+    const css = readFileSync(join(root, 'src/styles/terminal.css'), 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      '',
+    );
+
+    expect(css).not.toMatch(/animation|transition/);
   });
 });

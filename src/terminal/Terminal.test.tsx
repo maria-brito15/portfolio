@@ -1,174 +1,350 @@
-import { screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { goToEnglish, renderApp } from '../test/helpers';
-import { complete, findCommand } from './commands';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { LanguageProvider } from '../i18n/LanguageContext';
+import { RouterProvider } from '../router';
+import { pathInLang } from '../data/routes';
+import Terminal from './Terminal';
 
-function terminalInput() {
-  return screen.getByRole('textbox', { name: 'Linha de comando do terminal' });
+function renderTerminal(path = '/terminal') {
+  window.history.replaceState(null, '', path);
+
+  return render(
+    <RouterProvider>
+      <LanguageProvider>
+        <main>
+          <a href="/">Sair do terminal</a>
+          <Terminal />
+        </main>
+      </LanguageProvider>
+    </RouterProvider>,
+  );
 }
 
-describe('terminal da página inicial', () => {
-  beforeEach(() => sessionStorage.clear());
+const field = () => screen.getByRole('textbox');
+const log = () => screen.getByRole('log');
 
-  it('mostra o nome como título e responde ao comando ajuda', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    expect(screen.getByRole('heading', { level: 1, name: 'Duda Brito' })).toBeInTheDocument();
-    await user.type(terminalInput(), 'ajuda{Enter}');
-    expect(screen.getByText(/Comandos disponíveis/)).toBeInTheDocument();
-    expect(terminalInput()).toHaveValue('');
+describe('Terminal novo: estrutura (TD-003, TD-014)', () => {
+  it('não tem autofoco e o primeiro item focável do main é o link de sair', () => {
+    renderTerminal();
+    expect(document.body).toHaveFocus();
+    expect(screen.getAllByRole('link')[0]).toHaveTextContent('Sair do terminal');
   });
 
-  it('o botão "inicio" ao lado de "ajuda" volta à tela inicial (banner, sem saída)', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-
-    const quick = screen.getByRole('group', { name: /atalhos|comandos/i });
-    const buttons = within(quick).getAllByRole('button');
-
-    expect(buttons[0]).toHaveTextContent('inicio');
-    expect(buttons[1]).toHaveTextContent('ajuda');
-    await user.click(buttons[1]);
-    expect(screen.getByText(/Comandos disponíveis/)).toBeInTheDocument();
-    await user.click(buttons[0]);
-    expect(screen.queryByText(/Comandos disponíveis/)).toBeNull();
-    expect(document.querySelector('.term-banner')).not.toHaveClass('sr-only');
+  it('o registro existe vazio antes do 1º comando, é educado, e a introdução fica fora dele', () => {
+    renderTerminal();
+    expect(log()).toBeEmptyDOMElement();
+    expect(log()).toHaveAttribute('aria-live', 'polite');
+    expect(screen.getByText('digite “ajuda” para ver os comandos')).toBeInTheDocument();
+    expect(log()).not.toContainElement(screen.getByText(/digite “ajuda” para ver/));
   });
 
-  it('primeira visita: o banner sugere ls/ajuda; com histórico, não', async () => {
-    const { unmount } = renderApp();
-
-    expect(
-      screen.getByText(/Primeira vez\? Digite ls para ver tudo, ou ajuda\./),
-    ).toBeInTheDocument();
-    unmount();
-
-    sessionStorage.setItem('portfolio-terminal', JSON.stringify(['ajuda']));
-    renderApp();
-    expect(screen.queryByText(/Primeira vez\?/)).not.toBeInTheDocument();
+  it('o campo tem rótulo, limite de 200 e os atributos do design', () => {
+    renderTerminal();
+    expect(screen.getByLabelText('Comando')).toBe(field());
+    expect(field()).toHaveAttribute('maxlength', '200');
+    expect(field()).toHaveAttribute('autocomplete', 'off');
+    expect(field()).toHaveAttribute('autocapitalize', 'none');
+    expect(field()).toHaveAttribute('spellcheck', 'false');
+    expect(field()).toHaveAttribute('enterkeyhint', 'send');
   });
 
-  it('o placeholder ensina um exemplo nos dois idiomas e some com a saída', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    expect(terminalInput()).toHaveAttribute('placeholder', 'experimente: curriculo');
-    goToEnglish();
-
-    const input = () => screen.getByRole('textbox', { name: 'Terminal command line' });
-
-    expect(input()).toHaveAttribute('placeholder', 'try: resume');
-    expect(
-      screen.getByText(/First time here\? Type ls to see everything, or help\./),
-    ).toBeInTheDocument();
-    await user.type(input(), 'help{Enter}');
-    expect(input()).toHaveAttribute('placeholder', '');
+  it('o prompt `$` é decorativo (aria-hidden)', () => {
+    renderTerminal();
+    for (const dollar of screen.getAllByText('$')) {
+      expect(dollar).toHaveAttribute('aria-hidden', 'true');
+    }
   });
 
-  it('avisa quando o comando não existe', async () => {
-    const user = userEvent.setup();
+  it('há um atalho por comando, em grupo nomeado, e nenhum comando extra', () => {
+    renderTerminal();
 
-    renderApp();
-    await user.type(terminalInput(), 'xyz{Enter}');
-    expect(screen.getByText(/xyz: comando não encontrado/)).toBeInTheDocument();
-  });
+    const group = screen.getByRole('group', { name: 'Atalhos de comandos' });
+    const names = within(group)
+      .getAllByRole('button')
+      .map((b) => b.textContent);
 
-  it('lista os projetos com link para o GitHub', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await user.type(terminalInput(), 'projetos{Enter}');
-
-    const log = document.querySelector<HTMLElement>('.term-log')!;
-
-    expect(within(log).getByText('EcoShop')).toBeInTheDocument();
-    expect(within(log).getAllByRole('link', { name: 'github' }).length).toBeGreaterThan(0);
-  });
-
-  it('o atalho "curriculo" mostra a visão em terminal, sem navegar', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await user.click(
-      within(document.querySelector<HTMLElement>('.term-quick')!).getByRole('button', {
-        name: /curriculo/,
-      }),
-    );
-    expect(window.location.pathname).toBe('/terminal');
-
-    const log = document.querySelector<HTMLElement>('.term-log')!;
-
-    expect(within(log).getByText('Maria Eduarda de Paula Brito')).toBeInTheDocument();
-    expect(within(log).getByRole('button', { name: /ver no terminal/ })).toBeInTheDocument();
-    expect(within(log).getByRole('button', { name: /abrir página própria/ })).toBeInTheDocument();
-  });
-
-  it('tema e idioma pelo terminal atualizam o resto do site', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-
-    const before = document.documentElement.getAttribute('data-theme');
-
-    await user.type(terminalInput(), 'tema{Enter}');
-    expect(document.documentElement.getAttribute('data-theme')).not.toBe(before);
-    await user.type(terminalInput(), 'idioma{Enter}');
-    expect(document.documentElement.lang).toBe('en');
-    // o histórico é redesenhado no novo idioma
-    expect(screen.getByText('language: English')).toBeInTheDocument();
-  });
-
-  it('↑ recupera o comando anterior e limpar zera a tela', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await user.type(terminalInput(), 'sobre{Enter}');
-    await user.type(terminalInput(), '{ArrowUp}');
-    expect(terminalInput()).toHaveValue('sobre');
-    await user.clear(terminalInput());
-    await user.type(terminalInput(), 'limpar{Enter}');
-    expect(document.querySelectorAll('.term-entry')).toHaveLength(0);
-  });
-
-  it('cada comando limpa a tela: fica só a última entrada', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await user.type(terminalInput(), 'ajuda{Enter}');
-    await user.type(terminalInput(), 'projetos{Enter}');
-    expect(document.querySelectorAll('.term-entry')).toHaveLength(1);
-    expect(screen.queryByText(/Comandos disponíveis/)).not.toBeInTheDocument();
-    // o histórico digitado continua inteiro
-    await user.type(terminalInput(), '{ArrowUp}');
-    expect(terminalInput()).toHaveValue('projetos');
-    await user.type(terminalInput(), '{ArrowUp}');
-    expect(terminalInput()).toHaveValue('ajuda');
-  });
-
-  it('restaura só a última saída ao voltar para a página, sem repetir a navegação', () => {
-    sessionStorage.setItem('portfolio-terminal', JSON.stringify(['contato', 'cd curriculo']));
-    renderApp();
-    expect(window.location.pathname).toBe('/terminal');
-    expect(document.querySelectorAll('.term-entry')).toHaveLength(1);
-    expect(document.querySelector<HTMLElement>('.term-entry')!).toHaveTextContent('cd curriculo');
-    expect(document.querySelector<HTMLElement>('.term-entry')!).toHaveTextContent(
-      'abrindo /curriculo… pronto ✓',
-    );
+    expect(names).toEqual([
+      'ajuda',
+      'ls',
+      'whoami',
+      'projetos',
+      'curriculo',
+      'academico',
+      'contato',
+      'home',
+    ]);
   });
 });
 
-describe('interpretador', () => {
-  it('aceita nomes em português e inglês', () => {
-    expect(findCommand('help')).toBe(findCommand('ajuda'));
-    expect(findCommand('RESUME')).toBe(findCommand('curriculo'));
+describe('Terminal novo: Enter e registro (V-03)', () => {
+  it('cada comando acrescenta um nó sem trocar os anteriores', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), 'ajuda{Enter}');
+
+    const first = log().firstElementChild;
+
+    expect(log().children).toHaveLength(1);
+    expect(field()).toHaveValue('');
+    await user.type(field(), 'ls{Enter}');
+    expect(log().children).toHaveLength(2);
+    expect(log().firstElementChild).toBe(first);
   });
 
-  it('completa comandos e diretórios', () => {
-    expect(complete('proj', 'pt')).toBe('projetos ');
-    expect(complete('cd acad', 'pt')).toBe('cd academico');
-    expect(complete('cd acad', 'en')).toBe('cd academics');
-    expect(complete('c', 'pt')).toEqual(expect.arrayContaining(['curriculo', 'contato', 'cd']));
+  it('o eco mostra o comando e a saída aparece no registro', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), 'ajuda{Enter}');
+    expect(within(log()).getByText('lista os comandos')).toBeInTheDocument();
+    expect(within(log()).getByText('ajuda', { selector: '.t-input' })).toBeInTheDocument();
+  });
+
+  it('entrada vazia ou só espaços não registra nada', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), '{Enter}');
+    await user.type(field(), '   {Enter}');
+    expect(log()).toBeEmptyDOMElement();
+  });
+
+  it('desconhecido mostra o erro com a dica e o "quis dizer"', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), 'projt{Enter}');
+    expect(within(log()).getByText(/projt: comando não encontrado/)).toBeInTheDocument();
+    expect(within(log()).getByText('Quis dizer “projetos”?')).toBeInTheDocument();
+  });
+
+  it('entrada hostil sai como texto, sem criar elementos', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), '<img src=x onerror=alert(1)>{Enter}');
+    expect(log().querySelector('img')).toBeNull();
+    expect(within(log()).getAllByText(/<img src=x onerror=alert\(1\)>/).length).toBeGreaterThan(0);
+  });
+
+  it('links de página da saída são âncoras com a rota da tabela', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), 'projetos{Enter}');
+    expect(
+      within(log())
+        .getAllByRole('link')
+        .map((a) => a.getAttribute('href')),
+    ).toContain(pathInLang('/projetos', 'pt'));
+  });
+
+  it('o registro guarda no máximo 50 entradas', () => {
+    renderTerminal();
+    for (let i = 0; i < 52; i++) {
+      fireEvent.change(field(), { target: { value: 'xyz' } });
+      fireEvent.submit(field().closest('form')!);
+    }
+    expect(log().children).toHaveLength(50);
+  });
+});
+
+describe('Terminal novo: Tab (V-07)', () => {
+  it('completa quando há um candidato e impede o foco de sair', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), 'projet');
+    await user.tab();
+    expect(field()).toHaveValue('projetos');
+    expect(field()).toHaveFocus();
+  });
+
+  it('ambíguo completa o prefixo e lista os candidatos no registro', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), 'c');
+    await user.tab();
+    expect(within(log()).getByText(/Candidatos:/)).toHaveTextContent(/curriculo.*contato/);
+    expect(field()).toHaveFocus();
+  });
+
+  it('sem candidato ou com campo vazio NÃO chama preventDefault (o foco segue)', () => {
+    renderTerminal();
+
+    // fireEvent devolve `false` quando alguém chamou preventDefault.
+    expect(fireEvent.keyDown(field(), { key: 'Tab' })).toBe(true);
+    fireEvent.change(field(), { target: { value: 'zzz' } });
+    expect(fireEvent.keyDown(field(), { key: 'Tab' })).toBe(true);
+    expect(log()).toBeEmptyDOMElement();
+  });
+
+  it('com candidato chama preventDefault; Shift+Tab nunca é interceptado', () => {
+    renderTerminal();
+    fireEvent.change(field(), { target: { value: 'proj' } });
+    expect(fireEvent.keyDown(field(), { key: 'Tab', shiftKey: true })).toBe(true);
+    expect(field()).toHaveValue('proj');
+    expect(fireEvent.keyDown(field(), { key: 'Tab' })).toBe(false);
+  });
+
+  it('o foco sai do campo com Tab e Shift+Tab (nunca preso)', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    field().focus();
+    await user.tab();
+    expect(field()).not.toHaveFocus();
+    await user.tab({ shift: true });
+    expect(field()).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(field()).not.toHaveFocus();
+  });
+});
+
+describe('Terminal novo: histórico ↑/↓ (V-07)', () => {
+  it('↑ percorre as digitações, ↓ restaura o rascunho', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), 'ajuda{Enter}');
+    await user.type(field(), 'ls{Enter}');
+    await user.type(field(), 'rasc');
+    await user.keyboard('{ArrowUp}');
+    expect(field()).toHaveValue('ls');
+    await user.keyboard('{ArrowUp}');
+    expect(field()).toHaveValue('ajuda');
+    await user.keyboard('{ArrowDown}');
+    expect(field()).toHaveValue('ls');
+    await user.keyboard('{ArrowDown}');
+    expect(field()).toHaveValue('rasc');
+  });
+
+  it('as setas chamam preventDefault (o cursor não salta no campo)', () => {
+    renderTerminal();
+    expect(fireEvent.keyDown(field(), { key: 'ArrowUp' })).toBe(false);
+    expect(fireEvent.keyDown(field(), { key: 'ArrowDown' })).toBe(false);
+  });
+
+  it('não há atalho de Ctrl+L, Ctrl+C nem Esc', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), 'ajuda{Enter}');
+    expect(log().children).toHaveLength(1);
+    await user.type(field(), 'ls');
+    expect(fireEvent.keyDown(field(), { key: 'l', ctrlKey: true })).toBe(true);
+    expect(fireEvent.keyDown(field(), { key: 'c', ctrlKey: true })).toBe(true);
+    expect(fireEvent.keyDown(field(), { key: 'Escape' })).toBe(true);
+    expect(field()).toHaveValue('ls');
+    expect(log().children).toHaveLength(1);
+  });
+});
+
+describe('Terminal novo: atalhos e foco (TD-014)', () => {
+  it('o atalho executa o comando e devolve o foco à linha de comando', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.click(screen.getByRole('button', { name: 'projetos' }));
+    expect(log().children).toHaveLength(1);
+    expect(within(log()).getByText('projetos', { selector: '.t-input' })).toBeInTheDocument();
+    expect(field()).toHaveValue('');
+    expect(field()).toHaveFocus();
+  });
+
+  it('o mesmo atalho duas vezes executa duas vezes', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.click(screen.getByRole('button', { name: 'ajuda' }));
+    await user.click(screen.getByRole('button', { name: 'ajuda' }));
+    expect(log().children).toHaveLength(2);
+  });
+
+  it('`home` navega para a home no idioma da rota, igual ao Sair', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), 'home{Enter}');
+    expect(window.location.pathname).toBe('/');
+  });
+
+  it('`home` em /en/terminal navega para /en', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal('/en/terminal');
+    await user.type(field(), 'home{Enter}');
+    expect(window.location.pathname).toBe(pathInLang('/', 'en'));
+  });
+});
+
+describe('Terminal novo: idioma (FR-008, V-09)', () => {
+  it('em EN os rótulos, os atalhos e os erros saem em inglês', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal('/en/terminal');
+    expect(screen.getByLabelText('Command')).toBe(field());
+    expect(screen.getByText('type “help” to see the commands')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'projects' })).toBeInTheDocument();
+    await user.type(field(), 'xyz{Enter}');
+    expect(within(log()).getByText('xyz: command not found. Type “help”.')).toBeInTheDocument();
+  });
+
+  it('trocar o idioma redesenha as entradas sem reexecutar e sem perder nenhuma', async () => {
+    const user = userEvent.setup();
+
+    renderTerminal();
+    await user.type(field(), 'ajuda{Enter}');
+    await user.type(field(), 'xyz{Enter}');
+
+    const nodes = [...log().children];
+
+    expect(within(log()).getByText('lista os comandos')).toBeInTheDocument();
+    act(() => {
+      window.history.pushState(null, '', '/en/terminal');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(log().children).toHaveLength(2);
+    expect([...log().children]).toEqual(nodes);
+    expect(within(log()).getByText('lists the commands')).toBeInTheDocument();
+    expect(within(log()).getByText('xyz: command not found. Type “help”.')).toBeInTheDocument();
+  });
+});
+
+describe('Terminal novo: segurança e CSS (NFR-002, FR-010)', () => {
+  const read = (...p: string[]) => readFileSync(join(process.cwd(), ...p), 'utf8');
+  // Sem comentários: eles citam os nomes proibidos para explicar a regra.
+  const sources = ['Terminal.tsx', 'TerminalOutput.tsx'].map((f) =>
+    read('src', 'terminal', f)
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/^\s*\/\/.*$/gm, ''),
+  );
+
+  it('os componentes não usam dangerouslySetInnerHTML, eval, fetch nem timer', () => {
+    for (const source of sources) {
+      expect(source).not.toMatch(
+        /dangerouslySetInnerHTML|\beval\(|new Function|fetch\(|setTimeout/,
+      );
+    }
+  });
+
+  it('os componentes não importam conteúdo nem armazenamento', () => {
+    for (const source of sources) {
+      expect(source).not.toMatch(/src\/content|\.\.\/content|localStorage|sessionStorage/);
+    }
+  });
+
+  it('o CSS usa só tokens: sem hex, sem degradê, sem animation e sem transition', () => {
+    const css = read('src', 'styles', 'terminal.css').replace(/\/\*[\s\S]*?\*\//g, '');
+
+    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(css).not.toMatch(/gradient\(/i);
+    expect(css).not.toMatch(/animation|transition/);
+    expect(css).toMatch(/min-height:\s*44px/);
+    expect(css).toMatch(/:focus-visible/);
   });
 });

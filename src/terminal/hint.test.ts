@@ -110,13 +110,7 @@ describe('dica de primeira visita (V-14)', () => {
   });
 
   it('nada mais do terminal usa armazenamento (varredura)', () => {
-    const files = [
-      'commands.next.ts',
-      'match.ts',
-      'sources.ts',
-      'useTerminal.next.ts',
-      'blocks.ts',
-    ];
+    const files = ['commands.ts', 'match.ts', 'sources.ts', 'useTerminal.ts', 'blocks.ts'];
 
     for (const file of files) {
       const source = readFileSync(join(process.cwd(), 'src/terminal', file), 'utf8');

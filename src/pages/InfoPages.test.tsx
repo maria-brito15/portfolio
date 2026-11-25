@@ -1,5 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { screen, waitFor } from '@testing-library/react';
 import { renderApp } from '../test/helpers';
 import { directories, findPageByPath } from '../data/routes';
 import { routeStatus } from '../data/routeStatus';
@@ -8,10 +7,6 @@ import { uses } from '../data/uses';
 import { now as contentNow } from '../content/now.content';
 import { uses as contentUses } from '../content/uses.content';
 import { readFileSync } from 'node:fs';
-import { commandInventory, findCommand } from '../terminal/commands';
-
-const input = () => screen.getByRole('textbox', { name: 'Linha de comando do terminal' });
-const log = () => document.querySelector<HTMLElement>('.term-log')!;
 
 beforeEach(() => sessionStorage.clear());
 
@@ -32,19 +27,6 @@ describe('rotas /agora e /setup (CE-06, CE-07)', () => {
     expect(now.items[0].text.pt).toContain('Specification-Driven Development');
     expect(uses).toEqual({ updated: null, groups: [] });
   });
-
-  it('os comandos existem nos dois idiomas, ligados à rota, e aparecem na ajuda', () => {
-    for (const [pt, en, route] of [
-      ['agora', 'now', 'agora'],
-      ['setup', 'uses', 'setup'],
-    ]) {
-      expect(findCommand(pt)).toBe(findCommand(en));
-      expect(commandInventory().find((c) => c.id === pt)).toMatchObject({
-        route,
-        hidden: false,
-      });
-    }
-  });
 });
 
 describe('/setup em construção', () => {
@@ -64,15 +46,6 @@ describe('/setup em construção', () => {
     renderApp('/en/uses');
     expect(screen.getByRole('heading', { level: 1, name: 'Setup' })).toBeInTheDocument();
     expect(screen.getByText('Under construction.')).toBeInTheDocument();
-  });
-
-  it('o terminal mostra o aviso e o par "ver no terminal / abrir página própria"', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await user.type(input(), 'setup{Enter}');
-    expect(within(log()).getByText('Em construção.')).toBeInTheDocument();
-    expect(within(log()).getByRole('button', { name: /abrir página própria/ })).toBeInTheDocument();
   });
 });
 
@@ -95,26 +68,6 @@ describe('/agora com conteúdo (CE-06)', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Now' })).toBeInTheDocument();
     expect(screen.getByText('Focus')).toBeInTheDocument();
     expect(screen.getByText(/updated on 2026-11-11/)).toBeInTheDocument();
-  });
-
-  it('o terminal mostra o mesmo conteúdo com o par de ações', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await user.type(input(), 'agora{Enter}');
-    expect(within(log()).getByText('Foco')).toBeInTheDocument();
-    expect(within(log()).getByRole('button', { name: /abrir página própria/ })).toBeInTheDocument();
-  });
-});
-
-describe('ls e cd', () => {
-  it('ls lista as duas páginas e cd abre', async () => {
-    const user = userEvent.setup();
-
-    renderApp();
-    await user.type(input(), 'ls{Enter}');
-    expect(within(log()).getByRole('link', { name: 'agora' })).toHaveAttribute('href', '/agora');
-    expect(within(log()).getByRole('link', { name: 'setup' })).toHaveAttribute('href', '/setup');
   });
 });
 

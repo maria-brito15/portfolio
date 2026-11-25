@@ -1,26 +1,61 @@
+// Página /terminal nova (spec 009, T2.4, TD-009, TD-012, TD-014). Renomeada para `TerminalPage.tsx` na
+// T3.1. O `main` vem da casca `bare` (002); aqui dentro, na ordem do foco: "Sair do terminal",
+// `h1`, dica, o terminal (só no cliente), a lista de páginas em texto normal e o aviso sem JavaScript.
+// O HTML estático traz tudo menos o terminal: um campo que não faz nada sem JavaScript enganaria.
+import { useId, useSyncExternalStore } from 'react';
+import { Link } from '../router';
 import { useLanguage } from '../i18n/LanguageContext';
-import { portfolio } from '../data/portfolio';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import CommandCatalog from '../components/CommandCatalog';
 import Terminal from '../terminal/Terminal';
-import { TerminalProvider } from '../terminal/TerminalSession';
+import { useTerminalHint } from '../terminal/hint';
+import { menuRoutes, pageHref } from '../terminal/sources';
 
-// O terminal do site, numa página própria (rota `bare`: a casca só dá a faixa e o `main`; a sessão
-// do terminal nasce aqui, T3.5): o selo,
-// a linha de comando e, logo abaixo, a documentação dos comandos (cada um roda com um clique).
+// `false` no HTML gerado e na hidratação, `true` depois (mesmo padrão do `NotFound`).
+const noop = () => () => {};
+
 export default function TerminalPage() {
   const { lang, t } = useLanguage();
-  const c = portfolio[lang];
+  const text = t.terminal;
+  const hydrated = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
+  // `true` quando a dica já foi vista em visita anterior: esconde, sem trocar o servidor (G-10).
+  const hintSeen = useTerminalHint();
+  const pagesId = useId();
 
   useDocumentMeta('terminal');
 
   return (
-    <TerminalProvider>
-      <div className="terminal-page" id="terminal">
-        <p className="t-dim terminal-badge">{c.hero.tag}</p>
-        <Terminal content={c.hero} />
-        <CommandCatalog title={t.ws.terminal.catalog} lead={t.ws.terminal.catalogLead} />
-      </div>
-    </TerminalProvider>
+    <div className="tpage">
+      <Link to={pageHref('home', lang)} className="tpage-exit">
+        {text.exit}
+      </Link>
+      <h1>{text.title}</h1>
+      <p className="tpage-hint t-dim" hidden={hintSeen}>
+        {text.hint}
+      </p>
+
+      {hydrated && <Terminal />}
+
+      <nav aria-labelledby={pagesId} className="tpage-pages">
+        <p id={pagesId} className="t-dim">
+          {text.pagesLabel}
+        </p>
+        <ul>
+          {menuRoutes(lang).map((route) => (
+            <li key={route.id}>
+              <Link to={route.href}>{route.label}</Link>
+              {route.desc ? <span className="t-dim"> {route.desc}</span> : null}
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <noscript>
+        <p>{text.noJs}</p>
+      </noscript>
+    </div>
   );
 }
