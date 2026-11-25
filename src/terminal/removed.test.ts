@@ -2,6 +2,7 @@
 // Os nomes removidos aparecem aqui como dado: a varredura de resíduo da T3.1 exclui este arquivo.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { ui } from '../i18n/ui';
 import { pathInLang, routeById } from '../data/routes';
 import { LANGS, type Lang } from '../types';
 import { COMMAND_IDS, type Block } from './blocks';
@@ -85,9 +86,6 @@ describe('o conjunto de comandos é exatamente os oito (V-05)', () => {
 // Este arquivo fica de fora (os nomes removidos são dado aqui).
 describe('resíduos do terminal antigo (T3.1)', () => {
   const root = process.cwd();
-  // `src/data/fortunes.ts` sai na T3.2 (CommandCatalog, RunButton e fortunes); a T3.2 tira esta exceção.
-  const PENDING_T3_2 = ['src/data/fortunes.ts'];
-
   function walk(dir: string, out: string[] = []): string[] {
     for (const name of readdirSync(dir)) {
       const full = join(dir, name);
@@ -104,9 +102,9 @@ describe('resíduos do terminal antigo (T3.1)', () => {
     .filter((f) => /\.(ts|tsx|css)$/.test(f) && !/\.test\.(ts|tsx)$/.test(f));
 
   it('nenhum arquivo de produção de src/ cita neofetch, fortune ou BootSequence', () => {
-    const hits = production
-      .filter((f) => !PENDING_T3_2.includes(f))
-      .filter((f) => /neofetch|fortune|BootSequence/i.test(readFileSync(join(root, f), 'utf8')));
+    const hits = production.filter((f) =>
+      /neofetch|fortune|BootSequence/i.test(readFileSync(join(root, f), 'utf8')),
+    );
 
     expect(hits).toEqual([]);
   });
@@ -136,5 +134,25 @@ describe('resíduos do terminal antigo (T3.1)', () => {
     );
 
     expect(css).not.toMatch(/animation|transition/);
+  });
+});
+
+// T3.2 (FR-011): o texto do terminal antigo e o catálogo de comandos saíram de ui.ts e ws.ts.
+describe('texto do terminal antigo removido (T3.2)', () => {
+  it('ui não tem o bloco term e ws não tem o bloco terminal, em PT e EN', () => {
+    for (const lang of LANG_LIST) {
+      expect('term' in ui[lang]).toBe(false);
+      expect('terminal' in ui[lang].ws).toBe(false);
+    }
+  });
+
+  it('src/data/fortunes.ts, CommandCatalog e RunButton não existem mais', () => {
+    for (const f of [
+      'src/data/fortunes.ts',
+      'src/components/CommandCatalog.tsx',
+      'src/components/RunButton.tsx',
+    ]) {
+      expect(() => statSync(join(process.cwd(), f))).toThrow();
+    }
   });
 });

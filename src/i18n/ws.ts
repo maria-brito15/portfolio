@@ -48,19 +48,6 @@ export const wsPt = {
     terminalOpen: 'Abrir o terminal →',
     terminalTry: 'experimente',
   },
-  terminal: {
-    catalog: 'Referência de comandos',
-    catalogLead:
-      'Clique para executar no terminal acima, ou digite o comando. Português e inglês funcionam igual.',
-    categories: {
-      navigation: 'Navegação',
-      pages: 'Páginas',
-      info: 'Informações',
-      personalize: 'Personalização',
-      fun: 'Experiências',
-    },
-    needsArg: 'precisa de argumento',
-  },
   github: {
     repos: 'Repositórios dos projetos',
     reposLead: 'Projetos deste portfólio que têm repositório público.',
@@ -124,19 +111,6 @@ export const wsEn: typeof wsPt = {
     terminalText: 'Every site command, with Tab to complete, history and clickable shortcuts.',
     terminalOpen: 'Open the terminal →',
     terminalTry: 'try',
-  },
-  terminal: {
-    catalog: 'Command reference',
-    catalogLead:
-      'Click to run in the terminal above, or type the command. Portuguese and English names work the same.',
-    categories: {
-      navigation: 'Navigation',
-      pages: 'Pages',
-      info: 'Information',
-      personalize: 'Personalization',
-      fun: 'Experiences',
-    },
-    needsArg: 'needs an argument',
   },
   github: {
     repos: 'Project repositories',

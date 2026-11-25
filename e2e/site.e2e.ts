@@ -127,12 +127,4 @@ test.describe('GitHub em números', () => {
       page.getByRole('region', { name: 'GitHub em números' }).getByText('8'),
     ).toBeVisible();
   });
-
-  test('comando stats no terminal', async ({ page }) => {
-    await prepare(page, 'dark');
-    await page.goto('/terminal');
-    await page.getByRole('textbox', { name: /Linha de comando/ }).fill('stats');
-    await page.keyboard.press('Enter');
-    await expect(page.locator('.term-log').getByText('321')).toBeVisible();
-  });
 });

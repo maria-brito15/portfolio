@@ -488,3 +488,67 @@ Verdict: PENDENTE (T5.1 e T5.2)
 - **R-T3.1-6 (resíduos de CSS e texto, sem remover):** `responsive.css` ainda tem regras de `t-run`, `t-ls`, `term-quick` e `term-input` que valiam só para o terminal antigo (R-T0.2-1); `fortunes.ts` e `terminalUrl` ficam para T3.2/T3.3; `ui.term`, `ws.terminal.*` e `t.ws.terminal.catalog*` ficam sem leitor até a T3.2. Pergunta: "A T3.2 deve também limpar as regras mortas de `responsive.css`?" (fora do escopo escrito; nada feito sem aprovação.)
 - **R-T3.1-7 (comentário inexato em InfoPages.test.tsx):** o comentário "Remover na 009: some junto com data/now.ts e data/uses.ts, que só o terminal ainda lê" ficou inexato: `Home.tsx`, `InfoBodies.tsx` e `routeStatus.ts` ainda leem `data/now` e `data/uses`. Não removi nada. Pergunta exata: "`data/now.ts` e `data/uses.ts` ficam (lidos por Home e routeStatus), e eu apago só o comentário e a equivalência 'descartável'?"
 - **Herdado:** R-T1.2-1 e R-T1.4-1 (estouro transitório de 174 B do 1º acesso) ficaram resolvidos por esta troca (99,9 KB), sem editar limite; a Duda só precisa dar ciência. As perguntas das T0.1 a T2.4 seguem em aberto, sem alteração.
+
+## T3.2 Remover o que fica fora de `src/terminal/` (CommandCatalog, RunButton, fortunes, `ui.term`), 2026-11-24
+
+Dependência T3.1: fechada (bloco acima). `node scripts/status.mjs check 009-terminal tasks:approved` saiu 0. `src/App.test.tsx` não foi tocado nesta tarefa (regra do diff alheio: sem edição, nada a registrar).
+
+### Já feito na T3.1 (conta como feito)
+`src/components/CommandCatalog.tsx`, `src/components/RunButton.tsx` e os ajustes de `App.test.tsx`, `Overlays.test.tsx`, `InfoPages.test.tsx`, `Workspace.test.tsx`, `appImports.test.ts` (caso `TerminalProvider`/`RunButton`/`CommandCatalog`).
+
+### Mapa de consumidores (antes de apagar)
+- `src/data/fortunes.ts`: `git grep fortunes|Fortune` sem leitor em `src`, `scripts`, `e2e` (só `removed.test.ts` e `match.test.ts`, que o citam como dado). Apagado.
+- `ui.term` (PT e EN): `git grep` sem leitor (`.term.`, `t.term`, `ui[...].term`); `tsc --noEmit` exit 0 depois de remover. Apagado.
+- `ws.terminal.*` (`catalog`, `catalogLead`, `categories`, `needsArg`): sem leitor desde a T3.1 (só o `CommandCatalog` os lia); `tsc` exit 0. Apagado em `wsPt` e `wsEn`.
+- `cmdbar.*` (ui.ts) e `ws.*` restantes: NÃO eram lidos só por eles; `cmdbar.*` não tem leitor nenhum hoje (nem do terminal antigo; é de outra feature), então fica fora do escopo da T3.2 e foi mantido.
+- `ws.home.terminalText|terminalOpen|terminalTry`: sem leitor, mas não estão na lista da T3.2 (`ws.terminal.*`); mantidos (ver R-T3.2-2).
+
+### Feito
+- Removidos: `src/data/fortunes.ts`; bloco `term` em `ui.ts` (pt e en, inclui `nav.*`, `firstVisit`, `try`, `degrees`, `hours`); bloco `terminal` em `ws.ts` (`wsPt`, `wsEn`); teste "comando stats no terminal" de `e2e/site.e2e.ts`.
+- `src/terminal/removed.test.ts`: tirada a exceção `PENDING_T3_2` da varredura de resíduo; novo bloco "texto do terminal antigo removido (T3.2)" (ui sem `term` e `ws` sem `terminal` em PT e EN; `fortunes.ts`, `CommandCatalog.tsx`, `RunButton.tsx` não existem).
+- Paridade PT/EN: `src/i18n` verde (as duas línguas perderam o mesmo bloco; `ui.terminal` novo intocado).
+- Não tocados: `terminalUrl`, `?cmd=`, `routes.ts`, `main.tsx`, `sections.ts` (T3.3), `data/now.ts`, `data/uses.ts`, `responsive.css`, comentário de `InfoPages.test.tsx`, `.status`.
+
+### Evidência
+```
+Claim: nenhum resíduo de produção dos nomes removidos (restam só dados de teste)
+Command: git grep -n -i -E "TerminalProvider|RunButton|CommandCatalog|fortunes" -- src e2e ':!src/terminal/removed.test.ts'
+Exit code: 0 (há resultado, não 1 como a spec espera)
+Summary: 2 linhas, ambas dado de teste de outras tarefas: `appImports.test.ts:11` (regex que PROÍBE `TerminalProvider`) e `match.test.ts:60` (lista de nomes desconhecidos, contém "fortunes"). Nenhum arquivo de produção. Ver R-T3.2-1.
+Verdict: PASS com ressalva (critério literal da spec não zera)
+```
+```
+Claim: tipos, paridade, resíduos e imports
+Command: npx tsc --noEmit ; npx vitest run src/terminal/removed.test.ts src/i18n src/appImports.test.ts
+Exit code: 0 e 0
+Summary: tsc sem erro; testes verdes.
+Verdict: PASS
+```
+```
+Claim: repositório verde
+Command: npm run verify
+Exit code: 0
+Summary: 5 etapas OK, `verify: OK em 227,4 s`. ORÇAMENTO excedido: suíte 93,7 s (limite 90 s) e total 227,4 s (limite 180 s); a T3.1 mediu 158,4 s; máquina carregada (outros processos). Limites não editados; exit 0.
+Verdict: PASS com ressalva (tempo)
+```
+```
+Claim: o 1º acesso baixou com a remoção de `ui.term`
+Command: npm run build:prova && node scripts/measureBundle.mjs dist-prova
+Exit code: 0 e 0 (saída: "measureBundle: OK (limites JS 100 KB, CSS 20 KB)"; o exit do 2º passou por `head`, vale a mensagem)
+Summary: JS do 1º acesso 98,5 KB gzip (antes 99,9 KB na T3.1; 99,6 KB na linha de base da T0.1), CSS 12,2 KB gzip (inalterado). Limites não editados.
+Verdict: PASS
+```
+```
+Claim: e2e removido ainda lista os demais testes
+Command: nenhum (Playwright negado)
+Exit code: n/a
+Summary: o teste foi apagado por edição; `tsc` e `eslint` (verify) cobrem o arquivo, mas o e2e não rodou.
+Verdict: PENDENTE (T5.1)
+```
+
+### Recomendações adotadas, a confirmar
+- **R-T3.2-1 (varredura literal não zera):** a verificação da T3.2 espera exit 1, mas `appImports.test.ts` (regex proibitiva) e `match.test.ts` (lista de nomes desconhecidos) citam os nomes como dado. Mantive. Pergunta exata: "Aceita que a varredura da T3.2/T5.3 exclua também `appImports.test.ts` e `match.test.ts` (dado de teste), ou prefere que eu reescreva esses dois para não citar os nomes?"
+- **R-T3.2-2 (chaves mortas fora da lista):** `ws.home.terminalText|terminalOpen|terminalTry` e `ui.cmdbar.*` não têm leitor. Não removi por não estarem na lista. Pergunta exata: "Removo `ws.home.terminal*` (do card antigo da Home) e `ui.cmdbar.*` (sem leitor, de outra feature) nesta frente?"
+- **R-T3.2-3 (`responsive.css`):** regras de `t-run`, `t-ls`, `term-quick` e `term-input` seguem (R-T3.1-6, sem resposta; fora do escopo escrito). `term-input` ainda é usada (`shell.css`, `GlobalOverlays`). Pergunta exata: "Removo as regras mortas `t-run`, `t-ls`, `term-quick` de `responsive.css`, mantendo `term-input`?"
+- **R-T3.2-4 (comentário "Remover na 009" em `InfoPages.test.tsx`):** a T3.2 não manda mexer; não alterei (R-T3.1-7 segue aberto). Pergunta: "Posso apagar só o comentário e a equivalência 'descartável'?"
+- **R-T3.2-5 (`.term-*` em `legacyHashes.test.tsx` e `e2e`):** `legacyHashes.test.tsx:61` checa `.term-screen` nulo (continua válido). Nada a fazer.
