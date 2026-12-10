@@ -454,3 +454,19 @@ Verdict:    PASS (com ressalva de orçamento de tempo)
   - `npm audit --omit=dev`: 0 vulnerabilidades. verify OK em 46,4 s, 2111 testes.
   - **Orçamento de JS (meta da 002, 100 KB gzip por página): estoura.** currículo 120,3 KB, acadêmico 113,2 KB, contato 101,3 KB (CSS 11,9 a 12,5 KB, dentro de 20 KB). O chunk de entrada sozinho tem 98,3 KB; o resto é conteúdo (projetos 8,6 KB, currículo 6,3 KB, experiências 2,8 KB) que cresceu com a 011. O SDK do EmailJS não entra (chunk próprio, conferido pelo checkDist). Pela regra da tarefa: **parar e propor**, sem editar a meta. Proposta à Duda: orçamento próprio de 125 KB para as seis páginas da 007 (como os 120 KB do catálogo e os 135 KB do estudo de caso), ou manter 100 KB e abrir trabalho para enxugar a entrada.
 - Verdict: PASS nas metas de LCP, CLS, INP, axe, Lighthouse e audit; orçamento de JS **pendente da Duda**
+
+## T6.1 Remoções, aceite final e Success Metrics (2026-12-10): PASS, com o orçamento de JS da T5.4 pendente da Duda
+- Remoções do design: `git grep -n -E "courseColumnsVisible|yearProgress|sections/portfolio/(Contact|About)" -- src scripts` → exit 1 (nada). Rotas `/sobre`, `/experiencias`, `/habilidades`: só em `netlify.toml` (301), testes e README (nota de redirecionamento). `@media print` fora de `print.css`: `tokens.css` (tokens da 002), `ui.css` (cartão e tabela genéricos, não do currículo), `sections.css` (`.gh-section`, GitHub); nenhum trata o currículo.
+- Ficaram (dono 009, o terminal ainda usa): `src/data/resume.ts`, `academics.ts`, `experiences.ts`, `profile.ts`, `skillTimeline.ts`, `now.ts`, `uses.ts`, `src/utils/resume.ts`, `src/utils/academics.ts` (`summarizeSemester`, `activitiesByYear`), `src/utils/academicTimeline.ts`, `InfoBodies` (em `InfoPages`).
+- Intocáveis: `git diff --stat fe34b2c^ HEAD -- src/pages/Services.tsx src/styles/services.css src/data/services.tsx netlify scripts/personalGuard.ts src/services/integrations .env.example` vazio (o que aparece em `main...HEAD` nesses caminhos vem dos commits da 002 e da 008, não da 007). `git ls-files src.zip` vazio (o arquivo não existe na árvore).
+- `npm run verify` 3 vezes, máquina ociosa: 44,2 s, 45,2 s, 44,8 s (suíte 15,8 s, 15,9 s, 16,4 s), todos exit 0. `npm run prova` exit 0 (T5.4). `node scripts/checkDist.mjs dist` exit 0.
+- Success Metrics:
+  - [x] Currículo, acadêmico e contato a até 2 cliques da home: `e2e/nojs.e2e.ts` "a até 2 cliques da home" (menu + link, PT e EN, 6 passed).
+  - [x] Impressão conferida, PDF gerado e lido: T5.3 (`e2e/resume-print.e2e.ts` e leitura registrada acima).
+  - [x] Formulário testado (vazio, e-mail inválido, armadilha, falha de rede, sucesso): `ContactForm.test.tsx` (T2.5) e `e2e/contact.e2e.ts` (T5.1).
+  - [x] axe sem violação; Lighthouse ≥ 95; zero segredo: `e2e/prova.e2e.ts` (48 axe), Lighthouse 1/1/1 (T5.4), `checkDist` (valores de prova e formatos de segredo, T5.1).
+  - [x] Média do semestre calculada e igual ao conteúdo: `Academics.test.tsx` ("média calculada do conteúdo").
+- Ações manuais da Duda (pendentes, fora do repositório): (1) restringir domínios no painel do EmailJS; (2) conferir que o template escapa o conteúdo e usa `reply_to`; (3) confirmar as três variáveis `VITE_EMAILJS_*` no Netlify.
+- Para a 010 (CSP): `connect-src` precisa de `https://api.emailjs.com`.
+- Pendente da Duda: orçamento de JS das seis páginas (T5.4).
+- Verdict: PASS (orçamento pendente)

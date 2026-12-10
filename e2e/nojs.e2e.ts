@@ -93,6 +93,42 @@ test.describe('com JavaScript', () => {
   }
 });
 
+// Success Metric da 007: currículo, acadêmico e contato a até 2 cliques da home (menu + link).
+test.describe('a até 2 cliques da home', () => {
+  for (const [home, links] of [
+    [
+      '/',
+      [
+        ['Currículo', '/curriculo'],
+        ['Acadêmico', '/academico'],
+        ['Contato', '/contato'],
+      ],
+    ],
+    [
+      '/en',
+      [
+        ['Resume', '/en/resume'],
+        ['Academics', '/en/academics'],
+        ['Contact', '/en/contact'],
+      ],
+    ],
+  ] as const) {
+    for (const [name, path] of links) {
+      test(`${home} → ${path}`, async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto(home);
+        await page.locator('.menu-button').click();
+        await page
+          .locator('.menu-panel[data-open]')
+          .getByRole('link', { name, exact: true })
+          .click();
+        await expect(page).toHaveURL(new RegExp(`${path}$`));
+        await expect(page.locator('main h1')).toBeVisible();
+      });
+    }
+  }
+});
+
 test.describe('redirecionamentos 301 da T3.1 no servidor de teste', () => {
   for (const [from, to] of [
     ['/sobre', '/curriculo#sobre'],
