@@ -19,6 +19,10 @@ export default function NotFound() {
     () => false,
   );
   const suggestions = suggestRoutes(hydrated ? path : '', lang);
+  // O endereço também só entra depois da hidratação: o HTML gerado é um só (`/404`) para todo
+  // endereço inexistente, e mostrar o caminho do servidor quebrava a hidratação (React #418,
+  // achado no e2e da spec 009, T5.1). Sem JavaScript, as linhas saem sem o caminho.
+  const shownPath = hydrated ? ` ${path}` : '';
 
   useDocumentMeta('notFound');
 
@@ -26,9 +30,9 @@ export default function NotFound() {
     <div className="not-found">
       <p className="term-line not-found-cmd">
         <Prompt />
-        <span className="t-input">cd {path}</span>
+        <span className="t-input">cd{shownPath}</span>
       </p>
-      <p className="not-found-cmd t-err">bash: cd: {path}: 404</p>
+      <p className="not-found-cmd t-err">bash: cd:{shownPath && `${shownPath}:`} 404</p>
       <h1>{t.notFound.title}</h1>
       <p>{t.notFound.text}</p>
       <div className="not-found-suggest">

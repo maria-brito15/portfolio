@@ -1,9 +1,10 @@
 // Tabelas do estudo de caso (spec 006, T4.3, TD-012, decisão 9 da Duda): `<table>` real, com
 // `<caption>` visualmente oculto (o nome da tabela), `th scope="col"` no cabeçalho e
 // `th scope="row"` na primeira coluna (o termo ou a decisão). Em tela estreita a tabela rola DENTRO
-// de uma região focável com nome (`role="region"`, `tabindex="0"`, `aria-labelledby` na legenda): é
-// a exigência do axe `scrollable-region-focusable`; a página não rola na horizontal.
-import { useId, type ReactNode } from 'react';
+// de uma região focável com nome (`role="region"`, `tabindex="0"`, `aria-label` "<título> (tabela)"): é
+// a exigência do axe `scrollable-region-focusable`; a página não rola na horizontal. O nome da região
+// não pode ser igual ao da seção que a contém (axe `landmark-unique`), por isso o sufixo.
+import type { ReactNode } from 'react';
 import type { CaseDecision } from '../../content/schema/case';
 import { caseText } from '../../i18n/caseText';
 import type { Lang } from '../../types';
@@ -13,17 +14,19 @@ interface ScrollTableProps {
   caption: string;
   head: ReactNode;
   children: ReactNode;
+  lang: Lang;
 }
 
-export function ScrollTable({ caption, head, children }: ScrollTableProps) {
-  const captionId = useId();
-
+export function ScrollTable({ caption, head, children, lang }: ScrollTableProps) {
   return (
-    <div className="case-table-wrap" role="region" tabIndex={0} aria-labelledby={captionId}>
+    <div
+      className="case-table-wrap"
+      role="region"
+      tabIndex={0}
+      aria-label={`${caption} (${caseText[lang].table})`}
+    >
       <table className="case-table">
-        <caption id={captionId} className="sr-only">
-          {caption}
-        </caption>
+        <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>{head}</tr>
         </thead>
@@ -47,6 +50,7 @@ export function DecisionsTable({ decisions, caption, lang }: DecisionsTableProps
   return (
     <ScrollTable
       caption={caption}
+      lang={lang}
       head={
         <>
           <th scope="col">{head.decision}</th>

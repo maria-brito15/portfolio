@@ -69,7 +69,13 @@ async function run(page: Page, text: string) {
 const watchConsole = (page: Page) => {
   const messages: string[] = [];
 
-  page.on('console', (m) => ['warning', 'error'].includes(m.type()) && messages.push(m.text()));
+  page.on('console', (m) => {
+    if (!['warning', 'error'].includes(m.type())) return;
+    // A 404 responde o próprio documento com status 404 (é o contrato da rota): o Chrome sempre
+    // registra isso no console. Só esse aviso, e só para o endereço do documento, é ignorado.
+    if (m.text().startsWith('Failed to load resource') && m.location().url === page.url()) return;
+    messages.push(m.text());
+  });
   page.on('pageerror', (e) => messages.push(e.message));
 
   return messages;

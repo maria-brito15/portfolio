@@ -68,6 +68,7 @@ export function CaseBlockView({ block, lang, title }: BlockProps) {
       return (
         <ScrollTable
           caption={title}
+          lang={lang}
           head={
             <>
               <th scope="col">{block.headers[0][lang]}</th>

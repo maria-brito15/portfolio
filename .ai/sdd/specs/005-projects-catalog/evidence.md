@@ -148,3 +148,10 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0; 0
 - Summary: 10 testes verdes (passa no limite novo, reprova no antigo, argumentos inválidos). Medido: JS 107,0 KB (lista) e 106,3 KB (detalhe) gzip, CSS 15,3 KB; entrada 98,1 KB. Dentro de 110 KB. NÃO feitos: limites por chunk (página ≤ 8 KB, compartilhado ≤ 6 KB, `catalog.css` ≤ 4 KB), `--pages` em `lighthouseRun.mjs`/`inpRun.mjs`, roteiro de INP e CLS com `?stack=react` (precisam de Chrome, negado).
 - Verdict: PARCIAL
+
+### T5.1 (execução, 2026-12-10, ambiente na nuvem com Chrome)
+- Claim: o e2e escrito na T5.1 rodou pela primeira vez, no Chrome do ambiente (`channel: 'chrome'`), sobre o `dist-prova`. Nenhum ajuste no `catalog.e2e.ts` foi preciso.
+- Command: `npm run build:prova && npx playwright test --project=shell`
+- Exit code: 0
+- Summary: `catalog.e2e.ts` 36 de 36 passam (2 temas × 2 idiomas: teclado, chip de 44 px, foco no "Resultados", idioma no detalhe, voltar com `?stack=`, axe, console, query maliciosa fora do DOM, mesma origem, 390 px). Projeto `shell` inteiro: 154 de 154.
+- Verdict: PASS

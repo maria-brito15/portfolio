@@ -19,6 +19,9 @@ const text = {
     // Botões (`case.back`, `case.talk`).
     back: '← Voltar aos projetos',
     talk: 'Vamos conversar sobre isso →',
+    // Nome da região rolável da tabela (`case.table`): "<título> (tabela)". Texto novo (axe
+    // `landmark-unique`: a região não pode ter o mesmo nome da seção que a contém), fora do dourado.
+    table: 'tabela',
   },
   en: {
     index: 'In this case study',
@@ -27,6 +30,7 @@ const text = {
     decisions: { decision: 'Decision', gain: 'Gain', cost: 'Cost accepted' },
     back: '← Back to projects',
     talk: "Let's talk about it →",
+    table: 'table',
   },
 } as const;
 

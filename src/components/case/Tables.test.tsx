@@ -56,7 +56,7 @@ describe('DecisionsTable (T4.3, V-03)', () => {
   it('a tabela fica numa região focável com nome (axe scrollable-region-focusable)', () => {
     render(<DecisionsTable decisions={kase.decisions} caption="Trade-offs" lang="pt" />);
 
-    const region = screen.getByRole('region', { name: 'Trade-offs' });
+    const region = screen.getByRole('region', { name: 'Trade-offs (tabela)' });
 
     expect(region).toHaveAttribute('tabindex', '0');
     expect(region).toHaveClass('case-table-wrap');
@@ -97,7 +97,7 @@ describe('tabela de termos (T4.3)', () => {
   it('região focável com nome também na tabela de termos', () => {
     render(<CaseBlocks title="Glossário" blocks={[terms]} lang="en" />);
 
-    const region = screen.getByRole('region', { name: 'Glossário' });
+    const region = screen.getByRole('region', { name: 'Glossário (table)' });
 
     expect(region).toHaveAttribute('tabindex', '0');
   });

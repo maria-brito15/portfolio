@@ -844,3 +844,12 @@ Não alterado: o `.status` segue `tasks:approved` (a promoção para `implementa
 
 ### Estado da T5.3
 PARCIAL: varredura de resíduos (com ressalva R-T5.3-1) e `verify` PASS; leitor de tela, e2e (T5.1) e Lighthouse/CLS/LCP (T5.2) PENDENTES da Duda. A T5.3 não está fechada e o `.status` não foi tocado.
+
+## T5.1 (execução, 2026-12-10, ambiente na nuvem com Chrome)
+- Claim: o e2e do terminal rodou pela primeira vez. Falharam 4 testes (o de "console limpo em 390 px" da 404, nos 2 temas × 2 idiomas), com 2 causas:
+  1. **Defeito real (React #418, hidratação):** a 404 pré-renderizada é uma só (`/404`) e mostrava `cd /404` e `bash: cd: /404: 404`; no cliente o caminho é o endereço pedido, e o texto diferente quebrava a hidratação. Correção em `src/pages/NotFound.tsx`: o caminho só entra depois da hidratação, como as sugestões já faziam (TD-022). Sem JavaScript, as linhas saem sem caminho (`cd`, `bash: cd: 404`).
+  2. **Falso positivo do teste:** o Chrome sempre registra "Failed to load resource: 404" para o próprio documento da 404, que responde 404 de propósito. `watchConsole` em `e2e/terminal.e2e.ts` passa a ignorar só esse aviso e só para o endereço do documento.
+- Command: `npx playwright test --project=shell` (antes e depois); `npx vitest run src/pages/NotFound.test.tsx`
+- Exit code: 1 (antes: 8 falhas no projeto, 4 delas daqui); 0 (depois: 154 de 154; `terminal.e2e.ts` 52 de 52); 0
+- Summary: teclado, axe, 404, INP e console limpo passam nos 2 temas e 2 idiomas.
+- Verdict: PASS

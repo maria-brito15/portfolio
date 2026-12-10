@@ -148,3 +148,10 @@ Um bloco por tarefa (conventions.md). `.status` não é tocado por quem implemen
 - Summary: o modo automático negou abrir o Chrome neste ambiente, então os e2e e o Lighthouse não rodaram. Os seletores (`.case-toc`, `.case-body`, `[tabindex="0"]`, `.theme-btn`) foram lidos do código, não observados no navegador. verify OK em 91,6 s.
 - **Para a Duda rodar:** `npm run build:prova && npx playwright test --project=shell e2e/case.e2e.ts` e depois o Lighthouse nas duas URLs; olhar as capturas em `e2e/shots/`.
 - Verdict: PENDENTE (escrito, não executado)
+
+### T5.4 (execução, 2026-12-10, ambiente na nuvem com Chrome)
+- Claim: o e2e do caso rodou pela primeira vez. A 1ª execução achou um defeito real: axe `landmark-unique` nas 4 combinações (tema × idioma). A região rolável da tabela (`role="region"`) tinha o mesmo nome da `<section>` que a contém (as duas apontavam para o título da seção). Correção: a região passa a se chamar "<título> (tabela)" / "<title> (table)" por `aria-label` (o design §TD-012 já pedia `aria-label`; o `<caption>` continua com o título). Texto novo de interface: `caseText.table` (PT "tabela", EN "table"), fora do dourado porque é atributo, não texto da página. **Recomendação adotada, a confirmar pela Duda.**
+- Command: `npx playwright test --project=shell e2e/case.e2e.ts` (antes e depois); `npx vitest run src/components/case src/i18n/caseText.test.ts`
+- Exit code: 1 (antes: 4 falhas, todas `landmark-unique`); 0 (depois: 16 de 16); 0
+- Summary: depois da correção, os 16 testes do caso passam (390 px, índice, tabela rolando na região focável, teclado no índice, axe, console). `Tables.test.tsx` passou a esperar o nome novo da região.
+- Verdict: PASS
