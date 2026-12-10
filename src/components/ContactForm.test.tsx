@@ -1,188 +1,271 @@
-import { screen, waitFor, fireEvent } from '@testing-library/react';
+// Spec 007, T2.5 e T2.6: formulário de contato (validação, contador, armadilha, estados, fallback sem
+// JavaScript). O serviço de e-mail é simulado: nada sai para a rede.
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderToString } from 'react-dom/server';
 import { vi } from 'vitest';
-import { renderApp } from '../test/helpers';
-import { EmailNotConfiguredError } from '../services/emailService';
+import { contact } from '../content/contact.content';
+import { LanguageProvider } from '../i18n/LanguageContext';
+import { RouterProvider } from '../router';
+import { CONTACT_LIMITS } from '../utils/validateContact';
+import ContactForm, { TRAP_FIELD_NAME } from './ContactForm';
 
-// Função simples (não vi.fn): o vitest 5 reporta como erro não tratado qualquer
-// rejeição devolvida por um mock, mesmo quando o componente a captura.
 type User = ReturnType<typeof userEvent.setup>;
 
+// Função simples (não vi.fn): o vitest reporta como erro não tratado a rejeição devolvida por um mock.
 let impl: (...args: unknown[]) => unknown;
 const calls: unknown[][] = [];
-const send = (...args: unknown[]) => {
-  calls.push(args);
-
-  return impl(...args);
-};
+let preloads = 0;
 
 vi.mock('../services/emailService', () => ({
   EmailNotConfiguredError: class EmailNotConfiguredError extends Error {},
-  classifySendError: (e: { name?: string; notConfigured?: boolean; status?: number } | null) =>
-    e?.name === 'EmailNotConfiguredError' || e?.notConfigured
+  classifySendError: (e: { notConfigured?: boolean; status?: number } | null) =>
+    e?.notConfigured
       ? 'not-configured'
       : e?.status === 429
         ? 'rate-limited'
         : e?.status === 0
           ? 'network'
           : 'error',
-  sendContactMessage: (...args: unknown[]) => send(...args),
+  preloadEmailService: () => {
+    preloads += 1;
+  },
+  sendContactMessage: (...args: unknown[]) => {
+    calls.push(args);
+
+    return impl(...args);
+  },
 }));
 
-async function fill(
-  user: User,
-  { name = 'Ana Souza', email = 'ana@exemplo.com', message = 'Gostei do portfólio!' } = {},
-) {
-  if (name) await user.type(screen.getByLabelText('Nome'), name);
-  if (email) await user.type(screen.getByLabelText('E-mail'), email);
-  if (message) await user.type(screen.getByLabelText('Mensagem'), message);
+const MAILTO = contact.email;
+
+function view(lang: 'pt' | 'en' = 'pt') {
+  return render(
+    <RouterProvider initial={lang === 'pt' ? '/contato' : '/en/contact'}>
+      <LanguageProvider>
+        <ContactForm mailto={MAILTO} />
+      </LanguageProvider>
+    </RouterProvider>,
+  );
 }
 
-describe('formulário de contato', () => {
-  beforeEach(() => {
-    calls.length = 0;
-    impl = () => Promise.resolve({ status: 200 });
-  });
+const nameField = () => screen.getByLabelText('Nome');
+const emailField = () => screen.getByLabelText('E-mail');
+const messageField = () => screen.getByLabelText('Mensagem');
+const submit = () => screen.getByRole('button', { name: 'Enviar mensagem' });
 
-  it('mostra erros acessíveis e não envia quando o formulário é inválido', async () => {
+async function fill(user: User, message = 'Gostei muito do portfólio!') {
+  await user.type(nameField(), 'Ana Souza');
+  await user.type(emailField(), 'ana@exemplo.com');
+  fireEvent.change(messageField(), { target: { value: message } });
+}
+
+beforeEach(() => {
+  calls.length = 0;
+  preloads = 0;
+  impl = () => Promise.resolve({ status: 200 });
+});
+
+describe('ContactForm: validação (T2.5)', () => {
+  it('vazio: erro com ícone e texto ligado ao campo, foco no primeiro inválido, sem chamada', async () => {
     const user = userEvent.setup();
 
-    renderApp('/contato');
-    await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
-    expect(screen.getByText('Informe seu nome.')).toBeInTheDocument();
-    expect(screen.getByLabelText('Nome')).toHaveAttribute('aria-invalid', 'true');
-    expect(screen.getByLabelText('Nome')).toHaveFocus();
+    view();
+    await user.click(submit());
+
+    expect(nameField()).toHaveAttribute('aria-invalid', 'true');
+    expect(nameField()).toHaveFocus();
+
+    const errorId = nameField().getAttribute('aria-describedby')!;
+    const error = document.getElementById(errorId)!;
+
+    expect(error).toHaveTextContent('Informe seu nome.');
+    expect(error.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
     expect(calls).toHaveLength(0);
   });
 
-  it('valida o formato do e-mail e limpa o erro ao corrigir', async () => {
+  it('"a@" é e-mail inválido; o erro some quando o campo fica válido', async () => {
     const user = userEvent.setup();
 
-    renderApp('/contato');
-    await fill(user, { email: 'ana@' });
-    await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
-    expect(screen.getByText(/e-mail válido/)).toBeInTheDocument();
-    await user.type(screen.getByLabelText('E-mail'), 'exemplo.com');
-    expect(screen.queryByText(/e-mail válido/)).not.toBeInTheDocument();
+    view();
+    await user.type(nameField(), 'Ana Souza');
+    await user.type(emailField(), 'a@');
+    await user.type(messageField(), 'Mensagem longa o bastante');
+    await user.click(submit());
+
+    expect(emailField()).toHaveAttribute('aria-invalid', 'true');
+    expect(emailField()).toHaveFocus();
+    expect(calls).toHaveLength(0);
+
+    await user.type(emailField(), 'exemplo.com');
+    expect(emailField()).toHaveAttribute('aria-invalid', 'false');
   });
 
-  it('envia, mostra carregamento, confirma e limpa os campos', async () => {
+  it('contador "N / 5000" sem maxLength; 4999 e 5000 passam, 5001 vira erro e é recusado', async () => {
     const user = userEvent.setup();
-    let resolve!: (value: unknown) => void;
+    const max = CONTACT_LIMITS.message.max;
 
-    impl = () => new Promise<unknown>((r) => (resolve = r));
-    renderApp('/contato');
-    await fill(user);
-    await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
-    expect(calls).toEqual([
-      [{ name: 'Ana Souza', email: 'ana@exemplo.com', message: 'Gostei do portfólio!' }],
-    ]);
+    view();
+    expect(messageField()).not.toHaveAttribute('maxLength');
+    await fill(user, 'x'.repeat(max - 1));
+    expect(screen.getByText(`${max - 1} / ${max}`)).toBeInTheDocument();
+    fireEvent.change(messageField(), { target: { value: 'x'.repeat(max) } });
+    expect(messageField()).toHaveAttribute('aria-invalid', 'false');
 
-    const busy = screen.getByRole('button', { name: 'Enviando…' });
-
-    expect(busy).toBeDisabled();
-    resolve({ status: 200 });
-    expect(await screen.findByText(/Mensagem enviada!/)).toBeInTheDocument();
-    expect(screen.getByLabelText('Nome')).toHaveValue('');
+    // colar acima do limite não corta o texto
+    fireEvent.change(messageField(), { target: { value: 'x'.repeat(max + 1) } });
+    expect(messageField()).toHaveValue('x'.repeat(max + 1));
+    expect(messageField()).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByText('Passou do limite em 1 caractere.')).toBeInTheDocument();
+    await user.click(submit());
+    expect(calls).toHaveLength(0);
   });
 
-  it('informa a falha e preserva o que foi digitado', async () => {
-    const user = userEvent.setup();
-    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-
-    impl = () => Promise.reject(new Error('rede'));
-    renderApp('/contato');
-    await fill(user);
-    await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
-    expect(await screen.findByText(/Não foi possível enviar/)).toBeInTheDocument();
-    expect(screen.getByLabelText('Mensagem')).toHaveValue('Gostei do portfólio!');
-    spy.mockRestore();
-  });
-
-  it('avisa que o envio está inativo, sem simular sucesso, e preserva o texto', async () => {
+  it('validação custa bem menos que 200 ms', async () => {
     const user = userEvent.setup();
 
-    impl = () =>
-      Promise.reject(Object.assign(new EmailNotConfiguredError(), { notConfigured: true }));
-    renderApp('/contato');
-    await fill(user);
-    await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
-    expect(await screen.findByText(/ainda não está ativo/)).toBeInTheDocument();
-    expect(screen.queryByText(/Mensagem enviada!/)).not.toBeInTheDocument();
-    expect(screen.getByLabelText('Mensagem')).toHaveValue('Gostei do portfólio!');
-    expect(calls).toHaveLength(1);
-  });
+    view();
+    fireEvent.change(messageField(), { target: { value: 'y'.repeat(5000) } });
 
-  it('não envia duas vezes quando o botão é acionado repetidamente durante o envio', async () => {
-    const user = userEvent.setup();
-    let resolve!: (value: unknown) => void;
+    const start = performance.now();
 
-    impl = () => new Promise<unknown>((r) => (resolve = r));
-    renderApp('/contato');
-    await fill(user);
-
-    const form = screen
-      .getByRole('button', { name: 'Enviar mensagem' })
-      .closest<HTMLFormElement>('form')!;
-
-    fireEvent.submit(form);
-    fireEvent.submit(form);
-    fireEvent.submit(form);
-    expect(calls).toHaveLength(1);
-    resolve({ status: 200 });
-    await screen.findByText(/Mensagem enviada!/);
-  });
-
-  it('mostra mensagens distintas para falta de conexão e limite de envios', async () => {
-    const user = userEvent.setup();
-    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-
-    impl = () => Promise.reject({ status: 0, text: '' });
-    renderApp('/contato');
-    await fill(user);
-    await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
-    expect(await screen.findByText(/Sem conexão/)).toBeInTheDocument();
-    impl = () => Promise.reject({ status: 429, text: 'Too Many Requests' });
-    await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
-    expect(await screen.findByText(/Aguarde alguns segundos/)).toBeInTheDocument();
-    expect(screen.getByLabelText('Nome')).toHaveValue('Ana Souza');
-    spy.mockRestore();
-  });
-
-  it('descarta envio quando o campo-armadilha é preenchido (bot)', () => {
-    renderApp('/contato');
-
-    const form = screen
-      .getByRole('button', { name: 'Enviar mensagem' })
-      .closest<HTMLFormElement>('form')!;
-
-    fireEvent.change(form.elements.namedItem('website') as HTMLInputElement, {
-      target: { value: 'http://spam' },
+    await act(async () => {
+      fireEvent.click(submit());
     });
-    fireEvent.submit(form);
-    expect(calls).toHaveLength(0);
+    expect(performance.now() - start).toBeLessThan(200);
+    void user;
   });
+});
 
-  it('campos têm rótulo, obrigatoriedade e limites; a armadilha fica oculta ao teclado e a leitores de tela', () => {
-    renderApp('/contato');
-    expect(screen.getByLabelText('Nome')).toHaveAttribute('maxlength', '100');
-    expect(screen.getByLabelText('Mensagem')).toHaveAttribute('maxlength', '5000');
-    for (const label of ['Nome', 'E-mail', 'Mensagem']) {
-      expect(screen.getByLabelText(label)).toHaveAttribute('aria-required', 'true');
-    }
-
-    const trap = document.querySelector<HTMLElement>('input[name="website"]')!;
-
-    expect(trap).toHaveAttribute('tabindex', '-1');
-    expect(trap.closest<HTMLElement>('[aria-hidden="true"]')!).not.toBeNull();
-  });
-
-  it('mensagens de erro seguem o idioma escolhido', async () => {
+describe('ContactForm: envio e estados (T2.5)', () => {
+  it('sucesso: só os 3 campos aparados seguem, confirmação e campos vazios', async () => {
     const user = userEvent.setup();
 
-    renderApp('/contato');
-    await user.click(screen.getByRole('link', { name: 'EN' }));
-    await user.click(screen.getByRole('button', { name: 'Send message' }));
-    await waitFor(() => expect(screen.getByText('Please enter your name.')).toBeInTheDocument());
+    view();
+    await fill(user);
+    await user.click(submit());
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Mensagem enviada!'));
+    expect(calls).toEqual([
+      [{ name: 'Ana Souza', email: 'ana@exemplo.com', message: 'Gostei muito do portfólio!' }],
+    ]);
+    expect(nameField()).toHaveValue('');
+    expect(messageField()).toHaveValue('');
+  });
+
+  it.each([
+    ['rede', { status: 0 }, 'Sem conexão'],
+    ['429', { status: 429 }, 'Aguarde alguns segundos'],
+    ['erro', { status: 500 }, 'Não foi possível enviar'],
+    ['não configurado (igual a erro)', { notConfigured: true }, 'Não foi possível enviar'],
+  ])('falha (%s): mantém o texto e oferece o mailto: sem parâmetros', async (_, error, text) => {
+    const user = userEvent.setup();
+
+    impl = () => ({ then: (_ok: unknown, fail: (e: unknown) => void) => fail(error) });
+    view();
+    await fill(user);
+    await user.click(submit());
+
+    const status = await screen.findByText(new RegExp(text));
+
+    expect(status.querySelector('a')).toHaveAttribute('href', MAILTO);
+    expect(MAILTO).not.toContain('?');
+    expect(messageField()).toHaveValue('Gostei muito do portfólio!');
+  });
+
+  it('durante o envio: aria-disabled e readOnly, nunca disabled; dois cliques = uma chamada', async () => {
+    const user = userEvent.setup();
+    let release: (value: unknown) => void = () => undefined;
+
+    impl = () => new Promise((resolve) => (release = resolve));
+    view();
+    await fill(user);
+    await act(async () => {
+      fireEvent.click(submit());
+      fireEvent.click(submit());
+    });
+
+    expect(submit()).toHaveAttribute('aria-disabled', 'true');
+    expect(submit()).not.toBeDisabled();
+    expect(nameField()).toHaveAttribute('readOnly');
+    expect(calls).toHaveLength(1);
+    await act(async () => release({ status: 200 }));
+  });
+
+  it('pré-carrega o serviço no primeiro foco de campo, uma vez', async () => {
+    const user = userEvent.setup();
+
+    view();
+    expect(preloads).toBe(0);
+    await user.click(nameField());
+    await user.click(emailField());
+    expect(preloads).toBe(1);
+  });
+
+  it('a região de estado existe desde a primeira renderização', () => {
+    view();
+    expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
+  });
+});
+
+describe('ContactForm: armadilha (T2.5, Q-D6)', () => {
+  it('inert, aria-hidden, fora do Tab e com nome que o preenchimento automático não reconhece', () => {
+    const { container } = view();
+    const trap = container.querySelector(`input[name="${TRAP_FIELD_NAME}"]`)!;
+    const box = trap.closest('.hp-field')!;
+
+    expect(box).toHaveAttribute('aria-hidden', 'true');
+    expect(box).toHaveAttribute('inert');
+    expect(trap).toHaveAttribute('tabindex', '-1');
+    expect(trap).toHaveAttribute('autocomplete', 'off');
+    expect(['website', 'url', 'company', 'phone', 'email', 'name']).not.toContain(TRAP_FIELD_NAME);
+  });
+
+  it('preenchida: nenhuma chamada, confirmação normal e formulário vazio', async () => {
+    const user = userEvent.setup();
+    const { container } = view();
+
+    await fill(user);
+    fireEvent.change(container.querySelector(`input[name="${TRAP_FIELD_NAME}"]`)!, {
+      target: { value: 'bot' },
+    });
+    await user.click(submit());
+
+    expect(calls).toHaveLength(0);
+    expect(screen.getByRole('status')).toHaveTextContent('Mensagem enviada!');
+    expect(nameField()).toHaveValue('');
+  });
+});
+
+describe('ContactForm: sem JavaScript (T2.6)', () => {
+  it('o HTML do servidor traz formulário e aviso com o mailto:, sem data-ready', () => {
+    const html = renderToString(
+      <RouterProvider initial="/contato">
+        <LanguageProvider>
+          <ContactForm mailto={MAILTO} />
+        </LanguageProvider>
+      </RouterProvider>,
+    );
+
+    expect(html).toContain('class="contact-form-wrap"');
+    expect(html).not.toContain('data-ready');
+    expect(html).toContain('class="contact-fallback"');
+    expect(html).toContain(`href="${MAILTO}"`);
+    expect(html).toContain('<form');
+  });
+
+  it('depois de montar, o contêiner ganha data-ready', () => {
+    const { container } = view();
+
+    expect(container.querySelector('.contact-form-wrap')).toHaveAttribute('data-ready');
+  });
+
+  it('EN: textos em inglês', () => {
+    const { container } = view('en');
+
+    expect(within(container).getByRole('button', { name: 'Send message' })).toBeInTheDocument();
+    expect(container.querySelector('.contact-fallback')).toHaveTextContent(
+      'The form needs JavaScript',
+    );
   });
 });

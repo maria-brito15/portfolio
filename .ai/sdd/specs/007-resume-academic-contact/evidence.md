@@ -380,3 +380,19 @@ Verdict:    PASS (com ressalva de orçamento de tempo)
 6. **Fora do que a T2.4 mexe:** `legacyHashes`/`sections.ts` e a entrada `contato` de `LEGACY_PAGES` em `routes.ts` não foram tocados (T3.1 trata `sobre`/`experiencias`/`habilidades`).
 
 **PENDENTE (CSS/navegador, Playwright/Chrome/Lighthouse negados):** aparência dos canais e da página sem CSS próprio (T2.5 cria `contact.css`); alvo de toque ≥ 44 px dos links; axe e Lighthouse de `/contato` (T5.4); `/contato` sem JavaScript com os canais no HTML pré-renderizado (T5.2; o HTML vem do `Contact` agora e `prerender.test.ts` passou, mas não confere o `mailto:` por rota, isso é da T2.6).
+
+## T2.5 `ContactForm`: validação, contador, armadilha e estados (2026-12-10): PASS
+- Base: o trabalho não commitado que veio no zip (ContactForm, `contact.css`, `counter`/`overLimit` em `ui.ts`, CSS do formulário saindo de `sections.css`), guardado sem revisão na branch `wip/zip-nao-commitado` e trazido para cá revisado. A branch `rebuild/sdd-007` tem outra T2.5 sobre uma base divergente; não foi usada.
+- Claim: `<form noValidate>`; rótulos, `autocomplete`, `aria-invalid`, `aria-describedby`; erro com ícone SVG `aria-hidden` e texto; foco no 1º inválido; o erro some quando o campo fica válido; contador "N / 5000" de `CONTACT_LIMITS`, sem `maxLength`, acima do limite "Passou do limite em N caracteres" e envio recusado; armadilha `inert` + `aria-hidden` com nome `hp_ack` checada antes da validação (preenchida = 0 chamadas, confirmação normal e formulário vazio); `role="status"` desde a 1ª renderização; envio com `aria-disabled` + `readOnly` (nunca `disabled`) e trava síncrona; `not-configured` mostra o mesmo que `error`; falhas mantêm o texto e oferecem `mailto:` sem parâmetros; pré-carga do SDK no 1º foco; só `{ name, email, message }` aparados seguem ao serviço.
+- Command: `npx vitest run src/components/ContactForm.test.tsx src/pages/Contact.test.tsx scripts/parity.test.ts`; `npm run verify`
+- Exit code: 0; 0
+- Summary: 41 testes (a `ContactForm.test.tsx` foi reescrita: vazio, `a@`, 4999/5000/5001, colar sem corte, < 200 ms, sucesso, rede, 429, erro, não configurado, duplo clique, pré-carga, armadilha). `contrast.test.ts` passou a ler o formulário em `contact.css` (token `--control-border`). verify OK em 44,8 s.
+- Recomendação adotada, a confirmar: texto EN de "Passou do limite" ("Over the limit by N characters") veio da WIP e não existia antes.
+- Verdict: PASS
+
+## T2.6 Fallback `mailto:` sem JavaScript e espaço reservado (2026-12-10): PASS
+- Claim: o servidor rende o formulário e o aviso ("O formulário precisa de JavaScript. Escreva direto para <e-mail>"); o contêiner recebe `data-ready` em `useEffect`; o CSS mostra o aviso sem `data-ready` e o formulário com ele; o contêiner reserva 660 px (< 600 px de largura) e 620 px (≥ 600 px), medidos no Chrome (formulário + margem: 605 a 645 px e ~610 px). Sem `<noscript>`.
+- Command: `npx vitest run src/components/ContactForm.test.tsx scripts/prerender.test.ts`; `node scripts/lighthouseRun.mjs --seo /contato /en/contact`
+- Exit code: 0; 0
+- Summary: `renderToString` traz formulário e aviso com o `mailto:`, sem `data-ready`; depois de montar, `data-ready` presente; `prerender.test.ts` confere o `mailto:` nas duas rotas. Lighthouse: LCP 1052 ms, CLS 0, acessibilidade, boas práticas e SEO 1.
+- Verdict: PASS

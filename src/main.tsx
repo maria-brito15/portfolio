@@ -8,6 +8,7 @@ import './styles/responsive.css';
 import './styles/shell.css';
 import './styles/personal.css';
 import './styles/resume.css';
+import './styles/contact.css';
 import { announceInConsole } from './utils/consoleMessage';
 
 announceInConsole();

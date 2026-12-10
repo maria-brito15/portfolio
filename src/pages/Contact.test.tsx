@@ -93,10 +93,12 @@ describe('contato, ContactView', () => {
       </RouterProvider>,
     );
 
-    expect(screen.getByRole('link', { name: /fixture@exemplo\.com/ })).toHaveAttribute(
-      'href',
-      'mailto:fixture@exemplo.com',
-    );
+    // o canal de e-mail e o aviso sem JavaScript do formulário (T2.6) usam o mesmo endereço
+    expect(
+      within(document.getElementById('canais')!).getByRole('link', {
+        name: /fixture@exemplo\.com/,
+      }),
+    ).toHaveAttribute('href', 'mailto:fixture@exemplo.com');
     expect(screen.getByText('github.com/fixture')).toBeInTheDocument();
     expect(screen.getByText('linkedin.com/in/fixture')).toBeInTheDocument();
   });

@@ -6,7 +6,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useLanguage } from '../i18n/LanguageContext';
 
 // Contato (spec 007, T2.4, FR-007, FR-013). Só lê o contato da 003; título, frase de abertura e nota
-// vêm de `ui.ts`. O formulário atual segue na página até a T2.5 o reescrever; o fallback sem JavaScript é da T2.6.
+// vêm de `ui.ts`. O formulário (T2.5) recebe o `mailto:` do contato; o fallback sem JavaScript é da T2.6.
 export const CONTACT_SECTION_IDS = { channels: 'canais' } as const;
 
 export function ContactView({ content }: { content: ContentContact }) {
@@ -27,8 +27,7 @@ export function ContactView({ content }: { content: ContentContact }) {
         <p className="doc-muted">{c.replyNote}</p>
       </section>
 
-      {/* T2.5 reescreve o formulário no lugar; até lá fica o atual, sem mudança. */}
-      <ContactForm />
+      <ContactForm mailto={content.email} />
     </div>
   );
 }

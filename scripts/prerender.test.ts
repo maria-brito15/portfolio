@@ -206,3 +206,18 @@ describe('o conteúdo vem inteiro no HTML, sem JavaScript (FR-028)', () => {
     },
   );
 });
+
+describe('contato sem JavaScript (spec 007, T2.6)', () => {
+  it.each(['/contato', '/en/contact'])(
+    '%s traz o formulário e o aviso com o mailto: do conteúdo, sem data-ready',
+    async (path) => {
+      const { doc } = await build(path);
+      const { contact } = await import('../src/content/contact.content');
+
+      expect(doc).toContain('class="contact-fallback"');
+      expect(doc).toContain(`href="${contact.email}"`);
+      expect(doc).toMatch(/<form[^>]*class="contact-form"/);
+      expect(doc).not.toContain('data-ready');
+    },
+  );
+});

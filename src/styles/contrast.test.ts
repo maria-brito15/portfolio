@@ -277,14 +277,18 @@ describe('contraste dos tokens (FR-007, TD-003)', () => {
   });
 
   it('campos e mensagem de erro do formulário usam tokens, não cores fixas', () => {
-    const sections = readFileSync(join(process.cwd(), 'src/styles/sections.css'), 'utf8');
-    const form = sections.slice(
-      sections.indexOf('.form-field {'),
-      sections.indexOf('.contact-form .btn'),
+    // Spec 007, T2.5: o formulário saiu de sections.css para contact.css, com o token de controle
+    // da 002 (`--control-border`, contraste ≥ 3:1) no lugar do antigo `--border-ui`.
+    const css = readFileSync(join(process.cwd(), 'src/styles/contact.css'), 'utf8');
+    const form = css.slice(
+      css.indexOf('.form-field {'),
+      css.indexOf('/* ---------- Sem JavaScript'),
     );
 
+    expect(form.length).toBeGreaterThan(0);
     expect(form).not.toMatch(/#[0-9a-f]{3,6}(?![0-9a-z])/i);
-    expect(form).toContain('var(--border-ui)');
+    expect(form).toContain('var(--control-border)');
+    expect(form).toContain('var(--err)');
   });
 
   it('o cálculo detecta um acento fraco (guarda do próprio teste)', () => {
