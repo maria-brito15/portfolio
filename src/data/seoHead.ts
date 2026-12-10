@@ -229,7 +229,7 @@ export function jsonLdFor(routeId: string, lang: Lang) {
 
   const { title, description } = metaFor(routeId, lang);
   const url = absoluteUrl(route.path);
-  const profilePage = routeId === 'home' || routeId === 'sobre';
+  const profilePage = routeId === 'home' || routeId === 'curriculo';
   const page: Record<string, unknown> = {
     '@type': profilePage ? 'ProfilePage' : routeId === 'projetos' ? 'CollectionPage' : 'WebPage',
     '@id': `${url}#page`,

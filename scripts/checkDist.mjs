@@ -126,6 +126,22 @@ export function checkDist(dist, envProva = ENV_PROVA) {
   for (const name of enDetail)
     if (!ptDetail.includes(name))
       problems.push(`projetos/${name}: falta o par de en/projects/${name}`);
+  // Spec 007, T3.1: as páginas que viraram seções do currículo não são geradas; cada destino dos 301
+  // do netlify.toml tem o id no HTML do currículo.
+  for (const gone of ['sobre.html', 'habilidades.html', 'experiencias.html', 'en/about.html'])
+    if (files.includes(gone))
+      problems.push(`${gone}: a página saiu (spec 007, T3.1) e não pode ser gerada`);
+  for (const gone of ['en/skills.html', 'en/experience.html'])
+    if (files.includes(gone))
+      problems.push(`${gone}: a página saiu (spec 007, T3.1) e não pode ser gerada`);
+  for (const resume of ['curriculo.html', 'en/resume.html']) {
+    if (!files.includes(resume)) continue;
+    const html = readFileSync(join(dist, resume), 'utf8');
+
+    for (const id of ['sobre', 'experiencias', 'competencias'])
+      if (!html.includes(`id="${id}"`))
+        problems.push(`${resume}: falta o id "${id}" (destino de 301)`);
+  }
   for (const leftover of ['.vite']) {
     if (existsSync(join(dist, leftover))) problems.push(`dist/${leftover}: sobrou do build`);
   }

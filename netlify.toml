@@ -13,8 +13,8 @@
 [functions]
   directory = "netlify/functions"
 
-# Sem regra "/* -> /index.html 200": o build grava um HTML por rota (sobre.html,
-# projetos.html…) e a Netlify serve dist/404.html, com status 404 de verdade,
+# Sem regra "/* -> /index.html 200": o build grava um HTML por rota (projetos.html,
+# curriculo.html…) e a Netlify serve dist/404.html, com status 404 de verdade,
 # para qualquer endereço que não exista (antes, tudo respondia 200 = soft 404).
 
 # Cabeçalhos de segurança em todas as páginas.
@@ -55,6 +55,37 @@
 [[redirects]]
   from = "/en/"
   to = "/en"
+  status = 301
+
+# Páginas que viraram seções do currículo (spec 007, T3.1, Q-D1): 301 sem `force`, antes do 404.
+[[redirects]]
+  from = "/sobre"
+  to = "/curriculo#sobre"
+  status = 301
+
+[[redirects]]
+  from = "/experiencias"
+  to = "/curriculo#experiencias"
+  status = 301
+
+[[redirects]]
+  from = "/habilidades"
+  to = "/curriculo#competencias"
+  status = 301
+
+[[redirects]]
+  from = "/en/about"
+  to = "/en/resume#sobre"
+  status = 301
+
+[[redirects]]
+  from = "/en/experience"
+  to = "/en/resume#experiencias"
+  status = 301
+
+[[redirects]]
+  from = "/en/skills"
+  to = "/en/resume#competencias"
   status = 301
 
 [[redirects]]

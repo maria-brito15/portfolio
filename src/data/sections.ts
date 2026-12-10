@@ -45,7 +45,7 @@ const CURRICULO = [
   S(
     'resumo',
     'summary',
-    'resumo',
+    'sobre',
     L('Sobre mim', 'About me'),
     L('resumo profissional', 'professional summary'),
   ),
@@ -59,7 +59,7 @@ const CURRICULO = [
   S(
     'experiencias',
     'experience',
-    'experiencias-cv',
+    'experiencias',
     L('Experiências', 'Experience'),
     L(
       resume.pt.experienceSummary(exp.count, exp.firstYear),
@@ -69,7 +69,7 @@ const CURRICULO = [
   S(
     'projetos',
     'projects',
-    'projetos-cv',
+    'projetos-em-destaque',
     L('Projetos em destaque', 'Selected projects'),
     L(`${firstProjects}…`, `${firstProjects}…`),
   ),
@@ -145,13 +145,6 @@ const SERVICOS = [
   ),
 ];
 
-// Grupos de experiências: id do grupo nos dados → [nome PT, nome EN].
-const EXPERIENCE_GROUPS: Record<string, [string, string]> = {
-  academic: ['academicas', 'academic'],
-  learning: ['cursos', 'courses'],
-  awards: ['reconhecimentos', 'awards'],
-};
-
 export function sectionsOf(routeId: string | undefined): Section[] {
   switch (routeId) {
     case 'curriculo':
@@ -172,19 +165,6 @@ export function sectionsOf(routeId: string | undefined): Section[] {
           `${projectPeriod(p, 'en')} · ${p.en.badge ?? p.tech.slice(0, 3).join(', ')}`,
         ),
       }));
-    case 'experiencias':
-      return experienceGroups.map((g) => {
-        const [name, alias] = EXPERIENCE_GROUPS[g.id] ?? [g.id, g.id];
-
-        return {
-          id: g.id,
-          name,
-          alias,
-          anchor: `exp-${g.id}`,
-          label: g.title,
-          desc: L(`${g.items.length} itens`, `${g.items.length} items`),
-        };
-      });
     default:
       return [];
   }

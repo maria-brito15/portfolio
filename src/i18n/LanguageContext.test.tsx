@@ -50,16 +50,16 @@ afterEach(() => {
 });
 
 describe('idioma pelo endereço (FR-019, FR-021)', () => {
-  it('/en/about mostra inglês, mesmo com portfolio-lang=pt gravado, e o lang acompanha', () => {
+  it('/en/resume mostra inglês, mesmo com portfolio-lang=pt gravado, e o lang acompanha', () => {
     localStorage.setItem('portfolio-lang', 'pt');
-    open('/en/about');
+    open('/en/resume');
     expect(text('lang')).toBe('en');
     expect(document.documentElement.lang).toBe('en');
   });
 
   it('/sobre mostra português, mesmo com portfolio-lang=en gravado', () => {
     localStorage.setItem('portfolio-lang', 'en');
-    open('/sobre');
+    open('/curriculo');
     expect(text('lang')).toBe('pt');
     expect(document.documentElement.lang).toBe('pt-BR');
   });
@@ -87,20 +87,20 @@ describe('gravação só por escolha (FR-022, V-08)', () => {
   it('montar sem clicar não grava nada', () => {
     const set = vi.spyOn(Storage.prototype, 'setItem');
 
-    open('/en/about');
+    open('/en/resume');
     expect(set).not.toHaveBeenCalled();
     expect(localStorage.getItem('portfolio-lang')).toBeNull();
   });
 
   it('alternar navega à página equivalente e grava a escolha', () => {
-    open('/sobre');
+    open('/curriculo');
     act(() => screen.getByRole('button', { name: 'alternar' }).click());
-    expect(text('path')).toBe('/en/about');
+    expect(text('path')).toBe('/en/resume');
     expect(text('lang')).toBe('en');
-    expect(window.location.pathname).toBe('/en/about');
+    expect(window.location.pathname).toBe('/en/resume');
     expect(localStorage.getItem('portfolio-lang')).toBe('en');
     act(() => screen.getByRole('button', { name: 'alternar' }).click());
-    expect(text('path')).toBe('/sobre');
+    expect(text('path')).toBe('/curriculo');
     expect(localStorage.getItem('portfolio-lang')).toBe('pt');
   });
 
@@ -136,9 +136,9 @@ describe('gravação só por escolha (FR-022, V-08)', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new DOMException('bloqueado', 'SecurityError');
     });
-    open('/sobre');
+    open('/curriculo');
     expect(() => act(() => screen.getByRole('button', { name: 'alternar' }).click())).not.toThrow();
     expect(text('lang')).toBe('en');
-    expect(text('path')).toBe('/en/about');
+    expect(text('path')).toBe('/en/resume');
   });
 });

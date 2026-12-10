@@ -1,5 +1,5 @@
 // Servidor estático que imita a Netlify para o `dist` (spec 002, T5.2, TD-014): `/projetos` serve
-// `projetos.html` (URL "bonita"), `/en/` redireciona (301) para `/en`, endereço que não existe cai
+// `projetos.html` (URL "bonita"), `/en/` redireciona (301) para `/en`, os 301 exatos do `netlify.toml` valem (sem `force`), endereço que não existe cai
 // em `404.html` (ou `en/404.html` sob `/en/`) com status 404, e os cabeçalhos de `for = "/*"` do
 // `netlify.toml` vão em toda resposta. Uso: `node scripts/serveDist.mjs dist-prova 5197`.
 import { createServer } from 'node:http';
@@ -59,6 +59,35 @@ export function globalHeaders(toml) {
   return headers;
 }
 
+/** Regras `[[redirects]]` com status 301 e `from` exato (sem `*`), na ordem do netlify.toml (spec 007, T3.1). */
+export function permanentRedirects(toml) {
+  const rules = [];
+  let rule;
+
+  for (const raw of toml.split(/\r?\n/)) {
+    const line = raw.trim();
+
+    if (!line || line.startsWith('#')) continue;
+    if (line.startsWith('[')) {
+      rule = line === '[[redirects]]' ? {} : undefined;
+      if (rule) rules.push(rule);
+      continue;
+    }
+
+    const eq = line.indexOf('=');
+
+    if (!rule || eq < 0) continue;
+    rule[line.slice(0, eq).trim()] = line
+      .slice(eq + 1)
+      .trim()
+      .replace(/^"(.*)"$/, '$1');
+  }
+
+  return Object.fromEntries(
+    rules.filter((r) => r.status === '301' && !r.from.includes('*')).map((r) => [r.from, r.to]),
+  );
+}
+
 // Arquivo de verdade, com a caixa exata: a Netlify (Linux) distingue `Ecoshop` de `ecoshop`, e o disco
 // do Windows não, então confere o nome na pasta.
 const isFile = (path) =>
@@ -82,6 +111,7 @@ export function resolveFile(root, pathname) {
 
 export function createHandler(root, toml) {
   const headers = globalHeaders(toml);
+  const redirects = permanentRedirects(toml);
 
   return (req, res) => {
     const { pathname } = new URL(req.url ?? '/', 'http://localhost');
@@ -100,6 +130,8 @@ export function createHandler(root, toml) {
       file = undefined;
     }
 
+    // Sem `force`: um arquivo que existe vence a regra, como na Netlify.
+    if (!file && redirects[pathname]) return send(301, '', { Location: redirects[pathname] });
     if (file)
       return send(200, readFileSync(file), {
         'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',

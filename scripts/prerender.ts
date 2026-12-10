@@ -35,11 +35,8 @@ export function outputFileFor(path: string): string {
 // Fonte da página carregada sob demanda de cada rota (a tabela de `src/pages/lazyPages.ts`).
 // Rota que não está aqui (home, agora, setup) vai no chunk de entrada.
 const LAZY_SOURCE: Record<string, string> = {
-  sobre: 'src/pages/SectionPage.tsx',
-  habilidades: 'src/pages/SectionPage.tsx',
   projetos: 'src/pages/Projects.tsx',
   projeto: 'src/pages/ProjectDetail.tsx',
-  experiencias: 'src/pages/SectionPage.tsx',
   contato: 'src/pages/Contact.tsx',
   curriculo: 'src/pages/Resume.tsx',
   academico: 'src/pages/Academics.tsx',

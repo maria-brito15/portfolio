@@ -223,8 +223,8 @@ describe('JSON-LD', () => {
     expect(ofType('home', 'Person', 'pt')?.jobTitle).toBe('Estudante de Engenharia de Software');
   });
 
-  it('home e Sobre são ProfilePage; ProfilePage aponta para a Person', () => {
-    for (const id of ['home', 'sobre']) {
+  it('home e Currículo são ProfilePage; ProfilePage aponta para a Person', () => {
+    for (const id of ['home', 'curriculo']) {
       const page = ofType(id, 'ProfilePage');
 
       expect(page?.mainEntity).toEqual({ '@id': `${SITE_URL}/#person` });

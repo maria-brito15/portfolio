@@ -158,7 +158,7 @@ describe('pré-render de cada rota × idioma (FR-028)', () => {
   });
 
   it('o script de boot vem antes do CSS e do script do site, e é síncrono', async () => {
-    const { doc } = await build('/sobre');
+    const { doc } = await build('/curriculo');
     const boot = doc.indexOf('<script id="boot">');
 
     expect(boot).toBeGreaterThan(-1);
@@ -168,14 +168,14 @@ describe('pré-render de cada rota × idioma (FR-028)', () => {
   });
 
   it('o <noscript> antigo sai e o conteúdo vem dentro do #root', async () => {
-    const { doc } = await build('/sobre');
+    const { doc } = await build('/curriculo');
 
     expect(doc).not.toContain('<noscript>');
     expect(doc).toMatch(/<div id="root"><[^]*<main/);
   });
 
   it('modulepreload entra no head quando o plugin passa os chunks', async () => {
-    const { page } = await build('/sobre');
+    const { page } = await build('/curriculo');
     const doc = assembleDocument({
       template: TEMPLATE,
       rendered: page,
@@ -186,7 +186,7 @@ describe('pré-render de cada rota × idioma (FR-028)', () => {
   });
 
   it('sem #root no template, falha alto', async () => {
-    const { page } = await build('/sobre');
+    const { page } = await build('/curriculo');
 
     expect(() => assembleDocument({ template: '<html></html>', rendered: page })).toThrow(/root/);
   });
@@ -218,6 +218,34 @@ describe('contato sem JavaScript (spec 007, T2.6)', () => {
       expect(doc).toContain(`href="${contact.email}"`);
       expect(doc).toMatch(/<form[^>]*class="contact-form"/);
       expect(doc).not.toContain('data-ready');
+    },
+  );
+});
+
+describe('sobre, habilidades e experiências viraram seções do currículo (spec 007, T3.1)', () => {
+  it('as três páginas saem do pré-render e do hreflang', async () => {
+    const paths = PATHS.map((p) => p.path);
+
+    for (const gone of ['/sobre', '/habilidades', '/experiencias', '/en/about', '/en/skills'])
+      expect(paths).not.toContain(gone);
+    expect(paths).not.toContain('/en/experience');
+
+    const { doc } = await build('/curriculo');
+
+    expect(
+      alternates(doc)
+        .map(([, href]) => href)
+        .join(' '),
+    ).not.toMatch(/\/(sobre|habilidades|experiencias|en\/about|en\/skills|en\/experience)\b/);
+  });
+
+  it.each(['/curriculo', '/en/resume'])(
+    '%s tem os ids que os 301 do netlify.toml pedem',
+    async (path) => {
+      const { doc } = await build(path);
+
+      for (const id of ['sobre', 'experiencias', 'competencias'])
+        expect(doc, id).toContain(`id="${id}"`);
     },
   );
 });

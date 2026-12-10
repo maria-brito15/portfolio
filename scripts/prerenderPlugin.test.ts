@@ -159,7 +159,7 @@ describe('prerenderSite (com entrada falsa)', () => {
     expect(written).toContain('en.html');
     expect(written).toContain('404.html');
     expect(written).toContain('en/404.html');
-    expect(readFileSync(join(outDir, 'sobre.html'), 'utf8')).toContain('<h1>ok</h1>');
+    expect(readFileSync(join(outDir, 'curriculo.html'), 'utf8')).toContain('<h1>ok</h1>');
     expect(existsSync(join(root, '.prerender'))).toBe(false);
     expect(existsSync(join(outDir, '.vite'))).toBe(false);
   });
@@ -173,9 +173,9 @@ describe('prerenderSite (com entrada falsa)', () => {
         outDir,
         define: {},
         loadEntry: async () =>
-          entry((path) => (path === '/sobre' ? '<main></main>' : '<main><h1>a</h1></main>')),
+          entry((path) => (path === '/curriculo' ? '<main></main>' : '<main><h1>a</h1></main>')),
       }),
-    ).rejects.toThrow(/\/sobre: sem <h1>/);
+    ).rejects.toThrow(/\/curriculo: sem <h1>/);
     expect(existsSync(join(root, '.prerender'))).toBe(false);
     expect(existsSync(join(outDir, '.vite'))).toBe(false);
   });

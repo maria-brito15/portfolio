@@ -127,44 +127,6 @@ const baseRoutes: Route[] = [
     ),
   },
   {
-    id: 'sobre',
-    enPath: '/en/about',
-    title: {
-      pt: 'Sobre Duda Brito | Estudante de Engenharia de Software',
-      en: 'About Duda Brito | Software Engineering Student',
-    },
-    description: {
-      pt: 'Quem é Duda Brito: estudante de Engenharia de Software na PUC Minas, com interesse em arquitetura de software, system design, liderança técnica e IA.',
-      en: 'Who Duda Brito is: a Software Engineering student at PUC Minas interested in software architecture, system design, technical leadership and AI.',
-    },
-    kind: 'page',
-    group: 'portfolio',
-    path: '/sobre',
-    name: 'sobre',
-    alias: 'about',
-    label: L('Sobre', 'About'),
-    desc: L('quem sou', 'who I am'),
-  },
-  {
-    id: 'habilidades',
-    enPath: '/en/skills',
-    title: {
-      pt: 'Habilidades e Stack | Duda Brito, Back-end e Full-Stack',
-      en: 'Skills and Stack | Duda Brito, Backend and Full-Stack',
-    },
-    description: {
-      pt: 'Stack de Duda Brito com tempo de uso: Java, TypeScript, Node.js, React, PostgreSQL, Docker e práticas como Clean Architecture, DDD e testes automatizados.',
-      en: "Duda Brito's stack with time in use: Java, TypeScript, Node.js, React, PostgreSQL, Docker and practices such as Clean Architecture, DDD and automated testing.",
-    },
-    kind: 'page',
-    group: 'portfolio',
-    path: '/habilidades',
-    name: 'habilidades',
-    alias: 'skills',
-    label: L('Habilidades', 'Skills'),
-    desc: L('stack e ferramentas', 'stack and tools'),
-  },
-  {
     id: 'projetos',
     enPath: '/en/projects',
     title: {
@@ -184,25 +146,6 @@ const baseRoutes: Route[] = [
     alias: 'projects',
     label: L('Projetos', 'Projects'),
     desc: L('linha do tempo de projetos', 'project timeline'),
-  },
-  {
-    id: 'experiencias',
-    enPath: '/en/experience',
-    title: {
-      pt: 'Experiências e Atividades | Duda Brito',
-      en: 'Experience and Activities | Duda Brito',
-    },
-    description: {
-      pt: 'Atividades acadêmicas, cursos e reconhecimentos de Duda Brito ao longo da graduação em Engenharia de Software na PUC Minas.',
-      en: "Duda Brito's academic activities, courses and recognitions during the Software Engineering degree at PUC Minas.",
-    },
-    kind: 'page',
-    group: 'portfolio',
-    path: '/experiencias',
-    name: 'experiencias',
-    alias: 'experience',
-    label: L('Experiências', 'Experience'),
-    desc: L('além da sala de aula', 'beyond the classroom'),
   },
   {
     id: 'contato',
@@ -617,9 +560,12 @@ export function windowPath(route: Route | undefined | null, lang: Lang) {
 // A home virou só o terminal; links publicados antes disso (LinkedIn, currículo,
 // README) são redirecionados no cliente. `#inicio` continua valendo na home.
 // Hash fora da tabela é ignorado.
-const LEGACY_PAGES = ['sobre', 'habilidades', 'projetos', 'experiencias', 'contato'];
-export const legacyHashes: Record<string, string> = Object.fromEntries(
-  LEGACY_PAGES.flatMap((id) => {
+// `sobre`, `habilidades` e `experiencias` viraram seções do currículo (spec 007, T3.1): os hashes
+// antigos levam a `/curriculo`.
+const LEGACY_PAGES = ['projetos', 'contato'];
+const RESUME_LEGACY = ['sobre', 'about', 'habilidades', 'skills', 'experiencias', 'experience'];
+export const legacyHashes: Record<string, string> = Object.fromEntries([
+  ...LEGACY_PAGES.flatMap((id) => {
     const route = routeById(id) as Route;
 
     return [
@@ -627,7 +573,8 @@ export const legacyHashes: Record<string, string> = Object.fromEntries(
       [`#${route.alias}`, route.path],
     ];
   }),
-);
+  ...RESUME_LEGACY.map((hash) => [`#${hash}`, (routeById('curriculo') as Route).path]),
+]);
 
 // Destino de um link antigo, ou undefined quando não é um (outra página, hash novo).
 export function legacyTarget(path: string, hash: string) {

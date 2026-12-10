@@ -22,7 +22,7 @@ describe('busca', () => {
 
     expect(ids('arquitetura')).toContain('case:whatsapp-dispatcher');
     expect(ids('architecture', en)).toContain('case:whatsapp-dispatcher');
-    expect(ids('experience', en)).toContain('page:experiencias');
+    expect(ids('experience', en)).toContain('section:curriculo:experiencias');
     expect(ids('competencias')).toContain('section:curriculo:competencias');
     expect(ids('disciplinas')).toContain('section:academico:disciplinas');
     expect(ids('faq')).toContain('section:servicos:faq');

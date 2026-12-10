@@ -17,7 +17,6 @@ Object.assign(globalThis, {
 
 const ROUTES = [
   '/',
-  '/sobre',
   '/projetos',
   '/curriculo',
   '/servicos',
@@ -79,8 +78,8 @@ describe('hidratação sobre o HTML pré-renderizado', () => {
     expect(logged).toEqual([]);
   });
 
-  it('o controle: hidratar o HTML de /sobre numa página /projetos é detectado', async () => {
-    const { recoverable, logged } = await hydrate('/sobre', '/projetos');
+  it('o controle: hidratar o HTML de /curriculo numa página /projetos é detectado', async () => {
+    const { recoverable, logged } = await hydrate('/curriculo', '/projetos');
 
     expect(recoverable.length + logged.length).toBeGreaterThan(0);
   });
@@ -89,7 +88,7 @@ describe('hidratação sobre o HTML pré-renderizado', () => {
     const container = document.createElement('div');
 
     document.body.append(container);
-    window.history.replaceState(null, '', '/sobre');
+    window.history.replaceState(null, '', '/curriculo');
 
     let root!: ReturnType<typeof mount>;
 

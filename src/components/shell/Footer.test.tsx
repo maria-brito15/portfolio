@@ -55,13 +55,13 @@ describe('Footer de créditos (FR-036, FR-037)', () => {
   });
 
   it('tem um único link, para a home de cada idioma', () => {
-    open('/sobre');
+    open('/curriculo');
     expect(screen.getAllByRole('link')).toHaveLength(1);
     expect(screen.getByRole('link')).toHaveAttribute('href', '/');
   });
 
   it('o link do rodapé em inglês leva a /en', () => {
-    open('/en/about');
+    open('/en/resume');
     expect(screen.getByRole('link')).toHaveAttribute('href', '/en');
   });
 });

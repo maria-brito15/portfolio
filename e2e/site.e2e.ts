@@ -5,16 +5,7 @@ const VIEWPORTS = {
   tablet: { width: 820, height: 1180 },
   mobile: { width: 390, height: 844 },
 };
-const PAGES = [
-  '/sobre',
-  '/habilidades',
-  '/projetos',
-  '/experiencias',
-  '/contato',
-  '/curriculo',
-  '/academico',
-  '/servicos',
-];
+const PAGES = ['/projetos', '/contato', '/curriculo', '/academico', '/servicos'];
 const THEMES = ['dark', 'light'] as const;
 const SHOTS = process.env.SHOTS === '1';
 
@@ -68,7 +59,6 @@ for (const [device, size] of Object.entries(VIEWPORTS)) {
           await page.goto(path);
           await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
           await page.waitForLoadState('networkidle');
-          if (path === '/sobre') await expect(page.getByText('321')).toBeVisible();
 
           const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -101,7 +91,7 @@ for (const [device, size] of Object.entries(VIEWPORTS)) {
 test.describe('GitHub em números', () => {
   test('mostra os números da API', async ({ page }) => {
     await prepare(page, 'dark');
-    await page.goto('/sobre');
+    await page.goto('/github');
 
     const section = page.getByRole('region', { name: 'GitHub em números' });
 
@@ -112,7 +102,7 @@ test.describe('GitHub em números', () => {
   test('erro da API mostra mensagem e "tentar de novo" recupera', async ({ page }) => {
     await prepare(page, 'dark');
     await page.route('https://api.github.com/**', (route) => route.abort());
-    await page.goto('/sobre');
+    await page.goto('/github');
     await expect(page.getByRole('alert')).toContainText('Não foi possível');
     await page.unroute('https://api.github.com/**');
     await page.route('https://api.github.com/**', (route) =>

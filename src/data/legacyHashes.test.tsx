@@ -6,16 +6,16 @@ beforeEach(() => sessionStorage.clear());
 afterEach(() => vi.restoreAllMocks());
 
 describe('links antigos da home (SH-10)', () => {
-  it('a tabela cobre os cinco ids antigos e seus nomes em inglês, sem inventar rotas', () => {
+  it('a tabela cobre os cinco ids antigos e seus nomes em inglês; sobre, habilidades e experiências levam ao currículo (007, T3.1)', () => {
     expect(legacyHashes).toEqual({
-      '#sobre': '/sobre',
-      '#about': '/sobre',
-      '#habilidades': '/habilidades',
-      '#skills': '/habilidades',
+      '#sobre': '/curriculo',
+      '#about': '/curriculo',
+      '#habilidades': '/curriculo',
+      '#skills': '/curriculo',
       '#projetos': '/projetos',
       '#projects': '/projetos',
-      '#experiencias': '/experiencias',
-      '#experience': '/experiencias',
+      '#experiencias': '/curriculo',
+      '#experience': '/curriculo',
       '#contato': '/contato',
       '#contact': '/contato',
     });
@@ -35,10 +35,10 @@ describe('links antigos da home (SH-10)', () => {
   });
 
   it.each([
-    ['/#sobre', '/sobre'],
-    ['/#habilidades', '/habilidades'],
+    ['/#sobre', '/curriculo'],
+    ['/#habilidades', '/curriculo'],
     ['/#projetos', '/projetos'],
-    ['/#experiencias', '/experiencias'],
+    ['/#experiencias', '/curriculo'],
     ['/#contato', '/contato'],
     ['/#projects', '/projetos'],
   ])('abrir %s leva a %s sem empilhar histórico', (from, to) => {

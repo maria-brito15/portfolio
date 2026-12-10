@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { globalHeaders, resolveFile, serve } from './serveDist.mjs';
+import { globalHeaders, permanentRedirects, resolveFile, serve } from './serveDist.mjs';
 
 const toml = readFileSync('netlify.toml', 'utf8');
 const root = mkdtempSync(join(tmpdir(), 'servedist-'));
@@ -58,6 +58,39 @@ describe('serveDist', () => {
 
     expect(res.status).toBe(301);
     expect(res.headers.get('location')).toBe('/en');
+  });
+
+  it.each([
+    ['/sobre', '/curriculo#sobre'],
+    ['/experiencias', '/curriculo#experiencias'],
+    ['/habilidades', '/curriculo#competencias'],
+    ['/en/about', '/en/resume#sobre'],
+    ['/en/experience', '/en/resume#experiencias'],
+    ['/en/skills', '/en/resume#competencias'],
+  ])('%s responde 301 para %s (spec 007, T3.1)', async (path, to) => {
+    const res = await get(path);
+
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe(to);
+  });
+
+  it('o 301 não usa force: um arquivo com o mesmo endereço vence', async () => {
+    writeFileSync(join(root, 'sobre.html'), 'SOBRE');
+    try {
+      const res = await get('/sobre');
+
+      expect([res.status, await res.text()]).toEqual([200, 'SOBRE']);
+    } finally {
+      rmSync(join(root, 'sobre.html'));
+    }
+  });
+
+  it('permanentRedirects lê só os 301 exatos, sem as regras com *', () => {
+    const rules = permanentRedirects(toml);
+
+    expect(rules['/en/']).toBe('/en');
+    expect(Object.keys(rules).some((from) => from.includes('*'))).toBe(false);
+    expect(Object.keys(rules)).toHaveLength(7);
   });
 
   it('endereço que não existe: 404 com o 404.html do idioma', async () => {

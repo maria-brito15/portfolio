@@ -91,20 +91,20 @@ describe('entrada no menu, nos dois idiomas (Navegação)', () => {
       .map((a) => a.textContent);
 
   it('PT: "Pessoal" aparece no menu lateral, em qualquer página', () => {
-    renderApp('/sobre');
+    renderApp('/curriculo');
 
     expect(sidebarLink().some((text) => /Pessoal/.test(text ?? ''))).toBe(true);
   });
 
   it('EN: "Personal" aparece no menu lateral', () => {
     window.history.replaceState(null, '', '/en');
-    renderApp('/en/about');
+    renderApp('/en/resume');
 
     expect(sidebarLink().some((text) => /Personal/.test(text ?? ''))).toBe(true);
   });
 
   it('as subpáginas não entram no menu (vivem dentro do hub)', () => {
-    renderApp('/sobre');
+    renderApp('/curriculo');
 
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
 

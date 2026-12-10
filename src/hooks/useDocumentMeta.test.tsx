@@ -43,26 +43,26 @@ describe('useDocumentMeta', () => {
   });
 
   it('acompanha o idioma (pelo endereço), atualiza lang e hreflang e não duplica tags', async () => {
-    window.history.replaceState(null, '', '/sobre');
+    window.history.replaceState(null, '', '/curriculo');
     render(
       <RouterProvider>
         <LanguageProvider>
-          <Probe id="sobre" />
+          <Probe id="curriculo" />
         </LanguageProvider>
       </RouterProvider>,
     );
     await act(async () => userEvent.click(screen.getByText('trocar')));
 
-    await waitFor(() => expect(document.title).toBe(metaFor('sobre', 'en').title));
+    await waitFor(() => expect(document.title).toBe(metaFor('curriculo', 'en').title));
     expect(content('meta[property="og:locale"]')).toBe('en_US');
-    expect(window.location.pathname).toBe('/en/about');
+    expect(window.location.pathname).toBe('/en/resume');
     expect(document.documentElement.lang).toBe('en');
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      absoluteUrl('/en/about'),
+      absoluteUrl('/en/resume'),
     );
     expect(
       document.head.querySelector('link[rel="alternate"][hreflang="pt-BR"]')?.getAttribute('href'),
-    ).toBe(absoluteUrl('/sobre'));
+    ).toBe(absoluteUrl('/curriculo'));
     expect(document.head.querySelectorAll('link[rel="alternate"]')).toHaveLength(3);
     expect(document.head.querySelectorAll('meta[name="description"]')).toHaveLength(1);
     expect(document.head.querySelectorAll('#ld-json')).toHaveLength(1);

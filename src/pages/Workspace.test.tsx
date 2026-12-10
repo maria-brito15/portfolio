@@ -68,7 +68,7 @@ describe('paleta: destinos diretos', () => {
   it('escolher o terminal ou uma página abre o destino sem passar pelo interpretador', async () => {
     const user = userEvent.setup();
 
-    renderApp('/sobre');
+    renderApp('/curriculo');
     await user.keyboard('{Control>}k{/Control}');
 
     const dialog = await screen.findByRole('dialog', { name: 'Paleta de comandos' });

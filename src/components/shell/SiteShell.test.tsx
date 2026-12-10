@@ -13,10 +13,8 @@ const SHELL_ROUTES = [
   '/curriculo',
   '/academico',
   '/servicos',
-  '/sobre',
-  '/habilidades',
+  '/curriculo',
   '/projetos',
-  '/experiencias',
   '/contato',
   '/estudos-de-caso/whatsapp-dispatcher',
   '/pessoal',
@@ -61,7 +59,7 @@ describe('casca única (FR-008, FR-016)', () => {
   it('o skip link é o primeiro item focável e leva ao main', async () => {
     const user = userEvent.setup();
 
-    renderApp('/sobre');
+    renderApp('/curriculo');
     await user.tab();
 
     const skip = screen.getByRole('link', { name: 'Ir para o conteúdo' });
@@ -72,7 +70,7 @@ describe('casca única (FR-008, FR-016)', () => {
   });
 
   it('em inglês o skip link e o rodapé vêm no idioma da página', () => {
-    renderApp('/en/about');
+    renderApp('/en/resume');
     expect(screen.getByRole('link', { name: 'Skip to content' })).toBeInTheDocument();
     expect(screen.getByText('no cookies')).toBeInTheDocument();
   });
@@ -80,7 +78,7 @@ describe('casca única (FR-008, FR-016)', () => {
   it('a casca é a mesma ao trocar de página: o header não é remontado', async () => {
     const user = userEvent.setup();
 
-    renderApp('/sobre');
+    renderApp('/curriculo');
 
     const header = document.querySelector<HTMLElement>('.hdr')!;
 
@@ -93,7 +91,7 @@ describe('casca única (FR-008, FR-016)', () => {
 describe('faixa de idioma na ordem do foco (FR-016)', () => {
   it('com o navegador em inglês, vem logo depois do skip link e antes do header', () => {
     vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['en-US', 'en']);
-    renderApp('/sobre');
+    renderApp('/curriculo');
 
     const skip = document.querySelector('.skip-link')!;
     const offer = screen.getByRole('region', { name: 'Oferta de idioma' });

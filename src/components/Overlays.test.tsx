@@ -68,7 +68,7 @@ describe('paleta de comandos (JA-06, JA-07)', () => {
   it('Ctrl+K abre, o foco vai ao campo, e Ctrl+K de novo ou Esc fecham', async () => {
     const user = userEvent.setup();
 
-    renderApp('/sobre');
+    renderApp('/curriculo');
     await ctrlK(user);
 
     const dialog = await palette();
@@ -87,7 +87,7 @@ describe('paleta de comandos (JA-06, JA-07)', () => {
   it('filtra enquanto digita, anuncia a contagem e navega com as setas', async () => {
     const user = userEvent.setup();
 
-    renderApp('/sobre');
+    renderApp('/curriculo');
     await ctrlK(user);
 
     const dialog = await palette();
@@ -114,7 +114,7 @@ describe('paleta de comandos (JA-06, JA-07)', () => {
   it('o foco fica preso no diálogo (Tab não escapa)', async () => {
     const user = userEvent.setup();
 
-    renderApp('/sobre');
+    renderApp('/curriculo');
     await ctrlK(user);
 
     const dialog = await palette();
@@ -128,7 +128,7 @@ describe('paleta de comandos (JA-06, JA-07)', () => {
   it('escolher uma página vai direto ao endereço dela, no idioma da interface', async () => {
     const user = userEvent.setup();
 
-    renderApp('/sobre');
+    renderApp('/curriculo');
     await ctrlK(user);
     await palette();
     await user.keyboard('academ{Enter}');
@@ -139,7 +139,7 @@ describe('paleta de comandos (JA-06, JA-07)', () => {
   it('em inglês a escolha leva ao endereço /en/…', async () => {
     const user = userEvent.setup();
 
-    renderApp('/en/about');
+    renderApp('/en/resume');
     await ctrlK(user);
     await screen.findByRole('dialog');
     await user.keyboard('academ{Enter}');
@@ -174,7 +174,7 @@ describe('lista de atalhos (JA-08, JA-09)', () => {
   it('? abre a lista da tabela única e Esc fecha', async () => {
     const user = userEvent.setup();
 
-    renderApp('/sobre');
+    renderApp('/curriculo');
     await user.keyboard('?');
 
     const dialog = await screen.findByRole('dialog', { name: 'Atalhos de teclado' });

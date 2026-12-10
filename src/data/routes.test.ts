@@ -58,7 +58,16 @@ describe('tabela de rotas', () => {
     expect(findPageByPath('/en/academics/')?.id).toBe('academico');
     expect(findPageByPath('/estudos-de-caso/whatsapp-dispatcher')?.id).toBe('whatsapp-dispatcher');
     expect(findPageByPath('/nada')).toBeUndefined();
-    expect(findPageByPath('/en/about')?.id).toBe('sobre');
+    // sobre, habilidades e experiências viraram seções do currículo (spec 007, T3.1)
+    for (const gone of [
+      '/sobre',
+      '/habilidades',
+      '/experiencias',
+      '/en/about',
+      '/en/skills',
+      '/en/experience',
+    ])
+      expect(findPageByPath(gone), gone).toBeUndefined();
     // âncoras antigas da home não existem mais
     expect(findPageByPath('/#sobre')).toBeUndefined();
   });
@@ -162,10 +171,7 @@ describe('tabela de rotas estendida (TD-006, DQ-016, DQ-019)', () => {
 
   it('o enPath das rotas com apelido em inglês é /en + o apelido (nome em inglês); os confirmados pela Duda', () => {
     const expected: Record<string, string> = {
-      sobre: '/en/about',
-      habilidades: '/en/skills',
       projetos: '/en/projects',
-      experiencias: '/en/experience',
       contato: '/en/contact',
       curriculo: '/en/resume',
       academico: '/en/academics',
@@ -196,7 +202,7 @@ describe('tabela de rotas estendida (TD-006, DQ-016, DQ-019)', () => {
       }
     }
     // o desc curto (terminal, paleta, barra lateral) segue sendo o de antes, e não o texto de SEO
-    expect(routeById('sobre')?.desc).toEqual({ pt: 'quem sou', en: 'who I am' });
+    expect(routeById('curriculo')?.desc).toBeDefined();
     expect(routeById('projetos')?.desc?.pt).toBe('linha do tempo de projetos');
   });
 

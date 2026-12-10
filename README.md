@@ -46,7 +46,8 @@ Páginas:
 | Rota | Conteúdo |
 | --- | --- |
 | `/` | Só o terminal interativo (a home é o terminal): tudo o mais é um comando |
-| `/sobre`, `/habilidades`, `/projetos`, `/experiencias`, `/contato` | Antigas seções da home, agora páginas próprias dentro da Window (projetos = timeline do mais antigo ao mais recente; contato = links + formulário) |
+| `/projetos`, `/contato` | Antigas seções da home, agora páginas próprias (projetos = catálogo; contato = canais + formulário) |
+| `/sobre`, `/habilidades`, `/experiencias` | Redirecionam (301) para as seções do currículo (`#sobre`, `#competencias`, `#experiencias`) |
 | `/curriculo` (ou `/resume`) | Currículo em uma página, com índice numerado e botão de imprimir/salvar em PDF |
 | `/academico` (ou `/academics`) | Trajetória acadêmica: linha do tempo, formação, atividades por ano e disciplinas e notas |
 | `/servicos` | Serviços web oferecidos, cases (BECAS, Ágape Vestir), FAQ e contato |

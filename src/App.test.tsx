@@ -50,7 +50,7 @@ describe('página inicial', () => {
   });
 
   it('cada página tem ids únicos', () => {
-    for (const path of ['/', '/sobre', '/habilidades', '/projetos', '/experiencias', '/contato']) {
+    for (const path of ['/', '/curriculo', '/projetos', '/contato']) {
       const { unmount } = renderApp(path);
       const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
 
@@ -81,13 +81,13 @@ describe('página inicial', () => {
   it('troca de idioma, mantém na página e persiste a escolha', async () => {
     const user = userEvent.setup();
 
-    renderApp('/sobre');
+    renderApp('/curriculo');
     expect(screen.getByRole('heading', { name: /Sobre mim/ })).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: 'EN' }));
     expect(screen.getByRole('heading', { name: /About me/ })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
     expect(localStorage.getItem('portfolio-lang')).toBe('en');
-    expect(window.location.pathname).toBe('/en/about');
+    expect(window.location.pathname).toBe('/en/resume');
   });
 
   it('alterna o tema e persiste no localStorage', async () => {
@@ -142,10 +142,8 @@ describe('navegação', () => {
 
     for (const path of [
       '/',
-      '/sobre',
-      '/habilidades',
+      '/curriculo',
       '/projetos',
-      '/experiencias',
       '/contato',
       '/servicos',
       '/estudos-de-caso/whatsapp-dispatcher',

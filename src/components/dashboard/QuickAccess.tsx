@@ -8,16 +8,7 @@ import type { BlockProps } from './blockProps';
 
 // Atalhos para os destinos principais. Cada um é uma rota real de routes.ts
 // (rótulo e descrição vêm de lá); rascunhos ficam de fora.
-const QUICK = [
-  'projetos',
-  'github',
-  'habilidades',
-  'curriculo',
-  'academico',
-  'terminal',
-  'pessoal',
-  'contato',
-];
+const QUICK = ['projetos', 'github', 'curriculo', 'academico', 'terminal', 'pessoal', 'contato'];
 
 export default function QuickAccess({ heading, lead }: BlockProps) {
   const { lang, t } = useLanguage();

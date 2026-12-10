@@ -17,7 +17,6 @@ import {
   Resume,
   ProjectDetail,
   Projects,
-  SectionPage,
   Services,
   TerminalPage,
   Prova,
@@ -32,10 +31,6 @@ function Page({ id }: { id?: string }) {
   switch (id) {
     case 'home':
       return <Home />;
-    case 'sobre':
-    case 'habilidades':
-    case 'experiencias':
-      return <SectionPage routeId={id} />;
     case 'contato':
       return <Contact />;
     case 'projetos':

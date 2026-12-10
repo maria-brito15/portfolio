@@ -103,10 +103,21 @@ describe('cabeçalhos de segurança (FR-031, NFR-002)', () => {
   });
 });
 
+// Spec 007, T3.1 (Q-D1): as páginas que viraram seções do currículo, antes das regras de 404.
+const RESUME_301 = [
+  ['/sobre', '/curriculo#sobre'],
+  ['/experiencias', '/curriculo#experiencias'],
+  ['/habilidades', '/curriculo#competencias'],
+  ['/en/about', '/en/resume#sobre'],
+  ['/en/experience', '/en/resume#experiencias'],
+  ['/en/skills', '/en/resume#competencias'],
+];
+
 describe('regras de 404 e de /en/ (FR-027)', () => {
-  it('na ordem: /en/ → /en (301), /en/* → /en/404.html (404), /* → /404.html (404)', () => {
+  it('na ordem: /en/ → /en (301), os seis 301 do currículo, /en/* → /en/404.html (404), /* → /404.html (404)', () => {
     expect(redirectRules(real)).toEqual([
       { from: '/en/', to: '/en', status: '301', force: undefined },
+      ...RESUME_301.map(([from, to]) => ({ from, to, status: '301', force: undefined })),
       { from: '/en/*', to: '/en/404.html', status: '404', force: undefined },
       { from: '/*', to: '/404.html', status: '404', force: undefined },
     ]);

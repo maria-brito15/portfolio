@@ -144,40 +144,38 @@ export function paletteItems(lang: Lang): PaletteItem[] {
       topic: 'skill',
       label: item.name,
       hint: group.title[lang],
-      to: pathInLang(routeById('habilidades')?.path ?? '/habilidades', lang),
+      to: `${pathInLang(routeById('curriculo')?.path ?? '/curriculo', lang)}#competencias`,
       search: fold([item.name, group.title.pt, group.title.en].join(' ')),
     })),
   );
 
   // Seções das páginas de conteúdo (competências, disciplinas, FAQ…): levam direto à âncora.
   // Projetos já têm itens próprios.
-  const sections: PaletteItem[] = ['curriculo', 'academico', 'servicos', 'experiencias'].flatMap(
-    (routeId) => {
-      const route = routeById(routeId);
+  const sections: PaletteItem[] = ['curriculo', 'academico', 'servicos'].flatMap((routeId) => {
+    const route = routeById(routeId);
 
-      if (!route) return [];
+    if (!route) return [];
 
-      return sectionsOf(routeId).map((s) => ({
-        id: `section:${routeId}:${s.id}`,
-        kind: 'section' as const,
-        topic: routeId,
-        label: `${route.label[lang]}: ${s.label[lang]}`,
-        hint: s.desc?.[lang] ?? '',
-        to: `${pathInLang(route.path, lang)}#${s.anchor}`,
-        search: fold(
-          [
-            s.label.pt,
-            s.label.en,
-            s.desc?.pt,
-            s.desc?.en,
-            route.label.pt,
-            route.label.en,
-            keywords(routeId),
-          ].join(' '),
-        ),
-      }));
-    },
-  );
+    return sectionsOf(routeId).map((s) => ({
+      id: `section:${routeId}:${s.id}`,
+      kind: 'section' as const,
+      topic: routeId,
+      label: `${route.label[lang]}: ${s.label[lang]}`,
+      hint: s.desc?.[lang] ?? '',
+      to: `${pathInLang(route.path, lang)}#${s.anchor}`,
+      search: fold(
+        [
+          s.label.pt,
+          s.label.en,
+          s.desc?.pt,
+          s.desc?.en,
+          route.label.pt,
+          route.label.en,
+          keywords(routeId),
+        ].join(' '),
+      ),
+    }));
+  });
 
   return [...pages, ...sections, ...projects, ...skills];
 }
