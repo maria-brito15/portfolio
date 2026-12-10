@@ -12,6 +12,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { AliasOptions, Plugin } from 'vite';
 import { bootSource } from '../src/boot/boot';
+import { filterOptions } from '../src/catalog/filters';
+import { catalogProjects } from '../src/catalog/projectView';
 import { routes } from '../src/data/routes';
 import { SITE_URL, absoluteUrl } from '../src/data/seo';
 import { headBlock } from '../src/data/seoDocument';
@@ -24,8 +26,14 @@ const HEAD = /<!-- seo:head -->[\s\S]*?<!-- \/seo:head -->/;
 // JavaScript do site, para o tema valer no primeiro desenho (FR-005). O texto vem de um único
 // módulo (src/boot/boot.ts); aqui só se insere.
 const BOOT = '<!-- boot:script -->';
+// Os valores de filtro que viram chip no catálogo (spec 005, TD-002): o boot só pré-filtra por eles.
+export const catalogAllowed = () => {
+  const options = filterOptions(catalogProjects());
+
+  return { stack: options.stack.map((o) => o.id), ano: options.ano, tipo: options.tipo };
+};
 const withBoot = (html: string) =>
-  html.replace(BOOT, () => `<script id="boot">\n${bootSource()}\n    </script>`);
+  html.replace(BOOT, () => `<script id="boot">\n${bootSource(catalogAllowed())}\n    </script>`);
 
 const withHead = (html: string, routeId: string) =>
   html.replace(HEAD, () => headBlock(routeId, 'pt'));

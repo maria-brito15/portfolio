@@ -1,3 +1,4 @@
+import { CASE_STUDY_FILTER } from '../../catalog/filters';
 import { dateText } from '../../catalog/order';
 import type { CatalogProject } from '../../catalog/projectView';
 import type { CatalogText } from '../../i18n/catalogText';
@@ -21,7 +22,13 @@ export default function ProjectCard({ project, lang, text }: ProjectCardProps) {
   const name = project.name[lang];
 
   return (
-    <li className="pcard">
+    <li
+      className="pcard"
+      // Spec 005, TD-002: o boot filtra por CSS antes da hidratação lendo estes atributos.
+      data-stack={project.stack.map((tag) => tag.id).join(' ')}
+      data-ano={String(project.start.year)}
+      data-tipo={project.caseStudy ? CASE_STUDY_FILTER : ''}
+    >
       <Cover name={name} index={project.index} badge={project.badge?.[lang]} />
       <div className="pcard__body">
         <h3 className="pcard__name">

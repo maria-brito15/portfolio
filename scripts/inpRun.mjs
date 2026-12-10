@@ -2,6 +2,8 @@
 // mais lenta e celular, faz as interações da página (menu, tema, botões, teclado) e lê o pior tempo de
 // evento do `PerformanceObserver` (type `event`). Meta: ≤ 200 ms. É aproximação de laboratório do INP
 // de campo. Uso: `node scripts/inpRun.mjs` (depois de `npm run build:prova`).
+// Spec 005, T5.2: o roteiro do catálogo (`/projetos` e `/en/projects`: abrir, alternar 3 chips de
+// filtro, limpar) entra junto; `--only catalogo` ou `--only prova` mede um roteiro só.
 import { pathToFileURL } from 'node:url';
 
 export const INP_GOAL_MS = 200;
@@ -30,10 +32,17 @@ if (isMain) {
   const browser = await chromium.launch({ channel: 'chrome' });
   const results = [];
 
-  for (const [name, path] of [
-    ['pt', '/_prova'],
-    ['en', '/en/_prova'],
-  ]) {
+  const only = process.argv.includes('--only')
+    ? process.argv[process.argv.indexOf('--only') + 1]
+    : undefined;
+  const scenarios = [
+    ['pt', '/_prova', 'prova'],
+    ['en', '/en/_prova', 'prova'],
+    ['catálogo pt', '/projetos', 'catalogo'],
+    ['catálogo en', '/en/projects', 'catalogo'],
+  ].filter(([, , kind]) => !only || kind === only);
+
+  for (const [name, path, kind] of scenarios) {
     const runs = [];
 
     for (let run = 0; run < RUNS; run++) {
@@ -55,6 +64,22 @@ if (isMain) {
       });
       await page.goto(`http://localhost:${PORT}${path}`);
       await page.waitForSelector('.theme-btn[aria-pressed]', { state: 'attached' });
+      if (kind === 'catalogo') {
+        // roteiro de filtros (005, T5.2): 3 chips de grupos diferentes quando houver, depois limpar
+        const chips = page.locator('.cfilters__chip');
+
+        await chips.first().waitFor();
+        for (const index of [0, 1, (await chips.count()) - 1]) await chips.nth(index).tap();
+        // a combinação pode zerar a lista: o "Limpar filtros" aparece nos dois casos
+        await page.locator('.cfilters__clear').first().tap();
+        await page.waitForTimeout(500);
+
+        const durations = await page.evaluate(() => globalThis.__inp);
+
+        runs.push({ inp: worstInteraction(durations), count: durations.length });
+        await context.close();
+        continue;
+      }
       await page.tap('.menu-button');
       await page.waitForSelector('.menu-panel[data-open]');
       await page.tap('.theme-btn');

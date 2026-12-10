@@ -42,7 +42,7 @@ function subscribe(onChange: () => void) {
 // já foi reservado no primeiro desenho pelo CSS (`html[data-lang-offer]`, marcado pelo boot).
 export default function LanguageOffer() {
   const { path } = useRouter();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const offer = useSyncExternalStore(
     subscribe,
     () => offerFor(path),
@@ -62,10 +62,20 @@ export default function LanguageOffer() {
   );
 
   useEffect(() => {
-    if (ready && !shown) document.documentElement.removeAttribute(ROOT_FLAG);
+    if (!ready) return;
+    // A faixa só aparece com a marca (CSS); outra aba pode fazê-la voltar a valer.
+    if (shown) document.documentElement.setAttribute(ROOT_FLAG, '');
+    else document.documentElement.removeAttribute(ROOT_FLAG);
   }, [ready, shown]);
 
-  if (!shown) return null;
+  // Spec 002, emenda aprovada pela Duda em 2026-12-10 (achado na 005, T5.3): a faixa vem no HTML
+  // gerado das páginas em português, escondida por CSS a menos que o boot marque
+  // `html[data-lang-offer]`. Assim ela aparece no primeiro desenho, sem esperar o JavaScript (antes
+  // ela entrava só depois da hidratação e virava o LCP das páginas curtas: ~4 s em celular lento).
+  // No servidor e na hidratação a marcação é a mesma (sem `hidden`); depois, `hidden` quando não vale.
+  // Em inglês a faixa nunca vale (o endereço manda): nada é renderizado.
+  if (lang !== 'pt') return null;
+  if (ready && !shown) return <div className="lang-offer" hidden />;
 
   function dismiss() {
     try {

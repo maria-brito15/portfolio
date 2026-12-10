@@ -6,6 +6,8 @@
 import { pathToFileURL } from 'node:url';
 
 export const GOALS = { lcp: 2500, cls: 0.1, accessibility: 0.95, bestPractices: 0.95 };
+// SEO (spec 005, T5.3): medido e mostrado; só reprova com `--seo` (as metas da 002 não tinham SEO).
+export const SEO_GOAL = 0.95;
 const RUNS = 3;
 const PORT = 5196;
 
@@ -23,6 +25,7 @@ export function pick(lhr) {
     cls: lhr.audits['cumulative-layout-shift'].numericValue,
     accessibility: lhr.categories.accessibility.score,
     bestPractices: lhr.categories['best-practices'].score,
+    seo: lhr.categories.seo?.score ?? null,
   };
 }
 
@@ -51,7 +54,13 @@ async function measure(url, { lang }) {
     import('lighthouse'),
     import('chrome-launcher'),
   ]);
-  const flags = ['--headless=new', '--no-sandbox', ...(lang ? [`--lang=${lang}`] : [])];
+  // `--lang` sozinho não muda `navigator.languages` no Chrome sem tela: sem `--accept-lang` o caso
+  // "pt (sem faixa)" media, na verdade, com a faixa de idioma (achado na spec 005, T5.3).
+  const flags = [
+    '--headless=new',
+    '--no-sandbox',
+    ...(lang ? [`--lang=${lang}`, `--accept-lang=${lang}`] : []),
+  ];
   let chrome;
 
   try {
@@ -69,7 +78,7 @@ async function measure(url, { lang }) {
       port: chrome.port,
       output: 'json',
       logLevel: 'error',
-      onlyCategories: ['accessibility', 'best-practices', 'performance'],
+      onlyCategories: ['accessibility', 'best-practices', 'performance', 'seo'],
       locale: lang === 'en-US' ? 'en' : 'pt-BR',
     });
 
@@ -113,9 +122,12 @@ if (isMain) {
     }
 
     const { median: m, problems } = judge(runs);
+    const seo = median(runs.map((r) => r.seo ?? 0));
+
+    if (process.argv.includes('--seo') && seo < SEO_GOAL) problems.push(`SEO ${seo} < ${SEO_GOAL}`);
 
     console.log(
-      `lighthouseRun: ${c.name}: LCP ${Math.round(m.lcp)} ms, CLS ${m.cls.toFixed(3)}, acessibilidade ${m.accessibility}, boas práticas ${m.bestPractices} (mediana de ${RUNS})`,
+      `lighthouseRun: ${c.name}: LCP ${Math.round(m.lcp)} ms, CLS ${m.cls.toFixed(3)}, acessibilidade ${m.accessibility}, boas práticas ${m.bestPractices}, SEO ${seo} (mediana de ${RUNS})`,
     );
     for (const p of problems) console.error(`lighthouseRun: ${c.name}: ${p}`);
     if (problems.length) failed = true;

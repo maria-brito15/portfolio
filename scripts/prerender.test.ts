@@ -75,8 +75,11 @@ describe('pré-render de cada rota × idioma (FR-028)', () => {
       expect(count(doc, /<header class="hdr"/g)).toBe(bare ? 0 : 1);
       expect(count(doc, /class="skip-link"/g)).toBe(bare ? 0 : 1);
       expect(count(doc, /<footer class="credits"/g)).toBe(bare ? 0 : 1);
-      // a faixa de idioma só existe no cliente (depende do navegador): nunca no HTML gerado
-      expect(doc).not.toMatch(/class="lang-offer"/);
+      // A faixa de idioma (emenda da 002 aprovada em 2026-12-10): vem no HTML das páginas em
+      // português com casca, escondida por CSS até o boot marcar `html[data-lang-offer]`; nunca em
+      // inglês nem na rota sem casca. O texto e o link são os da página.
+      expect(count(doc, /class="lang-offer"/g)).toBe(lang === 'pt' && !bare ? 1 : 0);
+      if (lang === 'pt' && !bare) expect(doc).toMatch(/hrefLang="en"|hreflang="en"/);
     },
   );
 

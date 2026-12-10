@@ -371,6 +371,12 @@ html[data-lang-offer] body {
 .lang-offer p {
   margin: 0;
 }
+/* A faixa vem no HTML das páginas em português (emenda da 002, 2026-12-10) e só aparece com a marca
+   do boot; sem ela (ou com `hidden`, depois da hidratação) fica fora da tela e da árvore de acesso. */
+html:not([data-lang-offer]) .lang-offer,
+.lang-offer[hidden] {
+  display: none;
+}
 .lang-offer a {
   color: var(--accent);
   text-decoration: underline;

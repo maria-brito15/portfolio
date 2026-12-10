@@ -256,6 +256,12 @@ html:not(.js) .cfilters {
 .cfilters__clear {
   border-radius: var(--radius-sm);
 }
+.cfilters__check {
+  display: none;
+}
+.cfilters__chip[aria-pressed='true'] .cfilters__check {
+  display: inline;
+}
 .catalog__status {
   margin: 0 0 var(--space-5);
   font-family: var(--font-mono);

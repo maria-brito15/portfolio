@@ -62,6 +62,12 @@ export default function Projects() {
 
   useDocumentMeta('projetos');
 
+  // Spec 005, TD-002: o filtro por CSS do boot (`#catalog-prefilter`) só vale até a página aplicar o
+  // filtro do endereço; depois disso sai, e quem manda é o estado da página (chips, limpar).
+  useEffect(() => {
+    if (search === readSearch()) document.getElementById('catalog-prefilter')?.remove();
+  }, [search]);
+
   // Endereço fora da forma canônica (valor inválido, ordem trocada): reescreve sem navegar.
   useEffect(() => {
     if (search !== serializeFilters(parseFilters(search, options), options))

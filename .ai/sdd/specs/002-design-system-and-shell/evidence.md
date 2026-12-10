@@ -764,3 +764,10 @@ Verdict:   PASS com ressalva (T2.4)
 | 404 sugere até 3 rotas e responde 404 | `NotFound.test.tsx`, `suggestRoutes.test.ts`, `serveDist.test.ts` | verify OK |
 | Estado só por cor falha o teste | `src/styles/state.test.ts` | verify OK |
 | Rota "sem casca" só com faixa e `main` | `SiteShell.test.tsx` | verify OK |
+
+## Emenda do TD-012 (2026-12-10): faixa de idioma no HTML gerado
+- Claim: achado na medição da 005 (T5.3): para navegador em inglês, a faixa montada depois da hidratação virava o LCP das páginas curtas em português (Lighthouse celular ~4,0 s no detalhe de projeto). Com a aprovação da Duda, a faixa vem no HTML das páginas em português com casca e o CSS a mostra só com `html[data-lang-offer]`. Também corrigido: `lighthouseRun.mjs` não passava `--accept-lang`, então o caso "pt (sem faixa)" da T5.3 desta spec media com a faixa.
+- Command: `npx vitest run src/components/shell scripts/prerender.test.ts`; `npm run prova`; Lighthouse avulso (`--accept-lang=en-US`) em `/projetos/ecoshop` e `/projetos/planoriza`
+- Exit code: 0; 0; —
+- Summary: 9 linhas da tabela "Resolução do idioma" continuam verdes; o pré-render traz 1 faixa por página em português com casca e 0 em inglês e na `bare`; LCP 1,66 s e 1,35 s (era ~4 s), CLS 0; console sem aviso de hidratação (sondado em `/`, `/projetos/ecoshop` e `/nao-existe` com navegador em inglês).
+- Verdict: PASS

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { bootSource } from '../src/boot/boot';
-import { seoPlugin } from './seoPlugin';
+import { catalogAllowed, seoPlugin } from './seoPlugin';
 import { metaFor } from '../src/data/seo';
 
 const template = readFileSync('index.html', 'utf8');
@@ -44,7 +44,7 @@ describe('plugin de SEO estático', () => {
     expect(head.indexOf('rel="stylesheet"')).toBe(-1);
     expect(head.indexOf('type="module"')).toBe(-1);
     // o texto é o do módulo de boot, inteiro e sem helpers do esbuild
-    expect(html).toContain(bootSource());
+    expect(html).toContain(bootSource(catalogAllowed()));
     expect(html).not.toMatch(/__name\(|__publicField|__defProp/);
   });
 

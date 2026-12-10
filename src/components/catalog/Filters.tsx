@@ -65,9 +65,14 @@ export default function Filters({ options, state, lang, text, onToggle, onClear 
                   type="button"
                   className="cfilters__chip"
                   aria-pressed={pressed}
+                  // Spec 005, TD-002: o boot marca o chip do filtro do endereço antes da hidratação.
+                  data-filter={`${group.key}:${item.value}`}
                   onClick={() => onToggle(group.key, item.value)}
                 >
-                  {pressed && <span aria-hidden="true">✓ </span>}
+                  {/* sempre no HTML e só visível quando ativo: o boot liga antes da hidratação */}
+                  <span aria-hidden="true" className="cfilters__check">
+                    ✓{' '}
+                  </span>
                   {item.label}
                 </button>
               );
@@ -75,11 +80,15 @@ export default function Filters({ options, state, lang, text, onToggle, onClear 
           </div>
         );
       })}
-      {hasActiveFilters(state) && (
-        <button type="button" className="cfilters__clear" onClick={onClear}>
-          {text.clear}
-        </button>
-      )}
+      {/* Sempre no HTML, `hidden` sem filtro: o boot o mostra antes da hidratação (TD-002). */}
+      <button
+        type="button"
+        className="cfilters__clear"
+        hidden={!hasActiveFilters(state)}
+        onClick={onClear}
+      >
+        {text.clear}
+      </button>
     </section>
   );
 }

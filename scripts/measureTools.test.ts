@@ -50,7 +50,13 @@ describe('lighthouseRun', () => {
       categories: { accessibility: { score: 0.98 }, 'best-practices': { score: 1 } },
     };
 
-    expect(pick(lhr)).toEqual({ lcp: 1234, cls: 0.01, accessibility: 0.98, bestPractices: 1 });
+    expect(pick(lhr)).toEqual({
+      seo: null,
+      lcp: 1234,
+      cls: 0.01,
+      accessibility: 0.98,
+      bestPractices: 1,
+    });
   });
 });
 

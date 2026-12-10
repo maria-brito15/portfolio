@@ -155,3 +155,25 @@ Um bloco por tarefa fechada (Claim, Command, Exit code, Summary, Verdict). Execu
 - Exit code: 0
 - Summary: `catalog.e2e.ts` 36 de 36 passam (2 temas × 2 idiomas: teclado, chip de 44 px, foco no "Resultados", idioma no detalhe, voltar com `?stack=`, axe, console, query maliciosa fora do DOM, mesma origem, 390 px). Projeto `shell` inteiro: 154 de 154.
 - Verdict: PASS
+
+### T5.2 (fechamento, 2026-12-10)
+- Claim: completam a T5.2 (a) `lighthouseRun.mjs` já aceitava caminhos; ganhou a categoria SEO (mostrada sempre, reprova só com `--seo`) e `--accept-lang`, sem o qual o Chrome sem tela ignorava `--lang` e o caso "pt (sem faixa)" media, na verdade, com a faixa (defeito da medição da 002, corrigido); (b) `inpRun.mjs` ganhou o roteiro do catálogo (`/projetos` e `/en/projects`: abrir, alternar 3 chips, limpar; CPU 4×), também por `--only catalogo`; (c) `/projetos?stack=…` entrou na medição de CLS. Os limites por arquivo foram medidos e registrados (não viraram opção do script): página `Projects` 2,26 KB e `ProjectDetail` 1,56 KB (≤ 8 KB), compartilhado `catalog` 2,78 KB + `projectView` 1,11 KB (≤ 6 KB), `catalog.css` 1,84 KB (≤ 4 KB), gzip -9.
+- Command: `npx vitest run scripts`; `node scripts/inpRun.mjs --only catalogo`; `node scripts/lighthouseRun.mjs --seo /projetos /en/projects "/projetos?stack=react" "/projetos?stack=typescript" /projetos/ecoshop /en/projects/ecoshop`
+- Exit code: 0; 0; 1 (antes das correções da T5.3)
+- Summary: INP do catálogo 56 ms (pt) e 64 ms (en). Lighthouse: acessibilidade, SEO e boas práticas 1,0 em todas. **Dois achados**, levados à Duda: CLS 0,128 com `?stack=typescript` (> 0,1) e LCP ~4 s no detalhe em português para navegador em inglês (a faixa de idioma virava o LCP).
+- Verdict: PASS (ferramentas); os dois achados seguem na T5.3
+
+### T5.3 Medição final e fechamento da spec (2026-12-10)
+- Decisão da Duda (cartão "Fix the two speed problems", opção "Fix both"): corrigir os dois. Aplicado: pré-filtro do catálogo por CSS no boot (TD-002, nota "Saída aplicada" no design) e faixa de idioma no HTML gerado (emenda do TD-012 da 002).
+- Command: `npm run verify` (3 execuções nesta sessão); `npm run prova`; `npm run build && node scripts/checkDist.mjs dist`; `git ls-files src.zip`; `git ls-files public/cases | wc -l`; `node scripts/lighthouseRun.mjs --seo "/projetos?stack=typescript" "/projetos?stack=redis" "/en/projects?tipo=estudo-de-caso" "/projetos?stack=typescript,redis&ano=2026" "/projetos?stack=react" /projetos /en/projects`
+- Exit code: 0, 0, 0; 0; 0; vazio; 10; 0
+- Summary: verify 41,1 s, 41,9 s e 49,6 s (≤ 180 s; suíte ≤ 21 s). `prova`: 154 de 154 e2e; medição JS 108,9 KB (lista) e 108,1 KB (detalhe) ≤ 110 KB; Lighthouse da `_prova` LCP 1052 ms, CLS 0; INP 48 a 64 ms. Catálogo: LCP 1,35 s em todas; CLS 0,000 a 0,009 com filtro no endereço (era 0,128); `?stack=react` (valor que não vira chip) CLS 0. Detalhe em português com navegador em inglês: LCP 1,35 a 1,66 s (era 4,0 s), CLS 0. `checkDist dist`: 52 páginas.
+- Success Metrics:
+  - [x] Catálogo a 1 clique da home pelo menu (`href="/projetos"` em `dist/index.html`, `/en/projects` em `dist/en.html`) e detalhe a 2 (cartão).
+  - [x] axe 0 (e2e) e Lighthouse ≥ 95 em acessibilidade, SEO e boas práticas (1,0 nas duas páginas e nos dois idiomas).
+  - [x] Filtros testados: combinação, vazio, endereço inválido, teclado (unidade + e2e).
+  - [x] Nota mostra regra e critérios; nenhum projeto mostra 0 ("sem nota" nos 6).
+  - [x] Zero requisição a terceiros nas páginas do catálogo (e2e "mesma origem").
+- Os 50 projetos são cobertos por teste funcional (fixture de 50 em `filters.test.ts`), não por medição de tempo de parede.
+- Pendente da Duda (fora desta tarefa): T3.1 a T3.3 (critérios, frases, introdução e notas são texto dela).
+- Verdict: PASS
