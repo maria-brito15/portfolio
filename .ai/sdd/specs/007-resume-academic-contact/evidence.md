@@ -441,3 +441,16 @@ Verdict:    PASS (com ressalva de orçamento de tempo)
 - Exit code: 0; 0; 0; (lido); 0; 0
 - Summary: 6 passed (3,4 s). verify OK em 47,0 s, 2110 testes.
 - Verdict: PASS
+
+## T5.4 Medição: LCP, INP, CLS, axe e Lighthouse nas três rotas (2026-12-10): PASS nas metas de experiência; orçamento de JS BLOQUEADO (decisão da Duda)
+- Mudanças: `lighthouseRun.mjs` mede por padrão `/curriculo`, `/en/resume`, `/academico`, `/en/academics`, `/contato`, `/en/contact` (exportado `DOC_PAGES`, SEO cobrado nessas); `inpRun.mjs` ganhou o roteiro `doc` (menu, tema, "Mostrar mais" duas vezes no currículo, digitar no nome do contato); `e2e/prova.e2e.ts` roda o axe nas seis páginas em 1280 e 390 px, 2 temas × 2 idiomas; `scripts/prova.test.ts` confere a lista (sem `/agora` nem `/setup`, que são rascunho).
+- **Correção achada pelo axe:** em 390 px as tabelas de disciplinas do acadêmico rolam na horizontal e não recebiam foco (`scrollable-region-focusable`). `DataTable` ganhou `regionLabel`: com ele o contêiner vira `role="region"`, `tabIndex=0` e `aria-label` (semestre · curso); o acadêmico passa o rótulo. Teste em `ui.test.tsx`.
+- Command: `npx vitest run scripts/prova.test.ts`; `CHROME_PATH=/usr/bin/google-chrome npm run prova`; `node scripts/measureBundle.mjs dist-prova --pages curriculo.html,en/resume.html,academico.html,en/academics.html,contato.html,en/contact.html`; `npm audit --omit=dev`; `npm run verify`
+- Exit code: 0; 0; **1**; 0; 0
+- Summary:
+  - `npm run prova`: orçamentos existentes verdes (`_prova` 99,0 KB; catálogo 113,7 KB ≤ 120; estudo de caso 131,5 KB ≤ 135; terminal OK); checkDist OK (60 páginas); Playwright `shell` **246 passed** (1,4 min), com os 48 axe novos (0 violações).
+  - Lighthouse 13.6.0, perfil celular, mediana de 3: `/curriculo` e `/en/resume` LCP 1353/1351 ms; `/academico`, `/en/academics`, `/contato`, `/en/contact` LCP 1051 a 1052 ms; CLS 0,000 em todas; acessibilidade 1, boas práticas 1, SEO 1 em todas. (A `/_prova` tem SEO 0,69 por ser `noindex` de propósito; SEO não é cobrado nela.)
+  - INP (lab, CPU 4×, mediana de 3): currículo 104 / 80 ms, acadêmico 64 / 64 ms, contato 64 / 56 ms (meta 200).
+  - `npm audit --omit=dev`: 0 vulnerabilidades. verify OK em 46,4 s, 2111 testes.
+  - **Orçamento de JS (meta da 002, 100 KB gzip por página): estoura.** currículo 120,3 KB, acadêmico 113,2 KB, contato 101,3 KB (CSS 11,9 a 12,5 KB, dentro de 20 KB). O chunk de entrada sozinho tem 98,3 KB; o resto é conteúdo (projetos 8,6 KB, currículo 6,3 KB, experiências 2,8 KB) que cresceu com a 011. O SDK do EmailJS não entra (chunk próprio, conferido pelo checkDist). Pela regra da tarefa: **parar e propor**, sem editar a meta. Proposta à Duda: orçamento próprio de 125 KB para as seis páginas da 007 (como os 120 KB do catálogo e os 135 KB do estudo de caso), ou manter 100 KB e abrir trabalho para enxugar a entrada.
+- Verdict: PASS nas metas de LCP, CLS, INP, axe, Lighthouse e audit; orçamento de JS **pendente da Duda**

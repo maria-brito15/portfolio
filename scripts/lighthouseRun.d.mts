@@ -8,3 +8,4 @@ export interface Run {
 export function median(values: number[]): number;
 export function pick(lhr: unknown): Run;
 export function judge(runs: Run[], goals?: typeof GOALS): { median: Run; problems: string[] };
+export const DOC_PAGES: string[];

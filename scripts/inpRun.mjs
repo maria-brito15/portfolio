@@ -3,7 +3,8 @@
 // evento do `PerformanceObserver` (type `event`). Meta: ≤ 200 ms. É aproximação de laboratório do INP
 // de campo. Uso: `node scripts/inpRun.mjs` (depois de `npm run build:prova`).
 // Spec 005, T5.2: o roteiro do catálogo (`/projetos` e `/en/projects`: abrir, alternar 3 chips de
-// filtro, limpar) entra junto; `--only catalogo` ou `--only prova` mede um roteiro só.
+// filtro, limpar) entra junto; `--only catalogo` ou `--only prova` mede um roteiro só. Spec 007, T5.4:
+// `--only doc` mede currículo, acadêmico e contato.
 import { pathToFileURL } from 'node:url';
 
 export const INP_GOAL_MS = 200;
@@ -43,6 +44,13 @@ if (isMain) {
     // spec 009, T5.2 (R-T5.2-3): digitar e rodar comandos no terminal
     ['terminal pt', '/terminal', 'terminal'],
     ['terminal en', '/en/terminal', 'terminal'],
+    // spec 007, T5.4: currículo (Mostrar mais, tema), acadêmico (tema, menu) e contato (digitar)
+    ['currículo pt', '/curriculo', 'doc'],
+    ['currículo en', '/en/resume', 'doc'],
+    ['acadêmico pt', '/academico', 'doc'],
+    ['acadêmico en', '/en/academics', 'doc'],
+    ['contato pt', '/contato', 'doc'],
+    ['contato en', '/en/contact', 'doc'],
   ].filter(([, , kind]) => !only || kind === only);
 
   for (const [name, path, kind] of scenarios) {
@@ -77,6 +85,34 @@ if (isMain) {
           : ['ajuda', 'projetos', 'xyz']) {
           await field.fill(command);
           await field.press('Enter');
+        }
+        await page.waitForTimeout(500);
+
+        const durations = await page.evaluate(() => globalThis.__inp);
+
+        runs.push({ inp: worstInteraction(durations), count: durations.length });
+        await context.close();
+        continue;
+      }
+      if (kind === 'doc') {
+        // menu e tema da casca; depois o controle da página, se houver
+        await page.tap('.menu-button');
+        await page.waitForSelector('.menu-panel[data-open]');
+        await page.tap('.theme-btn');
+        await page.keyboard.press('Escape');
+
+        const more = page.locator('.expandable[data-ready] .expandable-more').first();
+
+        if (await more.count()) {
+          await more.tap();
+          await more.tap();
+        }
+
+        const field = page.locator('.contact-form-wrap[data-ready] #contact-name');
+
+        if (await field.count()) {
+          await field.tap();
+          await page.keyboard.type('Pessoa de Teste', { delay: 30 });
         }
         await page.waitForTimeout(500);
 

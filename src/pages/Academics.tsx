@@ -159,6 +159,7 @@ export function AcademicsView({ content }: { content: AcademicsContent }) {
                       {s.inProgress && <Chip tone="live">{a.inProgress}</Chip>}
                     </>
                   }
+                  regionLabel={`${s.label[lang]} · ${programName(s.program)}`}
                   columns={courseColumns}
                   rows={s.courses}
                   rowKey={(course) => course.name.pt}

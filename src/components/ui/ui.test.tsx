@@ -59,5 +59,13 @@ describe('componentes compartilhados', () => {
     );
     expect(screen.getByRole('cell', { name: 'Nada ainda.' })).toHaveAttribute('colspan', '2');
     expect(screen.queryByText('Total: 2')).toBeNull();
+    // sem regionLabel o contêiner não vira região nem recebe foco
+    expect(screen.queryByRole('region')).toBeNull();
+
+    rerender(
+      <DataTable columns={columns} rows={[]} rowKey={(row) => row.name} regionLabel="Notas 2026" />,
+    );
+    // spec 007, T5.4: a região rolável recebe foco pelo teclado e tem nome
+    expect(screen.getByRole('region', { name: 'Notas 2026' })).toHaveAttribute('tabindex', '0');
   });
 });

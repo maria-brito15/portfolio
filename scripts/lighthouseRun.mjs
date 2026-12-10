@@ -9,6 +9,16 @@ export const GOALS = { lcp: 2500, cls: 0.1, accessibility: 0.95, bestPractices: 
 // SEO (spec 005, T5.3): medido e mostrado; só reprova com `--seo` (as metas da 002 não tinham SEO).
 export const SEO_GOAL = 0.95;
 const RUNS = 3;
+// Spec 007, T5.4: currículo, acadêmico e contato nos dois idiomas entram na medição padrão, com SEO
+// cobrado (meta ≥ 95). `/agora` e `/setup` são rascunho e ficam de fora.
+export const DOC_PAGES = [
+  '/curriculo',
+  '/en/resume',
+  '/academico',
+  '/en/academics',
+  '/contato',
+  '/en/contact',
+];
 const PORT = 5196;
 
 export function median(values) {
@@ -107,6 +117,12 @@ if (isMain) {
         { name: 'en', url: `http://localhost:${PORT}/en/_prova`, lang: 'en-US' },
         // navegador em inglês numa página em português: a faixa de idioma aparece
         { name: 'pt com a faixa visível', url: `http://localhost:${PORT}/_prova`, lang: 'en-US' },
+        ...DOC_PAGES.map((p) => ({
+          name: p,
+          url: `http://localhost:${PORT}${p}`,
+          lang: p.startsWith('/en/') ? 'en-US' : 'pt-BR',
+          seo: true,
+        })),
       ];
   let failed = false;
   let version = '?';
@@ -124,7 +140,8 @@ if (isMain) {
     const { median: m, problems } = judge(runs);
     const seo = median(runs.map((r) => r.seo ?? 0));
 
-    if (process.argv.includes('--seo') && seo < SEO_GOAL) problems.push(`SEO ${seo} < ${SEO_GOAL}`);
+    if ((c.seo || process.argv.includes('--seo')) && seo < SEO_GOAL)
+      problems.push(`SEO ${seo} < ${SEO_GOAL}`);
 
     console.log(
       `lighthouseRun: ${c.name}: LCP ${Math.round(m.lcp)} ms, CLS ${m.cls.toFixed(3)}, acessibilidade ${m.accessibility}, boas práticas ${m.bestPractices}, SEO ${seo} (mediana de ${RUNS})`,

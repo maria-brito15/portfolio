@@ -21,6 +21,9 @@ interface DataTableProps<T> {
   footer?: ReactNode;
   stack?: boolean;
   className?: string;
+  // Nome da região rolável (spec 007, T5.4): com ele, o contêiner que rola na horizontal em telas
+  // estreitas recebe foco pelo teclado (`scrollable-region-focusable` do axe) e é anunciado.
+  regionLabel?: string;
 }
 
 export default function DataTable<T>({
@@ -32,11 +35,15 @@ export default function DataTable<T>({
   footer,
   stack = false,
   className = '',
+  regionLabel,
 }: DataTableProps<T>) {
   const span = columns.length;
 
   return (
-    <div className="data-table-wrap">
+    <div
+      className="data-table-wrap"
+      {...(regionLabel ? { role: 'region', tabIndex: 0, 'aria-label': regionLabel } : {})}
+    >
       <table
         className={['data-table', stack && 'data-table--stack', className]
           .filter(Boolean)

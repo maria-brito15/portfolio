@@ -54,3 +54,21 @@ describe('página /_prova', () => {
     expect(tags.some((t) => t.attrs.hreflang)).toBe(false);
   });
 });
+
+// Spec 007, T5.4: a medição padrão (`npm run prova`) cobre currículo, acadêmico e contato nos dois
+// idiomas, sem as páginas em rascunho.
+describe('rotas medidas pelo lighthouseRun', () => {
+  it('inclui as três páginas da 007 em PT e EN, e não /agora nem /setup', async () => {
+    const { DOC_PAGES } = await import('./lighthouseRun.mjs');
+
+    expect(DOC_PAGES).toEqual([
+      '/curriculo',
+      '/en/resume',
+      '/academico',
+      '/en/academics',
+      '/contato',
+      '/en/contact',
+    ]);
+    expect(DOC_PAGES.some((p: string) => /agora|now|setup|uses/.test(p))).toBe(false);
+  });
+});
