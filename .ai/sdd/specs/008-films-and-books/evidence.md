@@ -518,3 +518,40 @@ Dependências conferidas: T6.1, T6.2 e T3.10 fechadas neste arquivo. `.status` =
 
 **Pergunta para a Duda (TD-014):** o tamanho estourou o limite de JS de 100 KB (4,5 a 5,1 KB acima). Opções: (a) como nas specs 005 e 006, fixar um limite próprio para as páginas pessoais (por exemplo 110 KB, a estender no `npm run prova`), já que a fixture quase não pesa e o excesso é o `index`; (b) a alternativa do TD-014, resumo gerado no build para o hub (não resolveria sozinha: o hub publicado já passa de 100 KB e a causa é o `index`); (c) reduzir o `index` (fora desta spec). Recomendação: (a), a confirmar. Nada foi decidido nem editado.
 **Recomendação adotada, a confirmar:** tarefa fechada como PARCIAL: tamanho FAIL, navegador PENDENTE.
+
+## T6.3 (continuação, 2026-12-10): medição no Chrome com 500 itens
+Chrome disponível nesta máquina; o que estava PENDENTE na parte anterior foi medido sobre o `dist-prova` (fixture de 500).
+
+**Claim:** LCP e CLS das prateleiras com 500 itens (Lighthouse, perfil celular)
+**Command:** `CHROME_PATH=/usr/bin/google-chrome node scripts/lighthouseRun.mjs --seo /pessoal /pessoal/filmes /pessoal/livros /en/personal /en/personal/films /en/personal/books`
+**Exit code:** 1 na primeira rodada; 0 depois da correção do servidor de teste
+**Summary:** Primeira rodada: filmes e livros com LCP 5551 a 5702 ms (FCP igual ao LCP). Causa: o `scripts/serveDist.mjs` servia o HTML sem compressão, e as prateleiras têm ~950 KB de HTML bruto (22 KB em gzip); a Netlify entrega comprimido. Uma sonda com o mesmo servidor comprimindo deu LCP 904 a 909 ms. **Correção no servidor de teste (não no limite):** `serveDist` passa a comprimir texto em gzip quando o navegador aceita, como a Netlify (`serveDist.test.ts` ganhou o caso). Depois: `/pessoal` 1505 ms, `/pessoal/filmes` 906 ms, `/pessoal/livros` 903 ms, `/en/personal` 755 ms, `/en/personal/films` 903 ms, `/en/personal/books` 905 ms; CLS 0,000 em todas; acessibilidade, boas práticas e SEO 1 em todas (mediana de 3, Lighthouse 13.6.0).
+**Verdict:** PASS (LCP ≤ 2,5 s, CLS ≤ 0,1)
+**Recomendação adotada, a confirmar:** a compressão no `serveDist` é ajuste do instrumento (ele existe para imitar a Netlify), não da meta. `serveDist.mjs` é arquivo da 002.
+
+**Claim:** INP ao abrir e fechar um `<details>` com 500 itens
+**Command:** `node scripts/inpRun.mjs --only estante` (roteiro novo `estante`: fecha e reabre o ano aberto, abre e fecha o seguinte, celular com CPU 4×, 3 rodadas)
+**Exit code:** 1 (antes) / 0 pela mediana (depois)
+**Summary:** Antes: medianas 192 / 208 / 168 / 168 ms (filmes PT, livros PT, films EN, books EN); pior rodada 240 ms. Ajuste em `personal.css`: `.pe-row { content-visibility: auto; contain-intrinsic-size: auto 6rem }` (linha fora da tela não é desenhada; o texto segue no HTML e na árvore de acessibilidade; CLS seguiu 0). Depois: medianas 160 / 176 / 176 / 160 ms, **pior rodada 232 ms**. Uma sonda separando os eventos mostra que, esperando 1,5 s depois de abrir a página, cada toque leva 40 a 80 ms; os toques acima de 200 ms são os dados durante a hidratação dos ~12 mil nós da página (atraso de entrada, não o `<details>` em si).
+**Verdict:** FAIL pelo critério desta tarefa (pior valor de 3 rodadas ≤ 200 ms); PASS pela mediana. **Parar e voltar à Duda** (limite não editado).
+
+**Claim:** tamanho do JS das páginas pessoais (continua do registro anterior)
+**Command:** `node scripts/measureBundle.mjs dist-prova --pages pessoal.html,pessoal/filmes.html,pessoal/livros.html`
+**Exit code:** 1
+**Summary:** continua acima de 100 KB (o chunk de entrada sozinho tem ~98 KB). Mesma pergunta da spec 007 (T5.4): orçamento próprio para as páginas de conteúdo.
+**Verdict:** FAIL contra 100 KB, pendente da Duda
+
+**Claim:** suíte e `verify`
+**Command:** `npm run verify`
+**Exit code:** 0
+**Summary:** OK em 43,3 s (≤ 180 s), suíte 15,3 s (≤ 90 s), 2112 testes.
+**Verdict:** PASS
+
+**Pergunta para a Duda (T6.3):** INP com 500 itens fica em 160 a 176 ms na mediana, mas uma de 3 rodadas passa de 200 ms (232 ms) quando o toque acontece durante a hidratação. Opções do TD-014: (a) aceitar com a mediana; (b) dividir a prateleira por década ou gerar um resumo no build (menos nós por página); (c) não hidratar a lista (ela não tem estado; só os `<details>` nativos), o que tira o atraso de vez, mas muda a arquitetura da página. Recomendação: (a) agora, (c) se a coleção real passar de 500.
+
+## T6.4 Acessibilidade e teclado das três páginas (2026-12-10): PASS
+**Claim:** `/pessoal`, `/pessoal/filmes`, `/pessoal/livros` e `/en/...`, claro e escuro, sobre `dist-prova` (500 itens) e sobre `dist` (prateleiras vazias): axe sem violação em 1280 e 390 px; sem rolagem horizontal em 320 px; o `<summary>` recebe foco pelo Tab com `:focus-visible` e contorno visível, Enter abre ou fecha e Espaço desfaz. Lighthouse ≥ 95 em acessibilidade, SEO e boas práticas medido em `dist-prova` (as páginas vazias do `dist` são `noindex` por desenho).
+**Command:** `npm run build`; `npm run build:prova`; `npx playwright test --project=shell e2e/personal.e2e.ts`; Lighthouse da T6.3 acima; `npm run verify`
+**Exit code:** 0; 0; 0; 0; 0
+**Summary:** `e2e/personal.e2e.ts` (novo, no projeto `shell`; o `dist` é servido pelo próprio teste numa porta livre): 56 passed, 16 skipped (o teste de teclado pula onde não há `<details>`: hub e prateleiras vazias). Achado durante a escrita: o axe acusava contraste no hub porque media durante a entrada animada dos cartões (opacidade 0 → 1 em 0,3 s); depois da animação são 0 violações. O teste espera as animações terminarem antes do axe. Lighthouse em `dist-prova`: acessibilidade 1, boas práticas 1, SEO 1 nas seis páginas.
+**Verdict:** PASS

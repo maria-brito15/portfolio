@@ -236,6 +236,11 @@
   gap: var(--space-4);
   padding: var(--space-3) 0;
   border-bottom: 1px solid var(--border);
+  /* Spec 008, T6.3: com 500 itens, abrir um ano desenhava todas as linhas de uma vez (INP 240 ms no
+     laboratório). Linha fora da tela não é desenhada até chegar perto; o texto continua no HTML, na
+     busca da página e na árvore de acessibilidade. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 6rem;
 }
 .pe-row-poster {
   flex: 0 0 3.75rem;

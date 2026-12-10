@@ -4,7 +4,7 @@
 // de campo. Uso: `node scripts/inpRun.mjs` (depois de `npm run build:prova`).
 // Spec 005, T5.2: o roteiro do catálogo (`/projetos` e `/en/projects`: abrir, alternar 3 chips de
 // filtro, limpar) entra junto; `--only catalogo` ou `--only prova` mede um roteiro só. Spec 007, T5.4:
-// `--only doc` mede currículo, acadêmico e contato.
+// `--only doc` mede currículo, acadêmico e contato. Spec 008, T6.3: `--only estante` mede as prateleiras.
 import { pathToFileURL } from 'node:url';
 
 export const INP_GOAL_MS = 200;
@@ -51,6 +51,11 @@ if (isMain) {
     ['acadêmico en', '/en/academics', 'doc'],
     ['contato pt', '/contato', 'doc'],
     ['contato en', '/en/contact', 'doc'],
+    // spec 008, T6.3: prateleira com 500 itens (fixture do dist-prova), abrir e fechar um <details>
+    ['filmes pt', '/pessoal/filmes', 'estante'],
+    ['livros pt', '/pessoal/livros', 'estante'],
+    ['films en', '/en/personal/films', 'estante'],
+    ['books en', '/en/personal/books', 'estante'],
   ].filter(([, , kind]) => !only || kind === only);
 
   for (const [name, path, kind] of scenarios) {
@@ -86,6 +91,23 @@ if (isMain) {
           await field.fill(command);
           await field.press('Enter');
         }
+        await page.waitForTimeout(500);
+
+        const durations = await page.evaluate(() => globalThis.__inp);
+
+        runs.push({ inp: worstInteraction(durations), count: durations.length });
+        await context.close();
+        continue;
+      }
+      if (kind === 'estante') {
+        const summary = page.locator('details > summary').first();
+
+        await summary.waitFor();
+        // fecha e reabre o ano aberto, depois abre e fecha o seguinte (o mais pesado: muitos itens)
+        await summary.tap();
+        await summary.tap();
+        await page.locator('details > summary').nth(1).tap();
+        await page.locator('details > summary').nth(1).tap();
         await page.waitForTimeout(500);
 
         const durations = await page.evaluate(() => globalThis.__inp);

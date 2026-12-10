@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -115,7 +116,27 @@ export function createHandler(root, toml) {
 
   return (req, res) => {
     const { pathname } = new URL(req.url ?? '/', 'http://localhost');
+    // Como a Netlify: texto vai comprimido quando o navegador aceita gzip (spec 008, T6.3: sem isso o
+    // HTML de 950 KB das prateleiras com 500 itens era medido sem compressão, LCP 5,5 s no laboratório
+    // contra 0,9 s comprimido).
+    const gzip = /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''));
     const send = (status, body, extra = {}) => {
+      const type = String(extra['Content-Type'] ?? '');
+
+      if (gzip && body && /^(text|application\/(json|xml|manifest)|image\/svg)/.test(type)) {
+        const packed = gzipSync(body);
+
+        res.writeHead(status, {
+          ...headers,
+          ...extra,
+          'Content-Encoding': 'gzip',
+          'Content-Length': packed.length,
+          Vary: 'Accept-Encoding',
+        });
+        res.end(packed);
+
+        return;
+      }
       res.writeHead(status, { ...headers, ...extra });
       res.end(body);
     };

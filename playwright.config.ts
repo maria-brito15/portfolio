@@ -33,6 +33,7 @@ export default defineConfig({
         'contact.e2e.ts',
         'nojs.e2e.ts',
         'resume-print.e2e.ts',
+        'personal.e2e.ts',
         'terminal.e2e.ts',
       ],
       use: { baseURL: `http://localhost:${PROVA_PORT}` },

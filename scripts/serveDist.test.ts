@@ -93,6 +93,31 @@ describe('serveDist', () => {
     expect(Object.keys(rules)).toHaveLength(7);
   });
 
+  it('com Accept-Encoding: gzip, o texto vai comprimido; sem ele, não (008, T6.3)', async () => {
+    const { gunzipSync } = await import('node:zlib');
+    const packed = await get('/projetos', { headers: { 'Accept-Encoding': 'gzip' } });
+    const plain = await get('/projetos', { headers: { 'Accept-Encoding': 'identity' } });
+
+    expect(packed.headers.get('content-encoding')).toBe('gzip');
+    expect(packed.headers.get('vary')).toBe('Accept-Encoding');
+    expect(plain.headers.get('content-encoding')).toBeNull();
+    expect(await plain.text()).toBe('PROJETOS');
+
+    const port = (server.address() as AddressInfo).port;
+    const raw = await new Promise<Buffer>((done) => {
+      import('node:http').then(({ get: httpGet }) =>
+        httpGet({ port, path: '/projetos', headers: { 'Accept-Encoding': 'gzip' } }, (res) => {
+          const parts: Buffer[] = [];
+
+          res.on('data', (c: Buffer) => parts.push(c));
+          res.on('end', () => done(Buffer.concat(parts)));
+        }),
+      );
+    });
+
+    expect(gunzipSync(raw).toString()).toBe('PROJETOS');
+  });
+
   it('endereço que não existe: 404 com o 404.html do idioma', async () => {
     const pt = await get('/nao-existe');
     const en = await get('/en/nao-existe');
