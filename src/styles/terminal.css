@@ -114,3 +114,19 @@
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* Spec 009, T5.2: altura do terminal recém-aberto (medida no Chrome: 243 px a partir de 768 px de
+   largura, 291 px em 390 px, 364 px em 320 px), reservada antes da hidratação para nada descer. */
+html.js .tpage-term-slot {
+  min-height: 244px;
+}
+@media (max-width: 767px) {
+  html.js .tpage-term-slot {
+    min-height: 292px;
+  }
+}
+@media (max-width: 359px) {
+  html.js .tpage-term-slot {
+    min-height: 366px;
+  }
+}

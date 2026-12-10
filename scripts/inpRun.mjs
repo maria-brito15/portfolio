@@ -40,6 +40,9 @@ if (isMain) {
     ['en', '/en/_prova', 'prova'],
     ['catálogo pt', '/projetos', 'catalogo'],
     ['catálogo en', '/en/projects', 'catalogo'],
+    // spec 009, T5.2 (R-T5.2-3): digitar e rodar comandos no terminal
+    ['terminal pt', '/terminal', 'terminal'],
+    ['terminal en', '/en/terminal', 'terminal'],
   ].filter(([, , kind]) => !only || kind === only);
 
   for (const [name, path, kind] of scenarios) {
@@ -63,7 +66,26 @@ if (isMain) {
         }).observe({ type: 'event', durationThreshold: 16, buffered: true });
       });
       await page.goto(`http://localhost:${PORT}${path}`);
-      await page.waitForSelector('.theme-btn[aria-pressed]', { state: 'attached' });
+      if (kind !== 'terminal')
+        await page.waitForSelector('.theme-btn[aria-pressed]', { state: 'attached' });
+      if (kind === 'terminal') {
+        const field = page.getByRole('textbox').first();
+
+        await field.waitFor();
+        for (const command of path.startsWith('/en')
+          ? ['help', 'projects', 'xyz']
+          : ['ajuda', 'projetos', 'xyz']) {
+          await field.fill(command);
+          await field.press('Enter');
+        }
+        await page.waitForTimeout(500);
+
+        const durations = await page.evaluate(() => globalThis.__inp);
+
+        runs.push({ inp: worstInteraction(durations), count: durations.length });
+        await context.close();
+        continue;
+      }
       if (kind === 'catalogo') {
         // roteiro de filtros (005, T5.2): 3 chips de grupos diferentes quando houver, depois limpar
         const chips = page.locator('.cfilters__chip');

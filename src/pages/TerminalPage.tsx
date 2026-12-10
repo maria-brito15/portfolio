@@ -37,7 +37,9 @@ export default function TerminalPage() {
         {text.hint}
       </p>
 
-      {hydrated && <Terminal />}
+      {/* Espaço do terminal reservado desde o 1º desenho (só com JavaScript, `html.js`): sem ele,
+          a lista de páginas descia ~300 px quando o terminal montava (CLS 0,22, achado na T5.2). */}
+      <div className="tpage-term-slot">{hydrated && <Terminal />}</div>
 
       <nav aria-labelledby={pagesId} className="tpage-pages">
         <p id={pagesId} className="t-dim">

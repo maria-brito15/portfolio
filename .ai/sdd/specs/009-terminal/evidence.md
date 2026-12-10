@@ -853,3 +853,13 @@ PARCIAL: varredura de resíduos (com ressalva R-T5.3-1) e `verify` PASS; leitor 
 - Exit code: 1 (antes: 8 falhas no projeto, 4 delas daqui); 0 (depois: 154 de 154; `terminal.e2e.ts` 52 de 52); 0
 - Summary: teclado, axe, 404, INP e console limpo passam nos 2 temas e 2 idiomas.
 - Verdict: PASS
+
+## T5.2 (navegador, 2026-12-10, ambiente na nuvem com Chrome)
+- Claim: a parte de navegador da T5.2 rodou. Achado e corrigido: **CLS 0,224 em `/terminal`** (a lista de páginas descia ~300 px quando o terminal montava depois da hidratação). Correção: o terminal fica dentro de `.tpage-term-slot`, que reserva a altura do terminal recém-aberto só com JavaScript (`html.js`), com 3 alturas medidas no Chrome (244, 292 e 366 px). Respostas adotadas para as perguntas abertas (**recomendações adotadas, a confirmar pela Duda**): R-T5.2-1 sem teto de total por página (orçamento segue por chunk, como a spec diz); R-T5.2-2 `lighthouseRun.mjs` mede SEO (reprova só com `--seo`, feito na 005 T5.2); R-T5.2-3 `inpRun.mjs` ganhou o roteiro `terminal` (digita 3 comandos, PT e EN); R-T5.2-4 os caminhos do terminal ficam fora do `prova` padrão, chamados à mão como na 005/006.
+- Command: `node scripts/lighthouseRun.mjs --seo /terminal /en/terminal` (antes e depois); `node scripts/inpRun.mjs --only terminal`; `npx playwright test --project=shell`; `npm run verify`
+- Exit code: 1 (antes: CLS 0,224); 0 (depois); 0; 0; 0
+- Summary: depois: LCP 1202 ms, CLS 0, acessibilidade 1, boas práticas 1, SEO 1 (PT e EN); INP 40 ms (PT e EN, meta 200). Orçamento por chunk: JS 4 581 B, CSS 539 B, lançador 778 B (limites 10 000 / 3 000 / 1 000). A 404 não passa no Lighthouse (o documento responde 404 de propósito, o Lighthouse recusa medir); ela é coberta pelo e2e (axe, console, 390 px). e2e 154 de 154.
+- Verdict: PASS
+
+## T5.3 (atualização, 2026-12-10)
+- Os itens de navegador da T5.3 (atalhos clicáveis, e2e) agora passam (T5.1 acima). **Fica pendente só o leitor de tela (NVDA e VoiceOver)**, que é manual e da Duda, pelo roteiro do item (4). A T5.3 continua PENDENTE por isso; nada foi inventado.

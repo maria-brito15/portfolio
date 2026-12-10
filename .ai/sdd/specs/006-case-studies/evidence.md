@@ -155,3 +155,10 @@ Um bloco por tarefa (conventions.md). `.status` não é tocado por quem implemen
 - Exit code: 1 (antes: 4 falhas, todas `landmark-unique`); 0 (depois: 16 de 16); 0
 - Summary: depois da correção, os 16 testes do caso passam (390 px, índice, tabela rolando na região focável, teclado no índice, axe, console). `Tables.test.tsx` passou a esperar o nome novo da região.
 - Verdict: PASS
+
+### T5.4 (Lighthouse, 2026-12-10)
+- Claim: Lighthouse (celular, mediana de 3) nas duas URLs do caso, com SEO.
+- Command: `node scripts/lighthouseRun.mjs --seo /estudos-de-caso/whatsapp-dispatcher /en/case-studies/whatsapp-dispatcher`
+- Exit code: 0
+- Summary: LCP 1503 ms e 1502 ms, CLS 0, acessibilidade 1, boas práticas 1, SEO 1, nos dois idiomas. Capturas em `e2e/shots/case-*` (fora do git).
+- Verdict: PASS. A T5.4 fica fechada; a T6.1 depende da leitura da Duda das seções 1 e 2 do `whatsapp-dispatcher.content.ts` ("Ação da Duda") e **não foi feita**.
