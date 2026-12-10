@@ -408,3 +408,19 @@ Verdict:    PASS (com ressalva de orçamento de tempo)
 - Exit code: 0; 0; 0; 1 (esperado); 0
 - Summary: verify OK em 43,8 s, 171 arquivos e 2107 testes. checkDist OK (58 páginas), sem as três páginas; sitemap sem elas. `serveDist`: os seis respondem 301 com o destino certo; `/curriculo` 200. `git grep` das rotas em `src`, `public` e README só aparece em teste e na nota de redirecionamento.
 - Verdict: PASS
+
+## T5.1 e2e do contato (2026-12-10): PASS
+- Claim: sobre o `dist-prova` (formulário configurado pelo `.env.prova`), com `api.emailjs.com` sempre respondida por `page.route` (nenhum envio real): sucesso (confirmação e formulário vazio, 1 requisição, sem `hp_ack` no corpo), falha de rede (aviso com `mailto:`, texto mantido), 429 (aviso de limite, texto mantido), armadilha preenchida (0 requisições e confirmação normal), e-mail inválido (erro, foco no campo, 0 requisições), 5001 caracteres (contador "5001 / 5000", aviso, nada cortado, 0 requisições), duplo clique (1 requisição); a página abre sem nenhuma origem além do próprio site e sem aviso no console (nem de hidratação); o chunk do SDK só baixa no primeiro foco; Tab vai de nome a e-mail, mensagem e botão, sem passar pela armadilha. 2 temas × 2 idiomas.
+- Nota: o SDK recusa navegador automatizado (`blockHeadless`, erro 451 antes de qualquer requisição). O e2e põe `navigator.webdriver = false` por `addInitScript` para o envio chegar à rota falsa; o código do site não mudou.
+- `checkDist` ganhou: (1) nenhum script de entrada nem `modulepreload` de `index.html`, `contato.html` e `en/contact.html` pode conter `https://api.emailjs.com` (o SDK é chunk próprio); (2) nenhum arquivo do dist com formato de segredo (`AIza…`, `sk-…`, chave PEM, `EMAILJS_PRIVATE_KEY`). Os valores do `.env.prova` no publicado já eram recusados (T1.5). `checkDist.test.ts`: 3 casos novos.
+- Command: `npm run build:prova`; `npx playwright test --project=shell e2e/contact.e2e.ts`; `node scripts/checkDist.mjs dist`; `node scripts/checkDist.mjs dist-prova`; `npm run verify`
+- Exit code: 0; 0; 0; 0; 0
+- Summary: 37 passed (12,8 s). checkDist OK (dist 58 páginas; dist-prova 60). verify OK em 43,7 s, 2110 testes.
+- Verdict: PASS
+
+## T5.2 e2e sem JavaScript (2026-12-10): PASS
+- Claim: com `javaScriptEnabled: false`, `/curriculo`, `/academico`, `/contato`, `/en/resume`, `/en/academics` e `/en/contact` respondem 200 com um `<main>` e um `<h1>` visível; nenhum "Mostrar mais/Show more" visível e nenhum `.expandable-body` recortado; sem rolagem horizontal em 360 px; no contato o formulário fica oculto e o aviso com `mailto:` visível; o currículo tem `#sobre`, `#experiencias`, `#competencias`. Com JavaScript, a troca aviso → formulário em 390 e 1280 px soma CLS ≤ 0,1 (medido por `PerformanceObserver`). Os seis 301 da T3.1 respondem no servidor de teste com o destino certo e a página de destino abre.
+- Command: `npx playwright test --project=shell e2e/nojs.e2e.ts`; `npx vitest run scripts/prerender.test.ts`; `npm run verify`
+- Exit code: 0; 0; 0
+- Summary: 25 passed (6,2 s). prerender.test passa (incluindo o bloco da T3.1 e o do contato sem JavaScript).
+- Verdict: PASS

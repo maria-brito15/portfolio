@@ -2,7 +2,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { checkDist, fileForPath, FIXTURE_MARK, provaValues } from './checkDist.mjs';
+import { checkDist, EMAILJS_ORIGIN, fileForPath, FIXTURE_MARK, provaValues } from './checkDist.mjs';
 import { FIXTURE_MARK as FIXTURE_SOURCE_MARK } from './fixtures/shelves500';
 
 const BASE = 'https://exemplo.test';
@@ -251,5 +251,43 @@ describe('checkDist: texto-marca da fixture de 500 (008, T6.1)', () => {
     }
 
     expect(checkDist(prova)).toEqual([]);
+  });
+});
+
+describe('checkDist: SDK do EmailJS em chunk próprio e nenhum segredo (007, T5.1)', () => {
+  const sdk = `fetch("${EMAILJS_ORIGIN}/api/v1.0/email/send")`;
+  const contact = (preload: string) =>
+    page().replace('</head>', `<link rel="modulepreload" href="${preload}" /></head>`);
+
+  it('o SDK num chunk que o contato não pré-carrega passa', () => {
+    const root = dist({
+      ...ESSENTIAL,
+      'contato.html': contact('/static/Contact-1.js'),
+      'static/Contact-1.js': 'export default 1',
+      'static/index-sdk.js': sdk,
+    });
+
+    expect(checkDist(root)).toEqual([]);
+  });
+
+  it('acusa o SDK no chunk que o contato pré-carrega', () => {
+    const root = dist({
+      ...ESSENTIAL,
+      'contato.html': contact('/static/Contact-1.js'),
+      'static/Contact-1.js': sdk,
+    });
+
+    expect(checkDist(root)).toEqual([
+      'contato.html: /static/Contact-1.js traz o SDK do EmailJS (deveria ser chunk próprio)',
+    ]);
+  });
+
+  it('acusa formato de segredo em qualquer arquivo', () => {
+    const root = dist({
+      ...ESSENTIAL,
+      'static/app.js': `const k = "AIza${'x'.repeat(35)}";`,
+    });
+
+    expect(checkDist(root)).toEqual(['static/app.js: parece conter chave do Google (AIza…)']);
   });
 });
