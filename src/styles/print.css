@@ -63,6 +63,14 @@
     color: black !important;
   }
 
+  /* Tudo o que é texto dentro do main: preto puro, vença quem vencer na tela (T5.3: o PDF lido saiu
+     com links azuis, prêmio em laranja, chips coloridos e descrições cinza; o `!important` é porque
+     o CSS das telas carrega depois deste). */
+  main,
+  main * {
+    color: black !important;
+  }
+
   /* Links sublinhados em preto; o endereço do link externo vem depois do texto (Q-D4). */
   .doc a {
     color: black;
@@ -77,16 +85,17 @@
   /* Cartões e chips sem fundo, sem sombra e sem filete de cor. */
   .card,
   .card[data-tone],
-  .xp-card {
-    border: 0;
-    background: none;
-    box-shadow: none;
-    padding: 0.3rem 0;
+  .xp-card,
+  .doc-entry {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0.3rem 0 !important;
   }
   .chip {
-    background: none;
-    color: black;
-    border: 1px solid black;
+    background: none !important;
+    color: black !important;
+    border: 1px solid black !important;
   }
 
   /* Nenhum item parte entre páginas; título não fica sozinho no fim da página. */

@@ -424,3 +424,20 @@ Verdict:    PASS (com ressalva de orçamento de tempo)
 - Exit code: 0; 0; 0
 - Summary: 25 passed (6,2 s). prerender.test passa (incluindo o bloco da T3.1 e o do contato sem JavaScript).
 - Verdict: PASS
+
+## T5.3 e2e da impressão com PDF aberto e lido (2026-12-10): PASS (com correção na T4.1)
+- Claim: `e2e/resume-print.e2e.ts` com mídia de impressão: `.hdr`, `.credits`, `.lang-offer`, `.doc-toc`, `.doc-actions`, `.skip-link` e todo botão do `main` ocultos; fundo `rgb(255, 255, 255)` e texto `rgb(0, 0, 0)` em todo elemento com texto do `main`, sem fundo colorido, nos temas claro e escuro; `break-inside: avoid` em todo `.xp-card` e `.doc-entry`; `::after` de cada link `https` igual a ` (href)`; os seis `h2` visíveis. Gera `e2e/shots/curriculo-pt.pdf` e `curriculo-en.pdf` (A4), confere ≥ 1 página e, com `pdftotext`, as seis seções e o endereço de cada link externo no texto.
+- **Correção na T4.1 (achada lendo o PDF):** o primeiro PDF saiu com links azuis, "Finalista…" em laranja, chips roxos com fundo, descrições e títulos de grupo cinza e cartões dos projetos em destaque com borda e fundo. O `print.css` carrega antes do CSS das telas e perdia na cascata. Ajuste: `main, main * { color: black !important }`, e `.doc-entry` com `.card`/`.xp-card` e `.chip` sem fundo nem cor com `!important`. O e2e passou a conferir cor e fundo de todo elemento com texto (antes só o `body`, por isso não pegou). Nota: a mídia de impressão é ligada antes de abrir a página; trocá-la depois dispara as transições de cor da tela e a leitura pega um valor intermediário (o papel não tem transição).
+- **Leitura do PDF (Read com `pages`), depois da correção:**
+  - PT: 8 páginas (9 antes da correção). EN: 8 páginas.
+  - Página 1: nome (h1), título, linha "Estudante de Engenharia de Software — PUC Minas · Belo Horizonte, MG", e-mail, "GitHub (https://github.com/maria-brito15)", "LinkedIn (https://linkedin.com/in/maria-eduarda-brito-a18064358)"; "01 Sobre mim" com a foto e os 4 parágrafos. Sem cabeçalho do site, faixa de idioma, índice nem botão de imprimir.
+  - Páginas 2 a 5: "02 Projetos em destaque": Juno (página inteira), Sammy (página inteira), EcoShop + FinanceApp, ShortURL + TutorIA + Portfólio; cada um com "GitHub → (endereço)" quando há repositório, os destaques em lista com o rótulo em negrito. Nenhum projeto partido entre páginas; Juno e Sammy deixam meia página em branco por causa do `break-inside: avoid` (esperado).
+  - Páginas 6 e 7: "03 Experiências", 01 a 09 (WebTech Network 07/2026 – atual, Monitoria, Ciberconsciente, Workshop, Palestrante, Imersão Alura, DevArt, Workshops 2025, Maratona SBC), chips com borda preta e sem fundo. Nenhum item partido.
+  - Páginas 7 e 8: "04 Competências técnicas" em duas colunas (Linguagens, Front-end, Back-end e dados, Testes e DevOps, Inteligência artificial); "05 Formação e idiomas" (Engenharia de Software 2026–2029 previsão; Ciência da Computação 2025–2025; idiomas); "06 Reconhecimentos" (EcoShop, finalista).
+  - Tudo preto sobre branco; links sublinhados em preto com o endereço depois.
+- A conferir pela Duda: "2025–2025" na Ciência da Computação (início e fim no mesmo ano, vindo do conteúdo) talvez fique melhor como "2025"; não mexi (é dado da 003 e a regra de exibição é da 007/003).
+- TQ-006: `e2e/shots` está no `.gitignore` (linha 13): os PDFs não vão ao commit.
+- Command: `npm run build:prova`; `npx playwright test --project=shell e2e/resume-print.e2e.ts`; `pdfinfo` e `pdftotext` nos dois PDFs; Read dos PDFs; `npx vitest run src/styles/print.test.ts src/styles/styles.test.ts`; `npm run verify`
+- Exit code: 0; 0; 0; (lido); 0; 0
+- Summary: 6 passed (3,4 s). verify OK em 47,0 s, 2110 testes.
+- Verdict: PASS
