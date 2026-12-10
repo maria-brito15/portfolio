@@ -115,8 +115,10 @@ export const ui = {
         'Sem conexão com a internet ou com o serviço de e-mail. Verifique sua rede e tente de novo, ou escreva para',
       rateLimited:
         'Você acabou de enviar uma mensagem. Aguarde alguns segundos para enviar outra, ou escreva para',
-      notConfigured:
-        'O envio pelo formulário ainda não está ativo neste site. Enquanto isso, escreva diretamente para',
+      // Spec 007, T2.5 (TD-004). O contador mostra "N / limite"; passando do limite vira erro com texto.
+      counter: (count: number, max: number) => `${count} / ${max}`,
+      overLimit: (excess: number) =>
+        `Passou do limite em ${excess} ${excess === 1 ? 'caractere' : 'caracteres'}.`,
     },
     doc: { toc: 'Seções desta página' },
     expandable: { more: 'Mostrar mais', less: 'Mostrar menos' },
@@ -382,8 +384,10 @@ export const ui = {
         'No connection to the internet or to the email service. Check your network and try again, or write to',
       rateLimited:
         'You just sent a message. Please wait a few seconds before sending another, or write to',
-      notConfigured:
-        "Sending through this form isn't enabled on this site yet. In the meantime, write directly to",
+      counter: (count: number, max: number) => `${count} / ${max}`,
+      // EN não existe em lugar nenhum: tradução proposta, a confirmar com a Duda (evidence.md, T2.5).
+      overLimit: (excess: number) =>
+        `Over the limit by ${excess} ${excess === 1 ? 'character' : 'characters'}.`,
     },
     doc: { toc: 'Sections on this page' },
     expandable: { more: 'Show more', less: 'Show less' },
