@@ -45,6 +45,7 @@
     text-align: left;
   }
   .xp-desc,
+  .xp-points,
   .xp-tags {
     margin-left: calc(0.9rem + 2ch);
   }

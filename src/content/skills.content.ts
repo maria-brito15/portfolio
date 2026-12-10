@@ -1,5 +1,6 @@
 // Competências (spec 003, T4.4). Copiadas de `src/data/skillTimeline.ts` sem alteração. `since: null` do antigo
-// vira ausente (nunca ano estimado); `since` e `source` aparecem juntos ou nenhum.
+// vira ausente (nunca ano estimado); `since` e `source` aparecem juntos ou nenhum. Spec 011 (2026-12-10):
+// itens e o grupo de IA do currículo atual da Duda entram sem `since`/`source` (o currículo não diz).
 import type { ContentSkillGroup } from './schema/skills';
 
 export const skillGroups: ContentSkillGroup[] = [
@@ -87,6 +88,8 @@ export const skillGroups: ContentSkillGroup[] = [
       {
         name: 'Tailwind CSS',
       },
+      { name: 'Vite' },
+      { name: 'Bootstrap' },
     ],
   },
   {
@@ -147,6 +150,11 @@ export const skillGroups: ContentSkillGroup[] = [
       {
         name: 'Spring Boot',
       },
+      { name: 'Spark Framework' },
+      { name: 'JWT · BCrypt' },
+      { name: 'Supabase' },
+      { name: 'JDBC' },
+      { name: 'Flyway' },
     ],
   },
   {
@@ -194,6 +202,19 @@ export const skillGroups: ContentSkillGroup[] = [
       {
         name: 'Git',
       },
+      { name: 'Docker Compose' },
+      { name: 'GitHub Container Registry' },
+      { name: 'Testcontainers' },
+      { name: 'Playwright' },
+    ],
+  },
+  {
+    id: 'ai',
+    title: { pt: 'Inteligência artificial', en: 'Artificial intelligence' },
+    items: [
+      { name: 'Google Gemini API' },
+      { name: 'Azure Custom Vision' },
+      { name: 'Claude Code' },
     ],
   },
 ];

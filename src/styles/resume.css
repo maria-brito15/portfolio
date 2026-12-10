@@ -389,6 +389,12 @@
   font-size: 0.92rem;
   color: var(--text-2);
 }
+.xp-points {
+  margin: 0.5rem 0 0 calc(0.9rem + 2ch);
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+  color: var(--text-2);
+}
 .xp-tags {
   list-style: none;
   padding: 0;
@@ -443,6 +449,7 @@
   }
   .xp-desc,
   .expandable-more,
+  .xp-points,
   .xp-tags {
     margin-left: calc(0.9rem + 2ch);
   }

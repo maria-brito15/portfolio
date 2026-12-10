@@ -73,7 +73,11 @@ describe('contentActivitiesByYear (conteúdo da 003)', () => {
         const pick = (r: { key: string; period: string; title: string; kind: string }) =>
           `${r.key}|${r.period}|${r.title}|${r.kind}`;
 
-        expect(y.rows.map(pick)).toEqual(antigo[i].rows.map(pick));
+        // Spec 011 (2026-12-10): o WebTech mudou de propósito (período e papel do currículo atual);
+        // a equivalência com o dado antigo vale para o resto.
+        const same = (r: { key: string }) => r.key !== 'webtech';
+
+        expect(y.rows.filter(same).map(pick)).toEqual(antigo[i].rows.filter(same).map(pick));
       }
     }
   });

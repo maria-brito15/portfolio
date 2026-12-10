@@ -13,7 +13,8 @@ export const academics: ContentAcademics = {
         en: "Bachelor's in Computer Science",
       },
       start: 2025,
-      end: 2026,
+      // spec 011: o currículo atual diz 2025/1 – 2025/2 (era 2026)
+      end: 2025,
     },
     {
       id: 'es',

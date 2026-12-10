@@ -8,9 +8,16 @@ import type { ContentCatalogEntry } from './schema/projectCatalog';
 
 export const projectCatalog: ContentCatalogEntry[] = [
   { id: 'planoriza' },
-  { id: 'ecoshop' },
+  // Estado: texto do currículo da Duda (spec 011, 2026-12-10); PT é tradução, a revisar.
+  { id: 'ecoshop', status: { pt: 'Em desenvolvimento', en: 'In development' } },
   { id: 'portfolio' },
   { id: 'whatsapp-dispatcher' },
   { id: 'shorturl' },
   { id: 'file-name-standardizer' },
+  { id: 'juno', status: { pt: 'Em desenvolvimento ativo', en: 'Active development' } },
+  { id: 'sammy', status: { pt: 'Em desenvolvimento', en: 'In development' } },
+  { id: 'financeapp' },
+  { id: 'tutoria' },
+  { id: 'reciclaki' },
+  { id: 'expense-receipt' },
 ];

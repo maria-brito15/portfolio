@@ -452,9 +452,17 @@ html:not(.js) .cfilters {
   margin: 0;
 }
 .pdetail__about,
+.pdetail__highlights,
 .pdetail__versions p {
   line-height: 1.65;
   max-width: var(--measure);
+}
+.pdetail__highlights {
+  margin: var(--space-3) 0 0;
+  padding-left: 1.25rem;
+}
+.pdetail__highlights li + li {
+  margin-top: var(--space-2);
 }
 .pdetail__versions {
   list-style: none;

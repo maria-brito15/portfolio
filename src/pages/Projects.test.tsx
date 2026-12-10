@@ -56,7 +56,7 @@ describe('catálogo de projetos (T4.1)', () => {
 
     expect(screen.getByRole('heading', { name: 'Como a nota é calculada' })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent(
-      '6 projetos · nenhum filtro ativo · mais recentes primeiro',
+      `${projects.length} projetos · nenhum filtro ativo · mais recentes primeiro`,
     );
   });
 
@@ -68,7 +68,9 @@ describe('catálogo de projetos (T4.1)', () => {
       'href',
       `/en/projects/${projects[0]!.id}`,
     );
-    expect(screen.getByRole('status')).toHaveTextContent('6 projects · no active filter');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      `${projects.length} projects · no active filter`,
+    );
   });
 
   it('o HTML do servidor traz o catálogo inteiro, sem filtro aplicado', () => {
@@ -101,7 +103,9 @@ describe('filtros (T4.2)', () => {
     expect(button).toHaveTextContent('✓');
     expect(cards()).toHaveLength(withStack);
     expect(window.location.search).toBe(`?stack=${stack.id}`);
-    expect(screen.getByRole('status')).toHaveTextContent(`${withStack} de 6 projetos`);
+    expect(screen.getByRole('status')).toHaveTextContent(
+      `${withStack} de ${projects.length} projetos`,
+    );
     expect(document.activeElement === button || document.activeElement === document.body).toBe(
       true,
     );
@@ -182,7 +186,7 @@ describe('filtros (T4.2)', () => {
 
     expect(kind).toBeDefined();
     expect(screen.getByText('Nenhum projeto combina com os filtros escolhidos.')).toBeVisible();
-    expect(screen.getByRole('status')).toHaveTextContent('0 de 6 projetos');
+    expect(screen.getByRole('status')).toHaveTextContent(`0 de ${projects.length} projetos`);
     expect(screen.getAllByRole('button', { name: 'Limpar filtros' }).length).toBeGreaterThan(0);
   });
 });

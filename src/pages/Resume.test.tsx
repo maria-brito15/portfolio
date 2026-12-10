@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import { plainText } from '../content/rich';
 import userEvent from '@testing-library/user-event';
 import { academics } from '../content/academics.content';
 import { contact } from '../content/contact.content';
@@ -85,9 +86,7 @@ describe.each([
 
     resume.featuredProjects.forEach((f) => {
       expect(featured).toHaveTextContent(pick(f.subtitle, lang));
-      f.points.forEach((point) =>
-        expect(within(featured).getByText(pick(point, lang))).toBeInTheDocument(),
-      );
+      f.points.forEach((point) => expect(featured).toHaveTextContent(plainText(pick(point, lang))));
     });
 
     const xp = document.getElementById('experiencias')!;

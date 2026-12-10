@@ -1,10 +1,10 @@
-import { Fragment, useMemo, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { dateText } from '../catalog/order';
 import { catalogProjects, textOf, type CatalogProject } from '../catalog/projectView';
 import Cover from '../components/catalog/Cover';
 import RubricExplainer from '../components/catalog/RubricExplainer';
 import Stars, { StarSymbols } from '../components/catalog/Stars';
-import { parseRich } from '../content/rich';
+import Rich from '../components/RichText';
 import { rubric } from '../content/rubric.content';
 import { equivalentPath, findPageByPath, routeById, slugFromPath } from '../data/routes';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -21,20 +21,6 @@ import '../styles/catalog.css';
 // recusa o resto; aqui se confere de novo), sem rastreamento e sem `target` forçado.
 const isHttps = (url: string | undefined): url is string =>
   url !== undefined && /^https:\/\//.test(url);
-
-function Rich({ text }: { text: string }) {
-  return (
-    <>
-      {parseRich(text).map((segment, index) =>
-        segment.strong ? (
-          <strong key={index}>{segment.text}</strong>
-        ) : (
-          <Fragment key={index}>{segment.text}</Fragment>
-        ),
-      )}
-    </>
-  );
-}
 
 function caseStudyPath(project: CatalogProject, lang: Lang): string | undefined {
   if (!project.caseStudy) return undefined;
@@ -127,6 +113,15 @@ export function ProjectView({ project }: { project: CatalogProject }) {
         <p className="pdetail__about">
           <Rich text={project.description[lang]} />
         </p>
+        {project.highlights && (
+          <ul className="pdetail__highlights">
+            {project.highlights.map((item, index) => (
+              <li key={index}>
+                <Rich text={item[lang]} />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {project.versions && project.versions.length > 0 && (

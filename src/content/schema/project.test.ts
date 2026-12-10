@@ -166,3 +166,13 @@ describe('tagIdFromLabel', () => {
     expect(tagIdFromLabel(label)).toBe(id);
   });
 });
+
+describe('destaques do projeto (spec 011, TD-001)', () => {
+  it('lista com rótulo em negrito passa; lista vazia e item sem EN falham', () => {
+    expect(
+      problems([project({ highlights: [loc('**Rótulo:** texto', '**Label:** text')] })]),
+    ).toEqual([]);
+    expect(problems([project({ highlights: [] })]).join()).toMatch(/destaques vazia/);
+    expect(problems([project({ highlights: [{ pt: 'só pt' }] })]).join()).toMatch(/highlights/);
+  });
+});

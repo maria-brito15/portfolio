@@ -48,6 +48,13 @@ describe('entradas reais do catálogo', () => {
       'whatsapp-dispatcher',
       'shorturl',
       'file-name-standardizer',
+      // spec 011 (currículo de 2026-12-10)
+      'juno',
+      'sammy',
+      'financeapp',
+      'tutoria',
+      'reciclaki',
+      'expense-receipt',
     ]);
   });
 

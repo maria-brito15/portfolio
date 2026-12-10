@@ -25,6 +25,7 @@ export interface CatalogProject {
   images: ContentImage[];
   badge?: Localized;
   description: Localized;
+  highlights?: Localized[];
   versions?: ContentProjectVersion[];
   // Da entrada do catálogo (ausente continua ausente: nunca string vazia).
   summary?: Localized;
@@ -59,6 +60,7 @@ export function joinCatalog(
       images: project.images,
       ...(project.badge ? { badge: project.badge } : {}),
       description: project.description,
+      ...(project.highlights ? { highlights: project.highlights } : {}),
       ...(project.versions ? { versions: project.versions } : {}),
       ...(entry?.summary ? { summary: entry.summary } : {}),
       ...(entry?.role ? { role: entry.role } : {}),

@@ -65,7 +65,7 @@ describe.each([
 
     const programs = screen.getByRole('region', { name: a.sections.programs });
 
-    expect(within(programs).getByText(a.programDone(2026))).toBeInTheDocument();
+    expect(within(programs).getByText(a.programDone(2025))).toBeInTheDocument();
     expect(within(programs).getByText(a.programOngoing(2029))).toBeInTheDocument();
 
     const timeline = screen.getByRole('region', { name: a.sections.timeline });

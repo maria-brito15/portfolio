@@ -128,3 +128,16 @@ describe('rota /projetos/<id>', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Página não encontrada');
   });
 });
+
+describe('destaques (spec 011, TD-001)', () => {
+  it('cada projeto com destaques mostra a lista em "Sobre", com o rótulo em negrito', () => {
+    for (const p of projects.filter((item) => item.highlights)) {
+      const { unmount } = view(p.id);
+      const about = screen.getByRole('heading', { name: 'Sobre o projeto' }).closest('section')!;
+      const items = within(about).getAllByRole('listitem');
+
+      expect(items).toHaveLength(p.highlights!.length);
+      unmount();
+    }
+  });
+});

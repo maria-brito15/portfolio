@@ -86,7 +86,7 @@ describe('acadêmico: ordem decrescente', () => {
 
     const [y2026, y2025] = within(document.getElementById('por-ano')!).getAllByRole('table');
 
-    expect(periods(y2026).slice(0, 3)).toEqual(['02/2026', '01/2026', '01/2026']);
+    expect(periods(y2026).slice(0, 3)).toEqual(['07/2026 – atual', '02/2026', '01/2026']);
     expect(periods(y2026).at(-1)).toMatch(/2026/); // sem mês, por último
     expect(periods(y2025)[0]).toBe('02/2025');
 

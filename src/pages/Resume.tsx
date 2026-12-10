@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import RichText from '../components/RichText';
 import DocPage, { DocSection } from '../components/DocPage';
 import ExpandableText from '../components/ExpandableText';
 import Card from '../components/ui/Card';
@@ -146,7 +147,9 @@ export function ResumeView({ content }: { content: ResumeContent }) {
             {f.award && <p className="doc-award">{pick(f.award, lang)}</p>}
             <ul>
               {f.points.map((point) => (
-                <li key={point.pt}>{pick(point, lang)}</li>
+                <li key={point.pt}>
+                  <RichText text={pick(point, lang)} />
+                </li>
               ))}
             </ul>
           </article>
@@ -170,6 +173,15 @@ export function ResumeView({ content }: { content: ResumeContent }) {
                 <span className="doc-date">{pick(item.period.label, lang)}</span>
               </div>
               <ExpandableText className="xp-desc" text={pick(item.description, lang)} />
+              {item.points && (
+                <ul className="xp-points">
+                  {item.points.map((point, index) => (
+                    <li key={index}>
+                      <RichText text={pick(point, lang)} />
+                    </li>
+                  ))}
+                </ul>
+              )}
               {item.tag && (
                 <ul className="xp-tags">
                   <Chip as="li">{pick(item.tag, lang)}</Chip>

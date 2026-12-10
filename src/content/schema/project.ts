@@ -28,6 +28,8 @@ export interface ContentProject {
   images: ContentImage[];
   badge?: Localized;
   description: Localized;
+  /** Spec 011, TD-001: tópicos do currículo, mostrados como lista no detalhe. */
+  highlights?: Localized[];
   versions?: ContentProjectVersion[];
 }
 
@@ -82,6 +84,7 @@ const ProjectObjectSchema = z.strictObject({
   images: z.array(ImageSchema),
   badge: LocalizedTextSchema.optional(),
   description: RichTextSchema,
+  highlights: z.array(RichTextSchema).min(1, 'lista de destaques vazia').optional(),
   versions: z.array(VersionSchema).optional(),
 });
 

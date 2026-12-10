@@ -15,30 +15,34 @@ export const experienceGroups: ContentExperienceGroup[] = [
         id: 'webtech',
         highlight: true,
         period: {
-          start: {
-            year: 2026,
-          },
-          label: {
-            pt: '2º semestre de 2026 – em andamento',
-            en: '2nd half of 2026 – ongoing',
-          },
+          start: { year: 2026, month: 7 },
+          label: { pt: '07/2026 – atual', en: '07/2026 – Present' },
         },
-        org: {
-          pt: 'WebTech',
-          en: 'WebTech',
-        },
-        role: {
-          pt: 'Projeto de Extensão',
-          en: 'Extension Project',
-        },
+        org: { pt: 'WebTech Network', en: 'WebTech Network' },
+        role: { pt: 'Projeto de Extensão Universitária', en: 'University Extension Project' },
         description: {
-          pt: 'Participo desse projeto de extensão, uma ponte entre a faculdade e empresas parceiras do setor de tecnologia. Atualmente me envolvo na preparação de um workshop e de um laboratório de Spec-Driven Development (SDD), que usarão como referência uma futura aplicação de monitorias universitárias.',
-          en: "I take part in this extension project, a bridge between the university and partner companies in tech. I'm currently involved in preparing a Spec-Driven Development (SDD) workshop and lab, which will use a future university tutoring application as a reference.",
+          pt: 'Participo de uma iniciativa de extensão universitária que liga a PUC Minas a empresas do setor de tecnologia por meio de projetos práticos de desenvolvimento de software, com requisitos, prazos e entregas reais.',
+          en: 'Participating in a university extension initiative connecting PUC Minas with technology-sector companies through practical software development projects involving real requirements, deadlines and deliverables.',
         },
-        tag: {
-          pt: 'Trabalho em equipe',
-          en: 'Teamwork',
-        },
+        points: [
+          {
+            pt: 'Desenvolvimento da metodologia SDD: contribuo para o desenho e o desenvolvimento de uma metodologia estruturada de Spec-Driven Development, estabelecendo práticas e diretrizes para incorporar especificações aos fluxos de engenharia de software.',
+            en: 'SDD Methodology Development: Contributing to the design and development of a structured Specification-Driven Development methodology, establishing practices and guidelines for incorporating specifications into software engineering workflows.',
+          },
+          {
+            pt: 'Frameworks de agentes de IA: trabalho no Juno e no Sammy, apoiando a separação entre requisitos de produto, prototipação interativa e responsabilidades de engenharia de software.',
+            en: 'AI Agent Frameworks: Working on Juno and Sammy, supporting the separation of product requirements, interactive prototyping and software engineering responsibilities.',
+          },
+          {
+            pt: 'Instrução técnica: projetei e ministrei um workshop sobre Spec-Driven Development (SDD) e Programação Agêntica.',
+            en: 'Technical Instruction: Designed and delivered a workshop on Specification-Driven Development (SDD) and Agentic Programming.',
+          },
+          {
+            pt: 'Engenharia colaborativa: aplico práticas de desenvolvimento orientado a especificação e assistido por IA junto com colegas e líderes técnicos.',
+            en: 'Collaborative Engineering: Applying specification-driven and AI-assisted development practices alongside peers and technical leads.',
+          },
+        ],
+        tag: { pt: 'Trabalho em equipe', en: 'Teamwork' },
       },
       {
         id: 'monitoria',
@@ -61,9 +65,51 @@ export const experienceGroups: ContentExperienceGroup[] = [
           en: 'Teaching Assistant — Web Interface Development',
         },
         description: {
-          pt: 'Fui monitora dessa disciplina na PUC Minas.',
-          en: 'Was a TA for this course at PUC Minas.',
+          pt: 'Apoio as atividades acadêmicas de desenvolvimento de interfaces web e acompanho os estudantes nas atividades práticas.',
+          en: 'Supporting academic activities related to web interface development and assisting students throughout practical learning activities.',
         },
+      },
+      {
+        id: 'ciberconsciente',
+        period: { start: { year: 2026 }, label: { pt: '2026', en: '2026' } },
+        org: { pt: 'PUC Minas', en: 'PUC Minas' },
+        role: {
+          pt: 'Ciberconsciente — Iniciativa de Conscientização em Cibersegurança',
+          en: 'Ciberconsciente — Cybersecurity Awareness Initiative',
+        },
+        description: {
+          pt: 'Co-organizei e ministrei uma atividade de extensão universitária sobre cibersegurança no dia a dia para mulheres atendidas pelo Instituto Por Elas.',
+          en: 'Co-organized and delivered a university extension activity focused on everyday cybersecurity for women served by Instituto Por Elas.',
+        },
+        points: [
+          {
+            pt: 'Preparei e apresentei uma sessão educativa de 90 minutos para 15 participantes.',
+            en: 'Prepared and presented a 90-minute educational session for 15 participants.',
+          },
+          {
+            pt: 'Desenvolvi e apresentei conteúdo acessível de conscientização em cibersegurança.',
+            en: 'Developed and presented accessible cybersecurity awareness content.',
+          },
+          {
+            pt: 'Atividade validada formalmente pela instituição parceira.',
+            en: 'Activity formally validated by the partner institution.',
+          },
+        ],
+        tag: { pt: 'Ensino', en: 'Teaching' },
+      },
+      {
+        id: 'workshop-sdd',
+        period: { start: { year: 2026 }, label: { pt: '2026', en: '2026' } },
+        org: { pt: 'WebTech Network', en: 'WebTech Network' },
+        role: {
+          pt: 'Instrutora de Workshop — Spec-Driven Development e Programação Agêntica',
+          en: 'Workshop Instructor — Specification-Driven Development & Agentic Programming',
+        },
+        description: {
+          pt: 'Projetei e ministrei um workshop sobre Spec-Driven Development (SDD) e Programação Agêntica.',
+          en: 'Designed and delivered a workshop on Specification-Driven Development (SDD) and Agentic Programming.',
+        },
+        tag: { pt: 'Ensino', en: 'Teaching' },
       },
       {
         id: 'palestra',
@@ -151,6 +197,19 @@ export const experienceGroups: ContentExperienceGroup[] = [
         description: {
           pt: 'Curso com o Gustavo Campelo, cobrindo Figma, design responsivo e animações.',
           en: 'Course with Gustavo Campelo, covering Figma, responsive design and animations.',
+        },
+      },
+      {
+        id: 'workshops-2025',
+        period: { start: { year: 2025 }, label: { pt: '2025', en: '2025' } },
+        org: { pt: 'Workshops', en: 'Workshops' },
+        role: {
+          pt: 'Programação Competitiva, Cálculo II, Matemática Discreta e Comunicação',
+          en: 'Competitive Programming, Calculus II, Discrete Mathematics and Communication',
+        },
+        description: {
+          pt: 'Workshops de Programação Competitiva, Cálculo II, Matemática Discreta e Comunicação.',
+          en: 'Workshops in Competitive Programming, Calculus II, Discrete Mathematics and Communication.',
         },
       },
       {

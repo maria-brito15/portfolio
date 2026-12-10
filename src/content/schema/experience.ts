@@ -12,6 +12,8 @@ export interface ContentExperience {
   org: Localized;
   role: Localized;
   description: Localized;
+  /** Spec 011, TD-002: tópicos do currículo, mostrados como lista depois da descrição. */
+  points?: Localized[];
   tag?: Localized;
 }
 
@@ -34,6 +36,7 @@ const ItemSchema = z.strictObject({
   org: LocalizedTextSchema,
   role: LocalizedTextSchema,
   description: LocalizedTextSchema,
+  points: z.array(LocalizedTextSchema).min(1, 'lista de tópicos vazia').optional(),
   tag: LocalizedTextSchema.optional(),
 });
 

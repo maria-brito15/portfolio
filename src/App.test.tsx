@@ -1,3 +1,4 @@
+import { projects } from './content/projects.content';
 import { screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderApp } from './test/helpers';
@@ -59,12 +60,13 @@ describe('página inicial', () => {
     expect(screen.queryAllByRole('heading', { level: 2, name: /Experiências/ })).toHaveLength(0);
   });
 
-  it('lista os 6 projetos do catálogo sem repetir nenhum', () => {
+  it('lista todos os projetos do catálogo sem repetir nenhum', () => {
     renderApp('/projetos');
 
     const names = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
 
-    expect(new Set(names).size).toBe(6);
+    expect(new Set(names).size).toBe(names.length);
+    expect(names).toHaveLength(projects.length);
     expect(names).toEqual(
       expect.arrayContaining([
         'Planoriza',

@@ -1,170 +1,371 @@
-// Currículo (spec 003, T4.4). Um objeto, dois idiomas por campo. Texto copiado de `src/data/resume.ts` sem
-// alteração. O nome e os links de cada projeto em destaque vêm do projeto (`project` é o id), não são copiados.
-// Fora do conteúdo (ficam em `resume.ts` até a spec 007): textos de interface (`print`, `showMore`, `since`…).
+// Currículo. Spec 003 (T4.4) migrou o texto do site antigo; a spec 011 (2026-12-10) o substituiu pelo
+// currículo atual da Duda: o inglês é o texto dela, o português é tradução (lista para revisão em
+// `.ai/sdd/specs/011-resume-content-update/evidence.md`). Os pontos dos projetos em destaque são os
+// tópicos do currículo (iguais aos `highlights` de `projects.content.ts`). Sem telefone e sem LinkedIn
+// (o currículo ainda não traz o endereço). O nome e os links de cada projeto vêm do projeto (`project`).
 import type { ContentResume } from './schema/resume';
 
 export const resume: ContentResume = {
   name: 'Maria Eduarda de Paula Brito',
   headline: {
-    pt: 'Estágio em Engenharia de Software · Desenvolvimento e Testes de Software',
-    en: 'Software Engineer Intern · Software Development and Testing',
+    pt: 'Estudante de Engenharia de Software | Engenharia de Back-end | Design de Software e Engenharia Aumentada por IA',
+    en: 'Software Engineering Student | Backend Engineering | Software Design & AI-Augmented Engineering',
   },
   location: {
     pt: 'Estudante de Engenharia de Software — PUC Minas · Belo Horizonte, MG',
     en: 'Software Engineering student at PUC Minas · Belo Horizonte, MG, Brazil',
   },
   languages: {
-    pt: 'Português (nativo) · Inglês (avançado/fluente) · Francês (básico)',
-    en: 'Portuguese (native) · English (advanced/fluent) · French (basic)',
+    pt: 'Português (nativo) · Inglês (avançado) · Francês (básico)',
+    en: 'Portuguese (native) · English (advanced) · French (basic)',
   },
   summary: [
     {
-      pt: 'Estudante de Engenharia de Software na PUC Minas, com base sólida em lógica de programação, orientação a objetos (Java), TypeScript e bancos de dados. Escrevo testes automatizados (JUnit 5, Mockito, Jest), monto pipelines de CI que rodam lint, type-check e build a cada mudança e gosto de conferir se o comportamento do sistema bate com a especificação.',
-      en: "Software Engineering student at PUC Minas with a solid foundation in programming logic, object-oriented programming (Java), TypeScript and databases. I write automated tests (JUnit 5, Mockito, Jest), set up CI pipelines that lint, type-check and build every change, and like checking that a system's behavior matches its specification.",
+      pt: 'Estudante de Engenharia de Software na PUC Minas, com experiência prática em desenvolvimento de software, engenharia de back-end, integração de IA e no desenho de fluxos de engenharia de software assistidos por IA.',
+      en: 'Software Engineering student at PUC Minas with hands-on experience in software development, backend engineering, AI integration and the design of AI-assisted software engineering workflows.',
     },
     {
-      pt: 'Já construí e entreguei sistemas completos, da concepção ao deploy, e reescrevi um deles do zero para entender o que muda com decisões de arquitetura melhores. Inglês avançado, boa comunicação e prática em times com prazos reais. Busco um estágio em desenvolvimento e testes de software, aprendendo com mentores experientes num ambiente internacional.',
-      en: 'I have built and shipped complete systems, from design to deployment, and rewrote one from scratch to learn how better architecture decisions change a product. Advanced English, clear communication and experience working with teams on real deadlines. Looking for an internship in software development and testing, where I can learn from experienced mentors in an international environment.',
+      pt: 'Tenho experiência no desenvolvimento de aplicações full-stack, APIs REST, sistemas orientados a banco de dados e soluções com IA, com conhecimento prático de fundamentos de arquitetura de software, testes automatizados, autenticação, cache e CI/CD.',
+      en: 'Experienced in developing full-stack applications, REST APIs, database-driven systems and AI-powered solutions, with practical knowledge of software architecture fundamentals, automated testing, authentication, caching and CI/CD.',
+    },
+    {
+      pt: 'Hoje meu foco é Arquitetura de Software, System Design e Engenharia Aumentada por IA, explorando como o Spec-Driven Development (SDD), a orquestração de agentes e fluxos de engenharia estruturados podem melhorar a qualidade do software, a rastreabilidade e os processos de desenvolvimento.',
+      en: 'Currently focused on Software Architecture, System Design and AI-Augmented Engineering, exploring how Specification-Driven Development (SDD), agent orchestration and structured engineering workflows can improve software quality, traceability and development processes.',
+    },
+    {
+      pt: 'Tenho interesse em ligar decisões técnicas, requisitos de negócio e necessidades de produto para construir sistemas de software sustentáveis e escaláveis.',
+      en: 'Interested in connecting technical decisions, business requirements and product needs to build maintainable and scalable software systems.',
     },
   ],
   skillAreas: [
     {
       label: {
-        pt: 'Programação',
-        en: 'Programming',
+        pt: 'Linguagens de programação',
+        en: 'Programming Languages',
       },
       text: {
-        pt: 'Java (Spring Boot, Maven), TypeScript, JavaScript, Python, C/C++, PHP; orientação a objetos',
-        en: 'Java (Spring Boot, Maven), TypeScript, JavaScript, Python, C/C++, PHP; object-oriented programming',
+        pt: 'Java, JavaScript, TypeScript, Python, C, C++, PHP.',
+        en: 'Java, JavaScript, TypeScript, Python, C, C++, PHP.',
       },
     },
     {
       label: {
-        pt: 'Testes e qualidade',
-        en: 'Testing and quality',
+        pt: 'Desenvolvimento back-end',
+        en: 'Backend Development',
       },
       text: {
-        pt: 'JUnit 5 e Mockito (Java), Jest (TypeScript/Node.js); testes unitários de regras de negócio e serviços; validação de entradas (Zod) em todas as rotas',
-        en: 'JUnit 5 and Mockito (Java), Jest (TypeScript/Node.js); unit tests for business rules and services; input validation (Zod) on every route',
+        pt: 'Node.js, Express.js, Java Spark Framework, Spring Boot, APIs REST, JWT, BCrypt, Zod.',
+        en: 'Node.js, Express.js, Java Spark Framework, Spring Boot, REST APIs, JWT, BCrypt, Zod.',
       },
     },
     {
       label: {
-        pt: 'Back-end e APIs',
-        en: 'Back-end and APIs',
+        pt: 'Desenvolvimento front-end',
+        en: 'Frontend Development',
       },
       text: {
-        pt: 'Node.js, Express, REST APIs, JWT, BCrypt; filas e workers (BullMQ)',
-        en: 'Node.js, Express, REST APIs, JWT, BCrypt; queues and workers (BullMQ)',
+        pt: 'React, Next.js, Vite, HTML5, CSS3, Tailwind CSS, Bootstrap.',
+        en: 'React, Next.js, Vite, HTML5, CSS3, Tailwind CSS, Bootstrap.',
       },
     },
     {
       label: {
-        pt: 'Front-end',
-        en: 'Front-end',
+        pt: 'Bancos de dados e gestão de dados',
+        en: 'Databases & Data Management',
       },
       text: {
-        pt: 'React, Next.js 15, HTML5, CSS3, Tailwind CSS',
-        en: 'React, Next.js 15, HTML5, CSS3, Tailwind CSS',
+        pt: 'PostgreSQL, MongoDB, Supabase, Redis, Prisma ORM, JDBC, Flyway.',
+        en: 'PostgreSQL, MongoDB, Supabase, Redis, Prisma ORM, JDBC, Flyway.',
       },
     },
     {
       label: {
-        pt: 'Banco de dados',
-        en: 'Databases',
+        pt: 'Engenharia de software',
+        en: 'Software Engineering',
       },
       text: {
-        pt: 'SQL (PostgreSQL), MongoDB, Redis, Prisma ORM, Flyway; modelagem relacional',
-        en: 'SQL (PostgreSQL), MongoDB, Redis, Prisma ORM, Flyway; relational modeling',
+        pt: 'Fundamentos de arquitetura de software, fundamentos de system design, engenharia de requisitos, arquitetura em camadas, design de APIs, Spec-Driven Development (SDD), documentação técnica.',
+        en: 'Software Architecture Fundamentals, System Design Fundamentals, Requirements Engineering, Layered Architecture, API Design, Specification-Driven Development (SDD), Technical Documentation.',
       },
     },
     {
       label: {
-        pt: 'DevOps e ferramentas',
-        en: 'DevOps and tools',
+        pt: 'Inteligência artificial',
+        en: 'Artificial Intelligence',
       },
       text: {
-        pt: 'Git, GitHub Actions (CI/CD: lint, type-check, build, deploy), Docker, Docker Compose',
-        en: 'Git, GitHub Actions (CI/CD: lint, type-check, build, deploy), Docker, Docker Compose',
+        pt: 'Google Gemini API, Azure Custom Vision, agentes de IA, orquestração de agentes, programação agêntica, desenvolvimento aumentado por IA, Claude Code.',
+        en: 'Google Gemini API, Azure Custom Vision, AI Agents, Agent Orchestration, Agentic Programming, AI-Augmented Development, Claude Code.',
       },
     },
     {
       label: {
-        pt: 'Práticas de engenharia',
-        en: 'Engineering practices',
+        pt: 'Testes e garantia de qualidade',
+        en: 'Testing & Quality Assurance',
       },
       text: {
-        pt: 'Clean Architecture, DDD, MVC em camadas, metodologias ágeis, documentação técnica',
-        en: 'Clean Architecture, DDD, layered MVC, agile methodologies, technical documentation',
+        pt: 'JUnit 5, Mockito, Testcontainers, Playwright, testes automatizados, testes de integração.',
+        en: 'JUnit 5, Mockito, Testcontainers, Playwright, Automated Testing, Integration Testing.',
+      },
+    },
+    {
+      label: {
+        pt: 'DevOps e infraestrutura',
+        en: 'DevOps & Infrastructure',
+      },
+      text: {
+        pt: 'Docker, Docker Compose, GitHub Actions, GitHub Container Registry, CI/CD, Git.',
+        en: 'Docker, Docker Compose, GitHub Actions, GitHub Container Registry, CI/CD, Git.',
+      },
+    },
+    {
+      label: {
+        pt: 'Metodologias e práticas',
+        en: 'Methodologies & Practices',
+      },
+      text: {
+        pt: 'Scrum, Kanban, desenvolvimento ágil, rastreabilidade de requisitos, Spec-Driven Development.',
+        en: 'Scrum, Kanban, Agile Development, Requirements Traceability, Specification-Driven Development.',
       },
     },
   ],
   featuredProjects: [
     {
-      project: 'ecoshop',
+      project: 'juno',
       subtitle: {
-        pt: 'E-commerce sustentável com IA',
-        en: 'Sustainable e-commerce with AI',
-      },
-      award: {
-        pt: 'Finalista dos melhores trabalhos do semestre · PUC Minas 2025',
-        en: 'Finalist, best projects of the semester · PUC Minas 2025',
+        pt: 'Framework de prototipação de interfaces com agentes e fidelidade ao sistema · 2026 · WebTechFlow · Repositório privado · Em desenvolvimento ativo',
+        en: 'Agentic UI Prototyping & System Fidelity Framework · 2026 · WebTechFlow · Private repository · Active development',
       },
       points: [
         {
-          pt: 'V1 (Java, Spark Framework, PostgreSQL, JDBC): MVC em camadas (Controller, Service, DAO), testes unitários com JUnit 5 e Mockito, sanitização de entradas contra XSS e autenticação com BCrypt.',
-          en: 'V1 (Java, Spark Framework, PostgreSQL, JDBC): layered MVC (Controller, Service, DAO), unit tests with JUnit 5 and Mockito, input sanitization against XSS and BCrypt authentication.',
+          pt: '**Arquitetura:** projetei uma arquitetura modular baseada em um Core puro e adaptadores independentes, com suporte a execução local e a um Workspace colaborativo.',
+          en: '**Architecture:** Designed a modular architecture based on a pure Core and independent adapters, supporting local execution and a collaborative Workspace.',
         },
         {
-          pt: 'V2 (Next.js 15, TypeScript, Prisma, Redis): reescrita completa com JWT stateless e três níveis de acesso, validação com Zod em todas as rotas e cache em duas camadas (Redis + memória).',
-          en: 'V2 (Next.js 15, TypeScript, Prisma, Redis): full rewrite with stateless JWT and three access levels, Zod validation on every route and two-layer cache (Redis + memory).',
+          pt: '**Motor de prototipação:** desenvolvi fluxos de descoberta de design, geração de interface, refinamento iterativo, gerações imutáveis de protótipo, gestão de feedback e passagem para a engenharia.',
+          en: '**Prototyping Engine:** Developed workflows for design discovery, interface generation, iterative refinement, immutable prototype generations, feedback management and engineering handoff.',
         },
         {
-          pt: 'Serviços externos (Azure Custom Vision, Google Gemini) com degradação graciosa quando falham; Docker Compose e CI/CD com GitHub Actions (lint, type-check, build, GHCR, deploy).',
-          en: 'External services (Azure Custom Vision, Google Gemini) with graceful degradation when they fail; Docker Compose and CI/CD with GitHub Actions (lint, type-check, build, GHCR, deploy).',
+          pt: '**Fidelidade às referências:** implementei descoberta automática das referências do sistema, autoridade hierárquica das fontes, travamento de referências por SHA-256 e reúso de componentes com proveniência.',
+          en: '**Reference Fidelity:** Implemented automatic system-reference discovery, hierarchical source authority, SHA-256 reference locking and provenance-based component reuse.',
+        },
+        {
+          pt: '**Qualidade e verificação:** desenvolvi mecanismos de validação que falham de forma segura (fail-closed) e pipelines independentes de inspeção visual (L3/L4), combinando análise da interface renderizada, verificações estruturais e evidência verificável.',
+          en: '**Quality & Verification:** Developed fail-closed validation mechanisms and independent visual inspection pipelines (L3/L4), combining rendered interface analysis, structural checks and verifiable evidence.',
+        },
+        {
+          pt: '**Segurança e governança:** implementei decisões humanas assinadas com Ed25519 por geração, exclusão de arquivos sensíveis, isolamento de ambiente e proteções contra falhas de execução por links simbólicos.',
+          en: '**Security & Governance:** Implemented generation-scoped Ed25519-signed human decisions, sensitive-file exclusion, environment isolation and safeguards against symbolic-link execution failures.',
+        },
+        {
+          pt: '**Infraestrutura de execução:** desenvolvi executores locais e hospedados, um Workspace colaborativo sobre PostgreSQL, comunicação em tempo real com Server-Sent Events (SSE) e fluxos de CI automatizados.',
+          en: '**Execution Infrastructure:** Developed local and hosted runners, a collaborative Workspace backed by PostgreSQL, real-time communication through Server-Sent Events (SSE) and automated CI workflows.',
+        },
+        {
+          pt: '**Validação:** no checkpoint de release de dezembro de 2026, a CI passou em Linux, macOS e Windows, com 23 jobs bem-sucedidos e um job opcional ignorado. A suíte de testes visuais passou 39/39 testes e a suíte da API passou 254/254.',
+          en: '**Validation:** At the December 2026 release checkpoint, CI passed across Linux, macOS and Windows, with 23 successful jobs and one optional job skipped. The visual test suite passed 39/39 tests and the API suite passed 254/254 tests.',
+        },
+        {
+          pt: '**Foco técnico:** Node.js, JavaScript, TypeScript, PostgreSQL, Docker, Podman, SSE, Chromium, testes automatizados, arquitetura de software e orquestração de agentes de IA.',
+          en: '**Technical focus:** Node.js, JavaScript, TypeScript, PostgreSQL, Docker, Podman, SSE, Chromium, automated testing, software architecture and AI agent orchestration.',
+        },
+      ],
+    },
+    {
+      project: 'sammy',
+      subtitle: {
+        pt: 'Framework de engenharia de software orientado a especificação · 2026 · WebTechFlow · Repositório privado · Em desenvolvimento',
+        en: 'Specification-Driven Software Engineering Framework · 2026 · WebTechFlow · Private repository · In development',
+      },
+      points: [
+        {
+          pt: '**Orquestração de agentes:** projetei uma arquitetura de agente central em que o Sammy é a interface principal, delega análises especializadas e coordena a execução e a validação.',
+          en: '**Agent Orchestration:** Designed a central-agent architecture in which Sammy acts as the primary interface, delegates specialized analysis and coordinates execution and validation.',
+        },
+        {
+          pt: '**Planejamento adaptativo:** desenvolvi uma metodologia para escolher a complexidade do fluxo conforme o tamanho do projeto, o rigor de engenharia, a autonomia de execução e a granularidade das tarefas.',
+          en: '**Adaptive Planning:** Developed a methodology for selecting workflow complexity based on project size, engineering rigor, execution autonomy and task granularity.',
+        },
+        {
+          pt: '**Rastreabilidade de ponta a ponta:** estruturei um ciclo de desenvolvimento que liga requisitos de origem, diagnóstico de produto, arquitetura de software, histórias de usuário, épicos, funcionalidades, especificações técnicas, tarefas de implementação e verificação.',
+          en: '**End-to-End Traceability:** Structured a development lifecycle connecting source requirements, product diagnosis, software architecture, user stories, epics, features, technical specifications, implementation tasks and verification.',
+        },
+        {
+          pt: '**Governança de engenharia:** defini portões de aprovação, artefatos de engenharia versionados, contexto persistente do projeto e decisões de arquitetura e de produto controladas por humanos.',
+          en: '**Engineering Governance:** Defined approval gates, versioned engineering artifacts, persistent project context and human-controlled architectural and product decisions.',
+        },
+        {
+          pt: '**Automação do fluxo:** projetei a integração entre skills do Claude Code, subagentes especialistas, scripts determinísticos, Git e GitHub Issues/Projects para sustentar fluxos de engenharia repetíveis.',
+          en: '**Workflow Automation:** Designed the integration of Claude Code skills, specialist subagents, deterministic scripts, Git and GitHub Issues/Projects to support repeatable engineering workflows.',
+        },
+        {
+          pt: '**Integração metodológica:** estruturei a colaboração entre Iago (requisitos), Juno (prototipação) e Sammy (engenharia de software), ligando descoberta de produto, validação de interface e implementação.',
+          en: '**Methodological Integration:** Structured the collaboration between Iago (requirements), Juno (prototyping) and Sammy (software engineering), connecting product discovery, interface validation and implementation.',
+        },
+        {
+          pt: '**Foco técnico:** Spec-Driven Development (SDD), Claude Code, orquestração de agentes, engenharia aumentada por IA, arquitetura de software, engenharia de requisitos e automação de fluxos.',
+          en: '**Technical focus:** Specification-Driven Development (SDD), Claude Code, agent orchestration, AI-augmented engineering, software architecture, requirements engineering and workflow automation.',
+        },
+      ],
+    },
+    {
+      project: 'ecoshop',
+      subtitle: {
+        pt: 'Catálogo de produtos sustentáveis e scanner de materiais com IA · 2025–2026 · Em desenvolvimento',
+        en: 'Sustainable Product Catalog & AI Material Scanner · 2025–2026 · In development',
+      },
+      award: {
+        pt: 'Finalista dos melhores trabalhos acadêmicos · PUC Minas',
+        en: 'Finalist, Best Academic Projects · PUC Minas',
+      },
+      points: [
+        {
+          pt: 'Integrei o Azure Custom Vision para identificar materiais por imagem e o Google Gemini para a análise de sustentabilidade, com responsabilidades distintas para cada serviço de IA.',
+          en: 'Integrated Azure Custom Vision for image-based material identification and Google Gemini for sustainability analysis, assigning distinct responsibilities to each AI service.',
+        },
+        {
+          pt: 'Implementei controle de acesso por papel para os perfis ADMIN, CLIENTE e MARCA, com autenticação JWT e funcionalidades protegidas.',
+          en: 'Implemented role-based access control for ADMIN, CLIENTE and MARCA profiles, with JWT authentication and protected application features.',
+        },
+        {
+          pt: 'Projetei uma estratégia de cache em duas camadas, combinando cache no servidor com Redis e stale-while-revalidate no cliente.',
+          en: 'Designed a two-layer caching strategy combining Redis server-side caching and client-side stale-while-revalidate.',
+        },
+        {
+          pt: 'Implementei degradação graciosa para lidar com falhas dos serviços externos de IA sem comprometer o resto da aplicação.',
+          en: 'Implemented graceful degradation to handle external AI service failures without compromising the rest of the application.',
+        },
+        {
+          pt: 'Configurei fluxos automatizados de CI/CD com GitHub Actions, Docker e GitHub Container Registry.',
+          en: 'Configured automated CI/CD workflows using GitHub Actions, Docker and GitHub Container Registry.',
+        },
+        {
+          pt: 'Hoje aplico Spec-Driven Development para organizar a refatoração em andamento do projeto, ligando especificação, planejamento, implementação e validação.',
+          en: "Currently applying Specification-Driven Development to organize the project's ongoing refactoring, connecting specifications, planning, implementation and validation.",
+        },
+        {
+          pt: '**Stack:** Java, Spark Framework, Next.js 15, React 19, TypeScript, PostgreSQL, Prisma, Redis, JWT, Zod, Azure Custom Vision, Gemini, Docker e GitHub Actions.',
+          en: '**Technical stack:** Java, Spark Framework, Next.js 15, React 19, TypeScript, PostgreSQL, Prisma, Redis, JWT, Zod, Azure Custom Vision, Gemini, Docker and GitHub Actions.',
+        },
+      ],
+    },
+    {
+      project: 'financeapp',
+      subtitle: {
+        pt: 'Sistema de gestão de finanças pessoais · julho de 2025',
+        en: 'Personal Finance Management System · July 2025',
+      },
+      points: [
+        {
+          pt: '**Autenticação e sessão:** implementei cadastro, login e gerenciamento de sessão por cookie.',
+          en: '**Authentication & Session Management:** Implemented user registration, login and cookie-based session management.',
+        },
+        {
+          pt: '**Gestão de transações:** desenvolvi o cadastro e a listagem de transações financeiras, classificadas em receitas e despesas.',
+          en: '**Transaction Management:** Developed functionality for registering and listing financial transactions, categorized as income and expenses.',
+        },
+        {
+          pt: '**Persistência:** integrei o PostgreSQL para o armazenamento relacional e a gestão das transações.',
+          en: '**Data Persistence:** Integrated PostgreSQL for relational data storage and transaction management.',
+        },
+        {
+          pt: '**Segurança:** implementei hash de senhas com BCrypt.',
+          en: '**Security:** Implemented password hashing using BCrypt.',
+        },
+        {
+          pt: '**Dados iniciais:** estruturei um conjunto inicial de categorias de transação para apoiar a organização financeira.',
+          en: '**Data Initialization:** Structured an initial set of transaction categories to support financial organization.',
+        },
+        {
+          pt: '**Stack:** Java, Spring Boot, PostgreSQL, BCrypt e sessões por cookie.',
+          en: '**Technical stack:** Java, Spring Boot, PostgreSQL, BCrypt, Cookie-based Sessions.',
         },
       ],
     },
     {
       project: 'shorturl',
       subtitle: {
-        pt: 'API REST de encurtamento de URLs',
-        en: 'URL shortener REST API',
+        pt: 'Encurtador de URLs e análise de cliques · 2025',
+        en: 'URL Shortener & Click Analytics · 2025',
       },
       points: [
         {
-          pt: 'Express, TypeScript, MongoDB (persistência) e Redis (cache de redirecionamentos e cliques), com rastreamento de cliques, Docker Compose e CI/CD.',
-          en: 'Express, TypeScript, MongoDB (persistence) and Redis (redirect and click cache), with click tracking, Docker Compose and CI/CD.',
+          pt: 'Implementei o cadastro, a gestão e o redirecionamento de URLs.',
+          en: 'Implemented URL registration, management and redirection mechanisms.',
+        },
+        {
+          pt: 'Desenvolvi o rastreamento de cliques com atualização atômica do contador e cache em Redis.',
+          en: 'Developed click tracking with atomic counter updates and Redis caching.',
+        },
+        {
+          pt: 'Apliquei validação de entrada por middleware com Zod.',
+          en: 'Applied middleware-based input validation using Zod.',
+        },
+        {
+          pt: 'Organizei o back-end em rotas, controllers, models e serviços de apoio.',
+          en: 'Organized the backend into routes, controllers, models and supporting services.',
+        },
+        {
+          pt: 'Conteinerizei a aplicação com Docker Compose e configurei a CI com GitHub Actions.',
+          en: 'Containerized the application with Docker Compose and configured CI using GitHub Actions.',
+        },
+        {
+          pt: '**Stack:** Node.js, TypeScript, Express, MongoDB, Mongoose, Redis, Zod, Docker e GitHub Actions.',
+          en: '**Technical stack:** Node.js, TypeScript, Express, MongoDB, Mongoose, Redis, Zod, Docker and GitHub Actions.',
         },
       ],
     },
     {
-      project: 'whatsapp-dispatcher',
+      project: 'tutoria',
       subtitle: {
-        pt: 'Estudo de caso de arquitetura',
-        en: 'Architecture case study',
+        pt: 'Assistente de estudos com IA · 2025',
+        en: 'AI-Powered Study Assistant · 2025',
       },
       points: [
         {
-          pt: 'Disparo de mensagens para campanhas e fluxos automatizados, com filas e workers (BullMQ), DDD e Clean Architecture. Estudo de caso escrito sobre cada decisão e as trocas feitas.',
-          en: 'Message dispatch for campaigns and automated flows, with queues and workers (BullMQ), DDD and Clean Architecture. Written case study documenting each decision and its trade-offs.',
+          pt: 'Integrei o Google Gemini para gerar resumos estruturados, quizzes, flashcards e respostas contextuais.',
+          en: 'Integrated Google Gemini to generate structured summaries, quizzes, flashcards and contextual answers.',
+        },
+        {
+          pt: 'Implementei o processamento de texto e de PDF com Apache PDFBox.',
+          en: 'Implemented text and PDF processing using Apache PDFBox.',
+        },
+        {
+          pt: 'Desenvolvi autenticação e gestão de perfil com JWT e BCrypt.',
+          en: 'Developed user authentication and profile management using JWT and BCrypt.',
+        },
+        {
+          pt: 'Estruturei o back-end em camadas Controller, Service e DAO.',
+          en: 'Structured the backend using Controller, Service and DAO layers.',
+        },
+        {
+          pt: '**Stack:** Java 17, Spark Framework, PostgreSQL, Gemini API, Apache PDFBox, JWT, BCrypt, HTML, CSS e JavaScript.',
+          en: '**Technical stack:** Java 17, Spark Framework, PostgreSQL, Gemini API, Apache PDFBox, JWT, BCrypt, HTML, CSS and JavaScript.',
         },
       ],
     },
     {
-      project: 'planoriza',
+      project: 'portfolio',
       subtitle: {
-        pt: 'Gerenciamento de tarefas com prevenção de burnout · HTML5 · CSS3 · JavaScript',
-        en: 'Task manager with burnout prevention · HTML5 · CSS3 · JavaScript',
-      },
-      award: {
-        pt: 'Finalista dos melhores trabalhos do semestre · PUC Minas 2025',
-        en: 'Finalist, best projects of the semester · PUC Minas 2025',
+        pt: 'React e Vite · 2026',
+        en: 'React & Vite · 2026',
       },
       points: [
         {
-          pt: 'Regras de negócio com limite diário de tarefas, sistema de streak, calendário interativo e temporizador integrado.',
-          en: 'Business rules with a daily task limit, streak system, interactive calendar and built-in timer.',
+          pt: 'Reorganizei a aplicação em componentes React reutilizáveis.',
+          en: 'Reorganized the application into reusable React components.',
+        },
+        {
+          pt: 'Desenvolvi testes automatizados.',
+          en: 'Developed automated tests.',
+        },
+        {
+          pt: 'Estabeleci lint e validação do build de produção.',
+          en: 'Established linting and production build validation.',
+        },
+        {
+          pt: '**Stack:** React, Vite, TypeScript e testes automatizados.',
+          en: '**Technical stack:** React, Vite, TypeScript and automated testing.',
         },
       ],
     },
