@@ -18,7 +18,7 @@ export default function Services() {
   const mailto = `mailto:${profile.servicesEmail}`;
 
   return (
-    <>
+    <div className="svc-page">
       <section className="hero">
         <div>
           <div className="badge">
@@ -51,9 +51,6 @@ export default function Services() {
         <div className="services-grid">
           {c.services.items.map((item) => (
             <Card className="svc-card" key={item.title}>
-              <div className="svc-icon" aria-hidden="true">
-                {item.icon}
-              </div>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
               <div className="svc-meta">
@@ -67,20 +64,12 @@ export default function Services() {
           ))}
           {/* Cartão que é um link: mesma classe `card`, mas a tag é <a>. */}
           <a href={mailto} className="card svc-card svc-card-custom">
-            <div>
-              <div className="svc-icon" aria-hidden="true">
-                💬
-              </div>
-              <h3>{c.services.custom.title}</h3>
-              <p>{c.services.custom.text}</p>
-            </div>
+            <h3>{c.services.custom.title}</h3>
+            <p>{c.services.custom.text}</p>
             <span className="price-tag">{c.services.custom.cta}</span>
           </a>
         </div>
         <div className="design-disclaimer">
-          <div className="design-disclaimer-icon" aria-hidden="true">
-            🎨
-          </div>
           <div className="design-disclaimer-body">
             <span className="design-disclaimer-label">{c.services.design.label}</span>
             <h3>{c.services.design.title}</h3>
@@ -148,6 +137,6 @@ export default function Services() {
           <ContactLinks email={profile.servicesEmail} emailLabel={c.contact.email} />
         </div>
       </section>
-    </>
+    </div>
   );
 }

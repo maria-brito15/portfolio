@@ -98,7 +98,7 @@ export const services = {
       ),
       quote: 'Solicitar orçamento →',
       viewServices: 'Ver serviços',
-      trust: ['⚡ Produto em Produção', '🎨 Design Incluso', '📱 100% Responsivo'],
+      trust: ['Produto em Produção', 'Design Incluso', '100% Responsivo'],
     },
     services: {
       label: 'Serviços',
@@ -111,34 +111,29 @@ export const services = {
       ),
       items: [
         {
-          icon: '🏢',
           title: 'Site Institucional',
           text: 'Site profissional completo com páginas de apresentação, sobre, serviços e contato. Responsivo, rápido e otimizado para o Google.',
-          meta: ['💰 a partir de R$ 300', '⏱ ~2 semanas', '🌐 domínio ~R$ 40/ano'],
+          meta: ['a partir de R$ 300', '~2 semanas', 'domínio ~R$ 40/ano'],
         },
         {
-          icon: '🛍️',
           title: 'Catálogo com WhatsApp',
           text: 'Catálogo dinâmico com painel administrativo. Clientes navegam, escolhem e são redirecionados ao WhatsApp com mensagem automática.',
-          meta: ['💰 a partir de R$ 800', '⏱ ~5 semanas', '🌐 ~R$ 100/mês (host + domínio)'],
+          meta: ['a partir de R$ 800', '~5 semanas', '~R$ 100/mês (host + domínio)'],
         },
         {
-          icon: '🛒',
           title: 'E-commerce Completo',
           text: 'Plataforma com carrinho, checkout, pagamento online (PIX, cartão, boleto), gestão de pedidos e cálculo de frete automático.',
-          meta: ['💰 a partir de R$ 2.500', '⏱ ~12 semanas', '🌐 ~R$ 150–200/mês + 3–5% por venda'],
+          meta: ['a partir de R$ 2.500', '~12 semanas', '~R$ 150–200/mês + 3–5% por venda'],
         },
         {
-          icon: '⚡',
           title: 'SPA / Landing Page',
           text: 'Página única de alta conversão para campanhas, lançamentos ou captação de leads. Entregue rápido, com foco em resultado.',
-          meta: ['💰 a partir de R$ 200', '⏱ ~1 semana', '🌐 domínio ~R$ 40/ano'],
+          meta: ['a partir de R$ 200', '~1 semana', 'domínio ~R$ 40/ano'],
         },
         {
-          icon: '🔧',
           title: 'Manutenção & Melhorias',
           text: 'Atualização de sites existentes, correção de bugs, melhora de performance e SEO, novas seções e funcionalidades.',
-          meta: ['💰 sob consulta', '⏱ variável', '🌐 depende da infra atual'],
+          meta: ['sob consulta', 'variável', 'depende da infra atual'],
         },
       ],
       custom: {
@@ -147,7 +142,7 @@ export const services = {
         cta: 'manda uma msg →',
       },
       design: {
-        label: '✦ Sobre o design',
+        label: 'Sobre o design',
         title: 'E o design, como fica?',
         text: (
           <>
@@ -158,16 +153,16 @@ export const services = {
             definida, eu reproduzo com fidelidade ao que foi especificado.
           </>
         ),
-        note: '⚠️ Não sou designer profissional — o foco é entregar algo funcional e apresentável. Para projetos que exigem identidade visual elaborada ou branding, recomendo envolver um designer especializado.',
+        note: 'Não sou designer profissional — o foco é entregar algo funcional e apresentável. Para projetos que exigem identidade visual elaborada ou branding, recomendo envolver um designer especializado.',
         meta: [
-          '🖌️ Figma Make · geração por IA',
-          '✏️ Recriação de design especificado',
-          '✅ Incluso em todos os projetos',
+          'Figma Make · geração por IA',
+          'Recriação de design especificado',
+          'Incluso em todos os projetos',
         ],
       },
     },
     cases: {
-      divider: '✦ cases reais',
+      divider: 'cases reais',
       label: 'Cases em destaque',
       title: (
         <>
@@ -177,7 +172,7 @@ export const services = {
       items: [
         {
           id: 'becas',
-          badge: '⭐ Case completo — Design + Dev',
+          badge: 'Case completo — Design + Dev',
           title: 'BECAS | Study Room',
           paragraphs: [
             'Plataforma de materiais educacionais para o ensino superior com foco em Medicina. Fui responsável por todo o processo criativo e técnico: da identidade visual ao sistema em produção.',
@@ -197,7 +192,7 @@ export const services = {
         },
         {
           id: 'agape',
-          badge: '⭐ Case Design',
+          badge: 'Case Design',
           title: 'Ágape Vestir',
           paragraphs: [
             'Marca de moda cristã urbana com identidade forte e propósito claro.',
@@ -227,7 +222,7 @@ export const services = {
         </>
       ),
       text: 'Aberta a projetos de sites, e-commerce, catálogos e sistemas. Me manda uma mensagem — respondo rápido!',
-      email: '✉️ E-mail',
+      email: 'E-mail',
     },
     footer: 'Feito com 💙 por Duda Brito · Belo Horizonte, MG · 2026',
   },
@@ -253,7 +248,7 @@ export const services = {
       ),
       quote: 'Request a quote →',
       viewServices: 'View services',
-      trust: ['⚡ Production Ready', '🎨 Design Included', '📱 100% Responsive'],
+      trust: ['Production Ready', 'Design Included', '100% Responsive'],
     },
     services: {
       label: 'Services',
@@ -266,34 +261,29 @@ export const services = {
       ),
       items: [
         {
-          icon: '🏢',
           title: 'Institutional Website',
           text: 'Complete professional website with presentation, about, services and contact pages. Responsive, fast and SEO‑friendly.',
-          meta: ['💰 starting at $60 USD', '⏱ ~2 weeks', '🌐 domain ~$8/year'],
+          meta: ['starting at $60 USD', '~2 weeks', 'domain ~$8/year'],
         },
         {
-          icon: '🛍️',
           title: 'Catalog + WhatsApp',
           text: 'Dynamic catalog with admin panel. Customers browse, choose, and are redirected to WhatsApp with automatic message.',
-          meta: ['💰 starting at $160 USD', '⏱ ~5 weeks', '🌐 ~$20/month (host + domain)'],
+          meta: ['starting at $160 USD', '~5 weeks', '~$20/month (host + domain)'],
         },
         {
-          icon: '🛒',
           title: 'Full E‑commerce',
           text: 'Platform with cart, checkout, online payments (credit card, Pix, boleto), order management and automatic shipping calculation.',
-          meta: ['💰 starting at $500 USD', '⏱ ~12 weeks', '🌐 ~$30–40/month + 3–5% per sale'],
+          meta: ['starting at $500 USD', '~12 weeks', '~$30–40/month + 3–5% per sale'],
         },
         {
-          icon: '⚡',
           title: 'SPA / Landing Page',
           text: 'High‑conversion single page for campaigns, launches or lead capture. Delivered fast, result‑focused.',
-          meta: ['💰 starting at $40 USD', '⏱ ~1 week', '🌐 domain ~$8/year'],
+          meta: ['starting at $40 USD', '~1 week', 'domain ~$8/year'],
         },
         {
-          icon: '🔧',
           title: 'Maintenance & Improvements',
           text: 'Update existing sites, bug fixes, performance/SEO improvements, new sections and features.',
-          meta: ['💰 quote based', '⏱ variable', '🌐 depends on current infra'],
+          meta: ['quote based', 'variable', 'depends on current infra'],
         },
       ],
       custom: {
@@ -302,7 +292,7 @@ export const services = {
         cta: 'send a message →',
       },
       design: {
-        label: '✦ About design',
+        label: 'About design',
         title: 'What about the design?',
         text: (
           <>
@@ -314,16 +304,16 @@ export const services = {
             replicate it faithfully.
           </>
         ),
-        note: "⚠️ I'm not a professional designer — the focus is to deliver something functional and presentable. For projects that require elaborated visual identity or branding, I recommend involving a specialized designer.",
+        note: "I'm not a professional designer — the focus is to deliver something functional and presentable. For projects that require elaborated visual identity or branding, I recommend involving a specialized designer.",
         meta: [
-          '🖌️ Figma Make · AI generation',
-          '✏️ Recreation of specified design',
-          '✅ Included in all projects',
+          'Figma Make · AI generation',
+          'Recreation of specified design',
+          'Included in all projects',
         ],
       },
     },
     cases: {
-      divider: '✦ real cases',
+      divider: 'real cases',
       label: 'Featured case studies',
       title: (
         <>
@@ -333,7 +323,7 @@ export const services = {
       items: [
         {
           id: 'becas',
-          badge: '⭐ Complete case — Design + Dev',
+          badge: 'Complete case — Design + Dev',
           title: 'BECAS | Study Room',
           paragraphs: [
             'Educational materials platform for higher education focused on Medicine. I was responsible for the entire creative and technical process: from visual identity to production system.',
@@ -353,7 +343,7 @@ export const services = {
         },
         {
           id: 'agape',
-          badge: '⭐ Design case',
+          badge: 'Design case',
           title: 'Ágape Vestir',
           paragraphs: [
             'Urban Christian fashion brand with strong identity and clear purpose.',
@@ -383,7 +373,7 @@ export const services = {
         </>
       ),
       text: 'Open to website, e‑commerce, catalog, and system projects. Send me a message — I reply fast!',
-      email: '✉️ Email',
+      email: 'Email',
     },
     footer: 'Made with 💙 by Duda Brito · Belo Horizonte, MG · 2026',
   },

@@ -8,7 +8,7 @@ import { useGithubStats } from '../hooks/useGithubStats';
 import { Link } from '../router';
 import { GITHUB_USER, type GithubStats as Data } from '../services/github';
 import { profile } from '../data/profile';
-import { routeById } from '../data/routes';
+import { pathInLang, routeById } from '../data/routes';
 import { seriesTone, type Tone } from '../data/tones';
 import Card from './ui/Card';
 import SectionTitle from './ui/SectionTitle';
@@ -150,7 +150,7 @@ export default function GithubStats({
   compact?: boolean;
   summary?: boolean;
 }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const g = t.github;
 
   if (compact)
@@ -173,7 +173,9 @@ export default function GithubStats({
           <Body compact={false} summary />
         </Card>
         <p className="gh-source">
-          <Link to={routeById('github')?.path ?? '/github'}>{t.ws.home.githubMore}</Link>
+          <Link to={pathInLang(routeById('github')?.path ?? '/github', lang)}>
+            {t.ws.home.githubMore}
+          </Link>
         </p>
       </section>
     );

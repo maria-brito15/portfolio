@@ -20,13 +20,22 @@ interface CoverProps {
   image?: CoverImage;
   /** No cartão a capa é decorativa (o nome está no link); no detalhe a imagem fala por si. */
   decorative?: boolean;
+  /** Linha de créditos na base do cartaz (o período do dado, já formatado); ausente = sem linha. */
+  credit?: string;
 }
 
 // Só caminho local (`/...`): `//host`, `https:` e qualquer esquema caem no bloco tipográfico.
 export const isLocalImage = (path: string) =>
   path.startsWith('/') && !path.startsWith('//') && !/^[a-z][a-z0-9+.-]*:/i.test(path);
 
-export default function Cover({ name, index, badge, image, decorative = true }: CoverProps) {
+export default function Cover({
+  name,
+  index,
+  badge,
+  image,
+  decorative = true,
+  credit,
+}: CoverProps) {
   const hidden = decorative ? { 'aria-hidden': true as const } : {};
 
   if (image && isLocalImage(image.path)) {
@@ -47,9 +56,14 @@ export default function Cover({ name, index, badge, image, decorative = true }: 
   return (
     <div className="cover cover--block" data-tone={coverTone(index)} {...hidden}>
       <span className="cover__badge">{badge}</span>
-      {/* Pôster tipográfico (spec 013): a inicial vira marca-d'água e o nome é o título do cartaz. */}
+      {/* Pôster tipográfico (013; 016 D-004): forma geométrica do tom, a inicial como marca-d'água,
+          o nome como título do cartaz e, se houver, a linha de créditos com o período. */}
+      <span className="cover__art" />
       <span className="cover__initial">{coverInitial(name)}</span>
-      <span className="cover__title">{name}</span>
+      <span className="cover__foot">
+        <span className="cover__title">{name}</span>
+        {credit && <span className="cover__credit">{credit}</span>}
+      </span>
     </div>
   );
 }

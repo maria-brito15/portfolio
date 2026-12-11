@@ -114,4 +114,48 @@
     -webkit-line-clamp: unset;
     overflow: visible;
   }
+
+  /* Projetos em destaque (016 v2, D-112): no papel, tudo em fluxo simples. O CSS das telas carrega
+     depois deste, por isso os seletores começam por `main` (mais específicos que os da tela). */
+  main .doc-entry-head,
+  main .doc-entry-head h3 {
+    display: block;
+  }
+  main .doc-entry-head h3::before {
+    content: none;
+  }
+  main .doc-entry-tagline {
+    display: block;
+  }
+  main .doc-entry-meta {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  main .doc-entry-meta .doc-entry-sep {
+    display: inline;
+  }
+  main .doc-entry-meta > span:first-child .doc-entry-sep {
+    display: none;
+  }
+  main .doc-entry-links {
+    display: block;
+    padding: 0;
+  }
+  main .doc-entry-links a {
+    display: inline;
+    min-height: 0;
+    white-space: normal;
+  }
+  main .doc-entry-links a + a {
+    margin-left: 0.75rem;
+  }
+  main .doc-entry-points li {
+    padding: 0.15rem 0;
+    border: 0;
+  }
+  main .doc-entry-points li > strong:first-child {
+    position: static;
+    width: auto;
+  }
 }

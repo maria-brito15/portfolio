@@ -21,11 +21,12 @@ const EXPECTED = [
   'src/content/cases/whatsapp-dispatcher.content.ts',
   'src/content/films.content.ts',
   'src/content/books.content.ts',
+  'src/content/about.content.ts',
 ];
 
 describe('registro de conteúdo', () => {
-  it('tem 14 entradas: credits, os 8 migrados, os 2 do catálogo (spec 005), o caso (spec 006) e as 2 prateleiras (spec 008), cada uma com o caminho certo', () => {
-    expect(registry).toHaveLength(14);
+  it('tem 15 entradas: credits, os 8 migrados, os 2 do catálogo (spec 005), o caso (spec 006), as 2 prateleiras (spec 008) e o "Sobre mim" (016 D-113), cada uma com o caminho certo', () => {
+    expect(registry).toHaveLength(15);
     expect(registry.map((entry) => entry.file).sort()).toEqual([...EXPECTED].sort());
   });
 

@@ -20,11 +20,13 @@ import {
   Services,
   TerminalPage,
   Prova,
+  About,
+  Now,
+  Uses,
 } from './pages/lazyPages';
 
 import SiteShell from './components/shell/SiteShell';
 import GlobalOverlays from './components/GlobalOverlays';
-import { Now, Uses } from './pages/InfoPages';
 
 // Rota (src/data/routes.ts) → página.
 function Page({ id }: { id?: string }) {
@@ -47,6 +49,8 @@ function Page({ id }: { id?: string }) {
       return <TerminalPage />;
     case 'github':
       return <GithubPage />;
+    case 'sobre-mim':
+      return <About />;
     case 'agora':
       return <Now />;
     case 'setup':

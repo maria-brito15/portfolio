@@ -13,6 +13,10 @@ export const Contact = lazy(() => import('./Contact'));
 export const Projects = lazy(() => import('./Projects'));
 export const ProjectDetail = lazy(() => import('./ProjectDetail'));
 export const GithubPage = lazy(() => import('./GithubPage'));
+export const About = lazy(() => import('./About'));
+// /agora e /setup (016 v2, D-113): saíram do chunk de entrada para abrir espaço no orçamento de 100 KB.
+export const Now = lazy(() => import('./InfoPages').then((m) => ({ default: m.Now })));
+export const Uses = lazy(() => import('./InfoPages').then((m) => ({ default: m.Uses })));
 export const TerminalPage = lazy(() => import('./TerminalPage'));
 // Lançador do terminal na 404 (TD-010): chunk próprio e minúsculo; o terminal é outro chunk,
 // baixado só no foco, no ponteiro ou no clique do botão.

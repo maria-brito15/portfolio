@@ -5,31 +5,39 @@
 
 /* ---------- Cabeça de página ---------- */
 .pe-head {
-  margin-bottom: var(--space-6);
-  padding: var(--space-5) 0;
-  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-6);
+  align-items: end;
+  margin-bottom: var(--space-8);
+  padding: var(--space-5) 0 var(--space-7);
+  border-bottom: 1px solid var(--line);
+}
+.pe-head > :not(.pe-number) {
+  grid-column: 2;
 }
 .pe-kicker {
   margin: 0 0 var(--space-3);
-  font-size: var(--fs-chrome);
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--tone, var(--warn));
 }
 .pe-title {
   margin: 0;
-  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-size: var(--fs-page);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
   overflow-wrap: anywhere;
 }
 .pe-deck {
-  max-width: var(--measure);
+  max-width: 52ch;
   margin: var(--space-4) 0 0;
-  font-size: 1.05rem;
-  color: var(--text-2);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text-muted);
 }
 
 /* ---------- Índice numerado ---------- */
@@ -364,23 +372,57 @@
 
 /* ---------- Número editorial e estado vazio ---------- */
 .pe-number {
-  display: block;
-  margin-bottom: var(--space-2);
-  font-size: var(--fs-chrome);
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--dim);
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: end;
+  font-size: var(--fs-display);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: var(--tracking-display);
+  color: var(--tone, var(--text-muted));
   font-variant-numeric: tabular-nums;
 }
 
-/* Estado vazio (e o aviso de prateleira vazia): filete à esquerda. */
+/* Estado vazio com intenção (016 v2, D-110): uma moldura de cartaz ainda vazia, no tom da seção, e
+   o texto que diz o que está acontecendo. A moldura é só decoração. */
 .pe-state {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-6);
+  max-width: var(--w-read);
   margin: var(--space-4) 0;
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--fs-chrome);
-  color: var(--text-2);
-  background: var(--surface-2);
-  border-left: 3px solid var(--border-ui);
+  padding: var(--space-6) 0;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.pe-state::before {
+  content: '';
+  aspect-ratio: 2 / 3;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0.75rem -0.75rem 0 -2px var(--bg),
+    0.75rem -0.75rem 0 0 var(--line);
+}
+@media (max-width: 639px) {
+  .pe-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pe-head > :not(.pe-number) {
+    grid-column: 1;
+  }
+  .pe-number {
+    grid-row: auto;
+    margin-bottom: var(--space-3);
+    font-size: var(--fs-title);
+  }
+  .pe-state {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: var(--space-4);
+    font-size: var(--fs-body);
+  }
 }
 
 .pe-divider {

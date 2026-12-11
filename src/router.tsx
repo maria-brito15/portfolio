@@ -77,6 +77,18 @@ function scrollToHash(hash: string) {
 
 // Localização a partir de um endereço dado (o servidor passa o caminho da rota que está gerando).
 // Não lê `window`: o HTML pré-renderizado e a primeira renderização do cliente partem do mesmo dado.
+// Spec 016, TD-002: a primeira navegação do cliente para OUTRA página marca `html[data-nav]`, que liga
+// a animação de entrada do conteúdo (layout.css). O HTML pré-renderizado da primeira pintura nunca
+// anima, então o LCP não espera animação. Sob movimento reduzido, a regra global de base.css a anula.
+let shownPath: string | undefined;
+
+function markClientNavigation(nextPath: string) {
+  const previous = shownPath ?? window.location.pathname;
+
+  shownPath = nextPath;
+  if (nextPath !== previous) document.documentElement.setAttribute('data-nav', '');
+}
+
 function locationFrom(initial: string): RouterLocation {
   const url = new URL(initial, 'http://site.invalid');
 
@@ -96,7 +108,12 @@ export function RouterProvider({
   );
 
   useEffect(() => {
-    const onChange = () => setLocation(readLocation());
+    shownPath = window.location.pathname;
+
+    const onChange = () => {
+      markClientNavigation(window.location.pathname);
+      setLocation(readLocation());
+    };
 
     window.addEventListener('popstate', onChange);
     window.addEventListener('hashchange', onChange);
@@ -130,6 +147,7 @@ export function RouterProvider({
 
     const idx = replace ? currentIndex() : currentIndex() + 1;
 
+    markClientNavigation(url.pathname);
     window.history[replace ? 'replaceState' : 'pushState'](
       { idx },
       '',

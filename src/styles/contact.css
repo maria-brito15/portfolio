@@ -3,16 +3,30 @@
 
 /* ---------- Página: largura e duas colunas (spec 013, FR-004) ---------- */
 .contact-page {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: var(--space-7) var(--space-6);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-6) var(--space-7);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-6) var(--space-8);
   align-items: start;
 }
+/* Cabeçalho com a hierarquia do PageHead (016 FR-019): título grande e o convite como introdução. */
 .contact-page > .doc-head {
   grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+.contact-page > .doc-head h1 {
+  margin: 0;
+  font-size: var(--fs-page);
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
+}
+.contact-page > .doc-head .doc-muted {
+  max-width: 52ch;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text-muted);
 }
 .contact-page > section h2 {
   margin: 0 0 var(--space-3);
@@ -32,7 +46,6 @@
 @media (max-width: 899px) {
   .contact-page {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--space-5) var(--space-4);
   }
 }
 
@@ -40,25 +53,37 @@
 .contact-channels {
   list-style: none;
   padding: 0;
-  margin: var(--space-4) 0;
+  margin: 0 0 var(--space-4);
   display: grid;
-  gap: var(--space-2);
 }
+/* Cada canal é uma linha grande: rótulo em mono, endereço em destaque, seta no mouse e no foco. */
 .contact-channels a {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-4);
+  display: grid;
+  gap: var(--space-1);
   min-height: 44px;
-  padding: var(--space-2) 0;
-  color: var(--accent);
-  text-underline-offset: 3px;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
+.contact-channels a:hover .contact-channel-value,
+.contact-channels a:focus-visible .contact-channel-value {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .contact-channel-label {
-  min-width: 6rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
+}
+.contact-channel-value {
+  font-size: 1.0625rem;
   font-weight: 600;
-  color: var(--text);
 }
 .contact-channel-value {
   min-width: 0;
@@ -70,15 +95,16 @@
   max-width: 560px;
   margin: var(--space-6) 0 0;
   display: grid;
-  gap: var(--space-4);
-  padding: var(--space-5);
+  gap: var(--space-5);
+  padding: var(--space-6);
   background: var(--surface);
-  border: 1px solid var(--control-border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
 }
 .contact-form-title {
   font-family: var(--font-sans);
-  font-size: 1.1rem;
+  font-size: var(--fs-sub);
+  letter-spacing: var(--tracking-title);
 }
 .form-field {
   display: grid;
@@ -149,14 +175,21 @@
   cursor: progress;
 }
 .form-note {
-  font-size: 0.88rem;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--line-strong);
+  background: var(--surface-sunken);
+  font-size: var(--fs-small);
   line-height: 1.6;
 }
+/* Cada estado tem forma além da cor (016 v2): enviado com filete e peso, falha com filete tracejado. */
 .form-note.success {
+  border-left-color: var(--ok);
   color: var(--ok);
   font-weight: 600;
 }
 .form-note.failure {
+  border-left: 3px dashed var(--err);
   color: var(--text);
 }
 .form-note a {

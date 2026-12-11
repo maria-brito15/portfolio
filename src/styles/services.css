@@ -1,283 +1,228 @@
-/* Serviços, estudos de caso, FAQ e lightbox (páginas dentro da Window). */
-/* ========== PAGE TAG / BADGES ========== */
-.page-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  padding: 3px 12px;
-  border-radius: var(--radius-sm);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-2);
+/* Página Serviços (016 FR-020): o mesmo sistema das outras páginas, sem emojis nem efeitos. */
+.svc-page {
+  width: 100%;
+  max-width: var(--w-page);
+  margin-inline: auto;
 }
+.svc-page > section + section {
+  margin-top: var(--section-gap);
+}
+/* Disponibilidade: um quadradinho no acento ao lado do texto (forma + texto, nunca só cor). */
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  padding: 5px 15px;
-  border-radius: var(--radius-sm);
-  font-size: 0.8rem;
-  color: var(--text-2);
-  margin-bottom: 1.75rem;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
 }
 .bdot {
-  width: 6px;
-  height: 6px;
+  width: 0.5rem;
+  height: 0.5rem;
   background: var(--accent);
-  border-radius: 50%;
-  box-shadow: 0 0 8px var(--accent);
+  border-radius: 1px;
 }
 
-/* ========== HERO ========== */
+/* ---------- Abertura ---------- */
 .hero {
-  min-height: 92vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  padding: 7rem 2.5rem 4rem;
-  text-align: left;
-  z-index: 1;
-}
-.hero > div {
-  max-width: 700px;
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-7);
+  border-bottom: 1px solid var(--line);
 }
 .hero h1 {
+  max-width: 18ch;
+  margin: 0;
   font-family: var(--font-sans);
-  font-size: var(--fs-h1);
-  font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 1.1rem;
-  letter-spacing: -0.02em;
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-title);
 }
 .hero h1 em {
   font-style: normal;
-  color: var(--accent);
+  color: var(--text-muted);
 }
 .hero-sub {
-  font-size: 1.05rem;
-  color: var(--text-2);
-  max-width: 54ch;
-  margin: 0 0 2rem;
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.hero-sub strong {
+  color: var(--text);
 }
 .hero-ctas {
   display: flex;
-  gap: 0.9rem;
+  gap: var(--space-3);
   flex-wrap: wrap;
+  margin-top: var(--space-3);
 }
-.hero-pills {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  margin-top: 2.25rem;
-}
-.hero-pill {
-  font-size: 0.78rem;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) var(--tint-bg), transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) var(--tint-line), transparent);
-  padding: 4px 12px;
-  border-radius: var(--radius-sm);
-}
-
-/* ========== SERVICES (kept for servicos.html) ========== */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.4rem;
-}
-.svc-card {
-  padding: 2rem;
-  transition: border-color 0.2s;
-}
-.svc-card:hover {
-  border-color: var(--accent);
-}
-.svc-icon {
-  font-size: 1.9rem;
-  margin-bottom: 1.1rem;
-}
-.svc-card h3 {
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-bottom: 0.7rem;
-}
-.svc-card p {
-  font-size: 0.9rem;
-  color: var(--text-2);
-  margin-bottom: 1.4rem;
-}
-.price-tag {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--info);
-  background: color-mix(in srgb, var(--info) var(--tint-bg), transparent);
-  padding: 4px 12px;
-  border-radius: var(--radius-sm);
-}
-.svc-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-.svc-meta-item {
-  font-size: 0.78rem;
-  color: var(--text-2);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* DESIGN DISCLAIMER */
-.design-disclaimer {
-  margin-top: 2rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--warn);
-  border-radius: var(--radius-md);
-  padding: 1.6rem 1.9rem;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.1rem 1.4rem;
-  align-items: start;
-}
-.design-disclaimer-icon {
-  font-size: 1.6rem;
-  line-height: 1;
-  padding-top: 2px;
-}
-.design-disclaimer-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--warn);
-  margin-bottom: 0.5rem;
-}
-.design-disclaimer h3 {
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: var(--text);
-}
-.design-disclaimer p {
-  font-size: 0.87rem;
-  color: var(--text-2);
-  line-height: 1.7;
-  margin-bottom: 0;
-}
-.design-disclaimer .svc-meta {
-  margin-top: 0.9rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border);
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 8px 1.5rem;
-}
-.design-disclaimer .svc-meta-item {
-  font-size: 0.78rem;
-}
-
-/* TRUST BAR */
 .trust-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2.25rem;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-3);
 }
 .trust-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.8rem;
-  color: var(--dim);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: var(--radius-sm);
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+.trust-item::before {
+  content: '';
+  width: 1rem;
+  height: 2px;
+  background: var(--line-strong);
 }
 
-/* ========== CASE STUDIES ========== */
+/* ---------- Serviços ---------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-4);
+}
+.svc-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--surface);
+  border-color: var(--line);
+}
+.svc-card:hover {
+  border-color: var(--line-strong);
+}
+.svc-card h3 {
+  margin: 0;
+  font-size: var(--fs-sub);
+  font-weight: 600;
+}
+.svc-card p {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+.svc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.svc-meta-item {
+  padding: 1px var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--text-muted);
+}
+.design-disclaimer {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border-left: 2px solid var(--action);
+  background: var(--surface);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.design-disclaimer-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
+}
+.design-disclaimer h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-sub);
+}
+.design-disclaimer p {
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+.design-disclaimer .svc-meta {
+  margin-top: var(--space-4);
+}
+
+/* ---------- Casos ---------- */
 .case-card {
-  overflow: hidden;
-  margin-bottom: 2.5rem;
-  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: var(--surface);
+  border-color: var(--line);
+}
+.case-card + .case-card {
+  margin-top: var(--space-5);
 }
 .case-content {
-  padding: 2.25rem;
+  display: grid;
+  gap: var(--space-3);
 }
 .case-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
 }
 .case-content h3 {
-  font-family: var(--font-sans);
-  font-size: var(--fs-h2);
-  font-weight: 700;
-  margin-bottom: 1rem;
+  margin: 0;
+  font-size: var(--fs-section);
+  letter-spacing: var(--tracking-title);
 }
 .case-content p {
-  color: var(--text-2);
-  margin-bottom: 1.25rem;
-  max-width: 60ch;
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.7;
 }
 .deliverables {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 1rem;
+  gap: var(--space-2);
 }
 .del-tag {
-  background: var(--surface-3);
-  border: 1px solid var(--border);
-  color: var(--text-2);
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 0.75rem;
+  padding: 1px var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
 }
 .case-img-grid {
-  border-top: 1px solid var(--border);
   display: grid;
-  background: var(--surface-3);
-  padding: 16px;
-  gap: 12px;
+  gap: var(--space-3);
 }
 .case-img-grid.cols-2 {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .case-img-grid.cols-3 {
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .img-wrap {
-  border-radius: 8px;
   overflow: hidden;
+  border-radius: var(--radius-sm);
   cursor: zoom-in;
 }
 .img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   display: block;
-  transition: transform 0.3s;
+  width: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 .img-wrap:hover img {
   transform: scale(1.02);
 }
 
-/* ========== FAQ ========== */
 .faq-wrap {
   border-top: 1px solid var(--border);
   padding-top: 2.5rem;
@@ -362,12 +307,8 @@
 .section-divider {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 2.5rem;
-  position: relative;
-  z-index: 1;
+  gap: var(--space-5);
+  margin-top: var(--section-gap);
 }
 .section-divider-line {
   flex: 1;
@@ -380,94 +321,26 @@
   white-space: nowrap;
 }
 
-/* ========== LIGHTBOX ========== */
-#lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.92);
-  z-index: 999;
-  align-items: center;
-  justify-content: center;
-}
-#lightbox.open {
-  display: flex;
-}
-#lb-img {
-  max-width: 88vw;
-  max-height: 86vh;
-  border-radius: 10px;
-  object-fit: contain;
-}
-#lb-close {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: #fff;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 1.1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#lb-prev,
-#lb-next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: #fff;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#lb-prev {
-  left: 1.5rem;
-}
-#lb-next {
-  right: 1.5rem;
-}
-#lb-counter {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.8rem;
-}
-
-/* ---------- Serviços ---------- */
+/* ---------- Serviço sob medida e nota de design ---------- */
 .svc-card-custom {
   text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  color: var(--text);
   border-style: dashed;
-  border-color: color-mix(in srgb, var(--warn) var(--tint-line), transparent);
-  background: color-mix(in srgb, var(--warn) var(--tint-bg), transparent);
+  border-color: var(--line-strong);
+  background: transparent;
 }
-.svc-card-custom h3 {
-  color: var(--warn);
+.svc-card-custom:hover h3 {
+  text-decoration: underline;
 }
 .price-tag {
-  align-self: flex-start;
+  justify-self: start;
+  font-weight: 600;
+  color: var(--link);
 }
 .design-note {
-  font-size: 0.82rem;
-  color: var(--dim);
-  margin-top: 0.5rem;
-  margin-bottom: 0;
+  margin-top: var(--space-2);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
 }
 .faq-section {
   padding-top: 0;
@@ -480,8 +353,9 @@
 }
 .faq-head h3 {
   font-family: var(--font-sans);
-  font-size: var(--fs-h2);
-  font-weight: 800;
+  font-size: var(--fs-section);
+  font-weight: 600;
+  letter-spacing: var(--tracking-title);
   margin: 0;
 }
 .faq-heading {

@@ -10,6 +10,7 @@ import { contact } from './contact.content';
 import { experienceGroups } from './experiences.content';
 import { films } from './films.content';
 import { now } from './now.content';
+import { about } from './about.content';
 import { projectCatalog } from './projectCatalog.content';
 import { projects } from './projects.content';
 import { resume } from './resume.content';
@@ -22,6 +23,7 @@ import { ContactSchema } from './schema/contact';
 import { ExperienceGroupsSchema } from './schema/experience';
 import { FilmsSchema } from './schema/film';
 import { NowSchema, UsesSchema } from './schema/now';
+import { AboutSchema } from './schema/about';
 import { ProjectsSchema } from './schema/project';
 import { makeProjectCatalogSchema } from './schema/projectCatalog';
 import { ResumeSchema } from './schema/resume';
@@ -51,6 +53,8 @@ export const registry: RegistryEntry[] = [
   { file: 'src/content/contact.content.ts', schema: ContactSchema, data: contact },
   { file: 'src/content/now.content.ts', schema: NowSchema, data: now },
   { file: 'src/content/uses.content.ts', schema: UsesSchema, data: uses },
+  // 016 v2, D-113: a página "Sobre mim".
+  { file: 'src/content/about.content.ts', schema: AboutSchema, data: about },
   // Spec 005: a rubrica e a entrada do catálogo. A fábrica recebe os ids lidos dos outros arquivos,
   // então a regra "entre arquivos" fica no dado.
   { file: 'src/content/rubric.content.ts', schema: RubricSchema, data: rubric },

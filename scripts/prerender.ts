@@ -33,7 +33,7 @@ export function outputFileFor(path: string): string {
 }
 
 // Fonte da página carregada sob demanda de cada rota (a tabela de `src/pages/lazyPages.ts`).
-// Rota que não está aqui (agora, setup) vai no chunk de entrada. A home está no chunk de entrada, mas a
+// Rota que não está aqui vai no chunk de entrada (/agora e /setup saíram dele na 016 v2, D-113). A home está no chunk de entrada, mas a
 // prateleira de pôsteres dela é sob demanda (spec 014), então a home pré-carrega esse chunk.
 const LAZY_SOURCE: Record<string, string> = {
   home: 'src/components/dashboard/FeaturedProjects.tsx',
@@ -45,6 +45,9 @@ const LAZY_SOURCE: Record<string, string> = {
   servicos: 'src/pages/Services.tsx',
   terminal: 'src/pages/TerminalPage.tsx',
   github: 'src/pages/GithubPage.tsx',
+  'sobre-mim': 'src/pages/About.tsx',
+  agora: 'src/pages/InfoPages.tsx',
+  setup: 'src/pages/InfoPages.tsx',
   pessoal: 'src/pages/personal/PersonalHub.tsx',
   'pessoal-livros': 'src/pages/personal/Books.tsx',
   'pessoal-filmes': 'src/pages/personal/Films.tsx',

@@ -1,53 +1,54 @@
 /* Páginas de Currículo e Acadêmico: leitura de documento dentro da Window,
    com índice numerado à esquerda. */
 
+/* Largura e margem vêm de layout.css (016 FR-001); aqui só a composição do documento. */
 .doc {
-  padding: var(--space-6) var(--space-6) var(--space-7);
   position: relative;
 }
 .doc-actions {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: var(--space-3);
   flex-wrap: wrap;
-  font-size: 0.75rem;
-  margin-bottom: var(--space-5);
+  font-size: var(--fs-caption);
+  margin-bottom: var(--space-6);
 }
 .doc-actions .btn {
-  border: 0;
   cursor: pointer;
   font-family: var(--font-sans);
-  padding: 0.5rem 1.2rem;
 }
 
 .doc-layout {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 3rem;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: var(--space-8);
   align-items: start;
 }
+/* Índice fixo sob o cabeçalho (016 TD-005). */
 .doc-toc {
   position: sticky;
-  top: calc(var(--top-h) + var(--space-4));
-  font-size: 0.85rem;
+  top: calc(var(--header-h) + var(--space-5));
+  font-size: var(--fs-small);
 }
 .doc-toc ol {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-left: 1px solid var(--border);
+  border-left: 1px solid var(--line);
 }
 .doc-toc a {
   display: flex;
-  gap: 0.6rem;
-  padding: 0.35rem 0 0.35rem 1rem;
-  color: var(--text-2);
-  text-decoration: none;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: 2.25rem;
+  padding: var(--space-2) 0 var(--space-2) var(--space-4);
   margin-left: -1px;
-  border-left: 1px solid transparent;
+  border-left: 2px solid transparent;
+  color: var(--text-muted);
+  text-decoration: none;
   transition:
-    color 0.2s,
-    border-color 0.2s;
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }
 .doc-toc a:hover {
   color: var(--text);
@@ -55,8 +56,8 @@
 }
 .doc-num {
   font-family: var(--font-mono);
-  color: var(--accent);
-  font-size: 0.8em;
+  color: var(--text-muted);
+  font-size: var(--fs-meta);
   margin-right: 0.6rem;
 }
 .doc-toc .doc-num {
@@ -66,39 +67,47 @@
 .doc-body {
   min-width: 0;
 }
+/* Cabeçalho de documento com a mesma hierarquia do PageHead (016 FR-001). */
 .doc-head {
-  padding-bottom: 2rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 0.5rem;
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line);
 }
 .doc-head h1 {
+  margin: 0 0 var(--space-2);
   font-family: var(--font-sans);
-  font-size: clamp(2rem, 4vw, 2.6rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.6rem;
-  font-weight: 700;
+  font-size: var(--fs-page);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
 }
 .doc-headline {
+  max-width: 60ch;
+  font-size: var(--fs-lead);
   font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 0.2rem;
+  line-height: 1.45;
+  color: var(--text);
 }
 .doc-muted {
-  color: var(--text-2);
-  font-size: 0.92rem;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+}
+.doc-head > .doc-muted {
+  font-size: var(--fs-body);
 }
 .doc-contacts {
   list-style: none;
   padding: 0;
-  margin: 1rem 0 0;
+  margin: var(--space-3) 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
-  font-size: 0.9rem;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--fs-small);
 }
 .doc a {
-  color: var(--accent);
+  color: var(--link);
   text-underline-offset: 3px;
 }
 .doc-toc a,
@@ -110,94 +119,187 @@
 }
 
 .doc-sec {
-  padding: 2.2rem 0 1rem;
-  scroll-margin-top: calc(var(--top-h) + var(--space-4));
+  padding: var(--space-8) 0 0;
+}
+/* Título de seção do documento na escala de seção (016 D-003), com o número do índice. */
+.doc-sec > .stitle.stitle--md {
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-section);
+  letter-spacing: var(--tracking-title);
 }
 .doc-sec p + p {
-  margin-top: 0.8rem;
+  margin-top: var(--space-3);
 }
 .doc-sec > p {
-  max-width: 72ch;
+  max-width: var(--measure);
+  line-height: 1.7;
 }
 
-.doc-kv {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0;
+/* Projetos em destaque (016 v2, D-112): sem caixa. Cada projeto abre com um número, o nome grande e a
+   descrição; a ficha (ano, contexto, estado) e os links ficam numa coluna ao lado; os pontos viram
+   uma ficha técnica, com o rótulo em negrito numa coluna própria. */
+#projetos-em-destaque {
+  counter-reset: doc-entry;
 }
-.doc-kv > div {
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 1rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px dashed var(--border);
-}
-.doc-kv dt {
-  font-weight: 600;
-}
-.doc-kv dd {
-  margin: 0;
-  color: var(--text-2);
-}
-
 .doc-entry {
-  padding: 1.1rem 1.2rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface-2);
+  counter-increment: doc-entry;
+  padding-top: var(--space-5);
+  border-top: 2px solid var(--text);
 }
 .doc-entry + .doc-entry {
-  margin-top: 0.9rem;
+  margin-top: var(--space-8);
 }
 .doc-entry-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
+  grid-template-areas:
+    'title meta'
+    'award links';
+  gap: var(--space-3) var(--space-6);
+  align-items: start;
 }
-.doc-entry h3 {
-  font-size: 1.02rem;
+.doc-entry-head h3 {
+  grid-area: title;
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-section);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-title);
 }
-.doc-entry h3 .doc-muted {
+.doc-entry-head h3::before {
+  content: counter(doc-entry, decimal-leading-zero) / '';
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
   font-weight: 400;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
 }
-.doc-entry-head a {
-  font-size: 0.85rem;
-  white-space: nowrap;
+.doc-entry-tagline {
+  max-width: 46ch;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+/* Os separadores do texto original continuam no DOM (o texto segue inteiro), mas a composição os
+   substitui por linha e coluna. */
+.doc-entry-sep {
+  display: none;
+}
+.doc-entry-meta {
+  grid-area: meta;
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.doc-entry-meta > span:first-child {
+  color: var(--text);
 }
 .doc-award {
-  font-size: 0.85rem;
-  color: var(--warn);
-  margin-top: 0.2rem;
+  grid-area: award;
+  justify-self: start;
+  margin: 0;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--attention);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--attention);
 }
-.doc-entry ul {
-  margin: 0.7rem 0 0 1.1rem;
-  color: var(--text-2);
-  font-size: 0.93rem;
-  display: grid;
-  gap: 0.35rem;
+.doc-entry-links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.doc-entry-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  white-space: nowrap;
+}
+/* Pontos como ficha técnica: o rótulo em negrito numa coluna à esquerda, o texto ao lado. */
+.doc-entry-points {
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.doc-entry-points li {
+  position: relative;
+  padding: var(--space-3) 0 var(--space-3) 12rem;
+  border-bottom: 1px solid var(--line);
+}
+.doc-entry-points li > strong:first-child {
+  position: absolute;
+  top: var(--space-3);
+  left: 0;
+  width: 11rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+/* Ponto sem rótulo ocupa a linha toda. */
+.doc-entry-points li:not(:has(> strong:first-child)) {
+  padding-left: 0;
+}
+@media (max-width: 767px) {
+  .doc-entry-head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'title'
+      'meta'
+      'award'
+      'links';
+  }
+  .doc-entry-meta,
+  .doc-entry-links {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .doc-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+  }
+  .doc-entry-points li {
+    padding-left: 0;
+  }
+  .doc-entry-points li > strong:first-child {
+    position: static;
+    display: block;
+    width: auto;
+    margin-bottom: var(--space-1);
+  }
 }
 
-.doc-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px dashed var(--border);
-}
-.doc-row .doc-muted {
-  margin-top: 0.15rem;
-}
 .doc-date {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--dim);
   white-space: nowrap;
 }
-.doc-group + .doc-group {
-  margin-top: 1.3rem;
-}
+
 .doc-group-title {
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -210,67 +312,117 @@
   align-items: center;
 }
 
-/* ---------- Acadêmico ---------- */
+/* ---------- Acadêmico (016 v2, D-108) ---------- */
+/* Linha do tempo horizontal a partir de 768 px: um trilho com marcador por ano. */
 .ac-timeline {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.5rem;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line-strong);
 }
 .ac-timeline li {
-  display: flex;
-  gap: 0.8rem;
-  align-items: baseline;
-  padding-left: 0.9rem;
-  border-left: 2px solid var(--border);
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-4) 0 0;
+}
+.ac-timeline li::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  background: var(--bg);
+  border: 2px solid var(--text);
+}
+.ac-timeline li:last-child::before {
+  border-style: dashed;
+  border-color: var(--text-muted);
 }
 .ac-timeline strong {
-  font-family: var(--font-sans);
+  font-size: var(--fs-section);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--tracking-title);
+  font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 .ac-timeline span {
-  color: var(--text-2);
-}
-.data-table caption {
-  text-align: left;
-  padding: 0 0 0.5rem;
-  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
 }
 
+/* Cursos como colunas editoriais, não caixas. */
 .ac-programs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: var(--space-6);
+}
+.ac-program.card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4) 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--text);
+  border-radius: 0;
+}
+.ac-program:last-child.card {
+  border-top-color: var(--line-strong);
+}
+.ac-program .doc-date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
 }
 .ac-program h3 {
-  font-size: 1rem;
-  margin: 0.3rem 0 0.1rem;
+  margin: 0;
+  font-size: var(--fs-sub);
+  line-height: 1.25;
+}
+.ac-program p {
+  margin: 0;
 }
 
 .ac-year + .ac-year {
-  margin-top: 1.6rem;
+  margin-top: var(--space-7);
+}
+.ac-year > .doc-group-title {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-section);
+  letter-spacing: var(--tracking-title);
 }
 .ac-grade {
   font-family: var(--font-mono);
 }
-/* Nota como medidor (spec 014, FR-004): barra de 0 a 100 e o número; média do semestre em destaque. */
+.ac-program-name {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+/* Nota como medidor (spec 014, FR-004): barra de 0 a 100 e o número; nunca só a cor. */
 .grade-meter {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 .grade-meter__bar {
-  flex: 0 0 5rem;
+  flex: 0 0 6rem;
   height: 0.5rem;
-  border: 1px solid var(--control-border);
-  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line-strong);
   overflow: hidden;
 }
 .grade-meter__fill {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--rating);
 }
 .grade-meter__value {
   min-width: 2ch;
@@ -278,46 +430,59 @@
   text-align: right;
   color: var(--text);
 }
+/* Média do semestre: a linha de fechamento em destaque. */
 .ac-year tfoot td {
-  font-size: 0.9rem;
+  font-size: var(--fs-sub);
   font-weight: 600;
   color: var(--text);
 }
 
-@media (max-width: 860px) {
-  .doc {
-    padding: var(--space-5) var(--space-4) var(--space-6);
+@media (max-width: 767px) {
+  .ac-timeline {
+    grid-auto-flow: row;
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
   }
+  .ac-timeline li {
+    padding: 0 0 var(--space-4) var(--space-5);
+  }
+  .ac-timeline li::before {
+    top: 0.35rem;
+    left: -6px;
+  }
+}
+
+@media (max-width: 1023px) {
   .doc-layout {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
   }
+  /* Índice como faixa de atalhos que rola sozinha (a página não rola de lado). */
   .doc-toc {
     position: static;
   }
   .doc-toc ol {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
     border: 0;
+    scrollbar-width: thin;
   }
   .doc-toc a {
-    padding: 0.25rem 0.7rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
+    flex: none;
+    min-height: var(--control-h);
+    align-items: center;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
     margin: 0;
-    font-size: 0.78rem;
+    font-size: var(--fs-caption);
+    white-space: nowrap;
   }
-  .doc-kv > div {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
-  }
-  .doc-row {
-    flex-direction: column;
-    gap: 0.2rem;
-  }
+
   .ac-programs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -359,21 +524,10 @@
 }
 .sk-time {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent);
+  font-size: var(--fs-meta);
+  color: var(--tech);
   white-space: nowrap;
   cursor: help;
-}
-.sk-all {
-  margin-top: 1.4rem;
-  font-size: 0.9rem;
-}
-.sk-all summary {
-  cursor: pointer;
-  color: var(--text-2);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  margin-bottom: 0.8rem;
 }
 
 .xp-list,
@@ -395,11 +549,10 @@
 }
 .xp-num {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--accent);
+  font-size: var(--fs-meta);
+  color: var(--text-muted);
 }
-.xp-head h3,
-.aw-head h3 {
+.xp-head h3 {
   font-size: 1rem;
   line-height: 1.35;
 }
@@ -431,38 +584,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-}
-
-.aw-head {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-.aw-count {
-  font-family: var(--font-sans);
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--accent);
-  min-width: 2.6ch;
-}
-.aw-instances {
-  list-style: none;
-  margin: 0.8rem 0 0 calc(1rem + 2.6ch + 0.4rem);
-  padding: 0;
-  display: grid;
-  gap: 0.3rem;
-  font-size: 0.9rem;
-}
-.aw-instances li {
-  display: flex;
-  gap: 0.8rem;
-  align-items: baseline;
-}
-.aw-instances li::before {
-  content: '└';
-  color: var(--dim);
-  font-family: var(--font-mono);
 }
 
 @media (max-width: 600px) {
@@ -506,14 +627,6 @@
   font-size: 0.82rem;
 }
 
-.ac-program-name {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--text-2);
-}
-
 /* Currículo (T2.2): o botão de imprimir precisa de JavaScript; sem ele fica oculto (a impressão pelo
    menu do navegador continua válida). A foto do "sobre" ocupa o espaço que a imagem declara. */
 html:not(.js) .doc-actions {
@@ -552,7 +665,7 @@ html:not(.js) .doc-actions {
   .xp-list > .xp-card .xp-head .doc-date {
     order: -1;
     text-align: left;
-    color: var(--accent);
+    color: var(--text);
   }
   .xp-list > .xp-card .xp-desc,
   .xp-list > .xp-card .expandable-more,

@@ -14,6 +14,7 @@ import { films } from '../content/films.content';
 import { musicHasContent } from './personal/music';
 import { theaterHasContent } from './personal/theater';
 import { now } from './now';
+import { aboutHasContent } from '../content/about.content';
 import { uses } from './uses';
 import { routes, type NavGroup, type Route } from './routes';
 
@@ -31,6 +32,7 @@ const overrides: Record<string, Partial<RouteStatus>> = {
   // Em construção (sem conteúdo em data/now.ts e data/uses.ts): fora do sitemap e do índice.
   agora: { draft: now.items.length === 0 },
   setup: { draft: uses.groups.length === 0 },
+  'sobre-mim': { draft: !aboutHasContent() },
   // Espaço cultural: prateleira vazia é rascunho; música e teatro, curadoria manual vazia.
   pessoal: { draft: filmsEmpty && booksEmpty },
   'pessoal-livros': { draft: booksEmpty },

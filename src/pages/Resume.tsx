@@ -130,30 +130,53 @@ export function ResumeView({ content }: { content: ResumeContent }) {
       </DocSection>
 
       <DocSection id={ids.featured} index={section(ids.featured)} title={title(ids.featured)}>
-        {featured.map(({ f, project }) => (
-          <article className="doc-entry" key={f.project}>
-            <div className="doc-entry-head">
-              <h3>
-                {project ? pick(project.name, lang) : f.project}{' '}
-                <span className="doc-muted">— {pick(f.subtitle, lang)}</span>
-              </h3>
-              {project?.caseStudy && <Link to={project.caseStudy}>{r.caseStudy} →</Link>}
-              {project?.repo && (
-                <a href={project.repo} target="_blank" rel="noopener noreferrer">
-                  {r.github} →
-                </a>
-              )}
-            </div>
-            {f.award && <p className="doc-award">{pick(f.award, lang)}</p>}
-            <ul>
-              {f.points.map((point) => (
-                <li key={point.pt}>
-                  <RichText text={pick(point, lang)} />
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        {featured.map(({ f, project }) => {
+          // O subtítulo do conteúdo é "descrição · ano · contexto · ...": a descrição vira a linha de
+          // apoio e o resto, a ficha ao lado (016 v2, D-112). O texto continua inteiro e na ordem.
+          const [tagline, ...meta] = pick(f.subtitle, lang).split(' · ');
+
+          return (
+            <article className="doc-entry" key={f.project}>
+              <div className="doc-entry-head">
+                <h3>
+                  {project ? pick(project.name, lang) : f.project}{' '}
+                  <span className="doc-entry-tagline">
+                    <span className="doc-entry-sep">— </span>
+                    {tagline}
+                  </span>
+                </h3>
+                {meta.length > 0 && (
+                  <p className="doc-entry-meta">
+                    {meta.map((item) => (
+                      <span key={item}>
+                        <span className="doc-entry-sep"> · </span>
+                        {item}
+                      </span>
+                    ))}
+                  </p>
+                )}
+                {f.award && <p className="doc-award">{pick(f.award, lang)}</p>}
+                {(project?.caseStudy || project?.repo) && (
+                  <p className="doc-entry-links">
+                    {project?.caseStudy && <Link to={project.caseStudy}>{r.caseStudy} →</Link>}
+                    {project?.repo && (
+                      <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                        {r.github} →
+                      </a>
+                    )}
+                  </p>
+                )}
+              </div>
+              <ul className="doc-entry-points">
+                {f.points.map((point) => (
+                  <li key={point.pt}>
+                    <RichText text={pick(point, lang)} />
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
       </DocSection>
 
       <DocSection id={ids.experience} index={section(ids.experience)} title={title(ids.experience)}>

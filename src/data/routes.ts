@@ -272,6 +272,28 @@ const baseRoutes: Route[] = [
     desc: L('números e repositórios', 'numbers and repositories'),
   },
   {
+    // Página "Sobre mim" (016 v2, D-113). Em construção quando about.content.ts está vazio: ver
+    // routeStatus.ts. Fora do menu: o link fica na abertura da home. `/sobre` e `/en/about` seguem
+    // redirecionando para a seção "Sobre" do currículo (spec 007, T3.1): por isso o caminho é outro.
+    id: 'sobre-mim',
+    enPath: '/en/about-me',
+    title: { pt: 'Sobre mim | Duda Brito', en: 'About me | Duda Brito' },
+    description: {
+      pt: 'Quem é Duda Brito, estudante de Engenharia de Software na PUC Minas: trajetória, interesses e o que a move.',
+      en: 'Who Duda Brito is, a Software Engineering student at PUC Minas: background, interests and what drives her.',
+    },
+    kind: 'page',
+    group: 'personal',
+    path: '/sobre-mim',
+    name: 'sobre-mim',
+    alias: 'about-me',
+    label: L('Sobre mim', 'About me'),
+    desc: L(
+      'quem sou, de onde vim e o que me move',
+      'who I am, where I come from and what drives me',
+    ),
+  },
+  {
     // Em construção quando data/now.ts está vazio: ver routeStatus.ts.
     id: 'agora',
     enPath: '/en/now',

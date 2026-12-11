@@ -1,8 +1,8 @@
-/* Catálogo de projetos (spec 005). Só tokens da 002: nenhuma cor literal, sem degradê. É importado
-   pelo módulo da página (não por main.tsx), então o Vite o emite no chunk da página. */
+/* Catálogo e detalhe de projetos (005; 012; 014; 015; reescrito na 016). Só tokens: nenhuma cor
+   literal, sem degradê. Importado pelas páginas (não por main.tsx): o Vite o emite no chunk delas. */
 
-/* Tons de capa (TD-008): seis no claro (pastéis); no escuro os quatro tons escuros, com os índices
-   5 e 6 reaproveitando o 1 e o 2. O texto sobre a capa é sempre --text (matriz de contrast.test.ts). */
+/* Tons de capa (005 TD-008): seis no claro (pastéis); no escuro os quatro tons escuros, com 5 e 6
+   reaproveitando 1 e 2. O texto sobre a capa é sempre --text (matriz de contrast.test.ts). */
 :root {
   --cover-1: var(--tone-peach);
   --cover-2: var(--tone-lilac);
@@ -10,6 +10,9 @@
   --cover-4: var(--tone-lemon);
   --cover-5: var(--tone-sky);
   --cover-6: var(--tone-pink);
+  /* Tinta das formas decorativas do pôster: o próprio texto, bem diluído (016 TD-003). */
+  --cover-ink: color-mix(in srgb, var(--text) 13%, transparent);
+  --cover-frame: color-mix(in srgb, var(--text) 14%, transparent);
 }
 [data-theme='dark'] {
   --cover-1: var(--tone-dark-1);
@@ -30,25 +33,26 @@
   }
 }
 
+/* ================= Pôster (016 D-004) ================= */
 .cover {
-  aspect-ratio: 2 / 3;
+  position: relative;
   width: 100%;
-  box-sizing: border-box;
-  border: 1px solid var(--divider);
-  border-radius: var(--radius-sm);
+  aspect-ratio: var(--ratio-poster);
   overflow: hidden;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--cover-frame);
 }
 .cover--block {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: var(--space-3);
+  /* `cqi` no padding do próprio contêiner mediria a tela; o respiro usa o tamanho de fonte. */
+  padding: clamp(0.625rem, 0.4rem + 0.6vw, 1rem);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
+  font-size: var(--fs-meta);
   overflow-wrap: anywhere;
-}
-.cover--block[data-tone='1'] {
   background: var(--cover-1);
 }
 .cover--block[data-tone='2'] {
@@ -66,43 +70,97 @@
 .cover--block[data-tone='6'] {
   background: var(--cover-6);
 }
-.cover--block {
-  position: relative;
-  container-type: inline-size;
-}
 .cover__badge {
   position: relative;
   z-index: 1;
+  font-size: clamp(0.625rem, 6.2cqi, 0.75rem);
+  line-height: 1.45;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
+}
+/* Forma geométrica por tom: só decoração, `color-mix` do texto (nunca degradê). */
+.cover__art {
+  position: absolute;
+  background: var(--cover-ink);
+  pointer-events: none;
+}
+.cover--block[data-tone='1'] .cover__art {
+  width: 78cqi;
+  aspect-ratio: 1;
+  top: 18%;
+  right: -22cqi;
+  border-radius: 50%;
+}
+.cover--block[data-tone='2'] .cover__art {
+  left: 0;
+  right: 0;
+  top: 30%;
+  height: 22%;
+}
+.cover--block[data-tone='3'] .cover__art {
+  width: 86cqi;
+  aspect-ratio: 1;
+  top: 16%;
+  left: -8cqi;
+  border-radius: 0 100% 0 0;
+}
+.cover--block[data-tone='4'] .cover__art {
+  top: 0;
+  bottom: 0;
+  left: 14cqi;
+  width: 10cqi;
+  box-shadow:
+    18cqi 0 0 var(--cover-ink),
+    36cqi 0 0 var(--cover-ink);
+}
+.cover--block[data-tone='5'] .cover__art {
+  width: 56cqi;
+  aspect-ratio: 1;
+  top: 24%;
+  left: 22cqi;
+  transform: rotate(45deg);
+}
+.cover--block[data-tone='6'] .cover__art {
+  width: 74cqi;
+  aspect-ratio: 1;
+  top: 20%;
+  left: 13cqi;
+  border-radius: 50%;
+  background: transparent;
+  border: 9cqi solid var(--cover-ink);
 }
 .cover__initial {
   position: absolute;
-  right: -0.06em;
-  bottom: -0.18em;
+  right: -0.04em;
+  bottom: 0.12em;
   font-family: var(--font-sans);
-  font-size: 9rem;
+  font-size: 62cqi;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
-  opacity: 0.1;
+  opacity: 0.08;
 }
-.cover__title {
+.cover__foot {
   position: relative;
   z-index: 1;
+  display: grid;
+  gap: 4cqi;
+}
+.cover__title {
   font-family: var(--font-sans);
   /* Cabe na largura do pôster: palavra longa diminui em vez de quebrar no meio. */
-  font-size: clamp(0.9rem, 12cqi, 1.6rem);
+  font-size: clamp(0.95rem, 13cqi, 2.25rem);
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1;
+  letter-spacing: -0.03em;
   overflow-wrap: break-word;
   hyphens: auto;
 }
-@media (max-width: 639px) {
-  .cover__initial {
-    font-size: 6rem;
-  }
+.cover__credit {
+  padding-top: 4cqi;
+  border-top: 1px solid color-mix(in srgb, var(--text) 32%, transparent);
+  font-size: clamp(0.625rem, 6cqi, 0.75rem);
+  letter-spacing: 0.06em;
 }
 .cover--image img {
   display: block;
@@ -111,8 +169,7 @@
   object-fit: cover;
 }
 
-/* Estrelas (TD-007): cheia = --accent; contorno = --control-border (3:1 sobre --bg e --surface, par
-   já na matriz de contrast.test.ts). Os símbolos moram num <svg> fora da vista. */
+/* ================= Estrelas (005 TD-007; 015 FR-003: cheias no verde) ================= */
 .star-defs {
   position: absolute;
   width: 0;
@@ -120,8 +177,8 @@
   overflow: hidden;
 }
 .star-fill {
-  fill: var(--accent);
-  stroke: var(--accent);
+  fill: var(--rating);
+  stroke: var(--rating);
   stroke-width: 1;
   stroke-linejoin: round;
 }
@@ -147,24 +204,26 @@
 }
 .stars__text {
   font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
+  font-size: var(--fs-meta);
   color: var(--text-muted);
 }
 
-/* Critérios e regra da nota (FR-008). A barra é decorativa: o número está no texto. */
+/* ================= Critérios e regra da nota (005 FR-008) ================= */
 .rubric {
-  max-width: 48rem;
-  margin-top: var(--space-6);
+  max-width: var(--w-read);
+  margin-top: var(--section-gap);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
 }
 .rubric__title {
   margin: 0 0 var(--space-3);
-  padding-bottom: var(--space-2);
-  font-size: var(--fs-mono-sm);
-  color: var(--text-muted);
-  border-bottom: 1px solid var(--divider);
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  letter-spacing: var(--tracking-title);
+  color: var(--text);
 }
 .rubric__rule {
-  margin: var(--space-3) 0;
+  margin: var(--space-3) 0 var(--space-5);
   color: var(--text-muted);
   line-height: 1.6;
 }
@@ -173,14 +232,16 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-3);
+  gap: 0;
 }
 .rubric__item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 8rem) auto;
   align-items: center;
-  column-gap: var(--space-3);
+  column-gap: var(--space-4);
   row-gap: var(--space-1);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
 }
 dl.rubric__list .rubric__item {
   grid-template-columns: minmax(0, 1fr);
@@ -195,7 +256,7 @@ dl.rubric__list .rubric__item {
 .rubric__description {
   grid-column: 1 / -1;
   color: var(--text-muted);
-  font-size: var(--fs-mono-sm);
+  font-size: var(--fs-small);
 }
 .rubric__bar {
   display: block;
@@ -207,7 +268,7 @@ dl.rubric__list .rubric__item {
 .rubric__fill {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--rating);
 }
 .rubric__value {
   font-family: var(--font-mono);
@@ -217,7 +278,8 @@ dl.rubric__list .rubric__item {
 .rubric__value--empty {
   grid-column: 2 / -1;
   min-width: 0;
-  text-align: left;
+  text-align: right;
+  font-size: var(--fs-small);
   color: var(--text-muted);
 }
 .rubric__total {
@@ -229,12 +291,11 @@ dl.rubric__list .rubric__item {
 }
 .rubric__average {
   font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
+  font-size: var(--fs-meta);
   color: var(--text-muted);
 }
 
-/* Página do catálogo (T4.1, T4.2). Grade de pôsteres 6/4/3/2 colunas (spec 012, FR-003, TD-003);
-   só tokens. */
+/* ================= Página do catálogo (005 T4.1, T4.2; 016 FR-013) ================= */
 .catalog-sr {
   position: absolute;
   width: 1px;
@@ -246,18 +307,23 @@ dl.rubric__list .rubric__item {
   white-space: nowrap;
   border: 0;
 }
+.catalog .page-head {
+  margin-bottom: var(--space-5);
+}
+.catalog__count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* Filtros: uma barra por grupo, rótulo à esquerda; sem JavaScript somem (a lista fica completa). */
 html:not(.js) .cfilters {
   display: none;
 }
 .cfilters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  margin-block: var(--space-4) var(--space-3);
-  background: var(--surface);
-  border: 1px solid var(--divider);
+  display: grid;
+  gap: var(--space-3);
+  margin-block: 0 var(--space-4);
 }
 .cfilters__group {
   display: flex;
@@ -266,25 +332,37 @@ html:not(.js) .cfilters {
   gap: var(--space-2);
 }
 .cfilters__label {
+  min-width: 4.5rem;
+  margin-right: var(--space-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
   color: var(--text-muted);
-  margin-right: var(--space-1);
 }
 .cfilters__chip,
 .cfilters__clear {
   min-height: 44px;
   min-width: 44px;
-  padding: 0 var(--space-3);
-  background: var(--surface);
+  padding: 0 var(--space-4);
+  background: transparent;
   color: var(--text);
-  border: 1px solid var(--control-border);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono-sm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }
+.cfilters__chip:hover {
+  border-color: var(--text);
+}
+/* Selecionado: borda de 2 px no acento, peso, sublinhado e ✓ (nunca só cor, 002 FR-040). */
 .cfilters__chip[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   border-color: var(--accent);
   border-width: 2px;
   font-weight: 700;
@@ -292,7 +370,9 @@ html:not(.js) .cfilters {
   text-underline-offset: 3px;
 }
 .cfilters__clear {
+  justify-self: start;
   border-radius: var(--radius-sm);
+  font-weight: 600;
 }
 .cfilters__check {
   display: none;
@@ -301,42 +381,76 @@ html:not(.js) .cfilters {
   display: inline;
 }
 .catalog__status {
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-7);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: var(--fs-mono-sm);
+  font-size: var(--fs-caption);
   color: var(--text-muted);
 }
 .catalog__empty {
-  padding: var(--space-5) 0;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: var(--w-read);
+  padding: var(--space-7) 0;
+  font-size: var(--fs-lead);
 }
 .catalog__year {
-  margin-bottom: var(--space-7);
+  margin-bottom: var(--section-gap);
 }
+/* Ano como letreiro (016 v2, D-107): número em escala de cartaz sobre um filete forte e a nota de
+   ordem em mono. A partir de 1280 px o ano vira um trilho fixo à esquerda da grade. */
 .catalog__yearhead {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-3);
-  padding-bottom: var(--space-2);
-  margin-bottom: var(--space-5);
-  border-bottom: 1px solid var(--divider);
+  gap: var(--space-2) var(--space-4);
+  padding-top: var(--space-3);
+  margin-bottom: var(--space-6);
+  border-top: 2px solid var(--text);
 }
 .catalog__yearhead h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
 }
 .catalog__note {
+  max-width: 22ch;
   font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
   color: var(--text-muted);
 }
+@media (min-width: 1280px) {
+  .catalog__year {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .catalog__yearhead {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+    flex-direction: column;
+    margin-bottom: 0;
+  }
+  html[data-lang-offer] .catalog__yearhead {
+    top: calc(var(--header-h) + var(--lang-offer-h) + var(--space-5));
+  }
+}
+
+/* Grade de pôsteres 6/4/3/2 (012 FR-003): sem rolagem horizontal de 360 a 1920 px. */
 .catalog__grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-5) var(--space-4);
+  gap: var(--space-7) var(--space-5);
 }
 @media (max-width: 1279px) {
   .catalog__grid {
@@ -351,44 +465,86 @@ html:not(.js) .cfilters {
 @media (max-width: 639px) {
   .catalog__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4) var(--space-3);
+    gap: var(--space-6) var(--space-3);
+  }
+  .cfilters__group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: var(--space-1);
+    scrollbar-width: thin;
+  }
+  /* Na faixa que rola, cada chip mantém a largura do próprio texto (sem encolher e se sobrepor). */
+  .cfilters__group > * {
+    flex: none;
+    max-width: none;
+  }
+  .cfilters__label {
+    position: sticky;
+    z-index: 1;
+    left: 0;
+    min-width: auto;
+    padding-right: var(--space-2);
+    background: var(--bg);
   }
 }
+
+/* ================= Cartão (005 TD-012; 014 FR-002; 016 D-004) ================= */
 .pcard {
   position: relative;
   min-width: 0;
 }
-/* Pôster em destaque no mouse e no foco do link (FR-004): contorno no acento e leve elevação.
-   Nada fica escondido em nenhum estado; sem movimento sob prefers-reduced-motion. */
-.pcard .cover {
+.pcard__poster {
+  position: relative;
+  border-radius: var(--radius-sm);
   transition:
-    transform var(--dur-base) ease,
-    border-color var(--dur-base) ease;
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+/* Mouse e foco iguais (FR-004 da 012, 015 FR-003): contorno verde por dentro, sobe 4 px e ganha
+   sombra; nada fica escondido em nenhum estado. Sem movimento sob prefers-reduced-motion. */
+.pcard .cover {
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+.pcard:hover .pcard__poster,
+.pcard:focus-within .pcard__poster {
+  transform: translateY(var(--lift));
+  box-shadow: var(--shadow-2);
 }
 .pcard:hover .cover,
 .pcard:focus-within .cover {
-  border-color: var(--accent);
-  outline: 2px solid var(--accent);
-  outline-offset: 0;
-  transform: translateY(-2px);
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .pcard .cover {
-    transition: none;
-  }
-  .pcard:hover .cover,
-  .pcard:focus-within .cover {
+  .pcard:hover .pcard__poster,
+  .pcard:focus-within .pcard__poster {
     transform: none;
   }
 }
+.pcard__score {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+}
 .pcard__body {
+  display: grid;
+  gap: var(--space-1);
   padding-top: var(--space-3);
 }
 .pcard__name {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-card);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 .pcard__link {
   color: var(--text);
@@ -403,23 +559,33 @@ html:not(.js) .cfilters {
 .pcard__link:hover {
   text-decoration: underline;
 }
+.pcard__link:focus-visible {
+  outline: none;
+}
+.pcard:focus-within .pcard__link {
+  text-decoration: underline;
+}
 .pcard__meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
+  gap: var(--space-1) var(--space-2);
 }
 .pcard__date,
-.pcard__stack,
-.pcard__case {
+.pcard__unrated,
+.pcard__stack {
   font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
+  font-size: var(--fs-meta);
   color: var(--text-muted);
 }
 .pcard__stack {
-  margin: var(--space-2) 0 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
   line-height: 1.5;
 }
 .pcard__summary {
@@ -428,39 +594,42 @@ html:not(.js) .cfilters {
   -webkit-line-clamp: 3;
   line-clamp: 3;
   overflow: hidden;
-  margin: var(--space-2) 0 0;
-  font-size: 0.85rem;
+  margin: 0;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--text-muted);
 }
+/* Estudo de caso: etiqueta no azul técnico, com borda (forma, não só cor). */
 .pcard__case {
-  margin: var(--space-2) 0 0;
+  justify-self: start;
+  margin: var(--space-1) 0 0;
+  padding: 1px var(--space-2);
+  border: 1px solid var(--tech);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--text);
 }
 
-/* Detalhe do projeto (T4.3). Centrado, com a mesma largura do catálogo (spec 013, FR-004). */
-.pdetail {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: var(--space-6) var(--space-6) var(--space-7);
+/* ================= Detalhe do projeto (005 T4.3; 012 FR-005; 014 FR-003; 016 D-006) ================= */
+.pdetail__trail {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
 }
-@media (max-width: 639px) {
-  .pdetail {
-    padding: var(--space-4) var(--space-4) var(--space-6);
-  }
+.pdetail__trail a {
+  color: var(--link);
 }
-.pdetail__versions ul {
-  margin: var(--space-2) 0 0;
-  padding-left: 1.25rem;
-}
-.pdetail__versions li + li {
-  margin-top: var(--space-1);
-}
-/* Faixa de destaque no tom da capa (spec 012, FR-005, TD-004): só decoração. O pôster sobe sobre
-   ela; o título e todo texto começam abaixo dela, sobre --bg. */
+/* Faixa de destaque no tom da capa, de borda a borda da janela (016 v2, D-106): só decoração. O
+   pôster sobe sobre ela; o texto fica sempre sobre --bg. O html corta o excesso lateral. */
 .pdetail__backdrop {
-  height: 9rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--divider);
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  height: clamp(10rem, 5rem + 14vw, 21rem);
+  overflow: hidden;
   background: var(--cover-1);
 }
 .pdetail[data-tone='2'] .pdetail__backdrop {
@@ -478,189 +647,390 @@ html:not(.js) .cfilters {
 .pdetail[data-tone='6'] .pdetail__backdrop {
   background: var(--cover-6);
 }
-.pdetail__trail {
-  margin-bottom: var(--space-5);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono-sm);
-  color: var(--text-muted);
+/* A mesma forma do pôster, em escala de faixa, à direita. */
+.pdetail__art {
+  position: absolute;
+  right: 6%;
+  top: -40%;
+  height: 180%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cover-ink);
 }
-.pdetail__trail a {
-  color: var(--accent);
+.pdetail[data-tone='2'] .pdetail__art {
+  inset: 34% 0 auto 0;
+  height: 26%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.pdetail[data-tone='3'] .pdetail__art {
+  top: 10%;
+  height: 160%;
+  border-radius: 100% 0 0 0;
+}
+.pdetail[data-tone='4'] .pdetail__art {
+  top: 0;
+  right: 30%;
+  height: 100%;
+  width: 3rem;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow:
+    5rem 0 0 var(--cover-ink),
+    10rem 0 0 var(--cover-ink);
+}
+.pdetail[data-tone='5'] .pdetail__art {
+  top: 15%;
+  height: 120%;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.pdetail[data-tone='6'] .pdetail__art {
+  background: transparent;
+  border: 2.5rem solid var(--cover-ink);
 }
 .pdetail__head {
   display: grid;
-  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  gap: var(--space-8);
   align-items: start;
-  padding-inline: var(--space-5);
 }
 .pdetail__cover {
-  margin-top: -6rem;
-  box-shadow: 0 0 0 4px var(--bg);
+  position: relative;
+  margin-top: -11rem;
   border-radius: var(--radius-sm);
+  box-shadow:
+    0 0 0 6px var(--bg),
+    var(--shadow-2);
+}
+.pdetail__cover .cover__title {
+  font-size: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
 }
 .pdetail__info {
-  padding-top: var(--space-5);
-}
-@media (max-width: 639px) {
-  .pdetail__head {
-    grid-template-columns: minmax(0, 1fr);
-    padding-inline: var(--space-3);
-  }
-  .pdetail__cover {
-    max-width: 10rem;
-  }
-  .pdetail__info {
-    padding-top: 0;
-  }
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  min-width: 0;
 }
 .pdetail__line {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-mono-sm);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
   color: var(--text-muted);
 }
 .pdetail__info h1 {
-  margin: var(--space-2) 0 var(--space-3);
-  font-size: 2.6rem;
+  margin: 0;
+  font-size: var(--fs-page);
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  line-height: 0.95;
   overflow-wrap: anywhere;
 }
-@media (max-width: 639px) {
-  .pdetail__info h1 {
-    font-size: 2rem;
-  }
-}
 .pdetail__summary {
-  margin: var(--space-3) 0;
-  line-height: 1.6;
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text);
 }
 .pdetail__tags {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: var(--space-3) 0;
+  margin: 0;
   padding: 0;
 }
 .pdetail__tags li {
   padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--control-border);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
+  font-size: var(--fs-meta);
 }
 .pdetail__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  margin-top: var(--space-2);
 }
-.pdetail__sec {
-  margin-top: var(--space-6);
+.pdetail__actions .btn + .btn {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line-strong);
 }
-/* Títulos de seção como cabeçalho de catálogo (spec 012, FR-006, TD-005). */
-.pdetail__sec h2,
-.rubric__title,
-.catalog__yearhead h2 {
+
+/* Ficha técnica como faixa: rótulo à esquerda e os campos em colunas, entre filetes. */
+.pdetail__sheetband {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: var(--space-5) var(--space-6);
+  margin-top: var(--space-8);
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--line-strong);
+}
+.pdetail__sheetband h2 {
+  margin: 0;
+  padding-top: 2px;
   font-family: var(--font-mono);
+  font-size: var(--fs-meta);
   font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.pdetail__sec h2 {
-  margin: 0 0 var(--space-3);
-  padding-bottom: var(--space-2);
-  font-size: var(--fs-mono-sm);
+  letter-spacing: var(--tracking-label);
   color: var(--text-muted);
-  border-bottom: 1px solid var(--divider);
 }
 .pdetail__sheet {
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-5) var(--space-6);
   margin: 0;
 }
 .pdetail__sheet div {
   display: grid;
-  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
-  gap: var(--space-3);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--divider);
+  align-content: start;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--line);
 }
 .pdetail__sheet dt {
   font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
   color: var(--text-muted);
 }
 .pdetail__sheet dd {
   margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* Corpo numa coluna: cada seção com o título à esquerda e o conteúdo à direita em tela larga. */
+.pdetail__body {
+  margin-top: var(--section-gap);
+}
+.pdetail__main {
+  min-width: 0;
+}
+.pdetail__sec,
+.pdetail__main > .rubric {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: var(--space-5) var(--space-6);
+}
+.pdetail__sec + .pdetail__sec,
+.pdetail__main > .rubric {
+  margin-top: var(--section-gap);
+}
+.pdetail__sec > *:not(h2),
+.pdetail__main > .rubric > *:not(h2) {
+  grid-column: 2;
+}
+.pdetail__main > .rubric {
+  max-width: none;
+  margin-inline: 0;
+}
+.pdetail__sec h2,
+.pdetail__main > .rubric > h2 {
+  grid-column: 1;
+  margin: 0;
+  padding-top: var(--space-3);
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-title);
+  border-top: 2px solid var(--text);
+  align-self: start;
 }
 .pdetail__about,
 .pdetail__highlights,
 .pdetail__versions p {
-  line-height: 1.65;
   max-width: var(--measure);
+  line-height: 1.7;
 }
+.pdetail__about {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+}
+/* Destaques como ficha técnica (016 v2, D-112, igual ao currículo): linhas com filete; o rótulo em
+   negrito, quando o ponto tem, numa coluna à esquerda. */
 .pdetail__highlights {
-  margin: var(--space-3) 0 0;
-  padding-left: 1.25rem;
+  max-width: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-muted);
 }
-.pdetail__highlights li + li {
-  margin-top: var(--space-2);
+.pdetail__highlights li {
+  position: relative;
+  padding: var(--space-3) 0 var(--space-3) 12rem;
+  border-bottom: 1px solid var(--line);
 }
+.pdetail__highlights li > strong:first-child {
+  position: absolute;
+  top: var(--space-3);
+  left: 0;
+  width: 11rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+.pdetail__highlights li:not(:has(> strong:first-child)) {
+  padding-left: 0;
+}
+@media (max-width: 767px) {
+  .pdetail__highlights li {
+    padding-left: 0;
+  }
+  .pdetail__highlights li > strong:first-child {
+    position: static;
+    display: block;
+    width: auto;
+    margin-bottom: var(--space-1);
+  }
+}
+
+/* Versões lado a lado, na ordem do dado (016 FR-016): comparação sem datas inventadas. */
 .pdetail__versions {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-6);
+  counter-reset: version;
+}
+.pdetail__version {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-strong);
+}
+.pdetail__version:last-child {
+  border-top: 2px solid var(--action);
 }
 .pdetail__versions h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--fs-section);
+  line-height: 1;
+  letter-spacing: var(--tracking-title);
 }
 .pdetail__vstack {
+  margin: 0 0 var(--space-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
+  font-size: var(--fs-caption);
+  color: var(--tech);
+}
+.pdetail__versions p {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+.pdetail__versions ul {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.1rem;
+  font-size: var(--fs-small);
   color: var(--text-muted);
 }
+.pdetail__versions li li + li {
+  margin-top: var(--space-1);
+}
+
+/* Cenas: a primeira em largura cheia, as outras em duas colunas; cada uma abre o lightbox. */
 .pdetail__images {
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
-}
-.pdetail__images figure {
   margin: 0;
+  padding: 0;
 }
-.pdetail__images img {
+.pdetail__images li:first-child {
+  grid-column: 1 / -1;
+}
+.pdetail__scene {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.pdetail__scene img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--divider);
+  aspect-ratio: var(--ratio-scene);
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.pdetail__scene:hover img,
+.pdetail__scene:focus-visible img {
+  transform: scale(1.02);
+}
+.pdetail__scene:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
-/* ---------- Nota no pôster e painel de nota (spec 014, FR-001, FR-002) ---------- */
-.pcard__poster {
-  position: relative;
+@media (max-width: 1023px) {
+  .pdetail__head {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .pdetail__cover {
+    margin-top: -8rem;
+  }
+  .pdetail__sheetband,
+  .pdetail__sec,
+  .pdetail__main > .rubric {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pdetail__sec > *:not(h2),
+  .pdetail__main > .rubric > *:not(h2) {
+    grid-column: 1;
+  }
+  .pdetail__sec h2,
+  .pdetail__main > .rubric > h2 {
+    font-size: var(--fs-section);
+    border-top: 0;
+    padding-top: 0;
+  }
 }
-.pcard__score {
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
-  font-weight: 700;
+@media (max-width: 639px) {
+  .pdetail__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .pdetail__cover {
+    width: 9.5rem;
+    margin-top: -5.5rem;
+  }
+  .pdetail__info {
+    padding-top: 0;
+  }
+  .pdetail__sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pdetail__images {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
+
+/* ================= Painel de nota (014 FR-001) ================= */
 .score-panel {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 13rem));
   gap: var(--space-3);
-  margin: var(--space-3) 0 var(--space-4);
+  margin: var(--space-2) 0;
 }
 .score-panel__cell {
   display: flex;
@@ -668,14 +1038,14 @@ html:not(.js) .cfilters {
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
   background: var(--surface);
-  border: 1px solid var(--divider);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
 }
 .score-panel__label {
   font-family: var(--font-mono);
-  font-size: var(--fs-chrome);
+  font-size: var(--fs-meta);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-label);
   color: var(--text-muted);
 }
 .score-panel__number {
@@ -704,13 +1074,13 @@ html:not(.js) .cfilters {
 .score-panel__fill {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--rating);
 }
 .score-panel .stars__text {
   display: none; /* o número grande já diz a nota; o nome acessível das estrelas continua */
 }
 .score-panel__note {
-  font-size: 0.8rem;
+  font-size: var(--fs-caption);
   line-height: 1.4;
   color: var(--text-muted);
 }
@@ -720,18 +1090,19 @@ html:not(.js) .cfilters {
   }
 }
 
-/* ---------- Pôsteres ao estilo Letterboxd (spec 015, FR-003) ---------- */
-/* Cantos de 4 px e contorno interno sutil; no mouse e no foco, contorno verde (o acento), sem subir. */
-.cover {
-  border-radius: 4px;
-  border-color: var(--divider);
-}
-.pcard:hover .cover,
-.pcard:focus-within .cover {
-  outline-width: 3px;
-  outline-offset: -3px;
-  transform: none;
-}
-.pcard__name {
-  font-size: 0.88rem;
+/* Hero do detalhe em tela larga: o painel de nota ganha coluna própria ao lado do título. */
+@media (min-width: 1280px) {
+  .pdetail__info {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-7);
+  }
+  .pdetail__info > * {
+    grid-column: 1;
+  }
+  .pdetail__info > .score-panel {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: start;
+    margin: 0;
+  }
 }

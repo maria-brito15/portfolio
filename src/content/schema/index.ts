@@ -96,3 +96,4 @@ export {
   type ContentBook,
   type ContentBookShelf,
 } from './book';
+export { AboutSchema, type ContentAbout } from './about';

@@ -46,7 +46,11 @@ describe('catálogo de projetos (T4.1)', () => {
     renderApp('/projetos');
     await settled();
 
-    expect(screen.getAllByRole('img', { name: 'sem nota' })).toHaveLength(projects.length);
+    // Spec 016, D-004: sem nota completa o cartão traz o texto "sem nota" (005 FR-010), sem estrelas.
+    expect(screen.getAllByText('sem nota', { selector: '.pcard__unrated' })).toHaveLength(
+      projects.length,
+    );
+    expect(screen.queryByRole('img', { name: 'sem nota' })).toBeNull();
     expect(screen.queryByText(/^0([.,]0+)?$/)).toBeNull();
   });
 

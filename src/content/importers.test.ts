@@ -45,6 +45,9 @@ const SHELF_READERS = [
 // Spec 004 (TD-001): a home lê a foto de `contact.content` (FR-002).
 const HOME_READERS = ['src/pages/Home.tsx'];
 
+// 016 v2 (D-113): a página "Sobre mim" lê o próprio conteúdo e a foto de `contact.content`.
+const ABOUT_READERS = ['src/pages/About.tsx'];
+
 // Spec 009 (T1.3, TD-008): `sources.ts` é o único arquivo do terminal que lê o conteúdo.
 const TERMINAL_READERS = ['src/terminal/sources.ts'];
 
@@ -86,7 +89,8 @@ export function forbiddenImporters(files: readonly SourceFile[]): string[] {
         !RESUME_READERS.includes(f.path) &&
         !SHELF_READERS.includes(f.path) &&
         !TERMINAL_READERS.includes(f.path) &&
-        !HOME_READERS.includes(f.path),
+        !HOME_READERS.includes(f.path) &&
+        !ABOUT_READERS.includes(f.path),
     )
     .flatMap((f) =>
       importedPaths(f.source)

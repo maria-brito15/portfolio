@@ -6,40 +6,97 @@ import { dateText } from '../../catalog/order';
 import { books } from '../../content/books.content';
 import { films } from '../../content/films.content';
 import { homeNumbers, recentActivity } from '../../data/homeData';
-import { equivalentPath, routeById } from '../../data/routes';
+import { equivalentPath, pathInLang, routeById } from '../../data/routes';
+import SectionHead from '../ui/SectionHead';
 import ProjectCard from '../catalog/ProjectCard';
-import { StarSymbols } from '../catalog/Stars';
+import Cover from '../catalog/Cover';
+import Stars, { scoreText, StarSymbols } from '../catalog/Stars';
+import { caseStudyPath } from '../../catalog/caseLink';
 import type { BlockProps } from './blockProps';
 
-// Prateleira de pôsteres da home (spec 013, FR-002): os mesmos cartões do catálogo (capa 2:3, nome,
-// nota). Sem lista, em destaque = os projetos com selo no dado; com `ids` (a composição da home,
-// `homeLayout.ts`), vale a lista na ordem dada; id que não existe é ignorado.
+// Prateleira da home (spec 013, FR-002; 016 v2, D-102): o primeiro projeto da composição em vitrine
+// (cartaz grande, nome, resumo, stack e caminhos reais) e os demais como cartões do catálogo ao lado.
+// Sem lista, valem os projetos com selo; com `ids` (`homeLayout.ts`), a ordem dada; id inexistente
+// é ignorado. Nota só com nota completa (005 FR-010).
 export default function FeaturedProjects({ heading, lead, ids }: BlockProps & { ids?: string[] }) {
   const { lang, t } = useLanguage();
   const h = t.ws.home;
-  const page = routeById('projetos')?.path ?? '/projetos';
+  const text = catalogText[lang];
+  const page = pathInLang(routeById('projetos')?.path ?? '/projetos', lang);
+  const projectRoute = routeById('projeto');
   const all = catalogProjects();
   const featured = ids
     ? ids.flatMap((id) => all.filter((p) => p.id === id))
     : all.filter((p) => p.badge || p.caseStudy);
+  const [lead1, ...rest] = featured;
+
+  if (!lead1) return null;
+
+  const leadHref = projectRoute ? equivalentPath(projectRoute, lang, lead1.id) : page;
+  const caseHref = caseStudyPath(lead1, lang);
+  const labels = { unrated: text.unrated, partial: text.partial, rated: text.rated };
 
   return (
-    <section className="home-shelf" aria-labelledby="featured-title">
+    <section className="home-shelf home-shelf--featured" aria-labelledby="featured-title">
       <StarSymbols />
-      <div className="home-shelf__head">
-        <h2 id="featured-title" className="home-shelf__title">
-          {heading ?? h.featured}
-        </h2>
-        <Link to={page} className="home-shelf__more">
-          {h.allProjects}
-        </Link>
-      </div>
+      <SectionHead
+        id="featured-title"
+        kicker={h.featuredKicker}
+        title={heading ?? h.featured}
+        more={{ to: page, label: h.allProjects }}
+      />
       {lead && <p className="home-shelf__lead">{lead}</p>}
-      <ul className="catalog__grid home-shelf__grid">
-        {featured.map((p) => (
-          <ProjectCard key={p.id} project={p} lang={lang} text={catalogText[lang]} />
-        ))}
-      </ul>
+      <div className="showcase">
+        <article className="showcase__lead" aria-labelledby={`showcase-${lead1.id}`}>
+          <div className="showcase__poster">
+            <Cover
+              name={lead1.name[lang]}
+              index={lead1.index}
+              badge={lead1.badge?.[lang]}
+              credit={dateText(lead1, lang)}
+            />
+          </div>
+          <div className="showcase__body">
+            <p className="showcase__count" aria-hidden="true">
+              01 / {String(featured.length).padStart(2, '0')}
+            </p>
+            <h3 className="showcase__name" id={`showcase-${lead1.id}`}>
+              <Link to={leadHref}>{lead1.name[lang]}</Link>
+            </h3>
+            <p className="showcase__meta">
+              <span>{dateText(lead1, lang)}</span>
+              {lead1.status && <span>{lead1.status[lang]}</span>}
+              <span>
+                {lead1.score.state === 'complete' ? (
+                  <Stars score={lead1.score} lang={lang} labels={labels} />
+                ) : (
+                  scoreText(lead1.score, lang, labels).visible
+                )}
+              </span>
+            </p>
+            {lead1.summary && <p className="showcase__summary">{lead1.summary[lang]}</p>}
+            <ul className="showcase__stack" aria-label={h.stack}>
+              {lead1.stack.map((tag) => (
+                <li key={tag.id}>{tag.label[lang]}</li>
+              ))}
+            </ul>
+            {caseHref && (
+              <p className="showcase__actions">
+                <Link to={caseHref} className="showcase__case">
+                  {h.caseStudy}
+                </Link>
+              </p>
+            )}
+          </div>
+        </article>
+        {rest.length > 0 && (
+          <ul className="catalog__grid showcase__rest">
+            {rest.map((p) => (
+              <ProjectCard key={p.id} project={p} lang={lang} text={text} />
+            ))}
+          </ul>
+        )}
+      </div>
     </section>
   );
 }
@@ -53,12 +110,10 @@ export function HomeNumbers() {
   if (numbers.length === 0) return null;
 
   return (
-    <section className="home-shelf" aria-labelledby="numbers-title">
-      <div className="home-shelf__head">
-        <h2 id="numbers-title" className="home-shelf__title">
-          {h.numbersTitle}
-        </h2>
-      </div>
+    <section className="home-shelf home-shelf--numbers" aria-labelledby="numbers-title">
+      <h2 id="numbers-title" className="kicker kicker--plain">
+        {h.numbersTitle}
+      </h2>
       <ul className="home-numbers">
         {numbers.map((n) => (
           <li key={n.id}>
@@ -83,11 +138,7 @@ export function RecentActivity() {
 
   return (
     <section className="home-shelf" aria-labelledby="activity-title">
-      <div className="home-shelf__head">
-        <h2 id="activity-title" className="home-shelf__title">
-          {h.activityTitle}
-        </h2>
-      </div>
+      <SectionHead id="activity-title" title={h.activityTitle} />
       <ol className="home-activity">
         {items.map(({ project, kind }) => (
           <li key={project.id}>

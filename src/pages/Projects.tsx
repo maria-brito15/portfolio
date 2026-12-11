@@ -21,7 +21,7 @@ import { routeById } from '../data/routes';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useLanguage } from '../i18n/LanguageContext';
 import { catalogText } from '../i18n/catalogText';
-import SectionTitle from '../components/ui/SectionTitle';
+import PageHead from '../components/ui/PageHead';
 import '../styles/catalog.css';
 
 // Catálogo de projetos (spec 005, FR-001 a FR-005, FR-008, FR-014). O HTML do servidor já traz a lista
@@ -92,9 +92,12 @@ export default function Projects() {
   return (
     <section className="sec catalog" aria-labelledby="projetos-title">
       <StarSymbols />
-      <SectionTitle as="h1" id="projetos-title">
-        {routeById('projetos')?.label[lang]}
-      </SectionTitle>
+      <PageHead
+        id="projetos-title"
+        kicker={text.kicker}
+        title={routeById('projetos')?.label[lang]}
+        meta={<span className="catalog__count">{text.countAll(all.length)}</span>}
+      />
       <Filters
         options={options}
         state={state}

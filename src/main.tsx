@@ -1,7 +1,11 @@
 import { mount } from './mount';
+// Ordem explícita da cascata (spec 016, design §6): tokens → base → layout → componentes → casca →
+// páginas globais → ajustes responsivos. As folhas de rota (catálogo, home, caso, impressão,
+// terminal) vêm depois, importadas pela página.
 import './styles/tokens.css';
-import './styles/ui.css';
 import './styles/base.css';
+import './styles/layout.css';
+import './styles/ui.css';
 import './styles/services.css';
 import './styles/sections.css';
 import './styles/responsive.css';

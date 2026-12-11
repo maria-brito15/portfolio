@@ -7,6 +7,8 @@ const catalog = {
   // Catálogo de projetos (spec 005). O `h1` é o rótulo da rota; a introdução (`intro`) é texto da
   // Duda e só entra quando ela a escrever (T3.3: não existe aqui de propósito).
   pt: {
+    // Sobretítulo do catálogo (spec 016, FR-013): rótulo de interface, não texto da Duda.
+    kicker: 'Acervo',
     filtersTitle: 'Filtros',
     groups: { stack: 'Stack', year: 'Ano', type: 'Tipo' },
     caseStudy: 'Estudo de caso',
@@ -53,6 +55,7 @@ const catalog = {
     pageTitle: (name: string) => `${name}: projeto | Duda Brito`,
   },
   en: {
+    kicker: 'Archive',
     filtersTitle: 'Filters',
     groups: { stack: 'Stack', year: 'Year', type: 'Type' },
     caseStudy: 'Case study',

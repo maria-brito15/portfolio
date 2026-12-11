@@ -90,9 +90,37 @@
      primeiro desenho quando o boot marca `html[data-lang-offer]` (TD-012). */
   --lang-offer-h: 3.5rem;
 
-  /* Movimento: tudo sob prefers-reduced-motion (base.css). */
+  /* Espaços largos (spec 016, design §4) */
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Larguras e grade (spec 016, FR-001): um contêiner, quatro larguras e uma margem fluida. */
+  --w-read: 44rem;
+  --w-page: 72rem;
+  --w-wide: 84rem;
+  --w-feature: 92rem;
+  --page-gutter: clamp(1rem, 0.5rem + 3vw, 3rem);
+  --section-gap: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  --stack-gap: var(--space-5);
+  --header-h: 4rem;
+
+  /* Camadas (spec 016, FR-005) */
+  --z-header: 50;
+  --z-offer: 60;
+  --z-overlay: 998;
+
+  /* Controles e mídia */
+  --control-h: 44px;
+  --ratio-poster: 2 / 3;
+  --ratio-portrait: 4 / 5;
+  --ratio-scene: 16 / 10;
+
+  /* Movimento: tudo sob prefers-reduced-motion (base.css). Feedback, estado, entrada de página. */
   --dur-fast: 120ms;
   --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --lift: -4px;
 
   /* Tipografia: Plex Sans para texto, Plex Mono para código e terminal. As páginas antigas ainda
      usam só --font-mono (LEGADO); a casca nova usa --font-sans. */
@@ -103,13 +131,30 @@
     'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, SFMono-Regular, Menlo, Consolas,
     monospace;
   --fs-chrome: 0.75rem;
-  --fs-body: 0.95rem;
+  --fs-body: 1rem;
   --fs-mono: 0.95rem;
   --fs-mono-sm: 0.8rem;
-  --fs-h1: 1.9rem;
+  --fs-h1: var(--fs-title);
   --fs-h2: 1.1rem;
   --lh-mono: 1.65;
-  --measure: 72ch;
+  --measure: 68ch;
+
+  /* Escala tipográfica (spec 016, FR-002, design D-002): sans para leitura e títulos; mono só em
+     --fs-meta (metadado, sobretítulo, data). */
+  --fs-display: clamp(3rem, 2rem + 5vw, 6.5rem);
+  /* Título de página (016 v2, D-109): todas as páginas abrem com a mesma escala. */
+  --fs-page: clamp(2.75rem, 1.5rem + 4.5vw, 6rem);
+  --fs-title: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --fs-section: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --fs-sub: 1.25rem;
+  --fs-card: 1rem;
+  --fs-lead: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  --fs-small: 0.875rem;
+  --fs-caption: 0.8125rem;
+  --fs-meta: 0.75rem;
+  --tracking-title: -0.025em;
+  --tracking-display: -0.045em;
+  --tracking-label: 0.12em;
 
   /* Layout (da casca antiga; sai junto com ela, T3.4) */
   --win-max: clamp(1100px, 78vw, 1480px);
@@ -118,7 +163,8 @@
   --win-cap-h: 920px;
   --nav-h: 3.9rem;
   --cmdbar-h: 2.5rem;
-  --top-h: calc(var(--nav-h) + var(--cmdbar-h));
+  /* Altura que âncoras e índices fixos evitam: o cabeçalho fixo e um respiro (016 TD-005). */
+  --top-h: calc(var(--header-h) + var(--space-2));
 
   /* Tema claro (fundo creme, DQ-004) */
   --bg: #fff7ea;
@@ -175,6 +221,26 @@
   --tint-line: 38%;
   --nav-bg: color-mix(in srgb, var(--bg) 92%, transparent);
   --win-shadow: 0 20px 60px rgba(20, 22, 26, 0.12);
+
+  /* Papéis semânticos (spec 016, FR-003, design D-001): apelidos da paleta de cada tema; nenhum
+     valor novo. As páginas novas usam estes nomes, não a cor. */
+  --action: var(--accent);
+  --on-action: var(--on-accent);
+  --link: var(--accent);
+  --focus: var(--accent);
+  --rating: var(--accent);
+  --tech: var(--info);
+  --attention: var(--warn);
+  --line: var(--divider);
+  --line-strong: var(--control-border);
+  --disabled: var(--text-muted);
+  --surface-raised: var(--surface);
+  --surface-sunken: color-mix(in srgb, var(--bg) 70%, var(--surface));
+  --scrim: color-mix(in srgb, var(--bg) 82%, transparent);
+  /* Sombra sempre escura (nos dois temas), só para elevação de pôster e sobreposições. */
+  --shadow-ink: #07090b;
+  --shadow-1: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 18%, transparent);
+  --shadow-2: 0 22px 40px -20px color-mix(in srgb, var(--shadow-ink) 55%, transparent);
 }
 
 /* Tema escuro explícito (escolha do visitante ou do boot). */
@@ -236,7 +302,6 @@
   :root {
     --gutter: 0;
     --fs-mono: var(--fs-mono-sm);
-    --fs-h1: 1.6rem;
     --win-chrome: 12rem;
     --win-min-h: 280px;
   }

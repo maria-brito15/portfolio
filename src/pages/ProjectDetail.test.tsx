@@ -93,16 +93,22 @@ describe('detalhe do projeto (T4.3)', () => {
   });
 
   it('imagens com alt, largura e altura; EN usa os textos em inglês', () => {
-    view('ecoshop', {}, '/en/projects/ecoshop');
+    const { container } = view('ecoshop', {}, '/en/projects/ecoshop');
 
-    const images = screen.getAllByRole('img').filter((el) => el.tagName === 'IMG');
+    // Spec 016, FR-015: cada cena é um botão que abre o lightbox; a imagem dentro dele guarda o alt
+    // (vale sem JavaScript), a largura e a altura, e o botão diz o que abre.
+    const images = [...container.querySelectorAll('.pdetail__images img')];
 
     expect(images).toHaveLength(ecoshop.images.length);
-    for (const img of images) {
-      expect(img).toHaveAttribute('alt');
+    images.forEach((img, i) => {
+      expect(img).toHaveAttribute('alt', ecoshop.images[i].alt.en);
       expect(img).toHaveAttribute('width');
       expect(img).toHaveAttribute('height');
-    }
+      expect(img).toHaveAttribute('loading', 'lazy');
+    });
+    expect(
+      screen.getByRole('button', { name: new RegExp(ecoshop.images[0].alt.en) }),
+    ).toBeInTheDocument();
   });
 });
 

@@ -2,11 +2,13 @@
    `transition` (FR-010 vale por construção; a regra global de movimento reduzido da base cobre o
    resto). As classes `t-*`, `sr-only` e `.t-kv` vêm de shell.css. Renomeado para terminal.css na T3.1. */
 .terminal {
-  background: var(--surface);
+  background: var(--surface-sunken);
   color: var(--text);
-  border: 1px solid var(--control-border);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--action);
   border-radius: var(--radius-md);
-  padding: var(--space-5);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-2);
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
   line-height: var(--lh-mono);
@@ -61,12 +63,12 @@
 .terminal-shortcut {
   min-height: 44px;
   min-width: 44px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-4);
   font: inherit;
   color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--control-border);
-  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 .terminal-shortcut:hover {
@@ -74,16 +76,45 @@
   color: var(--accent);
 }
 
-/* Página /terminal nova (T2.4): só tokens; sem animação nem transição. */
+/* Página /terminal (009 T2.4; 016 v2, D-111): sem animação nem transição. Em tela larga, o título e
+   a lista "prefere sem terminal?" numa coluna lateral e o terminal como palco principal. */
 .tpage {
   display: grid;
-  gap: var(--space-4);
-  max-width: 48rem;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-areas:
+    'exit term'
+    'title term'
+    'hint term'
+    'pages term';
+  grid-template-rows: auto auto auto 1fr;
+  gap: var(--space-4) var(--space-8);
+  align-items: start;
+  max-width: var(--w-wide);
   margin: 0 auto;
-  padding: var(--space-5);
+  padding: var(--space-8) var(--page-gutter);
+}
+.tpage-exit {
+  grid-area: exit;
 }
 .tpage h1 {
+  grid-area: title;
   margin: 0;
+  font-size: var(--fs-page);
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
+}
+.tpage-hint {
+  grid-area: hint;
+}
+.tpage-term-slot {
+  grid-area: term;
+  min-width: 0;
+}
+.tpage-pages {
+  grid-area: pages;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
 }
 .tpage-exit {
   display: inline-flex;
@@ -102,17 +133,40 @@
 }
 .tpage-pages ul {
   margin: var(--space-2) 0 0;
-  padding-left: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+.tpage-pages li {
+  border-bottom: 1px solid var(--line);
 }
 .tpage-pages a {
   display: inline-block;
   min-height: 44px;
   line-height: 44px;
+  font-weight: 600;
   color: var(--accent);
 }
 .tpage-pages a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+@media (max-width: 1023px) {
+  .tpage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'exit'
+      'title'
+      'hint'
+      'term'
+      'pages';
+    grid-template-rows: none;
+    padding-block: var(--space-6);
+  }
+}
+@media (max-width: 639px) {
+  .terminal {
+    padding: var(--space-4);
+  }
 }
 
 /* Spec 009, T5.2: altura do terminal recém-aberto (medida no Chrome: 243 px a partir de 768 px de

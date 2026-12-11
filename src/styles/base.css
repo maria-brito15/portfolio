@@ -1,5 +1,5 @@
-/* Base: reset, navegação, fundo em grade, seções, botões e rodapé. Cores e fonte vêm de tokens.css. */
-/* ========== RESET & GLOBAL ========== */
+/* Base: reset, tipografia de documento, links, foco, botões e utilidades. Cores, tamanhos e
+   movimento vêm de tokens.css (spec 002; escala da spec 016, D-002). */
 *,
 *::before,
 *::after {
@@ -10,17 +10,24 @@
 
 html {
   scroll-behavior: smooth;
+  /* Âncoras não ficam sob o cabeçalho fixo (spec 016, TD-005). */
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-sans);
+  font-size: var(--fs-body);
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
   transition:
-    background 0.3s,
-    color 0.3s;
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -35,10 +42,36 @@ body {
   }
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-title);
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+img,
+svg {
+  max-width: 100%;
+}
+strong,
+b {
+  font-weight: 600;
+}
+
 /* Links no acento, nunca a cor padrão do navegador (spec 013). */
 a {
-  color: var(--accent);
+  color: var(--link);
   text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
 }
 
 a:focus-visible,
@@ -47,108 +80,102 @@ button:focus-visible {
   outline-offset: 3px;
   border-radius: 4px;
 }
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
 
-/* O deslocamento das âncoras (topo fixo) está em shell.css. */
 button {
   font: inherit;
 }
 
-/* ========== SECTIONS ========== */
-.sec {
-  padding: 6rem 2.5rem;
-  max-width: 1000px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--text);
 }
+
+/* ---------- Títulos antigos de seção (SectionTitle) ---------- */
 .lbl {
-  font-size: 0.8rem;
-  color: var(--dim);
-  margin-bottom: 0.9rem;
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-bottom: 0.9rem;
+  font-size: var(--fs-meta);
+  color: var(--text-muted);
 }
 .stitle {
+  margin-bottom: var(--space-6);
   font-family: var(--font-sans);
-  font-size: var(--fs-h1);
-  font-weight: 700;
-  margin-bottom: 2.25rem;
-  line-height: 1.15;
-  letter-spacing: 0;
-  max-width: none;
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-title);
 }
 .stitle em {
   font-style: normal;
-  color: var(--accent);
+  color: var(--text-muted);
 }
 
-/* ---------- Botões ---------- */
-/* Botão primário no acento (spec 012, TD-002): par --on-accent sobre --accent na matriz de contraste. */
-.btn {
-  background: var(--accent);
-  color: var(--on-accent);
-  padding: 0.7rem 1.7rem;
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.88rem;
-  transition: filter 0.2s;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.btn:hover {
-  filter: brightness(1.12);
-}
+/* ---------- Botões (spec 015 FR-006; spec 016 §7): primário na ação, secundário em contorno ---------- */
+/* O par --on-accent sobre --accent está na matriz de contraste. */
+.btn,
 .btn-o {
-  border: 1px solid var(--control-border);
-  background: transparent;
-  color: var(--text);
-  padding: 0.7rem 1.7rem;
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.88rem;
-  transition: all 0.2s;
   display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.btn-o:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-/* ========== FOOTER ========== */
-footer {
-  text-align: center;
-  padding: 2rem;
-  color: var(--dim);
-  font-size: 0.82rem;
-  border-top: 1px solid var(--border);
-  position: relative;
-  z-index: 1;
-}
-
-/* ---------- 404 ---------- */
-.not-found {
-  min-height: 80vh;
-  display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  text-align: center;
-  padding: 6rem 1.5rem 3rem;
-  position: relative;
-  z-index: 1;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+  padding: 0 1.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.btn {
+  background: var(--action);
+  color: var(--on-action);
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--action) 86%, var(--text));
+}
+.btn-o {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.btn-o:hover {
+  border-color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.btn:active,
+.btn-o:active {
+  transform: translateY(1px);
 }
 
-/* Conteúdo ainda deve aparecer para quem prefere menos movimento */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+/* ---------- Rodapé genérico (o da casca está em shell.css) ---------- */
+footer {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- 404 (composição em shell.css) ---------- */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
 }
 
 /* Campo-armadilha anti-bot: fora da tela, inacessível ao teclado e a leitores de tela. */

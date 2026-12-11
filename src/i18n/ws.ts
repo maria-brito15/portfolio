@@ -38,6 +38,9 @@ export const wsPt = {
     faqMore: 'Ver todas →',
     quick: 'Acesso rápido',
     featured: 'Em cartaz',
+    featuredKicker: 'Projetos em destaque',
+    program: 'Programa',
+    programLead: 'Os destinos principais do portfólio.',
     // Números e atividade (spec 004, FR-007 a FR-009).
     numbersTitle: 'Em números',
     numbers: {
@@ -114,6 +117,9 @@ export const wsEn: typeof wsPt = {
     faqMore: 'See all →',
     quick: 'Quick access',
     featured: 'Now showing',
+    featuredKicker: 'Featured projects',
+    program: 'Program',
+    programLead: 'The main destinations of the portfolio.',
     // Numbers and activity (spec 004, FR-007 to FR-009).
     numbersTitle: 'By the numbers',
     numbers: {

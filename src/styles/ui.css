@@ -87,46 +87,48 @@
   text-transform: none;
   letter-spacing: 0;
 }
-/* Tecnologia sem tipo claro (ou fora de um cartão com tom): neutra, sem cor emprestada. */
-.st:not([data-tone]) {
-  --tone: var(--text-2);
-  --tone-bg: var(--surface-3);
-  --tone-line: var(--border);
-}
+
 .chip--live {
   color: var(--ok);
   background: transparent;
   border-color: currentColor;
 }
 
-/* ---------- DataTable ---------- */
+/* ---------- DataTable (016 v2, D-108): tabela editorial, sem caixa; filetes e rótulos em mono ---------- */
 .data-table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
 }
 .data-table {
   width: 100%;
   min-width: 560px;
   table-layout: fixed;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: var(--fs-small);
+}
+.data-table caption {
+  padding: var(--space-3) 0;
+  border-top: 2px solid var(--text);
+  text-align: left;
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  letter-spacing: var(--tracking-title);
+  color: var(--text);
 }
 .data-table th,
 .data-table td {
   text-align: left;
-  padding: 0.65rem 0.9rem;
-  border-bottom: 1px solid var(--border);
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
 .data-table th {
   font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.72rem;
+  font-weight: 400;
+  font-size: var(--fs-meta);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--dim);
-  background: var(--surface-2);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
+  border-bottom-color: var(--line-strong);
 }
 .data-table .col-s {
   width: 6rem;
@@ -140,19 +142,17 @@
 .data-table td.doc-date {
   white-space: normal;
 }
-.data-table tbody tr:last-child td {
-  border-bottom: 0;
-}
 .data-table tfoot td {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-2);
-  background: var(--surface-2);
-  border-top: 1px solid var(--border);
+  padding-top: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text);
+  border-top: 1px solid var(--line-strong);
   border-bottom: 0;
 }
 .data-table-empty td {
-  color: var(--dim);
+  color: var(--text-muted);
   font-style: italic;
 }
 
@@ -169,8 +169,8 @@
     display: grid;
     grid-template-columns: 1fr auto;
     gap: var(--space-1) var(--space-3);
-    padding: var(--space-3) 0.9rem;
-    border-bottom: 1px solid var(--border);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--line);
   }
   .data-table--stack tbody tr:last-child {
     border-bottom: 0;
@@ -198,11 +198,9 @@
 }
 .stitle em {
   font-style: normal;
-  color: var(--accent);
+  color: var(--text-muted);
 }
 
-.about-bio,
-.section-intro,
 .contact-text,
 .doc-sec > p,
 .case-body p {
@@ -211,7 +209,6 @@
 
 /* Seção aberta por `cd <página>/<seção>`: realce discreto do alvo da âncora. */
 .doc-sec:target,
-.extra-group:target,
 .sec:target {
   outline: 1px dashed var(--accent);
   outline-offset: 6px;

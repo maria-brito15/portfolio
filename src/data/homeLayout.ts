@@ -36,14 +36,17 @@ export const HOME: HomeLayout = {
   secondary: [
     { route: 'curriculo', label: L('Currículo', 'Resume') },
     { route: 'contato', label: L('Contato', 'Contact') },
+    // 016 v2, D-113: a página "Sobre mim".
+    { route: 'sobre-mim', label: L('Sobre mim', 'About me') },
   ],
   // Spec 004, TD-002 e TD-004: os quatro primeiros "Projetos em destaque" do currículo (um teste
   // confere), depois números, atividade, atalhos e GitHub.
   blocks: [
     { id: 'projects', projects: ['juno', 'sammy', 'ecoshop', 'financeapp'] },
     { id: 'numbers' },
-    { id: 'activity' },
-    { id: 'quick' },
+    // Spec 016, D-005: atividade e acesso rápido dividem a linha em tela larga.
+    { id: 'activity', half: true },
+    { id: 'quick', half: true },
     { id: 'github' },
   ],
 };
