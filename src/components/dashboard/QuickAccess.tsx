@@ -2,39 +2,32 @@ import { Link } from '../../router';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { routeById } from '../../data/routes';
 import { isListed } from '../../data/routeStatus';
-import { GROUP_TONE, ROUTE_GLYPH } from '../../data/tones';
-import SectionTitle from '../ui/SectionTitle';
 import type { BlockProps } from './blockProps';
 
-// Atalhos para os destinos principais. Cada um é uma rota real de routes.ts
+// Atalhos para os destinos principais (spec 013, FR-002). Cada um é uma rota real de routes.ts
 // (rótulo e descrição vêm de lá); rascunhos ficam de fora.
-const QUICK = ['projetos', 'github', 'curriculo', 'academico', 'terminal', 'pessoal', 'contato'];
+const QUICK = ['projetos', 'curriculo', 'academico', 'github', 'contato', 'pessoal', 'terminal'];
 
 export default function QuickAccess({ heading, lead }: BlockProps) {
   const { lang, t } = useLanguage();
   const items = QUICK.map((id) => routeById(id)).filter((r) => r && isListed(r));
 
   return (
-    <section className="dash-section" aria-labelledby="quick-title">
-      <SectionTitle as="h2" id="quick-title" size="md">
-        {heading ?? t.ws.home.quick}
-      </SectionTitle>
-      {lead && <p className="t-dim">{lead}</p>}
-      <ul className="quick-grid">
+    <section className="home-shelf" aria-labelledby="quick-title">
+      <div className="home-shelf__head">
+        <h2 id="quick-title" className="home-shelf__title">
+          {heading ?? t.ws.home.quick}
+        </h2>
+      </div>
+      {lead && <p className="home-shelf__lead">{lead}</p>}
+      <ul className="home-quick">
         {items.map(
           (r) =>
             r && (
               <li key={r.id}>
-                <Link
-                  to={r.path}
-                  className="quick-tile"
-                  data-tone={r.group ? GROUP_TONE[r.group] : undefined}
-                >
-                  <span className="quick-icon" aria-hidden="true">
-                    {ROUTE_GLYPH[r.id]}
-                  </span>
+                <Link to={r.path} className="home-quick__tile">
                   <strong>{r.label[lang]}</strong>
-                  <span className="t-dim">{r.desc?.[lang]}</span>
+                  {r.desc && <span>{r.desc[lang]}</span>}
                 </Link>
               </li>
             ),

@@ -17,3 +17,4 @@ Este arquivo é só um painel. A fonte de verdade é o `.status` de cada feature
 | `specs/009-terminal` | `tasks:approved` (17 tarefas, 50 h; requisitos, design e tarefas aprovados pela Duda em 2026-11-19) |
 | `specs/011-resume-content-update` | `tasks:approved` (5 tarefas; aprovada pela Duda em 2026-12-10 no cartão "Yes, add it all and translate to PT") |
 | `specs/012-visual-cinema` | `tasks:approved` (4 tarefas; aprovada por delegação da Duda no chat em 2026-12-10: "you have the permission to approve stuff") |
+| `specs/013-visual-refactor` | `tasks:approved` (aprovada por delegação da Duda no chat em 2026-12-10: "just refactor the whole thing") |

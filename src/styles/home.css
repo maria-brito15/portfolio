@@ -1,0 +1,161 @@
+/* Home como abertura de site de cinema (spec 013, FR-002). Só tokens; sem degradê. Importado pelo
+   módulo da página. A grade de pôsteres reaproveita `.catalog__grid` e `.pcard` de catalog.css. */
+.home {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-7);
+}
+
+/* ---------- Destaque ---------- */
+.home-hero {
+  padding: var(--space-6) 0 var(--space-7);
+  border-bottom: 1px solid var(--divider);
+  max-width: 52rem;
+}
+.home-hero__eyebrow {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.home-hero__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.home-hero__hello {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: 0.4em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+.home-hero__roles {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+  color: var(--accent);
+}
+.home-hero__sub {
+  margin: var(--space-5) 0 0;
+  max-width: var(--measure);
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+.home-hero__focus {
+  margin: var(--space-4) 0 0;
+  max-width: var(--measure);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--accent);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.home-hero__focus strong {
+  color: var(--text);
+}
+.home-hero__cta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+}
+.home-hero__cta a {
+  min-height: 44px;
+}
+
+/* ---------- Prateleiras ---------- */
+.home-shelf {
+  padding-top: var(--space-7);
+}
+.home-shelf__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--divider);
+}
+.home-shelf__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.home-shelf__more {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+  color: var(--accent);
+}
+.home-shelf__lead {
+  margin: 0 0 var(--space-4);
+  color: var(--text-muted);
+}
+
+/* ---------- Atalhos ---------- */
+.home-quick {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-3);
+}
+.home-quick__tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: 100%;
+  min-height: 44px;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--dur-base) ease;
+}
+.home-quick__tile strong {
+  font-weight: 600;
+}
+.home-quick__tile span {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.home-quick__tile:hover,
+.home-quick__tile:focus-visible {
+  border-color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ---------- GitHub ---------- */
+.home-github .gh-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (max-width: 639px) {
+  .home {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+  .home-hero {
+    padding-top: var(--space-4);
+  }
+  .home-hero__sub {
+    font-size: 1.02rem;
+  }
+}

@@ -48,7 +48,7 @@
   max-width: 700px;
 }
 .hero h1 {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-h1);
   font-weight: 700;
   line-height: 1.1;
@@ -103,7 +103,7 @@
   margin-bottom: 1.1rem;
 }
 .svc-card h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: 0.7rem;
@@ -165,7 +165,7 @@
   margin-bottom: 0.5rem;
 }
 .design-disclaimer h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
@@ -224,7 +224,7 @@
   margin-bottom: 0.75rem;
 }
 .case-content h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-h2);
   font-weight: 700;
   margin-bottom: 1rem;
@@ -308,7 +308,7 @@
   gap: 1rem;
   color: var(--text);
   cursor: pointer;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.92rem;
   font-weight: 600;
   text-align: left;
@@ -479,7 +479,7 @@
   margin-bottom: 0.5rem;
 }
 .faq-head h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-h2);
   font-weight: 800;
   margin: 0;

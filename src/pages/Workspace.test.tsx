@@ -2,29 +2,31 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderApp } from '../test/helpers';
 import { projects } from '../data/projects';
+import { catalogProjects } from '../catalog/projectView';
 
 beforeEach(() => sessionStorage.clear());
 
 describe('painel inicial', () => {
-  it('mostra só projetos com selo, com links para o estudo de caso e para o repositório', () => {
+  // Spec 013, FR-002: a prateleira usa os cartões do catálogo; em destaque = selo ou estudo de caso.
+  it('mostra em pôsteres os projetos com selo ou estudo de caso, cada um com link para o detalhe', () => {
     renderApp('/');
 
     const section = screen
       .getByRole('heading', { level: 2, name: 'Projetos em destaque' })
       .closest('section')!;
-    const badged = projects.filter((p) => p.pt.badge);
+    const featured = catalogProjects().filter((p) => p.badge || p.caseStudy);
+    const cards = within(section).getAllByRole('listitem');
 
-    expect(within(section).getAllByRole('article')).toHaveLength(badged.length);
-    expect(within(section).getByRole('link', { name: 'Ler estudo de caso' })).toHaveAttribute(
+    expect(cards).toHaveLength(featured.length);
+    for (const p of featured)
+      expect(within(section).getByRole('link', { name: p.name.pt })).toHaveAttribute(
+        'href',
+        `/projetos/${p.id}`,
+      );
+    expect(within(section).getByRole('link', { name: 'Todos os projetos →' })).toHaveAttribute(
       'href',
-      '/estudos-de-caso/whatsapp-dispatcher',
+      '/projetos',
     );
-    for (const p of badged.filter((x) => x.repo))
-      expect(
-        within(section)
-          .getAllByRole('link', { name: /Repositório/ })
-          .map((a) => a.getAttribute('href')),
-      ).toContain(p.repo);
   });
 
   it('resume o GitHub: sem rede, mostra o erro com "tentar de novo", nunca um número inventado', async () => {

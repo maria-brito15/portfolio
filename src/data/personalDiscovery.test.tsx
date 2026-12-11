@@ -39,13 +39,13 @@ describe('home com o espaço no ar (CL-02, CL-06)', () => {
   const block = () => document.querySelector('[aria-labelledby="personal-title"]');
   // O menu principal sempre tem `Pessoal` (`menu: true`); o atalho da home é o que depende do rascunho.
   const personalLinks = () =>
-    [...document.querySelectorAll('.quick-grid a')].filter(
+    [...document.querySelectorAll('.home-quick a')].filter(
       (a) => a.getAttribute('href') === '/pessoal',
     );
   const menuLinks = () =>
     screen
       .queryAllByRole('link')
-      .filter((a) => a.getAttribute('href') === '/pessoal' && !a.closest('.quick-grid'));
+      .filter((a) => a.getAttribute('href') === '/pessoal' && !a.closest('.home-quick'));
 
   it('com as prateleiras vazias (rascunho) o atalho não aparece nos acessos rápidos (TD-013)', () => {
     renderApp('/');

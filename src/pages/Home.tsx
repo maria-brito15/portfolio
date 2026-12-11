@@ -6,9 +6,11 @@ import { routeById } from '../data/routes';
 import { HOME, type HomeAction } from '../data/homeLayout';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import HomeSections from '../components/dashboard/HomeSections';
+import '../styles/catalog.css';
+import '../styles/home.css';
 
-// A home é o painel do workspace: apresentação, foco atual e os blocos da composição
-// (`homeLayout.ts`). O terminal continua a um clique (/terminal), mas não é mais o único caminho.
+// A home como abertura de site de cinema (spec 013, FR-002): destaque com apresentação, foco atual e
+// ações, depois os blocos da composição (`homeLayout.ts`): prateleira de pôsteres, atalhos e GitHub.
 export default function Home() {
   const { lang, t } = useLanguage();
   const c = portfolio[lang];
@@ -22,42 +24,41 @@ export default function Home() {
   useDocumentMeta('home');
 
   return (
-    <>
-      <div className="dash">
-        <header className="dash-hero" id="inicio">
-          <p className="t-dim">{c.hero.tag}</p>
-          <h1 id="inicio-title">
-            <span className="t-dim">{h.hello} </span>
-            <span className="t-accent">{c.hero.terminal.name}</span>
-          </h1>
-          <p className="dash-roles">{c.hero.terminal.roles.join(' · ')}</p>
-          <p className="dash-sub">{c.hero.sub}</p>
-          {focus && (
-            <p className="dash-focus">
-              <strong>{h.focus}:</strong> {focus.text[lang]}
-            </p>
-          )}
-          <p className="dash-cta">
-            {actions.map(([action, kind]) => {
-              const route = routeById(action.route);
+    <div className="home">
+      <header className="home-hero" id="inicio">
+        <p className="home-hero__eyebrow">{c.hero.tag}</p>
+        <h1 id="inicio-title" className="home-hero__title">
+          <span className="home-hero__hello">{h.hello} </span>
+          {c.hero.terminal.name}
+        </h1>
+        <p className="home-hero__roles">{c.hero.terminal.roles.join(' · ')}</p>
+        <p className="home-hero__sub">{c.hero.sub}</p>
+        {focus && (
+          <p className="home-hero__focus">
+            <strong>{h.focus}:</strong> {focus.text[lang]}
+          </p>
+        )}
+        <ul className="home-hero__cta">
+          {actions.map(([action, kind]) => {
+            const route = routeById(action.route);
 
-              if (!route) return null;
+            if (!route) return null;
 
-              return (
+            return (
+              <li key={`${action.route}#${action.anchor ?? ''}`}>
                 <Link
-                  key={`${action.route}#${action.anchor ?? ''}`}
                   to={action.anchor ? `${route.path}#${action.anchor}` : route.path}
-                  className={`dash-btn${kind === 'primary' ? ' dash-btn--primary' : ''}`}
+                  className={kind === 'primary' ? 'btn' : 'btn-o'}
                 >
                   {action.label[lang]}
                 </Link>
-              );
-            })}
-          </p>
-        </header>
+              </li>
+            );
+          })}
+        </ul>
+      </header>
 
-        <HomeSections />
-      </div>
-    </>
+      <HomeSections />
+    </div>
   );
 }

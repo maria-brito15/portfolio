@@ -19,7 +19,11 @@ export default function HomeSections() {
       case 'quick':
         return <QuickAccess {...text} />;
       case 'github':
-        return <GithubStats summary />;
+        return (
+          <div className="home-shelf home-github">
+            <GithubStats summary />
+          </div>
+        );
     }
   };
 
@@ -37,7 +41,7 @@ export default function HomeSections() {
     <>
       {rows.map((row) =>
         row.length > 1 ? (
-          <div className="dash-split" key={row.map((b) => b.id).join('+')}>
+          <div className="home-split" key={row.map((b) => b.id).join('+')}>
             {row.map((b) => (
               <div key={b.id}>{render(b)}</div>
             ))}

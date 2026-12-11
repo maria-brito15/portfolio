@@ -36,5 +36,6 @@ export const HOME: HomeLayout = {
     { route: 'curriculo', label: L('Currículo', 'Resume') },
     { route: 'terminal', label: L('Abrir o terminal', 'Open the terminal') },
   ],
-  blocks: [{ id: 'quick' }, { id: 'projects' }, { id: 'github', half: true }],
+  // Spec 013: a prateleira de pôsteres abre a página; atalhos e GitHub vêm depois.
+  blocks: [{ id: 'projects' }, { id: 'quick' }, { id: 'github' }],
 };

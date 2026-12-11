@@ -66,10 +66,43 @@
 .cover--block[data-tone='6'] {
   background: var(--cover-6);
 }
+.cover--block {
+  position: relative;
+  container-type: inline-size;
+}
+.cover__badge {
+  position: relative;
+  z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
 .cover__initial {
-  font-size: 3.5rem;
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.18em;
+  font-family: var(--font-sans);
+  font-size: 9rem;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
+  opacity: 0.1;
+}
+.cover__title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sans);
+  /* Cabe na largura do pôster: palavra longa diminui em vez de quebrar no meio. */
+  font-size: clamp(0.9rem, 12cqi, 1.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+@media (max-width: 639px) {
+  .cover__initial {
+    font-size: 6rem;
+  }
 }
 .cover--image img {
   display: block;
@@ -125,7 +158,10 @@
 }
 .rubric__title {
   margin: 0 0 var(--space-3);
-  font-size: var(--fs-h2);
+  padding-bottom: var(--space-2);
+  font-size: var(--fs-mono-sm);
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--divider);
 }
 .rubric__rule {
   margin: var(--space-3) 0;
@@ -401,9 +437,23 @@ html:not(.js) .cfilters {
   margin: var(--space-2) 0 0;
 }
 
-/* Detalhe do projeto (T4.3). */
+/* Detalhe do projeto (T4.3). Centrado, com a mesma largura do catálogo (spec 013, FR-004). */
 .pdetail {
   max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-6) var(--space-7);
+}
+@media (max-width: 639px) {
+  .pdetail {
+    padding: var(--space-4) var(--space-4) var(--space-6);
+  }
+}
+.pdetail__versions ul {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.25rem;
+}
+.pdetail__versions li + li {
+  margin-top: var(--space-1);
 }
 /* Faixa de destaque no tom da capa (spec 012, FR-005, TD-004): só decoração. O pôster sobe sobre
    ela; o título e todo texto começam abaixo dela, sobre --bg. */

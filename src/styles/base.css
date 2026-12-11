@@ -13,7 +13,7 @@ html {
 }
 
 body {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
@@ -33,6 +33,12 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Links no acento, nunca a cor padrão do navegador (spec 013). */
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
 }
 
 a:focus-visible,
@@ -64,7 +70,7 @@ button {
   gap: 10px;
 }
 .stitle {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-h1);
   font-weight: 700;
   margin-bottom: 2.25rem;

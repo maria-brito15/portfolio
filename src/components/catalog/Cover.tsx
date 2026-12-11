@@ -47,7 +47,9 @@ export default function Cover({ name, index, badge, image, decorative = true }: 
   return (
     <div className="cover cover--block" data-tone={coverTone(index)} {...hidden}>
       <span className="cover__badge">{badge}</span>
+      {/* Pôster tipográfico (spec 013): a inicial vira marca-d'água e o nome é o título do cartaz. */}
       <span className="cover__initial">{coverInitial(name)}</span>
+      <span className="cover__title">{name}</span>
     </div>
   );
 }

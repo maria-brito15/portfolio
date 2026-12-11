@@ -1,69 +1,39 @@
 import { Link } from '../../router';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { projects, type Project } from '../../data/projects';
+import { catalogText } from '../../i18n/catalogText';
+import { catalogProjects } from '../../catalog/projectView';
 import { routeById } from '../../data/routes';
-import { PROJECT_TONE, techTone } from '../../data/tones';
-import Card from '../ui/Card';
-import Chip from '../ui/Chip';
-import SectionTitle from '../ui/SectionTitle';
+import ProjectCard from '../catalog/ProjectCard';
+import { StarSymbols } from '../catalog/Stars';
 import type { BlockProps } from './blockProps';
 
-// Sem lista, em destaque = os projetos que têm selo (reconhecimento, estudo de caso ou "este
-// site"): se o selo mudar nos dados, a lista muda junto. Com `ids` (a composição da home,
+// Prateleira de pôsteres da home (spec 013, FR-002): os mesmos cartões do catálogo (capa 2:3, nome,
+// nota). Sem lista, em destaque = os projetos com selo no dado; com `ids` (a composição da home,
 // `homeLayout.ts`), vale a lista na ordem dada; id que não existe é ignorado.
 export default function FeaturedProjects({ heading, lead, ids }: BlockProps & { ids?: string[] }) {
   const { lang, t } = useLanguage();
   const h = t.ws.home;
   const page = routeById('projetos')?.path ?? '/projetos';
-  const featured: Project[] = ids
-    ? ids.flatMap((id) => projects.filter((p) => p.id === id))
-    : projects.filter((p) => p[lang].badge);
+  const all = catalogProjects();
+  const featured = ids
+    ? ids.flatMap((id) => all.filter((p) => p.id === id))
+    : all.filter((p) => p.badge || p.caseStudy);
 
   return (
-    <section className="dash-section" aria-labelledby="featured-title">
-      <div className="dash-head">
-        <SectionTitle as="h2" id="featured-title" size="md">
+    <section className="home-shelf" aria-labelledby="featured-title">
+      <StarSymbols />
+      <div className="home-shelf__head">
+        <h2 id="featured-title" className="home-shelf__title">
           {heading ?? h.featured}
-        </SectionTitle>
-        <Link to={page}>{h.allProjects}</Link>
+        </h2>
+        <Link to={page} className="home-shelf__more">
+          {h.allProjects}
+        </Link>
       </div>
-      {lead && <p className="t-dim">{lead}</p>}
-      <ul className="featured-grid">
+      {lead && <p className="home-shelf__lead">{lead}</p>}
+      <ul className="catalog__grid home-shelf__grid">
         {featured.map((p) => (
-          <li key={p.id}>
-            <Card as="article" className="featured-project" data-tone={PROJECT_TONE[p.id]}>
-              <h3>
-                {p.icon && (
-                  <span className="project-icon" aria-hidden="true">
-                    {p.icon}
-                  </span>
-                )}
-                {p.name}
-              </h3>
-              {p[lang].badge && (
-                <p className="featured-badge">
-                  <Chip tone="live">{p[lang].badge}</Chip>
-                </p>
-              )}
-              <div className="featured-desc">{p[lang].description}</div>
-              <p className="featured-tech">
-                {p.tech.slice(0, 4).map((tech) => (
-                  <Chip key={tech} accent={techTone(tech)}>
-                    {tech}
-                  </Chip>
-                ))}
-              </p>
-              <p className="featured-links">
-                {p.caseStudy && <Link to={p.caseStudy}>{h.caseStudy}</Link>}
-                <Link to={`${page}#projeto-${p.id}`}>{h.details}</Link>
-                {p.repo && (
-                  <a href={p.repo} target="_blank" rel="noopener noreferrer">
-                    {h.repo}
-                  </a>
-                )}
-              </p>
-            </Card>
-          </li>
+          <ProjectCard key={p.id} project={p} lang={lang} text={catalogText[lang]} />
         ))}
       </ul>
     </section>
