@@ -252,9 +252,53 @@ export const academics: ContentAcademics = {
         pt: '02/2026',
         en: '02/2026',
       },
-      // spec 017: concluído (1º período de Engenharia de Software); disciplinas e notas não informadas.
+      // spec 017: concluído (1º período de Engenharia de Software). Spec 018 (2026-12-11): disciplinas e
+      // notas da Duda, em ordem alfabética do PT; o EN são as traduções sugeridas por ela, a revisar.
       program: 'es',
-      courses: [],
+      courses: [
+        {
+          name: {
+            pt: 'Arquitetura de Computadores',
+            en: 'Computer Architecture',
+          },
+          grade: 77,
+        },
+        {
+          name: {
+            pt: 'Desenvolvimento e Integração de Aplicações Web',
+            en: 'Web Application Development and Integration',
+          },
+          grade: 84,
+        },
+        {
+          name: {
+            pt: 'Interação Humano-Computador',
+            en: 'Human-Computer Interaction',
+          },
+          grade: 70,
+        },
+        {
+          name: {
+            pt: 'Metodologias de Extensão Universitária',
+            en: 'University Outreach Methodologies',
+          },
+          grade: 94,
+        },
+        {
+          name: {
+            pt: 'Programação Modular',
+            en: 'Modular Programming',
+          },
+          grade: 65,
+        },
+        {
+          name: {
+            pt: 'Trabalho Interdisciplinar II',
+            en: 'Interdisciplinary Project II',
+          },
+          grade: 77,
+        },
+      ],
     },
     {
       id: '2027-1',

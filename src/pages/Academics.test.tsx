@@ -132,26 +132,22 @@ describe.each([
     expect(table.textContent).not.toMatch(/média|average/i);
   });
 
-  it('spec 017: semestre concluído sem disciplinas tem texto próprio, sem selo e sem média', async () => {
+  it('spec 018: 02/2026 traz as 6 disciplinas do conteúdo e a média calculada', async () => {
     await openPage(path);
 
-    const closedEmpty = academics.semesters.filter((s) => !s.inProgress && s.courses.length === 0);
+    const s = academics.semesters.find((x) => x.id === '2026-2')!;
+    const table = within(screen.getByRole('region', { name: a.sections.courses }))
+      .getAllByRole('table')
+      .find((t) => t.querySelector('caption')?.textContent?.startsWith(s.label[lang]))!;
+    const names = within(table)
+      .getAllByRole('row')
+      .slice(1, -1)
+      .map((row) => within(row).getAllByRole('cell')[0]!.textContent);
 
-    expect(closedEmpty.length).toBeGreaterThan(0);
-
-    const tables = within(screen.getByRole('region', { name: a.sections.courses })).getAllByRole(
-      'table',
-    );
-
-    for (const s of closedEmpty) {
-      const table = tables.find((t) =>
-        t.querySelector('caption')?.textContent?.startsWith(s.label[lang]),
-      )!;
-
-      expect(within(table).getByText(a.closedSemesterNoCourses)).toBeInTheDocument();
-      expect(within(table).queryByText(a.inProgress)).toBeNull();
-      expect(within(table).queryByText(a.emptySemester)).toBeNull();
-    }
+    expect(s.inProgress).toBeUndefined();
+    expect(names).toEqual(s.courses.map((c) => c.name[lang]));
+    expect(names).toHaveLength(6);
+    expect(within(table).getByText(a.average(format(77.8, lang), 6))).toBeInTheDocument();
   });
 
   it('nenhuma barra de progresso', async () => {
@@ -216,6 +212,18 @@ describe('acadêmico: semestres de teste (fixtures)', () => {
       within(within(courseTable()).getAllByRole('row')[1]).getAllByRole('cell')[3],
     ).toHaveTextContent('0');
     expect(screen.getByText('média 0,0 · 1 disciplina')).toBeInTheDocument();
+  });
+
+  it('spec 017: concluído sem disciplinas tem texto próprio, sem selo e sem média', () => {
+    renderFixture(withSemesters([semester('2025-1', [])]));
+
+    const a = ui.pt.academics;
+    const table = courseTable();
+
+    expect(within(table).getByText(a.closedSemesterNoCourses)).toBeInTheDocument();
+    expect(within(table).queryByText(a.inProgress)).toBeNull();
+    expect(within(table).queryByText(a.emptySemester)).toBeNull();
+    expect(table.textContent).not.toMatch(/média/);
   });
 
   it('em andamento com disciplinas já lançadas não mostra média', () => {

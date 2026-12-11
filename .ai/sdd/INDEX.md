@@ -22,3 +22,4 @@ Este arquivo é só um painel. A fonte de verdade é o `.status` de cada feature
 | `specs/015-letterboxd-look` | `tasks:approved` (4 tarefas; Duda escolheu "Letterboxd-like palette" em 2026-12-10) |
 | `specs/016-immersive-cinematic-experience` | `tasks:approved` (14 tarefas e a revisão v2, D-101 a D-111, executadas em 2026-12-11; aprovada por delegação da Duda no documento `PROMPT-REDESIGN-016-EXPERIENCIA-CINEMATOGRAFICA.md`; evidências em `evidence.md`) |
 | `specs/017-atualizacao-curriculo-dez-2026` | `tasks:approved` (7 tarefas; aprovada por delegação da Duda no chat em 2026-12-11, só para esta spec; evidências em `evidence.md`) |
+| `specs/018-academico-2026-2` | `tasks:approved` (3 tarefas; aprovada por delegação da Duda no chat em 2026-12-11, só para esta spec; evidências em `evidence.md`) |
