@@ -9,7 +9,7 @@ describe('página inicial', () => {
     renderApp('/');
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Duda Brito');
-    for (const name of ['Acesso rápido', 'Projetos em destaque', 'GitHub em números'])
+    for (const name of ['Acesso rápido', 'Em cartaz', 'GitHub em números'])
       expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
     expect(document.querySelectorAll('.win')).toHaveLength(0);
     expect(screen.queryByRole('textbox', { name: 'Comando' })).toBeNull();

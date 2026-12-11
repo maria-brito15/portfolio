@@ -159,3 +159,80 @@
     font-size: 1.02rem;
   }
 }
+
+/* ---------- Foto, números e atividade (spec 004) ---------- */
+.home-hero__photo {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: var(--space-5);
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+}
+.home-numbers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-7);
+}
+.home-numbers li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.home-numbers strong {
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--accent);
+}
+.home-numbers span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.home-activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-activity li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--divider);
+}
+.home-activity__date,
+.home-activity__kind {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+  color: var(--text-muted);
+}
+.home-activity__date {
+  color: var(--accent);
+}
+.home-activity__title {
+  font-weight: 600;
+  color: var(--text);
+}
+@media (max-width: 639px) {
+  .home-activity li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+}
+/* Quatro destaques (spec 004, FR-003): quatro colunas na tela larga, em vez das seis do catálogo. */
+@media (min-width: 1024px) {
+  .catalog__grid.home-shelf__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 52rem;
+  }
+}

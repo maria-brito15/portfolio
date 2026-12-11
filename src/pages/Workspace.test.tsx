@@ -3,30 +3,64 @@ import userEvent from '@testing-library/user-event';
 import { renderApp } from '../test/helpers';
 import { projects } from '../data/projects';
 import { catalogProjects } from '../catalog/projectView';
+import { HOME } from '../data/homeLayout';
 
 beforeEach(() => sessionStorage.clear());
 
 describe('painel inicial', () => {
-  // Spec 013, FR-002: a prateleira usa os cartões do catálogo; em destaque = selo ou estudo de caso.
-  it('mostra em pôsteres os projetos com selo ou estudo de caso, cada um com link para o detalhe', () => {
+  // Spec 004 (TD-002): os quatro destaques da composição, em pôsteres com link para o detalhe.
+  it('mostra os quatro destaques em pôsteres, na ordem da composição, cada um com link', () => {
     renderApp('/');
 
     const section = screen
-      .getByRole('heading', { level: 2, name: 'Projetos em destaque' })
+      .getByRole('heading', { level: 2, name: 'Em cartaz' })
       .closest('section')!;
-    const featured = catalogProjects().filter((p) => p.badge || p.caseStudy);
-    const cards = within(section).getAllByRole('listitem');
+    const ids = HOME.blocks.find((b) => b.id === 'projects')!.projects!;
+    const links = within(section)
+      .getAllByRole('link')
+      .filter((a) => a.getAttribute('href')?.startsWith('/projetos/'));
 
-    expect(cards).toHaveLength(featured.length);
-    for (const p of featured)
-      expect(within(section).getByRole('link', { name: p.name.pt })).toHaveAttribute(
-        'href',
-        `/projetos/${p.id}`,
-      );
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(ids.map((id) => `/projetos/${id}`));
+    for (const id of ids) {
+      const p = catalogProjects().find((x) => x.id === id)!;
+
+      expect(within(section).getByRole('link', { name: p.name.pt })).toBeInTheDocument();
+    }
     expect(within(section).getByRole('link', { name: 'Todos os projetos →' })).toHaveAttribute(
       'href',
       '/projetos',
     );
+  });
+
+  // Spec 004: cabeçalho com foto e chamadas; números e atividade calculados.
+  it('cabeçalho com foto e as chamadas para projetos, currículo e contato', () => {
+    renderApp('/');
+
+    expect(screen.getByRole('img', { name: 'Foto de Maria Eduarda Brito' })).toHaveAttribute(
+      'width',
+    );
+
+    const hero = document.querySelector('.home-hero')!;
+
+    for (const [name, href] of [
+      ['Ver projetos', '/projetos'],
+      ['Currículo', '/curriculo'],
+      ['Contato', '/contato'],
+    ])
+      expect(within(hero as HTMLElement).getByRole('link', { name })).toHaveAttribute('href', href);
+  });
+
+  it('números e atividade recente vêm do conteúdo', () => {
+    renderApp('/');
+
+    const numbers = screen.getByRole('heading', { name: 'Em números' }).closest('section')!;
+
+    expect(numbers).toHaveTextContent(`${catalogProjects().length}projetos`);
+
+    const activity = screen.getByRole('heading', { name: 'Atividade recente' }).closest('section')!;
+
+    expect(within(activity).getAllByRole('listitem').length).toBeGreaterThan(0);
+    expect(within(activity).getAllByRole('listitem').length).toBeLessThanOrEqual(5);
   });
 
   it('resume o GitHub: sem rede, mostra o erro com "tentar de novo", nunca um número inventado', async () => {
@@ -44,7 +78,7 @@ describe('painel inicial', () => {
 
     renderApp('/');
     await user.click(screen.getByRole('link', { name: 'EN' }));
-    for (const name of ['Quick access', 'Featured projects'])
+    for (const name of ['Quick access', 'Now showing'])
       expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'See projects' })).toBeInTheDocument();
   });

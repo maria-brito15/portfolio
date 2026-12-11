@@ -26,11 +26,20 @@ const catalog = {
     ratingTitle: 'Nota por critério',
     ratingAverage: (n: number) => `média de ${n} critérios`,
     rubricTitle: 'Como a nota é calculada',
+    // Painel de nota (spec 014, FR-001).
+    scoreTitle: 'Nota',
+    outOf: 'de 5',
+    approvalLabel: 'Aprovação',
+    approvalText: (approved: number, total: number) =>
+      `${approved} de ${total} critérios com nota 3 ou mais`,
+    missing: (missing: number) =>
+      `${missing} ${missing === 1 ? 'critério ainda sem nota' : 'critérios ainda sem nota'}`,
+    posterScore: (score: string) => `nota ${score}`,
     breadcrumb: 'Trilha de navegação',
     sheetTitle: 'Ficha técnica',
-    aboutTitle: 'Sobre o projeto',
-    versionsTitle: 'Versões',
-    imagesTitle: 'Imagens',
+    aboutTitle: 'Sinopse',
+    versionsTitle: 'Cortes e versões',
+    imagesTitle: 'Cenas',
     fields: {
       period: 'Período',
       stack: 'Stack',
@@ -63,11 +72,20 @@ const catalog = {
     ratingTitle: 'Rating by criterion',
     ratingAverage: (n: number) => `average of ${n} criteria`,
     rubricTitle: 'How the rating is calculated',
+    // Score panel (spec 014, FR-001).
+    scoreTitle: 'Rating',
+    outOf: 'out of 5',
+    approvalLabel: 'Approval',
+    approvalText: (approved: number, total: number) =>
+      `${approved} of ${total} criteria rated 3 or higher`,
+    missing: (missing: number) =>
+      `${missing} ${missing === 1 ? 'criterion not rated yet' : 'criteria not rated yet'}`,
+    posterScore: (score: string) => `rated ${score}`,
     breadcrumb: 'Breadcrumb',
     sheetTitle: 'Technical sheet',
-    aboutTitle: 'About the project',
-    versionsTitle: 'Versions',
-    imagesTitle: 'Images',
+    aboutTitle: 'Synopsis',
+    versionsTitle: 'Cuts and versions',
+    imagesTitle: 'Stills',
     fields: {
       period: 'Period',
       stack: 'Stack',

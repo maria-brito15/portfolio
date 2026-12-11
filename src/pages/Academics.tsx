@@ -91,9 +91,20 @@ export function AcademicsView({ content }: { content: AcademicsContent }) {
     {
       key: 'grade',
       label: a.courseCols.grade,
-      size: 's',
+      size: 'm',
       className: 'ac-grade',
-      render: (course) => (course.grade === undefined ? a.absent : String(course.grade)),
+      // Nota como medidor de 0 a 100 (spec 014, FR-004): a barra é decorativa, o número é o texto.
+      render: (course) =>
+        course.grade === undefined ? (
+          a.absent
+        ) : (
+          <span className="grade-meter">
+            <span className="grade-meter__bar" aria-hidden="true">
+              <span className="grade-meter__fill" style={{ width: `${course.grade}%` }} />
+            </span>
+            <span className="grade-meter__value">{course.grade}</span>
+          </span>
+        ),
     },
   ];
 

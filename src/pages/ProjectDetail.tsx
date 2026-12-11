@@ -4,7 +4,8 @@ import { dateText } from '../catalog/order';
 import { catalogProjects, textOf, type CatalogProject } from '../catalog/projectView';
 import Cover from '../components/catalog/Cover';
 import RubricExplainer from '../components/catalog/RubricExplainer';
-import Stars, { StarSymbols } from '../components/catalog/Stars';
+import ScorePanel from '../components/catalog/ScorePanel';
+import { StarSymbols } from '../components/catalog/Stars';
 import Rich from '../components/RichText';
 import { rubric } from '../content/rubric.content';
 import { equivalentPath, findPageByPath, routeById, slugFromPath } from '../data/routes';
@@ -34,7 +35,6 @@ function caseStudyPath(project: CatalogProject, lang: Lang): string | undefined 
 export function ProjectView({ project }: { project: CatalogProject }) {
   const { lang } = useLanguage();
   const text = catalogText[lang];
-  const labels = { unrated: text.unrated, partial: text.partial, rated: text.rated };
   const name = project.name[lang];
   const list = routeById('projetos');
   const caseHref = caseStudyPath(project, lang);
@@ -74,9 +74,13 @@ export function ProjectView({ project }: { project: CatalogProject }) {
         <div className="pdetail__info">
           <p className="pdetail__line">{headline}</p>
           <h1 id="projeto-titulo">{name}</h1>
-          <div className="pdetail__rating">
-            <Stars score={project.score} lang={lang} labels={labels} />
-          </div>
+          {/* Painel de nota (spec 014, FR-001): número, estrelas e aprovação da mesma nota. */}
+          <ScorePanel
+            rubric={rubric}
+            rating={{ scores: project.scores, score: project.score }}
+            lang={lang}
+            text={text}
+          />
           {project.summary && <p className="pdetail__summary">{project.summary[lang]}</p>}
           <ul className="pdetail__tags" aria-label={text.fields.stack}>
             {project.stack.map((tag) => (

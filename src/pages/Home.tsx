@@ -3,6 +3,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { portfolio } from '../data/portfolio';
 import { now } from '../data/now';
 import { routeById } from '../data/routes';
+import { contact } from '../content/contact.content';
 import { HOME, type HomeAction } from '../data/homeLayout';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import HomeSections from '../components/dashboard/HomeSections';
@@ -26,6 +27,17 @@ export default function Home() {
   return (
     <div className="home">
       <header className="home-hero" id="inicio">
+        {/* Foto própria do conteúdo (spec 004, FR-002); sem foto, o espaço some. */}
+        {contact.photo && (
+          <img
+            className="home-hero__photo"
+            src={contact.photo.path}
+            alt={contact.photo.alt[lang]}
+            width={contact.photo.width}
+            height={contact.photo.height}
+            fetchPriority="high"
+          />
+        )}
         <p className="home-hero__eyebrow">{c.hero.tag}</p>
         <h1 id="inicio-title" className="home-hero__title">
           <span className="home-hero__hello">{h.hello} </span>

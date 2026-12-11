@@ -756,11 +756,17 @@
   padding-left: var(--space-3);
   border-left: 2px solid var(--tone, var(--border));
 }
+/* Números como bilheteria (spec 014, FR-006): número grande, rótulo pequeno em caixa alta. */
 .gh-metrics strong {
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   color: var(--tone, var(--text));
+}
+.gh-metrics span {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 .gh-metrics span,
 .gh-meta,
@@ -853,4 +859,50 @@
 }
 .gh-langs .gh-meta {
   margin-top: var(--space-3);
+}
+
+/* Página do GitHub como bilheteria (spec 014, FR-006): título visível, painel sem o espaço da home e
+   repositórios em grade de cartões. */
+.github-page {
+  padding-top: var(--space-7);
+}
+.github-page__title {
+  margin-bottom: var(--space-5);
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.github-page .gh-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.github-page .stitle {
+  margin: var(--space-7) 0 var(--space-2);
+}
+.repo-list {
+  list-style: none;
+  margin: var(--space-4) 0 var(--space-5);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--space-4);
+}
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+}
+.repo-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.repo-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.repo-card a {
+  margin-top: auto;
 }

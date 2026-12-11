@@ -2,7 +2,7 @@
 // o código antigo (design §9.1; 15 h2 = 14 seções + "Escopo deste material", G-01).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { GoldenFile } from '../../../scripts/freezeCaseGolden.test';
+import type { GoldenFile } from './goldenFile';
 import type { Lang } from '../../types';
 
 const read = (lang: Lang): GoldenFile =>

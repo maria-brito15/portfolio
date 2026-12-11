@@ -6,7 +6,7 @@ import type { Localized } from '../types';
 
 const L = (pt: string, en: string): Localized => ({ pt, en });
 
-export type HomeBlockId = 'quick' | 'projects' | 'github';
+export type HomeBlockId = 'quick' | 'projects' | 'numbers' | 'activity' | 'github';
 
 export interface HomeBlock {
   id: HomeBlockId;
@@ -31,11 +31,19 @@ export interface HomeLayout {
 }
 
 export const HOME: HomeLayout = {
+  // Spec 004, TD-001: chamadas para projetos, currículo e contato; o terminal fica em /terminal.
   primary: { route: 'projetos', label: L('Ver projetos', 'See projects') },
   secondary: [
     { route: 'curriculo', label: L('Currículo', 'Resume') },
-    { route: 'terminal', label: L('Abrir o terminal', 'Open the terminal') },
+    { route: 'contato', label: L('Contato', 'Contact') },
   ],
-  // Spec 013: a prateleira de pôsteres abre a página; atalhos e GitHub vêm depois.
-  blocks: [{ id: 'projects' }, { id: 'quick' }, { id: 'github' }],
+  // Spec 004, TD-002 e TD-004: os quatro primeiros "Projetos em destaque" do currículo (um teste
+  // confere), depois números, atividade, atalhos e GitHub.
+  blocks: [
+    { id: 'projects', projects: ['juno', 'sammy', 'ecoshop', 'financeapp'] },
+    { id: 'numbers' },
+    { id: 'activity' },
+    { id: 'quick' },
+    { id: 'github' },
+  ],
 };

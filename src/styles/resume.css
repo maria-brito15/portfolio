@@ -254,6 +254,35 @@
 .ac-grade {
   font-family: var(--font-mono);
 }
+/* Nota como medidor (spec 014, FR-004): barra de 0 a 100 e o número; média do semestre em destaque. */
+.grade-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.grade-meter__bar {
+  flex: 0 0 5rem;
+  height: 0.5rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.grade-meter__fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.grade-meter__value {
+  min-width: 2ch;
+  font-weight: 700;
+  text-align: right;
+  color: var(--text);
+}
+.ac-year tfoot td {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
 
 @media (max-width: 860px) {
   .doc {
@@ -498,4 +527,41 @@ html:not(.js) .doc-actions {
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: var(--space-4);
+}
+
+/* Experiências como filmografia (spec 014, FR-005), só na tela: data na coluna da esquerda, papel e
+   organização à direita, linhas separadas por divisor em vez de cartões. A impressão não muda. */
+@media screen and (min-width: 720px) {
+  .xp-list {
+    gap: 0;
+  }
+  .xp-list > .xp-card {
+    padding: var(--space-4) 0;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--divider);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .xp-list > .xp-card .xp-head {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+  .xp-list > .xp-card .xp-num {
+    display: none;
+  }
+  .xp-list > .xp-card .xp-head .doc-date {
+    order: -1;
+    text-align: left;
+    color: var(--accent);
+  }
+  .xp-list > .xp-card .xp-desc,
+  .xp-list > .xp-card .expandable-more,
+  .xp-list > .xp-card .xp-points,
+  .xp-list > .xp-card .xp-tags {
+    margin-left: calc(9rem + 0.9rem);
+  }
+  .xp-list > .xp-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
 }

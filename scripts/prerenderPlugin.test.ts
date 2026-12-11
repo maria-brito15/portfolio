@@ -80,7 +80,7 @@ describe('chunks da rota pelo manifesto', () => {
     });
   });
 
-  it('rota que vai no chunk de entrada (home) ou sem chave no manifesto não tem extras', () => {
+  it('rota sem chave no manifesto não tem extras', () => {
     expect(chunkAssets(manifest, 'home')).toEqual({ js: [], css: [] });
     expect(chunkAssets(manifest, 'terminal')).toEqual({ js: [], css: [] });
   });
@@ -88,9 +88,13 @@ describe('chunks da rota pelo manifesto', () => {
   it('toda rota carregada sob demanda no App tem a fonte mapeada, e só elas', () => {
     const app = readFileSync('src/App.tsx', 'utf8');
     const lazy = readFileSync('src/pages/lazyPages.ts', 'utf8');
-    const lazyFiles = [...lazy.matchAll(/import\('\.\/([^']+)'\)/g)].map(
-      (m) => `src/pages/${m[1]}.tsx`,
-    );
+    const lazyFiles = [
+      ...[...lazy.matchAll(/import\('\.\/([^']+)'\)/g)].map((m) => `src/pages/${m[1]}.tsx`),
+      // Pedaço de página sob demanda (spec 014: a prateleira da home), mapeado pela rota que o usa.
+      ...[...lazy.matchAll(/import\('\.\.\/components\/([^']+)'\)/g)].map(
+        (m) => `src/components/${m[1]}.tsx`,
+      ),
+    ];
 
     expect(app).toContain('lazyPages');
     for (const route of allRoutes) {

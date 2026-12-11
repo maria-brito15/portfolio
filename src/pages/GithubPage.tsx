@@ -20,7 +20,7 @@ export default function GithubPage() {
   return (
     <>
       <section className="sec github-page" aria-labelledby="gh-page-title">
-        <h1 id="gh-page-title" className="sr-only">
+        <h1 id="gh-page-title" className="github-page__title">
           GitHub
         </h1>
         <GithubStats />

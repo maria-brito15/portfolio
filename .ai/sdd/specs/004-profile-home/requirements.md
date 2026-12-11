@@ -1,5 +1,5 @@
 # 004 Profile home, Requirements
-**Status:** draft (aguardando aprovação da Duda)   **Version:** 0.1   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-22
+**Status:** approved (delegação da Duda no chat, 2026-12-10: "work and finish every spec")   **Version:** 1.0   **Author:** Claude (rascunho para a Duda)   **Date:** 2026-11-22
 **Origem:** PLAN (spec 004), `product.md`, tela **Mobile** do `design-reference` e as telas Projetos, Projeto e Pessoal. **A tela Home (Main) nunca foi enviada.** A Duda autorizou, em 2026-11-22, escrever esta spec sem ela: **toda a composição da home é decisão de design a validar** (D-001), não cópia de mockup.
 
 ## Overview
@@ -117,17 +117,23 @@ Sem segredo no cliente; links externos em `https` (001, FR-010).
 **Decision:** tudo calculado do conteúdo. **Rationale:** o mockup traz "Filmes 120 / Livros 40" só como exemplo; digitar número à mão seria dado inventado.
 
 ## Questions
-### Q-001 (open): Foto
+### Q-001 (answered 2026-12-10): Foto
+**Resposta (delegação):** a foto própria que já está no conteúdo (`contact.content.ts`, `photo`), a mesma do currículo.
 Qual foto entra e ela é sua? Sem foto, a home sai sem ela (FR-002).
-### Q-002 (open): Frase de apresentação e rótulo de área
+### Q-002 (answered 2026-12-10): Frase de apresentação e rótulo de área
+**Resposta (delegação):** o texto que a Duda já escreveu para a home (`portfolio.tsx`: `hero.tag`, `hero.sub`, `roles`).
 O mockup tem `[Uma frase sobre o que você constrói e que problema resolve.]`. Qual é a frase, em PT e EN? "Engenharia de software" é o rótulo certo?
-### Q-003 (open): Filmes e livros na atividade recente
+### Q-003 (answered 2026-12-10): Filmes e livros na atividade recente
+**Resposta (delegação):** só engenharia (a recomendação).
 O mockup mostra "FILME" na atividade e "Filmes/Livros" nos números. Entram (dependem da 008) ou a home fica só com engenharia? Recomendação: só engenharia até a 008 existir.
-### Q-004 (open): Quais são os quatro destaques
+### Q-004 (answered 2026-12-10): Quais são os quatro destaques
+**Resposta (delegação):** os quatro primeiros de "Projetos em destaque" do currículo da Duda (`resume.content.ts`, `featuredProjects`, spec 011): Juno, Sammy, EcoShop e FinanceApp. Um teste mantém a home igual ao currículo.
 Quais projetos, em que ordem? Um campo `destaque` por projeto no conteúdo, escolhido por você.
-### Q-005 (open): Números exibidos
+### Q-005 (answered 2026-12-10): Números exibidos
+**Resposta (delegação):** projetos e estudos de caso; filmes e livros só quando houver itens.
 Projetos, casos e (condicional) filmes e livros bastam, ou há outros (anos de experiência, disciplinas)?
-### Q-006 (open): Menção a `/pessoal`
+### Q-006 (answered 2026-12-10): Menção a `/pessoal`
+**Resposta (delegação):** só no acesso rápido (se a rota estiver no ar), depois da atividade recente.
 A home linka `/pessoal` (depois da atividade recente) ou só o menu o faz?
 
 ## Implementation FAQ

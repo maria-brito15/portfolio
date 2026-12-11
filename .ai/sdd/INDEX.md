@@ -9,7 +9,7 @@ Este arquivo é só um painel. A fonte de verdade é o `.status` de cada feature
 | `specs/001-engineering-baseline` | `review:done` (Fase 7 de limpeza concluída) |
 | `specs/002-design-system-and-shell` | `tasks:approved` (v1.1, 27 tarefas, 90 h; revisada em `tasks-review.md`; aprovada pela Duda em 2026-11-17) |
 | `specs/003-content-migration` | `tasks:approved` (19 tarefas, 49 h; requisitos, design e tarefas aprovados pela Duda em 2026-11-19) |
-| `specs/004-profile-home` | sem pasta: bloqueada, falta a tela Home (Main) |
+| `specs/004-profile-home` | `tasks:approved` (3 tarefas; requisitos com Q-001 a Q-006 respondidas, design e tarefas aprovados por delegação da Duda no chat em 2026-12-10) |
 | `specs/005-projects-catalog` | `tasks:approved` (23 tarefas, 73 h; requisitos, design e tarefas aprovados pela Duda em 2026-11-19) |
 | `specs/006-case-studies` | `tasks:approved` (18 tarefas, 59 h; requisitos, design e tarefas aprovados pela Duda em 2026-11-19) |
 | `specs/007-resume-academic-contact` | `tasks:approved` (19 tarefas, 60 h; requisitos, design e tarefas aprovados pela Duda em 2026-11-19) |
@@ -18,3 +18,4 @@ Este arquivo é só um painel. A fonte de verdade é o `.status` de cada feature
 | `specs/011-resume-content-update` | `tasks:approved` (5 tarefas; aprovada pela Duda em 2026-12-10 no cartão "Yes, add it all and translate to PT") |
 | `specs/012-visual-cinema` | `tasks:approved` (4 tarefas; aprovada por delegação da Duda no chat em 2026-12-10: "you have the permission to approve stuff") |
 | `specs/013-visual-refactor` | `tasks:approved` (aprovada por delegação da Duda no chat em 2026-12-10: "just refactor the whole thing") |
+| `specs/014-cinema-everywhere` | `tasks:approved` (aprovada por delegação da Duda no chat em 2026-12-10: "make it as most film-like ... IN EVERY PAGE") |

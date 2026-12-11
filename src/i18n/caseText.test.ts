@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { diffKeys, parityLine } from '../../scripts/parity';
-import type { GoldenFile } from '../../scripts/freezeCaseGolden.test';
+import type { GoldenFile } from '../content/__fixtures__/goldenFile';
 import type { Lang } from '../types';
 import { caseText } from './caseText';
 

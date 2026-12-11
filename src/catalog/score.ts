@@ -70,3 +70,38 @@ export function formatCriterion(value: number, lang: Lang): string {
 
   return `${Math.floor(halves / 2)}${separator(lang)}${halves % 2 === 0 ? '0' : '5'}`;
 }
+
+/** Nota mínima de um critério para contar como aprovado (spec 014, FR-001). */
+export const APPROVAL_MIN = 3;
+
+export interface Approval {
+  /** Critérios com nota `APPROVAL_MIN` ou mais. */
+  approved: number;
+  total: number;
+  /** Porcentagem inteira, meio para cima. */
+  percent: number;
+}
+
+/**
+ * Aprovação (spec 014, FR-001): a fração dos critérios com nota 3 ou mais. Só existe com a nota
+ * completa (todos os critérios avaliados); sem ela, `undefined`. Aritmética inteira.
+ */
+export function approval(
+  scores: Readonly<Partial<Record<string, number>>> | undefined,
+  criteria: readonly CriterionRef[],
+): Approval | undefined {
+  const total = criteria.length;
+
+  if (total === 0) return undefined;
+
+  let approved = 0;
+
+  for (const { id } of criteria) {
+    const value = scores?.[id];
+
+    if (value === undefined) return undefined;
+    if (value >= APPROVAL_MIN) approved += 1;
+  }
+
+  return { approved, total, percent: Math.floor((200 * approved + total) / (2 * total)) };
+}

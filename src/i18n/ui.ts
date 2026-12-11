@@ -266,7 +266,7 @@ export const ui = {
     },
     notFound: {
       title: 'Página não encontrada',
-      text: 'O endereço acessado não existe neste site.',
+      text: 'Cena cortada: o endereço acessado não existe neste site.',
       back: '← Voltar ao portfólio',
       didYouMean: 'Você quis dizer:',
     },
@@ -529,7 +529,7 @@ export const ui = {
     },
     notFound: {
       title: 'Page not found',
-      text: "The address you opened doesn't exist on this site.",
+      text: "Deleted scene: the address you opened doesn't exist on this site.",
       back: '← Back to the portfolio',
       didYouMean: 'Did you mean:',
     },

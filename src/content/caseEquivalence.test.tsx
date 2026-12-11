@@ -14,7 +14,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { render } from '@testing-library/react';
-import type { GoldenFile } from '../../scripts/freezeCaseGolden.test';
+import type { GoldenFile } from './__fixtures__/goldenFile';
 import { LanguageProvider } from '../i18n/LanguageContext';
 import CaseStudy from '../pages/CaseStudy';
 import { RouterProvider } from '../router';
@@ -55,7 +55,7 @@ export function firstDifference(lang: Lang, expected: string[], actual: string[]
   return null;
 }
 
-// Mesmos seletores de contagem do congelador (scripts/freezeCaseGolden.test.ts).
+// Mesmos seletores de contagem do congelador (antigo scripts/freezeCaseGolden.test.ts, removido na T6.1).
 const COUNTED: Record<string, string> = {
   h1: 'h1',
   h2: 'h2',

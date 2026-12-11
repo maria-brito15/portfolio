@@ -17,6 +17,17 @@ export const TerminalPage = lazy(() => import('./TerminalPage'));
 // Lançador do terminal na 404 (TD-010): chunk próprio e minúsculo; o terminal é outro chunk,
 // baixado só no foco, no ponteiro ou no clique do botão.
 export const NotFoundTerminal = lazy(() => import('../terminal/NotFoundTerminal'));
+// Prateleira de pôsteres da home (spec 014): sob demanda para o código do catálogo não entrar no
+// 1º acesso das outras páginas (orçamento de 100 KB, 002 TD-025). O pré-render espera a prateleira
+// e a home pré-carrega o chunk (scripts/prerender.ts), então o HTML já traz os pôsteres.
+export const FeaturedShelf = lazy(() => import('../components/dashboard/FeaturedProjects'));
+// Números e atividade da home (spec 004): o mesmo chunk da prateleira.
+export const HomeNumbers = lazy(() =>
+  import('../components/dashboard/FeaturedProjects').then((m) => ({ default: m.HomeNumbers })),
+);
+export const RecentActivity = lazy(() =>
+  import('../components/dashboard/FeaturedProjects').then((m) => ({ default: m.RecentActivity })),
+);
 export const PersonalHub = lazy(() => import('./personal/PersonalHub'));
 export const PersonalBooks = lazy(() => import('./personal/Books'));
 export const PersonalFilms = lazy(() => import('./personal/Films'));

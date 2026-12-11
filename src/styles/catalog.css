@@ -639,3 +639,83 @@ html:not(.js) .cfilters {
   height: auto;
   border: 1px solid var(--divider);
 }
+
+/* ---------- Nota no pôster e painel de nota (spec 014, FR-001, FR-002) ---------- */
+.pcard__poster {
+  position: relative;
+}
+.pcard__score {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-chrome);
+  font-weight: 700;
+}
+.score-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 13rem));
+  gap: var(--space-3);
+  margin: var(--space-3) 0 var(--space-4);
+}
+.score-panel__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+}
+.score-panel__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-chrome);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.score-panel__number {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.score-panel__number--empty {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+.score-panel__unit {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.score-panel__meter {
+  display: block;
+  height: 0.5rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.score-panel__fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.score-panel .stars__text {
+  display: none; /* o número grande já diz a nota; o nome acessível das estrelas continua */
+}
+.score-panel__note {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+@media (max-width: 479px) {
+  .score-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

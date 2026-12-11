@@ -1,5 +1,6 @@
 import { CASE_STUDY_FILTER } from '../../catalog/filters';
 import { dateText } from '../../catalog/order';
+import { formatScore } from '../../catalog/score';
 import type { CatalogProject } from '../../catalog/projectView';
 import type { CatalogText } from '../../i18n/catalogText';
 import { equivalentPath, routeById } from '../../data/routes';
@@ -29,7 +30,16 @@ export default function ProjectCard({ project, lang, text }: ProjectCardProps) {
       data-ano={String(project.start.year)}
       data-tipo={project.caseStudy ? CASE_STUDY_FILTER : ''}
     >
-      <Cover name={name} index={project.index} badge={project.badge?.[lang]} />
+      <div className="pcard__poster">
+        <Cover name={name} index={project.index} badge={project.badge?.[lang]} />
+        {/* Nota no canto do pôster (spec 014, FR-002): só com nota completa. Decorativa: as
+            estrelas abaixo já dizem a nota ao leitor de tela. */}
+        {project.score.state === 'complete' && project.score.centis !== undefined && (
+          <span className="pcard__score" aria-hidden="true">
+            ★ {formatScore(project.score.centis, lang)}
+          </span>
+        )}
+      </div>
       <div className="pcard__body">
         <h3 className="pcard__name">
           <Link

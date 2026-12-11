@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { HOME, type HomeBlock } from '../../data/homeLayout';
 import GithubStats from '../GithubStats';
 import QuickAccess from './QuickAccess';
-import FeaturedProjects from './FeaturedProjects';
+import { FeaturedShelf, HomeNumbers, RecentActivity } from '../../pages/lazyPages';
 
 // Monta o corpo da home na ordem de `homeLayout.ts`. Os blocos são sempre os mesmos
 // componentes e os mesmos dados; a composição só escolhe quais, em que ordem e com que título.
@@ -15,7 +15,23 @@ export default function HomeSections() {
 
     switch (block.id) {
       case 'projects':
-        return <FeaturedProjects {...text} ids={block.projects} />;
+        return (
+          <Suspense fallback={null}>
+            <FeaturedShelf {...text} ids={block.projects} />
+          </Suspense>
+        );
+      case 'numbers':
+        return (
+          <Suspense fallback={null}>
+            <HomeNumbers />
+          </Suspense>
+        );
+      case 'activity':
+        return (
+          <Suspense fallback={null}>
+            <RecentActivity />
+          </Suspense>
+        );
       case 'quick':
         return <QuickAccess {...text} />;
       case 'github':

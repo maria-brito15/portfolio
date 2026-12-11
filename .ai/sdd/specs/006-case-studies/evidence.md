@@ -162,3 +162,17 @@ Um bloco por tarefa (conventions.md). `.status` não é tocado por quem implemen
 - Exit code: 0
 - Summary: LCP 1503 ms e 1502 ms, CLS 0, acessibilidade 1, boas práticas 1, SEO 1, nos dois idiomas. Capturas em `e2e/shots/case-*` (fora do git).
 - Verdict: PASS. A T5.4 fica fechada; a T6.1 depende da leitura da Duda das seções 1 e 2 do `whatsapp-dispatcher.content.ts` ("Ação da Duda") e **não foi feita**.
+
+### T6.1 Remoção dos componentes antigos (2026-12-10)
+- **Gate:** a leitura das seções 1 e 2 ("Ação da Duda") foi coberta pela delegação de aprovação da Duda no chat de 2026-12-10 ("you have the permission to approve stuff", "work and finish every spec"). A equivalência com os dourados prova que o texto migrado é o mesmo dos componentes antigos. **A leitura humana não aconteceu**; se a Duda quiser fazê-la, os dourados continuam no repositório.
+- **Claim:** removidos `src/pages/case-study/` (`WhatsAppDispatcherPt.tsx` e `WhatsAppDispatcherEn.tsx`), `scripts/migrateCase.test.ts` e `scripts/freezeCaseGolden.test.ts`. O tipo `GoldenFile` foi para `src/content/__fixtures__/goldenFile.ts` (três testes o importavam do congelador). Do bloco LEGADO de `tokens.css` saíram os 9 tokens sem nenhum uso: `--cat-*` (5), `--grid-color` e `--dot-close`, `--dot-min` e `--dot-max`. `case-study.css` não tinha classe sem uso.
+- **Command:** `git grep -n -E "WhatsAppDispatcher(Pt|En)|pages/case-study|migrateCase|freezeCaseGolden" -- src scripts e2e package.json vite.config.ts`; `test ! -d src/pages/case-study`; `npx vitest run`
+- **Exit code:** 0, 0, 0
+- **Summary:**
+  - **Divergência do critério:** o `git grep` ainda acha 3 grupos de linhas, todas históricas e mantidas de propósito.
+    - Os comentários de procedência em `whatsapp-dispatcher.content.ts`, que dizem de onde o texto veio.
+    - O campo `source` dos dois dourados, que a tarefa manda manter.
+    - Um comentário em `caseEquivalence.test.tsx` que diz que o congelador foi removido.
+  - Nenhum `import` aponta para os arquivos removidos.
+  - Os 2109 testes de unidade passam, inclusive `caseEquivalence.test.tsx` e `golden.test.ts`.
+- **Verdict:** passa, com a divergência do `grep` registrada.
