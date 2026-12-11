@@ -639,3 +639,52 @@ main#conteudo {
 .not-found-terminal .terminal {
   margin-top: var(--space-3);
 }
+
+/* ---------- Visual ao estilo Letterboxd (spec 015, FR-002, FR-006) ---------- */
+/* Cabeçalho: barra fina, menu em caixa alta com letras espaçadas, cinza que clareia no mouse e no
+   foco. A página atual continua com peso e sublinhado (FR-040 da 002: estado nunca só por cor). */
+.deco-stripe {
+  height: 3px;
+}
+.hdr {
+  border-bottom: 0;
+  background: var(--bg);
+}
+.hdr-brand {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.hdr-nav a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.hdr-nav a:hover,
+.hdr-nav a:focus-visible,
+.hdr-nav a[aria-current] {
+  color: var(--text);
+  text-decoration: underline;
+}
+/* Botões: primário verde, caixa alta e compacto; secundário em contorno. */
+.btn,
+.btn-o {
+  padding: 0.6rem 1.3rem;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.btn-o:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+/* No celular o `--gutter` é zero (tela do terminal); o cabeçalho mantém uma margem mínima. */
+@media (max-width: 720px) {
+  .hdr {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}

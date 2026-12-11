@@ -56,7 +56,7 @@ describe('plugin de SEO estático', () => {
       metas.some((m) => /content="#fff7ea"/i.test(m) && /prefers-color-scheme: light/.test(m)),
     ).toBe(true);
     expect(
-      metas.some((m) => /content="#0c0b0a"/i.test(m) && /prefers-color-scheme: dark/.test(m)),
+      metas.some((m) => /content="#14181c"/i.test(m) && /prefers-color-scheme: dark/.test(m)),
     ).toBe(true);
   });
 

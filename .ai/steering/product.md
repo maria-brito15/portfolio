@@ -22,7 +22,7 @@ PT e EN no lançamento, com paridade testada.
 ## O que este produto NÃO é
 - Não é uma rede social: sem contas, comentários, curtidas ou seguidores.
 - Não é uma plataforma de blog nem um CMS.
-- Não é um clone de nenhum site de cinema (Letterboxd, IMDb, Rotten Tomatoes): usa as convenções do gênero (pôsteres, nota, ficha técnica, tema escuro), nunca nome, logo, paleta, ícones ou layout de um deles (spec 012, Q-C1).
+- Não é um clone de nenhum site de cinema (Letterboxd, IMDb, Rotten Tomatoes). Usa as convenções do gênero (pôsteres, nota, ficha técnica, tema escuro) e, por escolha da Duda (2026-12-10, spec 015), a paleta e o layout ao estilo Letterboxd. Nunca usa o nome, o logo, os ícones ou as imagens de nenhum deles, nem nada que faça o site parecer ser deles.
 - Não é um chatbot nem um assistente de IA (fora do MVP).
 - Não é um jogo nem uma experiência guiada por personas ou trilhas (fora do MVP).
 - Não hospeda pôsteres ou capas de terceiros sem licença e atribuição registradas.

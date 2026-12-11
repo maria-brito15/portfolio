@@ -719,3 +719,19 @@ html:not(.js) .cfilters {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- Pôsteres ao estilo Letterboxd (spec 015, FR-003) ---------- */
+/* Cantos de 4 px e contorno interno sutil; no mouse e no foco, contorno verde (o acento), sem subir. */
+.cover {
+  border-radius: 4px;
+  border-color: var(--divider);
+}
+.pcard:hover .cover,
+.pcard:focus-within .cover {
+  outline-width: 3px;
+  outline-offset: -3px;
+  transform: none;
+}
+.pcard__name {
+  font-size: 0.88rem;
+}

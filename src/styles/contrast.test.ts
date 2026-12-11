@@ -128,7 +128,7 @@ describe('contraste dos tokens (FR-007, TD-003)', () => {
     }
   });
 
-  // Tema escuro: paleta da spec 012 (TD-002).
+  // Tema escuro: paleta da spec 015 (FR-001).
   it('as razões calculadas batem com as do design (amostra)', () => {
     const near = (a: string, b: string, expected: number) =>
       expect(ratio(a, b)).toBeCloseTo(expected, 1);
@@ -138,18 +138,18 @@ describe('contraste dos tokens (FR-007, TD-003)', () => {
     near(light['accent'], light['bg'], 7.5);
     near(light['control-border'], light['bg'], 4.17);
     near(light['on-accent'], light['accent'], 7.98);
-    near(dark['text'], dark['bg'], 17.02);
-    near(dark['text-muted'], dark['bg'], 7.77);
-    near(dark['accent'], dark['bg'], 7.09);
-    near(dark['control-border'], dark['bg'], 4.51);
+    near(dark['text'], dark['bg'], 15.26);
+    near(dark['text-muted'], dark['bg'], 7.96);
+    near(dark['accent'], dark['bg'], 10.02);
+    near(dark['control-border'], dark['bg'], 4.39);
     near(light['accent'], light['tone-pink'], 5.98);
-    near(dark['text'], dark['tone-dark-2'], 6.74);
+    near(dark['text'], dark['tone-dark-2'], 6.66);
   });
 
   it('o design proíbe acento e borda de controle sobre os tons escuros (Achados 4 e 5)', () => {
     for (const tone of DARK_TONES) {
-      // os valores reais ficam abaixo do piso, então a matriz precisa deixá-los de fora
-      expect(ratio(dark.accent, dark[tone]), `accent/${tone}`).toBeLessThan(4.5);
+      // A borda fica abaixo do piso. O acento verde da 015 passa (≈ 6:1), mas o par continua fora da
+      // matriz por desenho: o pôster usa texto, não acento.
       expect(ratio(dark['control-border'], dark[tone]), `control-border/${tone}`).toBeLessThan(3);
       expect(() => assertAllowed('dark', 'accent', tone)).toThrow(/proibido/);
       expect(() => assertAllowed('dark', 'control-border', tone)).toThrow(/proibido/);

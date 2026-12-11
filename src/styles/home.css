@@ -236,3 +236,75 @@
     max-width: 52rem;
   }
 }
+
+/* ---------- Ao estilo Letterboxd (spec 015, FR-004, FR-005) ---------- */
+/* Perfil: foto à esquerda do nome, como cabeçalho de perfil. */
+@media (min-width: 720px) {
+  .home-hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+  .home-hero > * {
+    grid-column: 2;
+  }
+  .home-hero__photo {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 7.5rem;
+    height: 7.5rem;
+    margin: 0;
+  }
+}
+.home-hero__photo {
+  border: 0;
+}
+/* Títulos de seção: rótulo cinza em sans, caixa alta, com linha; "mais" discreto à direita. */
+.home-shelf__title {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.home-shelf__more {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.home-shelf__more:hover,
+.home-shelf__more:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
+/* Números como faixa de estatísticas de perfil: número claro, rótulo pequeno, divisórias verticais. */
+.home-numbers {
+  gap: 0;
+}
+.home-numbers li {
+  padding: 0 var(--space-6);
+  border-left: 1px solid var(--divider);
+}
+.home-numbers li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.home-numbers strong {
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text);
+}
+.home-numbers span {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+/* Atividade como diário: data discreta, título em destaque. */
+.home-activity__date {
+  color: var(--text-muted);
+}

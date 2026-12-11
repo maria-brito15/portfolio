@@ -19,3 +19,4 @@ Este arquivo é só um painel. A fonte de verdade é o `.status` de cada feature
 | `specs/012-visual-cinema` | `tasks:approved` (4 tarefas; aprovada por delegação da Duda no chat em 2026-12-10: "you have the permission to approve stuff") |
 | `specs/013-visual-refactor` | `tasks:approved` (aprovada por delegação da Duda no chat em 2026-12-10: "just refactor the whole thing") |
 | `specs/014-cinema-everywhere` | `tasks:approved` (aprovada por delegação da Duda no chat em 2026-12-10: "make it as most film-like ... IN EVERY PAGE") |
+| `specs/015-letterboxd-look` | `tasks:approved` (4 tarefas; Duda escolheu "Letterboxd-like palette" em 2026-12-10) |

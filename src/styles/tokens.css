@@ -179,56 +179,56 @@
 
 /* Tema escuro explícito (escolha do visitante ou do boot). */
 [data-theme='dark'] {
-  /* Paleta "sala de cinema" (spec 012, TD-002). */
-  --bg: #0c0b0a;
-  --surface: #181614;
-  --text: #f2eee8;
-  --text-muted: #a8a29a;
-  --accent: #ff6b6b;
-  --on-accent: #0c0b0a;
-  --control-border: #7f786f;
-  --divider: #2a2623;
-  --deco-1: #ff6b6b;
-  --deco-2: #ff8fcb;
-  --deco-3: #4fd1d9;
-  --deco-4: #ffa36b;
-  --deco-5: #ffd84d;
+  /* Paleta ao estilo Letterboxd (spec 015, FR-001): ardósia azulada, verde, laranja e azul. */
+  --bg: #14181c;
+  --surface: #1f262d;
+  --text: #e8eef4;
+  --text-muted: #9ab0c3;
+  --accent: #00e054;
+  --on-accent: #14181c;
+  --control-border: #6f8090;
+  --divider: #34404d;
+  --deco-1: #ff8000;
+  --deco-2: #00e054;
+  --deco-3: #40bcf4;
+  --deco-4: #00e054;
+  --deco-5: #ff8000;
   /* LEGADO */
   --accent-2: #e69acb;
-  --ok: #65d6b0;
-  --warn: #f5be69;
+  --ok: #00e054;
+  --warn: #ff8000;
   --err: #f28d86;
-  --info: #75cde5;
+  --info: #40bcf4;
   --tint-bg: 12%;
   --tint-line: 32%;
-  --win-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 107, 107, 0.1);
+  --win-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 224, 84, 0.1);
 }
 
 /* Sem `data-theme` (boot ainda não rodou ou sem JavaScript): o sistema decide (FR-003). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #0c0b0a;
-    --surface: #181614;
-    --text: #f2eee8;
-    --text-muted: #a8a29a;
-    --accent: #ff6b6b;
-    --on-accent: #0c0b0a;
-    --control-border: #7f786f;
-    --divider: #2a2623;
-    --deco-1: #ff6b6b;
-    --deco-2: #ff8fcb;
-    --deco-3: #4fd1d9;
-    --deco-4: #ffa36b;
-    --deco-5: #ffd84d;
+    --bg: #14181c;
+    --surface: #1f262d;
+    --text: #e8eef4;
+    --text-muted: #9ab0c3;
+    --accent: #00e054;
+    --on-accent: #14181c;
+    --control-border: #6f8090;
+    --divider: #34404d;
+    --deco-1: #ff8000;
+    --deco-2: #00e054;
+    --deco-3: #40bcf4;
+    --deco-4: #00e054;
+    --deco-5: #ff8000;
     /* LEGADO */
     --accent-2: #e69acb;
-    --ok: #65d6b0;
-    --warn: #f5be69;
+    --ok: #00e054;
+    --warn: #ff8000;
     --err: #f28d86;
-    --info: #75cde5;
+    --info: #40bcf4;
     --tint-bg: 12%;
     --tint-line: 32%;
-    --win-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 107, 107, 0.1);
+    --win-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 224, 84, 0.1);
   }
 }
 
