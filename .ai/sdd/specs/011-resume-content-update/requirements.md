@@ -12,11 +12,13 @@ O conteúdo do site (spec 003) foi migrado do site antigo. O currículo novo da 
 - **FR-005** Competências: grupos e itens do currículo; item novo entra **sem** `since`/`source` (ano e origem não estão no currículo).
 - **FR-006** Currículo (`resume.content.ts`): título, local, idiomas, perfil (4 parágrafos), áreas de competência (9) e projetos em destaque (Juno, Sammy, EcoShop, FinanceApp, ShortURL, TutorIA, Portfolio).
 - **FR-007** Formação: Ciência da Computação 2025/1 – 2025/2 (fim 2025, era 2026); Engenharia de Software desde 2026/2.
+  - **Substituída pela spec 017 (2026-12-11):** a Duda corrigiu: Ciência da Computação vai de 2025/1 a 2026/1 (fim 2026). Ver `.ai/sdd/specs/017-atualizacao-curriculo-dez-2026/requirements.md`.
 - **FR-008** O texto em português é **tradução feita pelo Claude** do texto em inglês da Duda; cada campo traduzido fica listado no `evidence.md` para a Duda revisar.
 
 ## Fora do escopo (decidido)
 - Telefone: **não** entra no site (nenhuma spec publica telefone).
 - LinkedIn: o currículo traz "[Add LinkedIn URL]"; **fica ausente** até a Duda mandar o endereço.
+  - **Nota da spec 017 (2026-12-11):** a Duda mandou o endereço certo; a 017 o corrige no contato.
 - Número de testes do Portfolio ("215 tests across 20 test files"): a frase do currículo está desatualizada (a suíte hoje tem mais de 1 000 testes); **não entra** no site. A Duda decide se atualiza o currículo.
 - Frases curtas (`summary`), papel, equipe e notas dos projetos (005, T3.1 a T3.3): continuam da Duda.
 - Projeto WhatsApp Dispatcher e Planoriza: ficam (o currículo é uma seleção).

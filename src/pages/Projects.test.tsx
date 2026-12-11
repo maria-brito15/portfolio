@@ -39,7 +39,9 @@ describe('catálogo de projetos (T4.1)', () => {
       .map(Number);
 
     expect(years).toEqual([...years].sort((a, b) => b - a));
-    expect(new Set(years)).toEqual(new Set(projects.map((p) => p.start.year)));
+    expect(new Set(years)).toEqual(
+      new Set(projects.flatMap((p) => (p.start ? [p.start.year] : []))),
+    );
   });
 
   it('mostra "sem nota" nos 6 e nunca o número 0', async () => {

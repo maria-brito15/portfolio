@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { academics } from '../content/academics.content';
 import { contact } from '../content/contact.content';
 import { experienceGroups } from '../content/experiences.content';
-import { pick } from '../content/pick';
+import { pick, skillName } from '../content/pick';
 import { projects } from '../content/projects.content';
 import { resume } from '../content/resume.content';
 import { skillGroups } from '../content/skills.content';
@@ -167,11 +167,31 @@ describe('currículo: ids, foto ausente, competência e impressão', () => {
     const without = skillGroups.flatMap((g) => g.items).find((s) => s.since === undefined)!;
     const withYear = skillGroups.flatMap((g) => g.items).find((s) => s.since !== undefined)!;
 
+    const name = skillName(without, 'pt');
+
     expect(without).toBeDefined();
-    expect(within(skills).getByText(without.name).closest('li')!.textContent).toBe(without.name);
-    expect(within(skills).getByText(withYear.name).closest('li')).toHaveTextContent(
+    expect(within(skills).getByText(name).closest('li')!.textContent).toBe(name);
+    expect(within(skills).getByText(skillName(withYear, 'pt')).closest('li')).toHaveTextContent(
       `desde ${withYear.since} (${pick(withYear.source!, 'pt')})`,
     );
+  });
+
+  it('spec 017: nome de competência bilíngue aparece no idioma da página, nunca o do outro', () => {
+    const bilingual = skillGroups.flatMap((g) => g.items).filter((s) => typeof s.name !== 'string');
+
+    expect(bilingual.length).toBeGreaterThan(0);
+
+    for (const lang of ['pt', 'en'] as const) {
+      const { unmount } = renderApp(lang === 'pt' ? '/curriculo' : '/en/resume');
+      const skills = document.getElementById('competencias')!;
+      const other = lang === 'pt' ? 'en' : 'pt';
+
+      for (const skill of bilingual) {
+        expect(within(skills).getByText(skillName(skill, lang))).toBeInTheDocument();
+        expect(within(skills).queryByText(skillName(skill, other))).toBeNull();
+      }
+      unmount();
+    }
   });
 
   it('o botão de imprimir chama window.print', async () => {

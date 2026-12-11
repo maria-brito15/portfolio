@@ -9,11 +9,12 @@ import { pick } from '../content/pick';
 import { projects } from '../content/projects.content';
 import { resume } from '../content/resume.content';
 import { pathInLang, routeById, routes } from '../data/routes';
+import { ui } from '../i18n/ui';
 import type { Lang } from '../types';
 
 export interface ProjectLine {
   id: string;
-  /** `2025` sem mês confirmado; `mar/2025` com mês confirmado (FR-013 da 001). */
+  /** `2025` sem mês confirmado; `mar/2025` com mês confirmado (FR-013 da 001); `sem data` (017). */
   date: string;
   name: string;
 }
@@ -84,6 +85,14 @@ export function projectLines(lang: Lang): ProjectLine[] {
   return projects
     .map((project, index) => ({ project, index }))
     .sort((a, b) => {
+      // Spec 017: sem data vai por último, na ordem do conteúdo.
+      if (!a.project.start || !b.project.start) {
+        if (a.project.start) return -1;
+        if (b.project.start) return 1;
+
+        return a.index - b.index;
+      }
+
       const order = compareDates(a.project.start, b.project.start);
 
       if (order === 'a-antes') return 1;
@@ -93,7 +102,7 @@ export function projectLines(lang: Lang): ProjectLine[] {
     })
     .map(({ project }) => ({
       id: project.id,
-      date: formatDate(project.start, lang),
+      date: project.start ? formatDate(project.start, lang) : ui[lang].terminal.undated,
       name: pick(project.name, lang),
     }));
 }

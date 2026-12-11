@@ -7,7 +7,12 @@ import { useLanguage } from '../i18n/LanguageContext';
 export type ChannelsContent = Pick<ContentContact, 'email' | 'github' | 'linkedin'>;
 
 // O endereço mostrado é o próprio `href` sem o esquema (o mockup mostra "github.com/..."): mesmo dado.
-const visible = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, '');
+// Spec 017: sem `www.` e sem a barra final, como no terminal (`profileValue`).
+const visible = (href: string) =>
+  href
+    .replace(/^(mailto:|https?:\/\/)/, '')
+    .replace(/^www\./, '')
+    .replace(/\/$/, '');
 
 export default function ContactChannels({ contact }: { contact: ChannelsContent }) {
   const { t } = useLanguage();

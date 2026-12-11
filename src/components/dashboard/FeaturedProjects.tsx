@@ -64,7 +64,8 @@ export default function FeaturedProjects({ heading, lead, ids }: BlockProps & { 
               <Link to={leadHref}>{lead1.name[lang]}</Link>
             </h3>
             <p className="showcase__meta">
-              <span>{dateText(lead1, lang)}</span>
+              {/* Spec 017: sem data, sem o item (a linha de atividade mantém a coluna vazia). */}
+              {dateText(lead1, lang) && <span>{dateText(lead1, lang)}</span>}
               {lead1.status && <span>{lead1.status[lang]}</span>}
               <span>
                 {lead1.score.state === 'complete' ? (

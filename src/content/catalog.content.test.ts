@@ -55,6 +55,11 @@ describe('entradas reais do catálogo', () => {
       'tutoria',
       'reciclaki',
       'expense-receipt',
+      // spec 017 (projetos acadêmicos de 2026-12-11)
+      'jogo-da-memoria',
+      'gerenciamento-de-pessoas',
+      'conta-bancaria',
+      'chatapp',
     ]);
   });
 

@@ -7,7 +7,7 @@ export const contact: ContentContact = {
   email: 'mailto:mariaeduardadepaulabrito@gmail.com',
   servicesEmail: 'mailto:mariab.dev@zohomail.com',
   github: 'https://github.com/maria-brito15',
-  linkedin: 'https://linkedin.com/in/maria-eduarda-brito-a18064358',
+  linkedin: 'https://www.linkedin.com/in/maria-eduarda-p-brito-a18064358/',
   photo: {
     path: '/assets/portfolio.jpeg',
     alt: { pt: 'Foto de Maria Eduarda Brito', en: 'Photo of Maria Eduarda Brito' },

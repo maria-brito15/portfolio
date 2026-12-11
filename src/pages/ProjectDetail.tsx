@@ -34,9 +34,13 @@ export function ProjectView({ project }: { project: CatalogProject }) {
   const role = textOf(project.role, lang);
   const team = textOf(project.team, lang);
   const status = textOf(project.status, lang);
-  const headline = [String(project.start.year), role, status].filter(Boolean).join(' · ');
+  // Spec 017: projeto sem data não mostra ano no título nem a linha "Período" na ficha.
+  const period = dateText(project, lang);
+  const headline = [project.start ? String(project.start.year) : undefined, role, status]
+    .filter(Boolean)
+    .join(' · ');
   const sheet: [string, ReactNode][] = [
-    [text.fields.period, dateText(project, lang)],
+    ...(period ? ([[text.fields.period, period]] as [string, ReactNode][]) : []),
     [text.fields.stack, project.stack.map((tag) => tag.label[lang]).join(', ')],
     ...(role ? ([[text.fields.role, role]] as [string, ReactNode][]) : []),
     ...(team ? ([[text.fields.team, team]] as [string, ReactNode][]) : []),

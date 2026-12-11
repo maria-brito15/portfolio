@@ -7,7 +7,7 @@ import Chip from '../components/ui/Chip';
 import { academics as realAcademics } from '../content/academics.content';
 import { contact as realContact } from '../content/contact.content';
 import { experienceGroups as realExperienceGroups } from '../content/experiences.content';
-import { pick } from '../content/pick';
+import { pick, skillName } from '../content/pick';
 import { projects as realProjects } from '../content/projects.content';
 import { resume as realResume } from '../content/resume.content';
 import type { ContentAcademics } from '../content/schema/academics';
@@ -222,8 +222,8 @@ export function ResumeView({ content }: { content: ResumeContent }) {
               <h3 className="doc-group-title">{pick(group.title, lang)}</h3>
               <ul>
                 {group.items.map((skill) => (
-                  <li key={skill.name}>
-                    <span>{skill.name}</span>
+                  <li key={skillName(skill, 'pt')}>
+                    <span>{skillName(skill, lang)}</span>
                     {skill.since !== undefined && skill.source !== undefined && (
                       <span className="sk-time">
                         {r.since(skill.since, pick(skill.source, lang))}

@@ -120,21 +120,30 @@ export default function Projects() {
           </button>
         </div>
       ) : (
-        groups.map((group) => (
-          <section key={group.year} className="catalog__year" aria-labelledby={`ano-${group.year}`}>
-            <div className="catalog__yearhead">
-              <h2 id={`ano-${group.year}`}>{group.year}</h2>
-              {group.indeterminate && (
-                <span className="catalog__note">{text.orderUndetermined(group.year)}</span>
-              )}
-            </div>
-            <ul className="catalog__grid">
-              {group.items.map((project) => (
-                <ProjectCard key={project.id} project={project} lang={lang} text={text} />
-              ))}
-            </ul>
-          </section>
-        ))
+        groups.map((group) => {
+          // Spec 017: o grupo `null` é o dos projetos sem data, sempre o último.
+          const key = group.year === null ? 'sem-data' : String(group.year);
+
+          return (
+            <section key={key} className="catalog__year" aria-labelledby={`ano-${key}`}>
+              <div className="catalog__yearhead">
+                <h2 id={`ano-${key}`}>{group.year ?? text.undated}</h2>
+                {group.indeterminate && (
+                  <span className="catalog__note">
+                    {group.year === null
+                      ? text.orderUndeterminedUndated
+                      : text.orderUndetermined(group.year)}
+                  </span>
+                )}
+              </div>
+              <ul className="catalog__grid">
+                {group.items.map((project) => (
+                  <ProjectCard key={project.id} project={project} lang={lang} text={text} />
+                ))}
+              </ul>
+            </section>
+          );
+        })
       )}
       <RubricExplainer rubric={rubric} lang={lang} text={text} />
     </section>

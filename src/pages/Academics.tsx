@@ -174,7 +174,7 @@ export function AcademicsView({ content }: { content: AcademicsContent }) {
                   columns={courseColumns}
                   rows={s.courses}
                   rowKey={(course) => course.name.pt}
-                  empty={a.emptySemester}
+                  empty={s.inProgress ? a.emptySemester : a.closedSemesterNoCourses}
                   footer={
                     s.courses.length > 0 && !s.inProgress
                       ? a.average(

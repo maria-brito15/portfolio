@@ -18,7 +18,8 @@ export type FilterKey = (typeof FILTER_KEYS)[number];
 export const CASE_STUDY_FILTER = 'estudo-de-caso';
 
 export interface FilterProject {
-  start: ProjectDate;
+  /** Sem data (spec 017): não cria ano e não passa em filtro de ano. */
+  start?: ProjectDate;
   stack: readonly { id: string; label: Localized }[];
   caseStudy?: string;
 }
@@ -59,7 +60,9 @@ export function filterOptions(projects: readonly FilterProject[]): FilterOptions
     if (count >= MIN_PROJECTS_PER_STACK_FILTER) stack.push({ id, label: labels.get(id)! });
   }
 
-  const years = [...new Set(projects.map((project) => project.start.year))].sort((a, b) => b - a);
+  const years = [
+    ...new Set(projects.flatMap((project) => (project.start ? [project.start.year] : []))),
+  ].sort((a, b) => b - a);
   const withCase = projects.filter((project) => project.caseStudy !== undefined).length;
 
   return {
@@ -124,7 +127,7 @@ export function applyFilters<T extends FilterProject>(
 
   return projects.filter((project) => {
     if (stacks.size > 0 && !project.stack.some((tag) => stacks.has(tag.id))) return false;
-    if (years.size > 0 && !years.has(String(project.start.year))) return false;
+    if (years.size > 0 && (!project.start || !years.has(String(project.start.year)))) return false;
     if (kinds.has(CASE_STUDY_FILTER) && project.caseStudy === undefined) return false;
 
     return true;

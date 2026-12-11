@@ -62,15 +62,16 @@ describe('acadêmico', () => {
 
     const grades = document.getElementById('disciplinas')!;
 
-    expect(within(grades).getAllByRole('table')).toHaveLength(4);
+    // Spec 017: 01/2027 (em andamento) e 02/2026 (concluído, sem disciplinas) também têm tabela.
+    expect(within(grades).getAllByRole('table')).toHaveLength(5);
     expect(within(grades).getByText('Desenvolvimento de Interfaces Web')).toBeInTheDocument();
     expect(within(grades).queryByText('Cálculo II')).toBeNull();
     expect(within(grades).queryByText('Linguagens de Programação')).toBeNull();
     expect(within(grades).queryByText('Arquitetura de Computadores I')).toBeNull();
     expect(within(grades).getByText('em andamento')).toBeInTheDocument();
-    expect(within(grades).getAllByText('Nota')).toHaveLength(4);
-    expect(within(grades).getAllByText('Horas')).toHaveLength(4);
-    expect(within(grades).getAllByText('Modalidade')).toHaveLength(4);
+    expect(within(grades).getAllByText('Nota')).toHaveLength(5);
+    expect(within(grades).getAllByText('Horas')).toHaveLength(5);
+    expect(within(grades).getAllByText('Modalidade')).toHaveLength(5);
   });
 });
 
@@ -102,6 +103,6 @@ describe('acadêmico: ordem decrescente', () => {
       .getAllByRole('table')
       .map((t) => t.querySelector('caption')!.firstChild!.textContent);
 
-    expect(labels).toEqual(['02/2026', '01/2026', '02/2025', '01/2025']);
+    expect(labels).toEqual(['01/2027', '02/2026', '01/2026', '02/2025', '01/2025']);
   });
 });

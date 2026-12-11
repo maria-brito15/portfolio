@@ -1,8 +1,8 @@
 // Currículo. Spec 003 (T4.4) migrou o texto do site antigo; a spec 011 (2026-12-10) o substituiu pelo
 // currículo atual da Duda: o inglês é o texto dela, o português é tradução (lista para revisão em
 // `.ai/sdd/specs/011-resume-content-update/evidence.md`). Os pontos dos projetos em destaque são os
-// tópicos do currículo (iguais aos `highlights` de `projects.content.ts`). Sem telefone e sem LinkedIn
-// (o currículo ainda não traz o endereço). O nome e os links de cada projeto vêm do projeto (`project`).
+// tópicos do currículo (iguais aos `highlights` de `projects.content.ts`). Sem telefone. O LinkedIn vem
+// de `contact.content.ts` (endereço corrigido pela spec 017, 2026-12-11). O nome e os links de cada projeto vêm do projeto (`project`).
 import type { ContentResume } from './schema/resume';
 
 export const resume: ContentResume = {
@@ -19,14 +19,16 @@ export const resume: ContentResume = {
     pt: 'Português (nativo) · Inglês (avançado) · Francês (básico)',
     en: 'Portuguese (native) · English (advanced) · French (basic)',
   },
+  // Spec 017 (2026-12-11): a formação (4 períodos) no 1º parágrafo e a base em C/C++/C# e sistemas
+  // embarcados no 2º, por instrução da Duda. Os dois idiomas desses trechos são texto do Claude, A REVISAR.
   summary: [
     {
-      pt: 'Estudante de Engenharia de Software na PUC Minas, com experiência prática em desenvolvimento de software, engenharia de back-end, integração de IA e no desenho de fluxos de engenharia de software assistidos por IA.',
-      en: 'Software Engineering student at PUC Minas with hands-on experience in software development, backend engineering, AI integration and the design of AI-assisted software engineering workflows.',
+      pt: 'Estudante de Engenharia de Software na PUC Minas, com 4 períodos concluídos (3 em Ciência da Computação e 1 em Engenharia de Software) e experiência prática em desenvolvimento de software, engenharia de back-end, integração de IA e no desenho de fluxos de engenharia de software assistidos por IA.',
+      en: 'Software Engineering student at PUC Minas with 4 completed semesters (3 in Computer Science and 1 in Software Engineering) and hands-on experience in software development, backend engineering, AI integration and the design of AI-assisted software engineering workflows.',
     },
     {
-      pt: 'Tenho experiência no desenvolvimento de aplicações full-stack, APIs REST, sistemas orientados a banco de dados e soluções com IA, com conhecimento prático de fundamentos de arquitetura de software, testes automatizados, autenticação, cache e CI/CD.',
-      en: 'Experienced in developing full-stack applications, REST APIs, database-driven systems and AI-powered solutions, with practical knowledge of software architecture fundamentals, automated testing, authentication, caching and CI/CD.',
+      pt: 'Tenho experiência no desenvolvimento de aplicações full-stack, APIs REST, sistemas orientados a banco de dados e soluções com IA, com conhecimento prático de fundamentos de arquitetura de software, testes automatizados, autenticação, cache e CI/CD. Tenho base em C, C++ e C# e em sistemas embarcados, com experiência prática em Arduino.',
+      en: 'Experienced in developing full-stack applications, REST APIs, database-driven systems and AI-powered solutions, with practical knowledge of software architecture fundamentals, automated testing, authentication, caching and CI/CD. Grounded in C, C++ and C# and in embedded systems, with hands-on experience with Arduino.',
     },
     {
       pt: 'Hoje meu foco é Arquitetura de Software, System Design e Engenharia Aumentada por IA, explorando como o Spec-Driven Development (SDD), a orquestração de agentes e fluxos de engenharia estruturados podem melhorar a qualidade do software, a rastreabilidade e os processos de desenvolvimento.',
@@ -44,8 +46,19 @@ export const resume: ContentResume = {
         en: 'Programming Languages',
       },
       text: {
-        pt: 'Java, JavaScript, TypeScript, Python, C, C++, PHP.',
-        en: 'Java, JavaScript, TypeScript, Python, C, C++, PHP.',
+        pt: 'Java, JavaScript, TypeScript, Python, C, C++, C#, PHP.',
+        en: 'Java, JavaScript, TypeScript, Python, C, C++, C#, PHP.',
+      },
+    },
+    {
+      // Spec 017: área nova da Duda; o EN do rótulo é tradução, a revisar.
+      label: {
+        pt: 'Sistemas embarcados',
+        en: 'Embedded Systems',
+      },
+      text: {
+        pt: 'Arduino, C/C++.',
+        en: 'Arduino, C/C++.',
       },
     },
     {

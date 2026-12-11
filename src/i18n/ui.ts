@@ -185,6 +185,7 @@ export const ui = {
       absent: '—',
       inProgress: 'em andamento',
       emptySemester: 'Nenhuma disciplina concluída ainda neste semestre.',
+      closedSemesterNoCourses: 'Disciplinas e notas deste semestre ainda não publicadas.',
       average: (value: string, count: number) =>
         `média ${value} · ${count} ${count === 1 ? 'disciplina' : 'disciplinas'}`,
       resumeLink: 'Ver o currículo →',
@@ -237,6 +238,8 @@ export const ui = {
       intro: 'digite “ajuda” para ver os comandos',
       commandLabel: 'Comando',
       shortcutsLabel: 'Atalhos de comandos',
+      // Spec 017: data de projeto não informada (comando `projetos`).
+      undated: 'sem data',
       usage: (name: string) => `uso: ${name}`,
       notFound: (text: string) => `${text}: comando não encontrado. Digite “ajuda”.`,
       didYouMean: (name: string) => `Quis dizer “${name}”?`,
@@ -448,6 +451,7 @@ export const ui = {
       absent: '—',
       inProgress: 'in progress',
       emptySemester: 'No courses completed yet this semester.',
+      closedSemesterNoCourses: 'Courses and grades for this semester not published yet.',
       average: (value: string, count: number) =>
         `average ${value} · ${count} ${count === 1 ? 'course' : 'courses'}`,
       resumeLink: 'See the resume →',
@@ -500,6 +504,7 @@ export const ui = {
       intro: 'type “help” to see the commands',
       commandLabel: 'Command',
       shortcutsLabel: 'Command shortcuts',
+      undated: 'undated',
       usage: (name: string) => `usage: ${name}`,
       notFound: (text: string) => `${text}: command not found. Type “help”.`,
       didYouMean: (name: string) => `Did you mean “${name}”?`,

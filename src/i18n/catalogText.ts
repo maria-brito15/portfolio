@@ -21,6 +21,9 @@ const catalog = {
       `${shown} de ${total} ${total === 1 ? 'projeto' : 'projetos'}`,
     empty: 'Nenhum projeto combina com os filtros escolhidos.',
     orderUndetermined: (year: number) => `ordem entre os projetos de ${year} indeterminada`,
+    // Spec 017: grupo e rótulo dos projetos sem data informada.
+    undated: 'Sem data',
+    orderUndeterminedUndated: 'ordem entre os projetos sem data indeterminada',
     unrated: 'sem nota',
     partial: (rated: number, total: number) => `${rated} de ${total} critérios avaliados`,
     rated: (score: string) => `nota ${score} de 5`,
@@ -68,6 +71,8 @@ const catalog = {
       `${shown} of ${total} ${total === 1 ? 'project' : 'projects'}`,
     empty: 'No project matches the chosen filters.',
     orderUndetermined: (year: number) => `order among ${year} projects undetermined`,
+    undated: 'Undated',
+    orderUndeterminedUndated: 'order among undated projects undetermined',
     unrated: 'unrated',
     partial: (rated: number, total: number) => `${rated} of ${total} criteria rated`,
     rated: (score: string) => `rated ${score} out of 5`,

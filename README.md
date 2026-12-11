@@ -80,7 +80,7 @@ O projeto segue Spec-Driven Development: cada funcionalidade tem requisitos, des
 
 ## Autoria
 
-Maria Eduarda "Duda" P. Brito · [GitHub](https://github.com/maria-brito15) · [LinkedIn](https://linkedin.com/in/maria-eduarda-brito-a18064358)
+Maria Eduarda "Duda" P. Brito · [GitHub](https://github.com/maria-brito15) · [LinkedIn](https://www.linkedin.com/in/maria-eduarda-p-brito-a18064358/)
 
 ## Licença
 

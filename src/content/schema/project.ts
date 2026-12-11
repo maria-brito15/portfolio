@@ -20,7 +20,8 @@ export interface ContentProjectVersion {
 export interface ContentProject {
   id: string;
   name: Localized;
-  start: ContentDate;
+  /** Spec 017 (TD-001): ausente quando a Duda não informou a data; nunca estimada. */
+  start?: ContentDate;
   dateLabel?: Localized;
   stack: ContentTag[];
   repo?: string;
@@ -76,7 +77,7 @@ const VersionSchema = z.strictObject({
 const ProjectObjectSchema = z.strictObject({
   id: IdSchema,
   name: LocalizedTextSchema,
-  start: ContentDateSchema,
+  start: ContentDateSchema.optional(),
   dateLabel: LocalizedTextSchema.optional(),
   stack: TagSetSchema,
   repo: HttpsLinkSchema.optional(),
@@ -89,9 +90,29 @@ const ProjectObjectSchema = z.strictObject({
 });
 
 // Regras entre campos do mesmo projeto: rótulo de data com o ano de `start`; rótulos de versão
-// únicos; versão não anterior ao início.
+// únicos; versão não anterior ao início. Spec 017 (TD-001): sem `start`, rótulo de data e versões
+// não têm a que se referir e são erro.
 function crossRules(project: z.infer<typeof ProjectObjectSchema>, ctx: z.RefinementCtx): void {
-  const start = project.start as unknown as ContentDate;
+  const start = project.start as unknown as ContentDate | undefined;
+
+  if (!start) {
+    if (project.dateLabel) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['dateLabel'],
+        message: 'rótulo de data sem data de início (`start`)',
+      });
+    }
+    if (project.versions) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['versions'],
+        message: 'versões sem data de início (`start`)',
+      });
+    }
+
+    return;
+  }
 
   if (project.dateLabel) {
     const label = project.dateLabel as unknown as Localized;

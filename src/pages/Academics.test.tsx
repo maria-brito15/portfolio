@@ -65,7 +65,7 @@ describe.each([
 
     const programs = screen.getByRole('region', { name: a.sections.programs });
 
-    expect(within(programs).getByText(a.programDone(2025))).toBeInTheDocument();
+    expect(within(programs).getByText(a.programDone(2026))).toBeInTheDocument();
     expect(within(programs).getByText(a.programOngoing(2029))).toBeInTheDocument();
 
     const timeline = screen.getByRole('region', { name: a.sections.timeline });
@@ -92,7 +92,8 @@ describe.each([
       ).toEqual([a.courseCols.name, a.courseCols.hours, a.courseCols.modality, a.courseCols.grade]);
     }
 
-    const closed = academics.semesters.filter((s) => !s.inProgress);
+    // Spec 017: semestre concluído sem disciplinas informadas não tem média (teste próprio abaixo).
+    const closed = academics.semesters.filter((s) => !s.inProgress && s.courses.length > 0);
 
     expect(closed.length).toBeGreaterThan(0);
     for (const s of closed) {
@@ -129,6 +130,28 @@ describe.each([
     expect(table.querySelector('caption')).toHaveTextContent(current.label[lang]);
     expect(within(table).getByText(a.inProgress)).toBeInTheDocument();
     expect(table.textContent).not.toMatch(/média|average/i);
+  });
+
+  it('spec 017: semestre concluído sem disciplinas tem texto próprio, sem selo e sem média', async () => {
+    await openPage(path);
+
+    const closedEmpty = academics.semesters.filter((s) => !s.inProgress && s.courses.length === 0);
+
+    expect(closedEmpty.length).toBeGreaterThan(0);
+
+    const tables = within(screen.getByRole('region', { name: a.sections.courses })).getAllByRole(
+      'table',
+    );
+
+    for (const s of closedEmpty) {
+      const table = tables.find((t) =>
+        t.querySelector('caption')?.textContent?.startsWith(s.label[lang]),
+      )!;
+
+      expect(within(table).getByText(a.closedSemesterNoCourses)).toBeInTheDocument();
+      expect(within(table).queryByText(a.inProgress)).toBeNull();
+      expect(within(table).queryByText(a.emptySemester)).toBeNull();
+    }
   });
 
   it('nenhuma barra de progresso', async () => {

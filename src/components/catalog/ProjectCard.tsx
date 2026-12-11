@@ -21,22 +21,19 @@ export default function ProjectCard({ project, lang, text }: ProjectCardProps) {
   const route = routeById('projeto');
   const labels = { unrated: text.unrated, partial: text.partial, rated: text.rated };
   const name = project.name[lang];
+  const date = dateText(project, lang);
 
   return (
     <li
       className="pcard"
       // Spec 005, TD-002: o boot filtra por CSS antes da hidratação lendo estes atributos.
       data-stack={project.stack.map((tag) => tag.id).join(' ')}
-      data-ano={String(project.start.year)}
+      // Spec 017: sem data, sem `data-ano` (o filtro de ano do boot esconde, igual à página).
+      data-ano={project.start ? String(project.start.year) : undefined}
       data-tipo={project.caseStudy ? CASE_STUDY_FILTER : ''}
     >
       <div className="pcard__poster">
-        <Cover
-          name={name}
-          index={project.index}
-          badge={project.badge?.[lang]}
-          credit={dateText(project, lang)}
-        />
+        <Cover name={name} index={project.index} badge={project.badge?.[lang]} credit={date} />
         {/* Nota no canto do pôster (spec 014, FR-002): só com nota completa. Decorativa: as
             estrelas abaixo já dizem a nota ao leitor de tela. */}
         {project.score.state === 'complete' && project.score.centis !== undefined && (
@@ -62,7 +59,7 @@ export default function ProjectCard({ project, lang, text }: ProjectCardProps) {
           ) : (
             <span className="pcard__unrated">{scoreText(project.score, lang, labels).visible}</span>
           )}
-          <span className="pcard__date">{dateText(project, lang)}</span>
+          {date && <span className="pcard__date">{date}</span>}
         </div>
         <p className="pcard__stack">{project.stack.map((tag) => tag.label[lang]).join(' · ')}</p>
         {project.summary && <p className="pcard__summary">{project.summary[lang]}</p>}

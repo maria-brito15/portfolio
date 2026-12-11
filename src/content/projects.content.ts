@@ -29,6 +29,8 @@ export const projects: ContentProject[] = [
           en: 'CSS3',
         },
       },
+      // Spec 017 (2026-12-11): Bootstrap informado pela Duda; a descrição continua a dela.
+      { id: 'bootstrap', label: { pt: 'Bootstrap', en: 'Bootstrap' } },
       {
         id: 'javascript',
         label: {
@@ -728,6 +730,124 @@ export const projects: ContentProject[] = [
     description: {
       pt: 'Ferramenta no navegador para gestão de receitas e despesas, com gestão de transações, busca, filtros, importação e exportação de CSV e relatórios em PDF para impressão.',
       en: 'Browser-based income and expense management tool featuring transaction management, search, filtering, CSV import/export and printable PDF reports.',
+    },
+  },
+  // Spec 017 (2026-12-11): projetos acadêmicos informados pela Duda em português. O PT segue o texto
+  // dela; o EN é tradução do Claude, A REVISAR. Repositório não informado: ausente. Datas: só o Jogo da
+  // Memória tem ano comprovado no repositório (disciplina do semestre 01/2025, D-004); os outros três
+  // ficam SEM DATA (nunca estimada).
+  {
+    id: 'jogo-da-memoria',
+    name: {
+      pt: 'Jogo da Memória com Arduino e App Inventor',
+      en: 'Memory Game with Arduino and App Inventor',
+    },
+    start: { year: 2025 },
+    stack: [
+      { id: 'arduino', label: { pt: 'Arduino', en: 'Arduino' } },
+      { id: 'c-cpp', label: { pt: 'C/C++', en: 'C/C++' } },
+      { id: 'mit-app-inventor', label: { pt: 'MIT App Inventor', en: 'MIT App Inventor' } },
+      { id: 'bluetooth', label: { pt: 'Bluetooth', en: 'Bluetooth' } },
+    ],
+    images: [],
+    description: {
+      pt: 'Trabalho final de Laboratório de Introdução à Programação, feito em equipe. Jogo de memória interativo que combina Arduino (C/C++) e um app móvel feito no MIT App Inventor.',
+      en: 'Final project for the Programming Introduction Lab course, built as a team. An interactive memory game that combines Arduino (C/C++) and a mobile app built with MIT App Inventor.',
+    },
+    highlights: [
+      {
+        pt: 'Gera sequências aleatórias com 4 LEDs coloridos.',
+        en: 'Generates random sequences with 4 colored LEDs.',
+      },
+      {
+        pt: 'Velocidade controlada por potenciômetro e buzzer para feedback sonoro.',
+        en: 'Speed controlled by a potentiometer, with a buzzer for sound feedback.',
+      },
+      {
+        pt: 'O usuário reproduz a sequência pelo app, via Bluetooth.',
+        en: 'The user repeats the sequence in the app, over Bluetooth.',
+      },
+      {
+        pt: 'O app registra as vitórias consecutivas e dá feedback visual em tempo real.',
+        en: 'The app tracks consecutive wins and gives real-time visual feedback.',
+      },
+    ],
+  },
+  {
+    id: 'gerenciamento-de-pessoas',
+    name: { pt: 'Sistema de Gerenciamento de Pessoas', en: 'People Management System' },
+    stack: [
+      { id: 'cpp', label: { pt: 'C++', en: 'C++' } },
+      { id: 'stl', label: { pt: 'STL', en: 'STL' } },
+    ],
+    images: [],
+    description: {
+      pt: 'Projeto acadêmico: sistema de linha de comando em C++ para gerenciar alunos e professores.',
+      en: 'Academic project: a command-line system in C++ for managing students and teachers.',
+    },
+    highlights: [
+      {
+        pt: 'Cadastro, listagem, exclusão e busca por nome ou CPF de alunos e professores.',
+        en: 'Registration, listing, deletion and search by name or CPF (Brazilian taxpayer ID) of students and teachers.',
+      },
+      {
+        pt: 'Aniversariantes por mês.',
+        en: 'Birthdays by month.',
+      },
+      {
+        pt: 'Validação de entradas (CPF, datas, limites).',
+        en: 'Input validation (CPF, dates, limits).',
+      },
+      {
+        pt: 'POO: herança, polimorfismo e encapsulamento.',
+        en: 'OOP: inheritance, polymorphism and encapsulation.',
+      },
+      {
+        pt: 'Alocação dinâmica, persistência em arquivos texto e STL.',
+        en: 'Dynamic allocation, plain-text file persistence and the STL.',
+      },
+      {
+        pt: 'Padrões de projeto Template Method e Strategy.',
+        en: 'Template Method and Strategy design patterns.',
+      },
+    ],
+  },
+  {
+    id: 'conta-bancaria',
+    name: { pt: 'Simulador de Conta Bancária', en: 'Bank Account Simulator' },
+    stack: [{ id: 'cpp', label: { pt: 'C++', en: 'C++' } }],
+    images: [],
+    description: {
+      pt: 'Projeto acadêmico: simulador de conta bancária em C++.',
+      en: 'Academic project: a bank account simulator in C++.',
+    },
+    highlights: [
+      {
+        pt: 'Contas com ID aleatório.',
+        en: 'Accounts with a random ID.',
+      },
+      {
+        pt: 'Depósitos, saques, transferências, saldo e dados da conta.',
+        en: 'Deposits, withdrawals, transfers, balance and account details.',
+      },
+      {
+        pt: 'Histórico de até 30 transações, com data.',
+        en: 'History of up to 30 transactions, with dates.',
+      },
+      {
+        pt: 'Validação de entradas e POO.',
+        en: 'Input validation and OOP.',
+      },
+    ],
+  },
+  {
+    id: 'chatapp',
+    name: { pt: 'ChatApp', en: 'ChatApp' },
+    stack: [{ id: 'java', label: { pt: 'Java', en: 'Java' } }],
+    images: [],
+    description: {
+      pt: 'Projeto acadêmico: chat multiusuário em Java com sockets TCP e threads, com comunicação em tempo real entre vários clientes e um servidor.',
+      en: 'Academic project: a multi-user chat in Java with TCP sockets and threads, with real-time communication between multiple clients and a server.',
     },
   },
 ];

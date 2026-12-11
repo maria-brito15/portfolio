@@ -1,11 +1,13 @@
 import { z } from 'zod';
 import type { Localized } from '../../types';
+import { skillName } from '../pick';
 import { LocalizedTextSchema } from './localized';
 import { withNoPlaceholders } from './placeholder';
 import { tagIdProblem } from './tag';
 
 export interface ContentSkill {
-  name: string;
+  /** Nome próprio de tecnologia (texto só) ou, spec 017 (TD-002), nome descritivo em PT e EN. */
+  name: string | Localized;
   since?: number;
   source?: Localized;
 }
@@ -23,8 +25,10 @@ const IdSchema = z.unknown().superRefine((value, ctx) => {
 });
 
 const SkillSchema = z.strictObject({
-  // Nome de tecnologia: não se traduz.
-  name: z.string().trim().min(1, 'nome vazio'),
+  // Nome de tecnologia não se traduz (texto só); nome descritivo vem em PT e EN (spec 017).
+  name: z.union([z.string().trim().min(1, 'nome vazio'), LocalizedTextSchema], {
+    error: 'nome precisa ser texto ou { pt, en }',
+  }),
   since: z
     .number({ error: 'ano não é um número inteiro' })
     .int('ano não é inteiro')
@@ -61,15 +65,17 @@ export const SkillGroupsSchema = withNoPlaceholders(
       const names = new Set<string>();
 
       group.items.forEach((item, ii) => {
-        if (names.has(item.name)) {
+        const name = skillName(item as ContentSkill, 'pt');
+
+        if (names.has(name)) {
           ctx.addIssue({
             code: 'custom',
             path: [gi, 'items', ii, 'name'],
-            message: `competência repetida no grupo "${item.name}"`,
+            message: `competência repetida no grupo "${name}"`,
           });
         }
 
-        names.add(item.name);
+        names.add(name);
 
         if (item.since !== undefined && item.source === undefined) {
           ctx.addIssue({

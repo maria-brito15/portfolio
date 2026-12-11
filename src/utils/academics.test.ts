@@ -123,7 +123,8 @@ describe('semestersDesc', () => {
 });
 
 describe('semesterAverage', () => {
-  const closed = contentAcademics.semesters.filter((s) => !s.inProgress);
+  // Spec 017: semestre concluído sem disciplinas informadas (02/2026) não tem média.
+  const closed = contentAcademics.semesters.filter((s) => !s.inProgress && s.courses.length > 0);
   // Expectativa calculada por fora da função, em ponto flutuante, sobre as notas reais.
   const expected = (grades: number[]) =>
     Math.round((grades.reduce((a, g) => a + g, 0) / grades.length) * 10) / 10;

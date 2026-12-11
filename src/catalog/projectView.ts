@@ -17,7 +17,8 @@ export interface CatalogProject {
   /** Posição na ordem DECLARADA do conteúdo (define o tom da capa, TD-008). */
   index: number;
   name: Localized;
-  start: ProjectDate;
+  /** Ausente quando o projeto não tem data (spec 017). */
+  start?: ProjectDate;
   dateLabel?: Localized;
   stack: { id: string; label: Localized }[];
   repo?: string;
@@ -52,7 +53,7 @@ export function joinCatalog(
       id: project.id,
       index,
       name: project.name,
-      start: project.start,
+      ...(project.start ? { start: project.start } : {}),
       ...(project.dateLabel ? { dateLabel: project.dateLabel } : {}),
       stack: project.stack,
       ...(project.repo ? { repo: project.repo } : {}),

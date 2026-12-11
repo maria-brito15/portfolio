@@ -7,6 +7,7 @@ import { contact } from '../content/contact.content';
 import { projects } from '../content/projects.content';
 import { resume } from '../content/resume.content';
 import { pathInLang, routeById, routes } from '../data/routes';
+import { ui } from '../i18n/ui';
 import { LANGS, type Lang } from '../types';
 import {
   academicSummary,
@@ -34,7 +35,10 @@ describe('sources.ts: equivalência com o conteúdo (V-06)', () => {
       for (const line of projectLines(lang)) {
         const project = projects.find((p) => p.id === line.id)!;
 
-        if (project.start.month === undefined) {
+        // Spec 017: sem data mostra o texto de "sem data", nunca um ano.
+        if (!project.start) {
+          expect(line.date).toBe(ui[lang].terminal.undated);
+        } else if (project.start.month === undefined) {
           expect(line.date).toBe(String(project.start.year));
         } else {
           expect(line.date).toMatch(new RegExp(`^[a-z]{3}/${project.start.year}$`));

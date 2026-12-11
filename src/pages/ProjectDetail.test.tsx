@@ -66,7 +66,7 @@ describe('detalhe do projeto (T4.3)', () => {
     for (const dd of sheet.querySelectorAll('dd')) expect(dd.textContent?.trim()).not.toBe('');
 
     for (const a of document.querySelectorAll('a')) expect(a.getAttribute('href')).toBeTruthy();
-    expect(screen.getByText(new RegExp(`^${planoriza.start.year}$`))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`^${planoriza.start!.year}$`))).toBeInTheDocument();
   });
 
   it('demo que não é https não vira link', () => {

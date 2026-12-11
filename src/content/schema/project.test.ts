@@ -23,6 +23,34 @@ function problems(value: unknown): string[] {
 }
 
 describe('ProjectsSchema', () => {
+  // Spec 017 (TD-001): data ausente quando a Duda não informou.
+  it('sem `start` passa; sem `start` com rótulo de data ou versões falha', () => {
+    const undated: Record<string, unknown> = project();
+
+    delete undated.start;
+
+    expect(problems([undated])).toEqual([]);
+    expect(problems([{ ...undated, dateLabel: loc('2025') }])).toContain(
+      '[0].dateLabel: rótulo de data sem data de início (`start`)',
+    );
+    expect(
+      problems([
+        {
+          ...undated,
+          versions: [
+            {
+              label: 'v1',
+              date: { year: 2025 },
+              stack: loc('Java'),
+              description: loc('Primeira'),
+              points: [loc('Ponto')],
+            },
+          ],
+        },
+      ]),
+    ).toContain('[0].versions: versões sem data de início (`start`)');
+  });
+
   it('projeto completo passa', () => {
     const full = project({
       dateLabel: loc('mar/2025'),

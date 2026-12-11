@@ -129,7 +129,7 @@ describe('applyFilters', () => {
     const expected = many.filter(
       (p) =>
         p.stack.some((t) => t.id === 't1' || t.id === 'u2') &&
-        (p.start.year === 2023 || p.start.year === 2024),
+        (p.start?.year === 2023 || p.start?.year === 2024),
     );
 
     expect(result).toEqual(expected);
@@ -151,5 +151,24 @@ describe('toggleFilter e hasActiveFilters', () => {
 
   it('valor desconhecido nunca entra', () => {
     expect(toggleFilter(EMPTY_FILTERS, 'stack', 'xyz', OPTIONS).stack).toEqual([]);
+  });
+});
+
+// Spec 017 (TD-001): projeto sem data não cria ano e não passa em filtro de ano.
+describe('projeto sem data', () => {
+  const undated = { name: 'u', stack: [tag('react')] } as FilterProject & { name: string };
+  const withUndated = [...SAMPLE, undated];
+  const options = filterOptions(withUndated);
+
+  it('os anos saem só dos projetos com data', () => {
+    expect(options.ano).toEqual(['2026', '2025']);
+  });
+
+  it('filtro de ano deixa o sem data de fora; sem filtro de ano, ele aparece', () => {
+    expect(names(applyFilters(withUndated, parseFilters('?ano=2025', options)))).toEqual([
+      'c',
+      'd',
+    ]);
+    expect(names(applyFilters(withUndated, parseFilters('?stack=react', options)))).toContain('u');
   });
 });

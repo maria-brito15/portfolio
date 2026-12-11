@@ -36,9 +36,11 @@ describe('home (spec 004)', () => {
   it('atividade: até 5, do ano mais recente ao mais antigo, com a marca de ordem (FR-009)', () => {
     const items = recentActivity(catalogProjects());
 
+    // Spec 017: sem data conta como o mais antigo (vai por último).
+    const year = (i: number) => items[i]!.project.start?.year ?? -Infinity;
+
     expect(items.length).toBeLessThanOrEqual(5);
-    for (let i = 1; i < items.length; i += 1)
-      expect(items[i - 1]!.project.start.year).toBeGreaterThanOrEqual(items[i]!.project.start.year);
+    for (let i = 1; i < items.length; i += 1) expect(year(i - 1)).toBeGreaterThanOrEqual(year(i));
     expect(items.every((i) => (i.kind === 'case') === Boolean(i.project.caseStudy))).toBe(true);
     expect(recentActivity(catalogProjects(), 2)).toHaveLength(2);
   });

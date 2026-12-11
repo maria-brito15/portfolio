@@ -144,7 +144,8 @@ function contentActivityRow(
   if (entry.kind === 'project') {
     const p = projects.find((x) => x.id === entry.id);
 
-    if (!p) return null;
+    // Spec 017: a lista por ano exige data; projeto sem data não entra (nenhum ano presumido).
+    if (!p || !p.start) return null;
 
     return {
       key: p.id,

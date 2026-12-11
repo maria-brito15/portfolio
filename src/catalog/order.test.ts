@@ -101,3 +101,29 @@ describe('dateText', () => {
     expect(dateText({ ...base, versions: [] }, 'pt')).toBe('fev/2025');
   });
 });
+
+// Spec 017 (TD-001): projeto sem data.
+describe('projeto sem data', () => {
+  const undated = (name: string): { name: string; start?: ProjectDate } => ({ name });
+
+  it('vai para o grupo `null`, o último, na ordem do conteúdo; os datados não mudam', () => {
+    const groups = groupByYear([undated('x'), p('a', 2025), undated('y'), p('b', 2026)]);
+
+    expect(groups.map((g) => g.year)).toEqual([2026, 2025, null]);
+    expect(names(groups.at(-1)!.items)).toEqual(['x', 'y']);
+    expect(groups.at(-1)!.indeterminate).toBe(true);
+  });
+
+  it('um só sem data: ordem determinada; nenhum sem data: nenhum grupo `null`', () => {
+    expect(groupByYear([undated('x'), p('a', 2025)]).at(-1)).toMatchObject({
+      year: null,
+      indeterminate: false,
+    });
+    expect(groupByYear([p('a', 2025)]).some((g) => g.year === null)).toBe(false);
+  });
+
+  it('dateText: sem data e sem rótulo é ausente (nunca um ano)', () => {
+    expect(dateText({}, 'pt')).toBeUndefined();
+    expect(dateText({}, 'en')).toBeUndefined();
+  });
+});

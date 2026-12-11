@@ -20,4 +20,9 @@ export const projectCatalog: ContentCatalogEntry[] = [
   { id: 'tutoria' },
   { id: 'reciclaki' },
   { id: 'expense-receipt' },
+  // Spec 017: frase, papel, equipe, estado e nota não informados (ausentes).
+  { id: 'jogo-da-memoria' },
+  { id: 'gerenciamento-de-pessoas' },
+  { id: 'conta-bancaria' },
+  { id: 'chatapp' },
 ];

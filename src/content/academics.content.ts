@@ -13,8 +13,8 @@ export const academics: ContentAcademics = {
         en: "Bachelor's in Computer Science",
       },
       start: 2025,
-      // spec 011: o currículo atual diz 2025/1 – 2025/2 (era 2026)
-      end: 2025,
+      // spec 017 (2026-12-11): a Duda corrigiu para 2025/1 – 2026/1, 3 períodos (a 011 tinha posto 2025)
+      end: 2026,
     },
     {
       id: 'es',
@@ -38,9 +38,10 @@ export const academics: ContentAcademics = {
     },
     {
       year: 2026,
+      // spec 017: EN é tradução do Claude, a revisar.
       label: {
-        pt: 'Engenharia de Software',
-        en: 'Software Engineering',
+        pt: 'Ciência da Computação até 2026/1 · Engenharia de Software desde 2026/2',
+        en: 'Computer Science through 2026/1 · Software Engineering since 2026/2',
       },
     },
     {
@@ -251,6 +252,17 @@ export const academics: ContentAcademics = {
         pt: '02/2026',
         en: '02/2026',
       },
+      // spec 017: concluído (1º período de Engenharia de Software); disciplinas e notas não informadas.
+      program: 'es',
+      courses: [],
+    },
+    {
+      id: '2027-1',
+      label: {
+        pt: '01/2027',
+        en: '01/2027',
+      },
+      // spec 017: 5º período, em andamento; disciplinas não informadas.
       program: 'es',
       inProgress: true,
       courses: [],

@@ -29,6 +29,16 @@ describe('SkillGroupsSchema', () => {
     expect(problems([group([{ name: 'Docker' }])])).toEqual([]);
   });
 
+  it('spec 017: nome descritivo em { pt, en } é válido; sem EN falha; repetido pelo PT falha', () => {
+    expect(problems([group([{ name: loc('Programação X', 'X programming') }])])).toEqual([]);
+    expect(problems([group([{ name: { pt: 'Programação X' } }])])).not.toEqual([]);
+    expect(
+      problems([group([{ name: 'Arduino' }, { name: loc('Arduino', 'Arduino board') }])]).join(
+        '\n',
+      ),
+    ).toContain('competência repetida no grupo "Arduino"');
+  });
+
   it('since sem source falha, e o inverso falha', () => {
     expect(problems([group([{ name: 'Java', since: 2025 }])])).toContain(
       '[0].items[0].source: ano de início sem fonte (informe o projeto ou curso, ou omita os dois)',
