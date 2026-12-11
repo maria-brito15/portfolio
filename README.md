@@ -82,8 +82,6 @@ O projeto segue Spec-Driven Development: cada funcionalidade tem requisitos, des
 
 Maria Eduarda "Duda" P. Brito · [GitHub](https://github.com/maria-brito15) · [LinkedIn](https://linkedin.com/in/maria-eduarda-brito-a18064358)
 
-Trabalho iniciado na disciplina de Desenvolvimento e Integração de Aplicações Web da PUC Minas, com orientação do [Prof. Dr. João Paulo Aramuni](https://github.com/joaopauloaramuni).
-
 ## Licença
 
 Ainda não há licença definida. Até lá, todos os direitos são reservados.
