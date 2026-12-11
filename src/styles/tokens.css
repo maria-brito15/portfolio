@@ -188,15 +188,16 @@
 
 /* Tema escuro explícito (escolha do visitante ou do boot). */
 [data-theme='dark'] {
-  --bg: #0e0e10;
-  --surface: #17171a;
-  --text: #ececee;
-  --text-muted: #a3a3ac;
-  --accent: #8f98ff;
-  --on-accent: #0e0e10;
-  --control-border: #7a7a84;
-  --divider: #2c2c32;
-  --deco-1: #8f98ff;
+  /* Paleta "sala de cinema" (spec 012, TD-002). */
+  --bg: #0c0b0a;
+  --surface: #181614;
+  --text: #f2eee8;
+  --text-muted: #a8a29a;
+  --accent: #ff6b6b;
+  --on-accent: #0c0b0a;
+  --control-border: #7f786f;
+  --divider: #2a2623;
+  --deco-1: #ff6b6b;
   --deco-2: #ff8fcb;
   --deco-3: #4fd1d9;
   --deco-4: #ffa36b;
@@ -209,21 +210,21 @@
   --info: #75cde5;
   --tint-bg: 12%;
   --tint-line: 32%;
-  --win-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(143, 152, 255, 0.1);
+  --win-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 107, 107, 0.1);
 }
 
 /* Sem `data-theme` (boot ainda não rodou ou sem JavaScript): o sistema decide (FR-003). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #0e0e10;
-    --surface: #17171a;
-    --text: #ececee;
-    --text-muted: #a3a3ac;
-    --accent: #8f98ff;
-    --on-accent: #0e0e10;
-    --control-border: #7a7a84;
-    --divider: #2c2c32;
-    --deco-1: #8f98ff;
+    --bg: #0c0b0a;
+    --surface: #181614;
+    --text: #f2eee8;
+    --text-muted: #a8a29a;
+    --accent: #ff6b6b;
+    --on-accent: #0c0b0a;
+    --control-border: #7f786f;
+    --divider: #2a2623;
+    --deco-1: #ff6b6b;
     --deco-2: #ff8fcb;
     --deco-3: #4fd1d9;
     --deco-4: #ffa36b;
@@ -236,7 +237,7 @@
     --info: #75cde5;
     --tint-bg: 12%;
     --tint-line: 32%;
-    --win-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(143, 152, 255, 0.1);
+    --win-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 107, 107, 0.1);
   }
 }
 

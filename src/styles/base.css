@@ -78,8 +78,9 @@ button {
 }
 
 /* ---------- Botões ---------- */
+/* Botão primário no acento (spec 012, TD-002): par --on-accent sobre --accent na matriz de contraste. */
 .btn {
-  background: var(--warn);
+  background: var(--accent);
   color: var(--on-accent);
   padding: 0.7rem 1.7rem;
   border-radius: var(--radius-sm);

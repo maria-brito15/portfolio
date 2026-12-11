@@ -33,7 +33,9 @@ export interface LanguageOfferInput {
   bare?: boolean;
 }
 
-// Tabela "Resolução do tema" do requirements: a escolha gravada vale se for válida; senão, o sistema.
+// Tabela "Resolução do tema": a escolha gravada vale se for válida; senão, o escuro (spec 012,
+// FR-001, que substitui o FR-003 da 002 com JavaScript). `systemDark` continua na entrada, mas não
+// decide mais; sem JavaScript, o CSS ainda segue `prefers-color-scheme` (spec 012, TD-001).
 export function resolveTheme(input: ThemeInput): BootTheme {
   const valid = ['light', 'dark'];
 
@@ -41,7 +43,7 @@ export function resolveTheme(input: ThemeInput): BootTheme {
     return input.stored as BootTheme;
   }
 
-  return input.systemDark ? 'dark' : 'light';
+  return 'dark';
 }
 
 // Tabela "Resolução do idioma": devolve true quando a faixa que oferece o inglês deve aparecer.

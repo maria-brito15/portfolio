@@ -39,7 +39,7 @@ describe('tabela de temas', () => {
     document.documentElement.removeAttribute('data-theme');
     localStorage.setItem('portfolio-theme', 'dracula');
     new Function(script)();
-    expect(attr()).toBe('light'); // `dracula` ignorado: segue o sistema (jsdom não tem matchMedia: claro)
+    expect(attr()).toBe('dark'); // `dracula` ignorado: vale o padrão escuro (spec 012, FR-001)
     localStorage.setItem('portfolio-theme', 'dark');
     new Function(script)();
     expect(attr()).toBe('dark');
@@ -50,7 +50,7 @@ describe('tabela de temas', () => {
       // o sistema pede o outro tema: só a escolha gravada pode produzir o id
       expect(resolveTheme({ stored: id, systemDark: id === 'light' })).toBe(id);
     }
-    expect(resolveTheme({ stored: 'rosa', systemDark: false })).toBe('light');
+    expect(resolveTheme({ stored: 'rosa', systemDark: false })).toBe('dark');
   });
 
   it('themeName devolve o nome no idioma e lança, sem reserva, para id desconhecido (T7.4)', () => {

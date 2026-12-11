@@ -50,19 +50,23 @@
   background: var(--surface);
   border: 1px solid var(--control-border);
 }
+/* Cabeçalho como resenha (spec 012, FR-007, TD-005): título de cartaz e o resumo como veredito. */
 .case-title {
-  font-family: var(--font-mono);
-  font-size: var(--fs-h1);
-  font-weight: 800;
-  line-height: 1.15;
-  margin-bottom: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: var(--space-5);
 }
 .case-sub {
-  color: var(--text-muted);
-  font-size: 1.02rem;
-  line-height: 1.75;
+  color: var(--text);
+  font-size: 1.15rem;
+  line-height: 1.65;
   max-width: var(--measure);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--accent);
 }
 
 /* ---------- Escopo deste material ---------- */
@@ -335,7 +339,7 @@
 /* ---------- Tela estreita ---------- */
 @media (max-width: 720px) {
   .case-title {
-    font-size: 1.6rem;
+    font-size: 2rem;
   }
   .case-scope {
     padding: var(--space-4);

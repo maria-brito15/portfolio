@@ -128,6 +128,7 @@ describe('contraste dos tokens (FR-007, TD-003)', () => {
     }
   });
 
+  // Tema escuro: paleta da spec 012 (TD-002).
   it('as razões calculadas batem com as do design (amostra)', () => {
     const near = (a: string, b: string, expected: number) =>
       expect(ratio(a, b)).toBeCloseTo(expected, 1);
@@ -137,12 +138,12 @@ describe('contraste dos tokens (FR-007, TD-003)', () => {
     near(light['accent'], light['bg'], 7.5);
     near(light['control-border'], light['bg'], 4.17);
     near(light['on-accent'], light['accent'], 7.98);
-    near(dark['text'], dark['bg'], 16.35);
-    near(dark['text-muted'], dark['bg'], 7.71);
-    near(dark['accent'], dark['bg'], 7.44);
-    near(dark['control-border'], dark['bg'], 4.54);
+    near(dark['text'], dark['bg'], 17.02);
+    near(dark['text-muted'], dark['bg'], 7.77);
+    near(dark['accent'], dark['bg'], 7.09);
+    near(dark['control-border'], dark['bg'], 4.51);
     near(light['accent'], light['tone-pink'], 5.98);
-    near(dark['text'], dark['tone-dark-2'], 6.6);
+    near(dark['text'], dark['tone-dark-2'], 6.74);
   });
 
   it('o design proíbe acento e borda de controle sobre os tons escuros (Achados 4 e 5)', () => {

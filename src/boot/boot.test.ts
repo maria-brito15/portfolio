@@ -7,11 +7,12 @@ import { bootSource, languageOffer, resolveTheme, type LanguageOfferInput } from
 
 describe('resolveTheme (tabela "Resolução do tema")', () => {
   it.each([
-    ['nenhuma, sistema claro', null, false, 'light'],
+    // spec 012, FR-001: sem escolha gravada, escuro, qualquer que seja o sistema
+    ['nenhuma, sistema claro', null, false, 'dark'],
     ['nenhuma, sistema escuro', null, true, 'dark'],
     ['claro gravado, sistema escuro', 'light', true, 'light'],
     ['escuro gravado, sistema claro', 'dark', false, 'dark'],
-    ['valor inválido (dracula), sistema claro', 'dracula', false, 'light'],
+    ['valor inválido (dracula), sistema claro', 'dracula', false, 'dark'],
     ['valor inválido (dracula), sistema escuro', 'dracula', true, 'dark'],
     ['valor de outro tipo', 42, true, 'dark'],
   ])('%s', (_, stored, systemDark, expected) => {
@@ -167,8 +168,8 @@ describe('script inline (bootSource) avaliado em vm', () => {
     }
   });
 
-  it('valor antigo (dracula) é ignorado e segue o sistema', () => {
-    expect(runBoot({ stored: 'dracula', systemDark: false }).theme).toBe('light');
+  it('valor antigo (dracula) é ignorado e vale o padrão escuro (spec 012, FR-001)', () => {
+    expect(runBoot({ stored: 'dracula', systemDark: false }).theme).toBe('dark');
     expect(runBoot({ stored: 'dracula', systemDark: true }).theme).toBe('dark');
   });
 
@@ -178,8 +179,8 @@ describe('script inline (bootSource) avaliado em vm', () => {
     expect(out).toMatchObject({ theme: 'dark', offer: true, js: true });
   });
 
-  it('sem matchMedia: segue sem erro e usa o claro', () => {
-    expect(runBoot({ noMatchMedia: true }).theme).toBe('light');
+  it('sem matchMedia: segue sem erro e usa o padrão escuro (spec 012, FR-001)', () => {
+    expect(runBoot({ noMatchMedia: true }).theme).toBe('dark');
   });
 
   it('a rota sem casca (data-shell="bare") nunca marca a faixa (FR-041)', () => {

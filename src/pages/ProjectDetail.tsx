@@ -1,4 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
+import { coverTone } from '../catalog/cover';
 import { dateText } from '../catalog/order';
 import { catalogProjects, textOf, type CatalogProject } from '../catalog/projectView';
 import Cover from '../components/catalog/Cover';
@@ -52,13 +53,19 @@ export function ProjectView({ project }: { project: CatalogProject }) {
   useDocumentMeta('projeto', project.id);
 
   return (
-    <article className="pdetail" aria-labelledby="projeto-titulo">
+    <article
+      className="pdetail"
+      aria-labelledby="projeto-titulo"
+      data-tone={coverTone(project.index)}
+    >
       <StarSymbols />
       <nav className="pdetail__trail" aria-label={text.breadcrumb}>
         <Link to={list ? equivalentPath(list, lang) : '/projetos'}>{list?.label[lang]}</Link>
         <span aria-hidden="true"> / </span>
         <span aria-current="page">{name}</span>
       </nav>
+      {/* Faixa de destaque no tom da capa (spec 012, FR-005, TD-004): só decoração, sem texto. */}
+      <div className="pdetail__backdrop" aria-hidden="true" />
 
       <header className="pdetail__head">
         <div className="pdetail__cover">
