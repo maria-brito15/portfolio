@@ -1,39 +1,43 @@
-# Portfólio — Duda Brito
+# Portfólio de Duda Brito
 
-Portfólio de engenharia de software de Maria Eduarda "Duda" Brito, estudante de Engenharia de Software na PUC Minas. Os projetos são apresentados como num site de cinema: pôster, nota por critérios públicos, ficha técnica e estudos de caso como resenhas. Bilíngue (PT/EN), com tema claro e escuro.
+**Português** · [English](README.en.md)
 
-**Site:** <https://mariabdev.netlify.app>
+Portfólio de engenharia de software de Maria Eduarda "Duda" Brito, estudante da PUC Minas. Os projetos aparecem como num site de cinema: pôster, nota por critérios públicos, ficha técnica e estudos de caso como resenhas.
 
-![React](https://img.shields.io/badge/React-19-20232a?logo=react) ![Vite](https://img.shields.io/badge/Vite-6-20232a?logo=vite) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-20232a?logo=typescript) ![Vitest](https://img.shields.io/badge/testes-Vitest%20%2B%20Playwright-20232a?logo=vitest)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![tests Playwright](https://img.shields.io/badge/tests-Playwright-2EAD33?logo=playwright&logoColor=white)
 
-## Páginas
+**Demo:** https://mariabdev.netlify.app
 
-| Página | Conteúdo |
-| --- | --- |
-| Início | Perfil, projetos em destaque, números e atividade recente |
-| Projetos | Catálogo em pôsteres com filtros por stack, ano e tipo; página de cada projeto com nota, ficha técnica e versões |
-| Estudos de caso | Análise aprofundada de projetos selecionados |
-| Currículo | Experiências, projetos em destaque, competências e formação, com versão para impressão em PDF |
-| Acadêmico | Disciplinas e notas por semestre, com média calculada |
-| Contato | Canais diretos e formulário |
-| Pessoal | Filmes e livros, curados à mão |
-| Terminal | Navegação por comandos, em `/terminal` |
+## Funcionalidades
 
-## Princípios
+- Conteúdo em português e inglês, com tema claro e escuro
+- Catálogo de projetos com filtros por tecnologia, ano e tipo
+- Estudos de caso de projetos selecionados
+- Currículo com versão para impressão em PDF
+- Disciplinas e notas por semestre, com média calculada
+- Formulário de contato
+- Página pessoal com filmes e livros
+- Navegação por comandos, em `/terminal`
 
-- **Conteúdo é dado.** Projetos, experiências e notas vivem em arquivos tipados em `src/content/`, validados por schema no build e nos testes. Nenhum componente guarda texto de conteúdo.
-- **Funciona sem JavaScript.** Cada rota é pré-renderizada em HTML estático.
-- **Acessibilidade é requisito.** WCAG 2.1 AA, navegação completa por teclado, contraste verificado por teste.
-- **Orçamento de desempenho.** Até 100 KB de JavaScript (gzip) no primeiro acesso, verificado a cada build.
-- **Nada inventado.** Datas, notas e números aparecem só quando confirmados; o que falta fica marcado como ausente.
+## Tecnologias
 
-## Stack
+| Camada | Escolha |
+|---|---|
+| Interface | React 19 |
+| Linguagem | TypeScript, em modo estrito |
+| Build | Vite 6, com páginas pré-renderizadas |
+| Estilos | CSS puro com tokens |
+| Conteúdo | zod, para validar os dados no build |
+| Testes | Vitest, Testing Library e Playwright |
+| Contato | EmailJS |
+| Hospedagem | Netlify |
 
-React 19 · Vite 6 · TypeScript (modo estrito) · CSS puro com tokens · zod (validação de conteúdo, só no build) · Vitest + Testing Library · Playwright · EmailJS · Netlify
+## Como executar
 
-## Como rodar
-
-Requer Node.js 22 (veja `.nvmrc`) e npm.
+É preciso ter Node.js 22 (veja `.nvmrc`).
 
 ```bash
 git clone https://github.com/maria-brito15/portfolio-react-vite.git
@@ -44,44 +48,55 @@ npm run dev               # http://localhost:5173
 ```
 
 | Comando | O que faz |
-| --- | --- |
-| `npm run build` | Checa os tipos e gera o site em `dist/` |
+|---|---|
+| `npm run build` | Verifica os tipos e gera o site em `dist/` |
 | `npm run preview` | Serve o build localmente |
-| `npm test` | Testes de unidade e de componente (Vitest) |
-| `npm run e2e` | Testes ponta a ponta e de acessibilidade (Playwright) |
 | `npm run verify` | Formatação, lint, tipos, testes e build, em sequência |
-| `npm run prova` | Orçamento de bundle, Lighthouse e INP sobre um build de prova |
+| `npm run prova` | Mede o tamanho do JavaScript, o Lighthouse e o INP |
 
 ### Variáveis de ambiente
 
-Só o formulário de contato usa variáveis: `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` e `VITE_EMAILJS_PUBLIC_KEY`. Os três IDs são públicos por natureza do SDK. Sem eles o site funciona normalmente, e o formulário avisa que o envio não está ativo e mostra o e-mail para contato direto.
+Só o formulário de contato usa variáveis: `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` e `VITE_EMAILJS_PUBLIC_KEY`. Sem elas, o site funciona normalmente, e o formulário mostra o e-mail para contato direto.
 
-Nunca coloque segredo numa variável `VITE_*`: ela vai para o JavaScript público.
+Os três valores são públicos, como o EmailJS prevê. Nunca coloque um segredo em uma variável `VITE_*`, pois ela vai para o JavaScript do site.
 
-## Estrutura
+## Estrutura do projeto
 
 ```
 src/
-  content/     conteúdo tipado (projetos, currículo, notas, filmes, livros) e schemas
-  pages/       páginas, carregadas sob demanda
-  components/  componentes de interface
-  catalog/     ordenação, filtros e cálculo de nota do catálogo
-  i18n/        textos de interface em PT e EN
-  styles/      CSS por área, com tokens em tokens.css
-  terminal/    interpretador de comandos
-scripts/       pré-renderização, SEO, verificação e medições
-e2e/           testes Playwright
-.ai/           steering e especificações (SDD)
+├── content/      # projetos, currículo, notas, filmes e livros, com validação
+├── pages/        # páginas, carregadas sob demanda
+├── components/   # componentes de interface
+├── catalog/      # ordenação, filtros e cálculo das notas
+├── i18n/         # textos da interface em PT e EN
+├── styles/       # CSS por área
+└── terminal/     # interpretador de comandos
+scripts/          # pré-renderização, SEO e medições
+e2e/              # testes Playwright
+.ai/              # regras e especificações do projeto
 ```
 
-## Processo
+## Decisões de implementação
 
-O projeto segue Spec-Driven Development: cada funcionalidade tem requisitos, design, tarefas e evidência de verificação em `.ai/sdd/specs/`. As regras do projeto estão em [`AGENTS.md`](AGENTS.md) e em `.ai/steering/`.
+- **Conteúdo é dado.** Projetos, experiências e notas ficam em `src/content/`, e nenhum componente guarda texto de conteúdo.
+- **Funciona sem JavaScript.** Cada rota é gerada em HTML estático.
+- **Acessibilidade é requisito.** WCAG 2.1 AA, navegação por teclado e contraste verificado por teste.
+- **Limite de tamanho.** Até 100 KB de JavaScript (gzip) no primeiro acesso, verificado a cada build.
+- **Nada inventado.** Datas, notas e números só aparecem quando confirmados.
 
-## Autoria
+O projeto segue Spec-Driven Development: cada funcionalidade tem requisitos, design, tarefas e verificação em `.ai/sdd/specs/`. As regras estão em [`AGENTS.md`](AGENTS.md).
 
-Maria Eduarda "Duda" P. Brito · [GitHub](https://github.com/maria-brito15) · [LinkedIn](https://www.linkedin.com/in/maria-eduarda-p-brito-a18064358/)
+## Testes
+
+```bash
+npm test        # unidade e componentes (Vitest)
+npm run e2e     # ponta a ponta e acessibilidade (Playwright)
+```
 
 ## Licença
 
-Ainda não há licença definida. Até lá, todos os direitos são reservados.
+Nenhuma licença foi definida ainda. Todos os direitos são reservados.
+
+---
+
+Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
