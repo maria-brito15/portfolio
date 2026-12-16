@@ -1,0 +1,108 @@
+# Portfólio · Da spec ao sistema
+
+**Português** · [English](README.en.md)
+
+Portfólio da Duda Brito, montado como um musical: a abertura, os atos, o elenco de projetos e o bis. Feito inteiramente por IA a partir de especificações escritas por uma pessoa.
+
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-0AE448?logo=gsap&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)
+
+## Sumário
+
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Como executar](#como-executar)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Decisões de implementação](#decisões-de-implementação)
+- [Publicação](#publicação)
+
+## Funcionalidades
+
+- Abertura em partículas, com referências a nove musicais e botão para pular
+- Português e inglês, com endereços próprios em cada idioma
+- Estudos de caso com decisões, diagramas e limites de cada projeto
+- Índice de projetos com filtros que ficam no endereço
+- Índice lateral com os atos e o que está na tela
+- Grafo de habilidades ligado aos projetos, com versão em lista
+- Estante com o que já foi lido, o que está sendo lido e o que vem depois
+- Contato com validação, por EmailJS ou pelo programa de e-mail
+- Acompanhamento diário dos repositórios, com rascunhos de texto que só entram com aprovação
+
+## Tecnologias
+
+| Camada     | Escolha                                                 |
+| ---------- | ------------------------------------------------------- |
+| Interface  | React 19 e React Router 7                               |
+| Linguagem  | TypeScript                                              |
+| Build      | Vite 8, com as páginas geradas em HTML por um navegador |
+| Estilos    | Tailwind CSS 4 e CSS                                    |
+| Movimento  | GSAP, ScrollTrigger e Lenis                             |
+| 3D         | three.js com React Three Fiber e shaders próprios       |
+| Dados      | Arquivos tipados em `src/content`                       |
+| Testes     | Vitest, Playwright e axe                                |
+| Hospedagem | Netlify                                                 |
+
+## Como executar
+
+É preciso ter Node.js 22.12 ou mais novo.
+
+```bash
+npm install
+npx playwright install chromium   # usado no build e nos testes
+npm run dev                       # http://localhost:5173
+```
+
+### Variáveis de ambiente
+
+| Variável                                                                         | Descrição                                                                                                           |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`                                                                       | Endereço público. Sem ela, vale a `URL` do Netlify. Necessária para imagens de compartilhamento, hreflang e sitemap |
+| `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` | Envio do formulário, opcional                                                                                       |
+
+Sem as chaves do EmailJS, o formulário abre o programa de e-mail com a mensagem pronta.
+
+### Scripts
+
+| Comando           | O que faz                                                                  |
+| ----------------- | -------------------------------------------------------------------------- |
+| `npm run verify`  | Tipos, lint, formatação, testes, build e limite de JavaScript              |
+| `npm run e2e`     | Testes no navegador, acessibilidade e comparação visual em quatro larguras |
+| `npm run sync`    | Lê os repositórios e atualiza números, datas e links fora do ar            |
+| `npm run draft`   | O Claude escreve rascunhos para os projetos que mudaram                    |
+| `npm run approve` | Mostra cada rascunho, antes e depois, para aceitar ou descartar            |
+
+## Estrutura do projeto
+
+```
+src/
+├── app/          # rotas e layout
+├── canvas/       # palco em WebGL e partículas
+├── components/   # navegação, transições e peças de interface
+├── content/      # todos os textos, em pt e en
+├── motion/       # curvas, durações e ganchos de animação
+├── pages/        # início, projetos, estudo de caso, sobre e 404
+└── sections/     # abertura, atos e partes dos estudos de caso
+scripts/          # páginas em HTML, imagens, acompanhamento e medições
+e2e/              # testes no navegador
+```
+
+## Decisões de implementação
+
+- **Um só canvas.** O palco nunca é desmontado: as páginas mudam, e a luz acompanha.
+- **Três modos.** `full`, `lite` (até 4 núcleos) e `static` (menos movimento, economia de dados ou sem WebGL). No `static`, o three.js nem é baixado.
+- **Conteúdo sem JavaScript.** Cada página é salva em HTML depois do build, nos dois idiomas.
+- **Nada inventado.** Todo número tem uma fonte, e o que falta vira `TODO(duda)`.
+- **Limite de peso.** O build falha se o JavaScript inicial passar de 150 KB.
+
+## Publicação
+
+O `netlify.toml` já traz o comando, a pasta e os cabeçalhos. Basta conectar o repositório no Netlify e, quando houver domínio próprio, definir `SITE_URL`.
+
+---
+
+Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
