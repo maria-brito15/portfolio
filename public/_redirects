@@ -1,0 +1,3 @@
+# Unknown addresses get the page in the right language, with a real 404 status.
+/en/*  /en/404.html  404
+/*     /404.html     404
