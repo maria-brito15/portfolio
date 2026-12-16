@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-body);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-size: 1.25rem;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  main:focus,
+  h1:focus {
+    outline: none;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--color-mute);
+}
+@media (min-width: 768px) {
+  .mono {
+    font-size: 1.0625rem;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-signal);
+  color: var(--color-ink);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Persistent WebGL stage, always behind the DOM. */
+.stage {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Film-free grain: one pre-rasterised noise tile moved in 8 hard steps per second. */
+.grain {
+  position: fixed;
+  inset: -128px;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background: url('/images/noise.png') 0 0 / 256px;
+  animation: grain 1s infinite;
+}
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    animation-timing-function: step-end;
+  }
+  12.5% {
+    transform: translate(-61px, 37px);
+    animation-timing-function: step-end;
+  }
+  25% {
+    transform: translate(43px, -89px);
+    animation-timing-function: step-end;
+  }
+  37.5% {
+    transform: translate(97px, 71px);
+    animation-timing-function: step-end;
+  }
+  50% {
+    transform: translate(-113px, -29px);
+    animation-timing-function: step-end;
+  }
+  62.5% {
+    transform: translate(19px, 103px);
+    animation-timing-function: step-end;
+  }
+  75% {
+    transform: translate(-83px, -107px);
+    animation-timing-function: step-end;
+  }
+  87.5% {
+    transform: translate(71px, -53px);
+    animation-timing-function: step-end;
+  }
+}
+
+/* Cursor */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none;
+}
+.cursor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 90;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.cursor__dot,
+.cursor__ring {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.cursor__dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  background: var(--color-signal);
+}
+/* 88px at scale 0.5 is the 44px resting ring; the larger states scale up without blurring. */
+.cursor__ring {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: -44px;
+}
+.cursor__disc {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-bone);
+  border-radius: 50%;
+  transform: scale(0.5);
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s;
+}
+.cursor__label {
+  position: relative;
+  color: var(--color-ink);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.cursor[data-state='link'] .cursor__disc {
+  transform: scale(0.727);
+}
+.cursor:is([data-state='view'], [data-state='drag'], [data-state='copy']) .cursor__disc {
+  transform: none;
+  background: var(--color-bone);
+}
+.cursor:is([data-state='view'], [data-state='drag'], [data-state='copy']) .cursor__label {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+}
+
+/* Always in the same corner: the way back to where the visitor was. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.875rem;
+  padding: 0 1.25rem;
+  border: 1px solid #ede8df59;
+  border-radius: 99px;
+  background: #0a0a0ce6;
+  color: var(--color-bone);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.back svg {
+  width: 1.125rem;
+  transition: transform 0.3s;
+}
+.back:hover {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+.back:hover svg {
+  transform: translateX(-4px);
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-block: -0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Places the page moves the focus to on its own; nobody tabs to them. */
+[tabindex='-1']:focus {
+  outline: none;
+}

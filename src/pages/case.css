@@ -1,0 +1,405 @@
+/* Opening: the cover fills the screen, exactly like the one that flew in */
+.case__hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0.75rem var(--margin) 2rem;
+}
+.case__cover,
+.next__cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+}
+.case__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#0a0a0cb3, transparent 8rem),
+    linear-gradient(transparent 22%, #0a0a0cbf 62%, var(--color-ink) 100%);
+}
+.case__hero > .inner__top,
+.case__intro {
+  position: relative;
+}
+.case__intro {
+  margin-top: auto;
+  padding-top: 30svh;
+}
+.case__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, min(13vw, 24svh), 13rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.case__kind {
+  margin-top: 0.75rem;
+  font-weight: 500;
+  font-size: clamp(1.375rem, 2.4vw, 2.25rem);
+  line-height: 1.2;
+}
+.case__kind .active {
+  font-style: normal;
+  vertical-align: middle;
+}
+.case__line {
+  max-width: 44rem;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+.case__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.case__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem var(--gutter);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ede8df66;
+}
+.case__meta dt,
+.case__results dt {
+  color: color-mix(in srgb, var(--scene) 72%, white);
+}
+
+.case__body {
+  display: grid;
+  gap: clamp(5rem, 11vw, 9rem);
+  padding: clamp(4rem, 9vw, 8rem) var(--margin);
+}
+.case__body > section {
+  min-width: 0;
+}
+.case h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.case__part {
+  display: grid;
+  gap: 1.5rem var(--gutter);
+}
+.case__part > div {
+  min-width: 0;
+}
+.case__text {
+  max-width: 42rem;
+  font-size: clamp(1.1875rem, 1.5vw, 1.375rem);
+  line-height: 1.55;
+}
+.case__text + .case__text {
+  margin-top: 1.25rem;
+}
+.case__checks {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.case__checks li {
+  display: flex;
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid #ede8df2e;
+}
+.case__checks li::before {
+  content: '✓';
+  color: var(--scene);
+}
+.case__wide h2 {
+  margin-bottom: 2rem;
+}
+.case__decisions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--gutter);
+}
+.case__decisions li {
+  padding: 1.5rem;
+  border-radius: 10px;
+  background: var(--color-ink-2);
+}
+.case__decisions h3,
+.case__snippet {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.case__instead {
+  margin-top: 0.5rem;
+  color: color-mix(in srgb, var(--scene) 72%, white);
+}
+.case__decisions p:last-child {
+  margin-top: 0.875rem;
+}
+.case__snippet {
+  margin-bottom: 0.5rem;
+}
+.case__lessons {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 48rem;
+}
+.case__lessons li {
+  padding-left: 1.5rem;
+  border-left: 3px solid var(--scene);
+  font-family: var(--font-script);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.case__results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.5rem var(--gutter);
+  margin-bottom: 2.5rem;
+}
+.case__results > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.case__results dd {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 4.4vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* Architecture */
+.arch__scroll {
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--scene) 55%, transparent);
+  border-radius: 10px;
+  background:
+    linear-gradient(#ede8df0d 1px, transparent 1px) 0 0 / 100% 40px,
+    linear-gradient(90deg, #ede8df0d 1px, transparent 1px) 0 0 / 40px 100%,
+    var(--color-ink);
+}
+.arch__sheet {
+  position: relative;
+  min-width: 52rem;
+}
+@media (max-width: 1023px) {
+  .arch__sheet {
+    min-width: 78rem;
+  }
+}
+.arch__hint {
+  margin-top: 0.75rem;
+}
+@media (min-width: 1024px) {
+  .arch__hint {
+    display: none;
+  }
+}
+.arch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.arch__edge path {
+  fill: none;
+  stroke: var(--scene);
+  stroke-width: 3;
+}
+.arch__edge circle {
+  fill: var(--scene);
+}
+.arch__box rect {
+  fill: var(--color-ink-2);
+  stroke: var(--scene);
+  stroke-width: 3;
+}
+.arch__box text {
+  fill: var(--color-bone);
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 500;
+}
+.arch__box .arch__note {
+  fill: #c9c4ba;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 400;
+}
+.arch__box[data-accent] rect {
+  fill: var(--scene);
+}
+.arch__box[data-accent] text {
+  fill: var(--color-ink);
+}
+.arch [data-lit] :is(.arch__box, .arch__edge) {
+  transition: opacity 0.2s;
+}
+.arch [data-lit] :is(.arch__box, .arch__edge):not([data-on]) {
+  opacity: 0.25 !important;
+}
+.arch__tip {
+  position: absolute;
+  width: 17rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  transform: translate(clamp(-100%, -50%, 0%), 0.75rem);
+  pointer-events: none;
+  z-index: 1;
+}
+.arch__parts {
+  margin-top: 1rem;
+}
+.arch__parts summary {
+  width: fit-content;
+  padding: 0.625rem 0;
+  cursor: pointer;
+}
+.arch__parts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem var(--gutter);
+  padding: 1rem 0;
+}
+.arch__parts dt {
+  font-weight: 500;
+}
+
+/* Code */
+.code {
+  margin-top: 1.75rem;
+  border-radius: 10px;
+  overflow: clip;
+  background: var(--color-ink-2);
+}
+.code figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+}
+.code :is(a, button) {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+.code a {
+  overflow-wrap: anywhere;
+}
+.code a:hover,
+.code button:hover {
+  text-decoration: underline;
+}
+.code pre {
+  padding: 1.25rem;
+  overflow-x: auto;
+  background: none !important;
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+/* Next project */
+.next {
+  position: relative;
+}
+.next__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  overflow: clip;
+}
+.next__cover {
+  position: absolute;
+  inset: 0;
+}
+.next__cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0a0a0c99;
+}
+.next__link {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 2rem var(--margin);
+  text-align: center;
+}
+.next__link strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 9vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.next__ring {
+  width: 5rem;
+  margin-bottom: 1rem;
+  fill: none;
+  stroke: var(--color-bone);
+  stroke-width: 2.5;
+}
+.next__ring circle:first-child {
+  opacity: 0.3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .next {
+    height: 220svh;
+  }
+  .next__stage {
+    position: sticky;
+    top: 0;
+  }
+}
+@media (min-width: 900px) {
+  .case__part {
+    grid-template-columns: 4fr 8fr;
+  }
+}
+/* Upright screens: the text covers most of the picture, so the shade starts higher. */
+@media (max-aspect-ratio: 1 / 1) {
+  .case__shade {
+    background:
+      linear-gradient(#0a0a0cb3, transparent 7rem),
+      linear-gradient(transparent 8%, #0a0a0ce0 40%, var(--color-ink) 88%);
+  }
+  .case__meta {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case__shade {
+    animation: shade 0.5s both;
+  }
+  @keyframes shade {
+    from {
+      opacity: 0;
+    }
+  }
+}

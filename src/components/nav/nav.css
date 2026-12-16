@@ -1,0 +1,395 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: max(0.75rem, env(safe-area-inset-top)) var(--margin) 0;
+  pointer-events: none;
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+}
+.nav > * {
+  pointer-events: auto;
+}
+.nav[data-hidden] {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+.nav__mark,
+.nav__menu,
+.menu__close,
+.nav .language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.875rem;
+  padding: 0 1.125rem;
+  border: 1px solid #ede8df59;
+  border-radius: 99px;
+  background: #0a0a0ce6;
+  color: var(--color-bone);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.nav :is(.nav__mark, .nav__menu, .language):hover {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+.nav__mark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.nav__end {
+  display: flex;
+  gap: 0.5rem;
+}
+.nav .language {
+  margin: 0;
+  text-decoration: none;
+}
+.nav__menu span {
+  width: 1.125rem;
+  height: 0.5rem;
+  border-block: 2px solid;
+}
+.nav__where {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .nav__where {
+    position: absolute;
+    left: 50%;
+    display: block;
+    padding: 0.375rem 1rem;
+    border-radius: 99px;
+    background: #0a0a0ce6;
+    color: var(--color-bone);
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 0.3s;
+  }
+  .nav__where[data-on] {
+    opacity: 1;
+  }
+}
+/* A phone fits the way back and the menu; the language is inside the menu. */
+@media (max-width: 479px) {
+  .nav__end[data-tight] > .language {
+    display: none;
+  }
+  /* Still read aloud in full. */
+  .back__rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: max(0.75rem, env(safe-area-inset-top)) var(--margin) 1.5rem;
+  border: 0;
+  overflow: clip auto;
+  background:
+    radial-gradient(circle, #ffe2a0 2.5px, transparent 3.25px) 0 100% / 1.5rem 1rem repeat-x,
+    var(--color-signal);
+  color: var(--color-ink);
+}
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.menu::backdrop {
+  background: none;
+}
+/* The drawn cursor lives under a modal, so the real one comes back here. */
+html.has-cursor .menu,
+html.has-cursor .menu * {
+  cursor: auto;
+}
+html.has-cursor .menu :is(a, button, a *, button *) {
+  cursor: pointer;
+}
+.menu :focus-visible {
+  outline-color: var(--color-ink);
+}
+.menu__top {
+  display: flex;
+  justify-content: space-between;
+}
+.menu li a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.5rem;
+}
+.menu__line {
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+}
+.menu__name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, min(10vw, 15svh), 9rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  transition: transform 0.35s;
+}
+.menu li a:is(:hover, :focus-visible) .menu__name {
+  translate: 0.15em 0;
+}
+.menu [aria-current] .menu__name {
+  text-decoration: underline 0.05em;
+  text-underline-offset: 0.12em;
+}
+@media (max-width: 767px) {
+  .menu__name {
+    font-size: min(15vw, 8svh);
+  }
+  .menu li .menu__note {
+    display: none;
+  }
+  .menu li a {
+    flex-direction: column;
+  }
+  .menu li + li {
+    margin-top: 0.25rem;
+  }
+}
+.menu__note {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.menu__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  font-weight: 500;
+}
+.menu__foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.menu__preview {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 22rem;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.menu__preview[data-on] {
+  opacity: 1;
+}
+.menu__preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.menu__preview img[data-on] {
+  opacity: 1;
+}
+@media (hover: none), (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .menu__preview {
+    display: none;
+  }
+}
+
+.columns {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  pointer-events: none;
+}
+.columns span {
+  visibility: hidden;
+  margin-right: -1px; /* no hairline between neighbours */
+  background: var(--color-signal);
+}
+.columns span:nth-child(even) {
+  background: var(--color-ink);
+}
+
+.top {
+  position: fixed;
+  right: var(--margin);
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #ede8df59;
+  border-radius: 50%;
+  background: #0a0a0ce6;
+  color: var(--color-bone);
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.3s,
+    transform 0.3s,
+    background-color 0.3s,
+    color 0.3s;
+}
+.top[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.top:hover {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+.top svg {
+  width: 0.875rem;
+}
+
+/* The acts, down the left margin: a ruler of fine lines that opens into a list of names. */
+.index-rail {
+  display: none;
+}
+@media (min-width: 1024px) and (min-height: 560px) {
+  .index-rail {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    z-index: 39;
+    display: block;
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: opacity 0.4s;
+  }
+  .index-rail[data-on] {
+    opacity: 1;
+  }
+}
+/* The panel behind the names. */
+.index-rail::before {
+  content: '';
+  position: absolute;
+  inset: -0.75rem 0 -0.75rem 0.5rem;
+  border: 1px solid #ede8df1f;
+  border-radius: 16px;
+  background: #0f0f12;
+  box-shadow: 0 1.5rem 4rem #0009;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.index-rail a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5rem 0fr;
+  align-items: center;
+  min-height: 1.75rem;
+  padding-left: 0.625rem;
+  color: #ede8dfb3;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    grid-template-columns 0.35s cubic-bezier(0.625, 0.05, 0, 1),
+    min-height 0.35s cubic-bezier(0.625, 0.05, 0, 1),
+    color 0.2s;
+}
+/* Light over dark pages and dark over the paper ones, so the lines are never lost. */
+.index-rail__tick {
+  width: 0.75rem;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  opacity: 0.55;
+  mix-blend-mode: difference;
+  transition:
+    width 0.35s cubic-bezier(0.625, 0.05, 0, 1),
+    opacity 0.2s;
+}
+.index-rail a:hover .index-rail__tick {
+  width: 1.125rem;
+  opacity: 1;
+}
+.index-rail [aria-current] .index-rail__tick {
+  width: 1.5rem;
+  opacity: 1;
+}
+.index-rail__name {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.index-rail:is(:hover, :focus-within)::before {
+  opacity: 1;
+}
+.index-rail:is(:hover, :focus-within) a {
+  grid-template-columns: 1.5rem 1fr;
+  min-height: 2.375rem;
+  padding: 0 1.5rem 0 1.25rem;
+}
+.index-rail:is(:hover, :focus-within) .index-rail__name {
+  padding-left: 0.875rem;
+  opacity: 1;
+}
+.index-rail a:is(:hover, [aria-current]) {
+  color: var(--color-bone);
+}
+@media (prefers-reduced-motion: reduce) {
+  .index-rail *,
+  .index-rail::before {
+    transition: none;
+  }
+}
+
+/* The same acts inside the menu, for screens without a side index. */
+.menu__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.menu__acts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 99px;
+  font-weight: 500;
+}
+.menu__acts a:hover {
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+@media (min-width: 1024px) and (min-height: 560px) {
+  .menu__acts {
+    display: none;
+  }
+}

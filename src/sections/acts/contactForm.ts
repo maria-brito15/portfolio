@@ -1,0 +1,46 @@
+import * as z from 'zod/mini';
+import { contact } from '../../content/home';
+import { profile } from '../../content/profile';
+import { t } from '../../lib/i18n';
+
+const { errors } = contact;
+
+export const messageSchema = z.object({
+  name: z.string().check(z.trim(), z.minLength(1, t(errors.name))),
+  email: z.string().check(z.trim(), z.email(t(errors.email))),
+  message: z.string().check(z.trim(), z.minLength(10, t(errors.message))),
+});
+export type Message = z.infer<typeof messageSchema>;
+export type Field = keyof Message;
+
+export function validate(values: Record<Field, string>) {
+  const result = messageSchema.safeParse(values);
+  if (result.success) return { data: result.data, errors: {} as Partial<Record<Field, string>> };
+  const found: Partial<Record<Field, string>> = {};
+  for (const issue of result.error.issues) {
+    const field = issue.path[0] as Field;
+    found[field] ??= issue.message;
+  }
+  return { data: null, errors: found };
+}
+
+export function mailto({ name, email, message }: Message) {
+  const subject = encodeURIComponent(`Portfolio: ${name}`);
+  const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+  return `mailto:${profile.email}?subject=${subject}&body=${body}`;
+}
+
+/** Sends through EmailJS, or opens the visitor's own email app while its keys are not set. */
+export async function send(message: Message): Promise<'sent' | 'opened'> {
+  const env = import.meta.env;
+  const service = env.VITE_EMAILJS_SERVICE_ID as string | undefined;
+  const template = env.VITE_EMAILJS_TEMPLATE_ID as string | undefined;
+  const publicKey = env.VITE_EMAILJS_PUBLIC_KEY as string | undefined;
+  if (!service || !template || !publicKey) {
+    window.location.href = mailto(message);
+    return 'opened';
+  }
+  const { default: emailjs } = await import('@emailjs/browser');
+  await emailjs.send(service, template, { ...message }, { publicKey });
+  return 'sent';
+}

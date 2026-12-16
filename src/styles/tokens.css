@@ -1,0 +1,31 @@
+@theme static {
+  --color-ink: #0a0a0c;
+  --color-ink-2: #141418;
+  --color-line: #2a2a31;
+  --color-bone: #ede8df;
+  --color-mute: #8c8a86;
+  --color-signal: #ff4b1f;
+  --color-signal-soft: #ff4b1f1a;
+
+  /* The same accent and grey, darkened to stay readable on the paper background. */
+  --color-signal-paper: #bf330d;
+  --color-mute-paper: #5f5c57;
+
+  --font-display: 'Clash Display', 'Clash Stand-in', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Geist', 'Geist Stand-in', system-ui, sans-serif;
+  --font-script: 'Courier Prime', 'Courier New', monospace;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+:root {
+  --gutter: 1rem;
+  --margin: 1rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 1.5rem;
+    --margin: 2.5rem;
+  }
+}

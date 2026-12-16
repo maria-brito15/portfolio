@@ -1,0 +1,44 @@
+.lost {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  height: 100svh;
+  min-height: 30rem;
+  padding: 5rem var(--margin) 3rem;
+  text-align: center;
+}
+.lost__number {
+  align-self: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: min(36vw, 52svh);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  outline: none;
+}
+/* The particles draw it; the text stays for selection, search and screen readers. */
+.lost:not([data-mode='static']) .lost__number {
+  color: transparent;
+}
+.lost__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.lost__text {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 34rem;
+}
+.lost__back {
+  margin-top: 1rem;
+  padding: 1rem 1.75rem;
+  border-radius: 99px;
+  background: var(--color-signal);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  font-weight: 500;
+}

@@ -1,0 +1,262 @@
+/* Shared by the pages without a hero */
+.inner__top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  min-height: 2.75rem;
+}
+.index {
+  padding: 0.75rem var(--margin) 7rem;
+  min-height: 100svh;
+}
+.index > .act__heading {
+  margin-top: clamp(3rem, 9vh, 7rem);
+}
+.index .act__title {
+  font-size: clamp(2.75rem, 8vw, 8rem);
+}
+.index__intro {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+}
+.index__controls {
+  display: grid;
+  gap: 1rem;
+  margin: 3rem 0 2rem;
+}
+.index__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.index__filters .mono {
+  flex: 0 0 7rem;
+  color: var(--color-bone);
+}
+.index__filters button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid #ede8df66;
+  border-radius: 99px;
+  background: var(--color-ink);
+  font-size: 1.125rem;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.index__filters button:hover {
+  border-color: var(--color-bone);
+}
+.index__filters button[aria-pressed='true'] {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+.index__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+.index__none {
+  padding: 3rem 0;
+  font-size: 1.25rem;
+}
+
+.index__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 3rem var(--gutter);
+}
+.index__card[hidden] {
+  display: none;
+}
+.index__cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  overflow: clip;
+}
+.index__cover img,
+.index__preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.index__open {
+  position: absolute;
+  inset: 0;
+}
+.index__poster {
+  display: grid;
+  align-content: end;
+  width: 100%;
+  height: 100%;
+  padding: 1.25rem;
+  background:
+    radial-gradient(
+      70% 34% at 50% 104%,
+      color-mix(in srgb, var(--scene) 85%, transparent),
+      transparent
+    ),
+    conic-gradient(
+      from 162deg at 50% -18%,
+      transparent,
+      color-mix(in srgb, var(--scene) 55%, transparent) 18deg,
+      transparent 36deg
+    ),
+    var(--color-ink-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.4vw, 2.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.index__name {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.index__name span {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  letter-spacing: 0;
+}
+.index__card .active {
+  margin: 0.25rem 0 0;
+}
+.index__card p {
+  margin-top: 0.5rem;
+  line-height: 1.45;
+}
+.index__card .index__stack,
+.index__private {
+  color: #b9b4ab;
+}
+.index__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.index__links a {
+  padding: 0.5rem 0;
+  text-decoration: underline;
+  text-decoration-color: var(--scene);
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+}
+
+.index__table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.index__table :is(th, td) {
+  padding: 1rem 1.5rem 1rem 0;
+  border-bottom: 1px solid #ede8df2e;
+  vertical-align: baseline;
+  line-height: 1.35;
+}
+.index__table thead.mono {
+  color: var(--color-bone);
+}
+.index__table tbody th {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  letter-spacing: -0.02em;
+}
+.index__table tbody th a {
+  text-decoration: underline;
+  text-decoration-color: var(--scene);
+  text-underline-offset: 0.15em;
+}
+.index__table tbody tr:hover {
+  background: color-mix(in srgb, var(--scene) 16%, transparent);
+}
+.index__table .index__links {
+  display: table-cell;
+  padding-right: 0;
+}
+.index__table .index__links a {
+  margin-right: 1rem;
+}
+/* Small screens: each filter is one row to swipe, so the projects stay close. */
+@media (max-width: 767px) {
+  .index__filters {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--margin));
+    padding: 4px var(--margin);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .index__filters button {
+    flex: none;
+  }
+  .index__filters .mono {
+    flex: none;
+    margin-right: 0.5rem;
+  }
+}
+/* The table keeps its meaning on small screens: fewer columns, not a different structure. */
+@media (max-width: 1099px) {
+  .index__table :is(th, td):nth-child(3) {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .index__table :is(th, td):nth-child(2) {
+    display: none;
+  }
+  .index__table :is(th, td) {
+    padding-right: 0.75rem;
+  }
+  .index__table .active {
+    display: flex;
+    margin: 0.25rem 0 0;
+  }
+  .index__table .index__links a,
+  .index__table .index__links span {
+    display: block;
+    margin: 0;
+  }
+  .index__table .index__links .sr-only {
+    position: absolute;
+  }
+}
+
+.index__preview {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 20;
+  width: 20rem;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: clip;
+  clip-path: inset(50% 0 50% 0);
+  transition: clip-path 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+}
+.index__preview[data-on] {
+  clip-path: inset(0);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .index__preview {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .index__table :is(th, td):nth-child(4) {
+    display: none;
+  }
+}

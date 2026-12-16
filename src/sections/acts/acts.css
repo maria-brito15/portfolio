@@ -1,0 +1,1499 @@
+/* I. Manifesto --------------------------------------------------------------- */
+.manifesto {
+  position: relative;
+  padding-block: 3rem;
+}
+.manifesto__sheet {
+  display: grid;
+  gap: 2rem var(--gutter);
+  padding: 4rem calc(var(--margin) * 0.75) 3.5rem;
+}
+.manifesto .mono {
+  color: var(--color-mute-paper);
+}
+.manifesto__body a {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding-block: 0.25rem;
+  border-bottom: 2px solid var(--color-signal-paper);
+  font-weight: 500;
+}
+.manifesto__statement {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.375rem, 6vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.manifesto__word {
+  display: inline-block;
+}
+.manifesto__statement em {
+  color: var(--color-signal-paper);
+}
+.manifesto__body {
+  max-width: 34rem;
+}
+.manifesto__stats {
+  display: grid;
+  gap: 1.25rem;
+}
+.manifesto__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-top: 0.75rem;
+  border-top: 1px solid #0a0a0c33;
+}
+.manifesto__value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* II. How I build ------------------------------------------------------------ */
+.pipe {
+  position: relative;
+}
+.pipe__stage {
+  padding: 6rem var(--margin);
+}
+.pipe svg path {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pipe__shared,
+.pipe__rail {
+  display: none;
+}
+.pipe__track {
+  display: grid;
+  gap: 4.5rem;
+  margin-top: 3.5rem;
+}
+.pipe__own {
+  width: min(13rem, 56vw);
+  margin-bottom: 1.5rem;
+  overflow: visible;
+}
+.pipe__scene .mono {
+  color: color-mix(in srgb, var(--scene) 72%, white);
+}
+.pipe__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 8.5vw, 8.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.pipe__name[data-long] {
+  font-size: clamp(2.5rem, 6.2vw, 6.25rem);
+}
+.pipe__text {
+  max-width: 30rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+/* III. Selected work ---------------------------------------------------------- */
+.work {
+  position: relative;
+}
+.work__stage {
+  padding: 6rem var(--margin);
+}
+.work__track {
+  display: grid;
+  gap: 4.5rem;
+}
+.work__cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: clip;
+}
+.work__open {
+  position: absolute;
+  inset: 0;
+}
+.work__cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.work__plan {
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.work__cover[data-plan] .work__plan {
+  clip-path: circle(75% at 50% 50%);
+}
+.work__flip {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border-radius: 4px;
+  background: var(--color-ink);
+}
+.work .work__flip {
+  color: var(--color-bone);
+}
+.work[data-canvas] .work__cover img {
+  opacity: 0;
+}
+.work__facts {
+  margin-top: 1.25rem;
+}
+.work__facts .mono {
+  display: flex;
+  justify-content: space-between;
+  color: color-mix(in srgb, var(--scene) 72%, white);
+}
+.work__facts .mono span {
+  color: var(--color-bone);
+}
+.work__name {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.work__kind {
+  font-weight: 500;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: color-mix(in srgb, var(--scene) 72%, white);
+}
+.work__line {
+  max-width: 38rem;
+  margin: 0.625rem 0 1rem;
+}
+/* Repertoire: every project, built for scanning -------------------------------- */
+.cast {
+  position: relative;
+  padding: 7rem var(--margin) 3rem;
+}
+.cast__note {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+}
+.cast__tickets {
+  display: grid;
+  gap: 1.25rem var(--gutter);
+  margin: 2.5rem 0;
+}
+@media (min-width: 700px) {
+  .cast__tickets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1440px) {
+  .cast__tickets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.cast__tickets a {
+  display: block;
+  height: 100%;
+  transition: transform 0.35s var(--ease-out, ease-out);
+}
+.cast__tickets a:is(:hover, :focus-visible) {
+  transform: translateY(-4px) rotate(-1.2deg);
+}
+.work__note {
+  max-width: 26rem;
+  margin-top: 1.5rem;
+  --scene: #ffc045;
+}
+
+/* What moves me ------------------------------------------------------------- */
+.focus,
+.services {
+  position: relative;
+  padding: 7rem var(--margin);
+}
+.focus__list {
+  display: grid;
+  gap: 2.5rem var(--gutter);
+  margin-top: 3rem;
+}
+.focus__topic {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--scene);
+}
+.focus__topic h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.5vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.focus__topic p {
+  max-width: 34rem;
+  margin: 0.875rem 0 1.25rem;
+}
+.focus__topic .work__link {
+  margin-top: auto;
+}
+
+/* Services -------------------------------------------------------------------- */
+.services__intro {
+  max-width: 42rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  line-height: 1.45;
+}
+.services__tiers {
+  display: grid;
+  gap: var(--gutter);
+  margin-top: 3.5rem;
+}
+.services__tier {
+  padding: 1.25rem 1.5rem 2rem;
+  border-radius: 10px;
+  border-top: 3px solid var(--scene);
+  background:
+    conic-gradient(
+      from 156deg at 50% -12%,
+      transparent,
+      color-mix(in srgb, var(--scene) 38%, transparent) 24deg,
+      transparent 48deg
+    ),
+    var(--color-ink-2);
+}
+.services__plan {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+.services__plan path {
+  fill: none;
+  stroke: var(--scene);
+  stroke-width: 2;
+}
+.services__tier .mono {
+  color: color-mix(in srgb, var(--scene) 72%, white);
+}
+.services__tier h3 {
+  margin: 0.25rem 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.services__tier li {
+  padding: 0.625rem 0;
+  border-top: 1px solid #ede8df2e;
+  line-height: 1.35;
+}
+.services__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.services__cta {
+  display: inline-block;
+  padding: 1rem 1.75rem;
+  border-radius: 99px;
+  background: var(--color-signal);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+.services__cta:hover {
+  background: var(--color-bone);
+}
+.services__end p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  --scene: #ffc045;
+}
+.services__end .mono {
+  color: var(--color-bone);
+}
+.services__end .work__link {
+  margin-top: 0;
+}
+
+/* IV. Capabilities ------------------------------------------------------------- */
+.skills,
+.time {
+  position: relative;
+  padding: 7rem var(--margin);
+}
+.skills__top {
+  display: grid;
+  gap: 1.5rem var(--gutter);
+  margin-bottom: 2rem;
+}
+.skills__intro {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 28rem;
+}
+.graph__box {
+  height: min(52rem, 88svh);
+}
+.graph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+.graph line {
+  stroke-width: 1.25;
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+.graph__node {
+  transition: opacity 0.3s;
+}
+.graph__node rect {
+  fill: var(--color-ink);
+  stroke: var(--scene);
+  stroke-width: 1.5;
+  transition: fill 0.3s;
+}
+.graph__node text {
+  fill: var(--color-bone);
+  font-size: 16px;
+}
+.graph__node--project rect {
+  fill: var(--color-bone);
+}
+.graph__node--project text {
+  fill: var(--color-ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+.graph svg[data-lit] :is(line, .graph__node):not([data-on]) {
+  opacity: 0.12;
+}
+.graph svg[data-lit] line[data-on] {
+  opacity: 1;
+}
+.graph__node--skill[data-on] rect {
+  fill: var(--scene);
+}
+.graph__node--skill[data-on] text {
+  fill: var(--color-ink);
+  font-weight: 500;
+}
+.graph__proof {
+  min-height: 3.5rem;
+  margin-top: 1rem;
+}
+.graph__proof strong {
+  margin-right: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.skills__table {
+  width: 100%;
+  max-width: 60rem;
+  text-align: left;
+  border-collapse: collapse;
+}
+.skills__table :is(th, td) {
+  padding: 0.625rem 1rem 0.625rem 0;
+  border-bottom: 1px solid var(--color-line);
+  font-weight: 400;
+  vertical-align: top;
+}
+.skills__table tbody th[scope='row'] {
+  width: 40%;
+  font-weight: 500;
+}
+.skills__table .skills__group {
+  padding-top: 2rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+/* V. Experience ------------------------------------------------------------------ */
+.time {
+  overflow-x: clip; /* entries wait a little to the right before they enter */
+}
+.time__list {
+  position: relative;
+  margin-top: 3rem;
+}
+.time__svg {
+  position: absolute;
+  inset: 0 auto auto -1rem;
+  overflow: visible;
+}
+.time__rope {
+  fill: none;
+  stroke: #ffc045;
+  stroke-width: 2.5;
+}
+.time__node {
+  fill: var(--color-signal);
+}
+.time__pulse {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+.time__entry {
+  padding: 0 0 4rem 3.5rem;
+}
+.time__entry .mono {
+  color: #ffc045;
+  font-size: 1.0625rem;
+  line-height: 28px;
+}
+.time__org {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.time__role {
+  margin-top: 0.375rem;
+  font-weight: 500;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+:is(.time__point, .time__points) {
+  max-width: 36rem;
+  margin-top: 0.75rem;
+}
+.time__points {
+  display: grid;
+  gap: 0.625rem;
+}
+
+/* V. Now playing: WebTech Network -------------------------------------------------- */
+.now {
+  position: relative;
+  padding: 7rem var(--margin) 3rem;
+}
+.now__place {
+  margin-top: 1rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #ffc045;
+}
+.now__intro {
+  display: grid;
+  gap: 2rem var(--gutter);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+.now__intro > p {
+  max-width: 40rem;
+  font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+  line-height: 1.4;
+}
+.now__roles {
+  display: grid;
+  gap: 1.25rem var(--gutter);
+  margin-top: 3rem;
+}
+.now__roles > li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border-top: 3px solid var(--scene);
+  border-radius: 10px;
+  background:
+    radial-gradient(
+      80% 90% at 50% 0%,
+      color-mix(in srgb, var(--scene) 26%, transparent),
+      transparent
+    ),
+    #141418e6;
+}
+.now__roles h3 {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.625rem, 2.2vw, 2.125rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.now__links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+@media (min-width: 900px) {
+  .now__intro {
+    grid-template-columns: 7fr 5fr;
+  }
+  .now__roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .now__roles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.now__network {
+  display: grid;
+  gap: 1.5rem var(--gutter);
+  margin-top: 3rem;
+}
+.now__network h3 {
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  font-size: 1.25rem;
+}
+.now__network .chips {
+  --scene: #ffc045;
+}
+.now__figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+}
+.now__figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.now__figures dd {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.now__source {
+  margin-top: 1rem;
+  --scene: #ffc045;
+}
+@media (min-width: 900px) {
+  .now__network {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+/* Finale ---------------------------------------------------------------------------- */
+.finale {
+  position: relative;
+}
+.finale__run {
+  height: 190svh;
+}
+.finale__stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  overflow: clip;
+}
+.finale__label {
+  position: absolute;
+  top: 2rem;
+  left: var(--margin);
+  color: var(--color-bone);
+}
+.finale__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(4rem, 15vw, 17rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.finale__title span {
+  display: block;
+}
+.finale[data-mode='static'] .finale__run {
+  height: auto;
+}
+.finale[data-mode='static'] .finale__stage {
+  position: relative;
+  height: 80svh;
+  background:
+    radial-gradient(60% 60% at 25% 0%, #ff4f9e55, transparent),
+    radial-gradient(60% 60% at 75% 0%, #1fe08a44, transparent),
+    radial-gradient(70% 50% at 50% 100%, #ffc04544, transparent);
+}
+.finale__contact {
+  position: relative;
+  display: grid;
+  gap: 4rem var(--gutter);
+  padding: 6rem var(--margin) 6rem;
+}
+.finale__email {
+  display: block;
+  justify-self: start;
+  grid-column: 1 / -1;
+  max-width: 100%;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid var(--color-signal);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.125rem, 6.4vw, 5.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: left;
+  white-space: nowrap;
+}
+.finale__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 50;
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  background: #1fe08a;
+  color: var(--color-ink);
+  opacity: 0;
+  transform: translate(-50%, 1rem);
+  transition:
+    opacity 0.2s,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+.toast[data-on] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.form {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 10px;
+  background: var(--color-ink-2);
+}
+.form__title {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.form__field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--color-mute);
+  background: none;
+  font-size: 1.125rem;
+  resize: vertical;
+}
+.form__field :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--color-signal);
+}
+.form label {
+  color: var(--color-bone);
+}
+.form__error {
+  min-height: 1.75rem;
+  padding-top: 0.25rem;
+  font-size: 1.125rem;
+  color: #ff7a58;
+}
+.form__send {
+  min-height: 3.25rem;
+  padding: 0 2.25rem;
+  border-radius: 99px;
+  background: var(--color-signal);
+  color: var(--color-ink);
+  font-weight: 500;
+  transition:
+    background-color 0.3s,
+    padding 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.form__send:is([data-status='sending'], [data-status='sent'], [data-status='opened']) {
+  padding: 0 3.25rem;
+}
+.form__send:is([data-status='sent'], [data-status='opened']) {
+  background: #1fe08a;
+}
+.footer {
+  position: relative;
+  padding: 4rem var(--margin) 1.5rem;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-ink);
+}
+.footer .mono {
+  color: var(--color-bone);
+}
+.footer__title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+}
+.footer__stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 2.5rem var(--gutter);
+  margin-top: 2rem;
+}
+.footer .footer__stack dt {
+  margin-bottom: 0.75rem;
+  color: #ffc045;
+}
+.footer__stack dd {
+  padding-block: 0.125rem;
+}
+.footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+
+/* Encore: paper again, like the manifesto it answers */
+.encore {
+  margin-block: 3rem;
+  padding: clamp(4rem, 8vw, 7rem) calc(var(--margin) * 0.75);
+}
+.script {
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+}
+.script__slug,
+.script__cue,
+.script__exit {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.script__slug {
+  margin-bottom: 1rem;
+}
+.script__cue,
+.script__aside {
+  padding-left: clamp(2rem, 22vw, 20rem);
+}
+.script__cue {
+  margin-top: 2rem;
+}
+.script__edit {
+  margin-bottom: 1rem;
+}
+.script__edit del {
+  text-decoration: line-through 2px var(--color-signal-paper);
+}
+.script__edit ins {
+  color: var(--color-signal-paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+.script__exit {
+  margin-top: 3rem;
+  text-align: right;
+}
+.encore__ask {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  line-height: 1.1;
+}
+.encore__title {
+  max-width: 16ch;
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 8vw, 8.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.encore__title em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--color-signal-paper);
+}
+.encore__foot {
+  display: grid;
+  gap: 2rem var(--gutter);
+  margin-top: 3rem;
+}
+.encore__foot > div {
+  max-width: 36rem;
+  font-size: 1.25rem;
+}
+.encore__foot dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #0a0a0c33;
+}
+.encore__foot dd {
+  font-weight: 500;
+}
+
+/* V. Studies -------------------------------------------------------------------- */
+.reading,
+.hire {
+  position: relative;
+  padding: 7rem var(--margin);
+}
+.reading__table {
+  display: grid;
+  gap: 3rem var(--gutter);
+  margin-top: 3.5rem;
+}
+/* The open book: on wide screens it stays beside the shelf; on phones it opens in place. */
+.reading__open {
+  display: none;
+  flex-direction: column;
+  min-height: 30rem;
+  padding: 1.75rem;
+  border-left: 14px solid var(--scene);
+  border-radius: 4px 10px 10px 4px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--scene) 34%, var(--color-ink-2)),
+    var(--color-ink-2) 70%
+  );
+}
+.reading__open .mono,
+.reading__status {
+  color: var(--scene);
+}
+.reading__open h3 {
+  margin: 1.5rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.reading__subtitle {
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.reading__by {
+  margin-top: 0.75rem;
+}
+.reading__synopsis {
+  max-width: 34rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+.reading__open .reading__synopsis {
+  margin-top: 2rem;
+}
+.reading__note {
+  margin-top: 1rem;
+  font-family: var(--font-script);
+}
+.reading__open .reading__turn {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  animation: turn 0.35s var(--ease-reveal, ease-out);
+}
+@keyframes turn {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+.reading__group + .reading__group {
+  margin-top: 1.75rem;
+}
+.reading__group > h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.625rem;
+  font-weight: 500;
+  font-size: 1.25rem;
+}
+/* Read: a tick. Reading: half full. Still to read: empty. */
+.reading__mark {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid #ffc045;
+  border-radius: 50%;
+}
+.reading__mark[data-state='reading'] {
+  background: linear-gradient(90deg, #ffc045 50%, transparent 50%);
+}
+.reading__mark[data-state='read'] {
+  border-color: #1fe08a;
+  background: #1fe08a;
+  color: var(--color-ink);
+}
+.reading__mark[data-state='next'] {
+  border-style: dashed;
+}
+.reading__mark svg {
+  width: 0.875rem;
+}
+.reading__stack {
+  display: grid;
+  gap: 4px;
+}
+.reading__book {
+  border-left: 8px solid var(--scene);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--scene) 13%, var(--color-ink-2));
+  transition:
+    translate 0.3s,
+    background-color 0.3s;
+}
+.reading__book[data-on] {
+  background: color-mix(in srgb, var(--scene) 34%, var(--color-ink-2));
+}
+.reading__book button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.125rem 1rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.75rem 1.125rem;
+  text-align: left;
+}
+.reading__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.reading__author {
+  grid-row: 2;
+  font-size: 1.125rem;
+}
+.reading__book .mono {
+  color: var(--scene);
+}
+.reading__book[data-on] .mono {
+  color: var(--color-bone);
+}
+.reading__inline {
+  padding: 0.25rem 1.125rem 1.25rem;
+}
+@media (min-width: 900px) {
+  .reading__open {
+    position: sticky;
+    top: 5.5rem;
+    display: flex;
+    align-self: start;
+  }
+  .reading__inline {
+    display: none;
+  }
+  .reading__book[data-on] {
+    translate: -0.75rem 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading__open .reading__turn {
+    animation: none;
+  }
+  .reading__book {
+    transition: none;
+  }
+}
+.reading__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 2rem;
+  --scene: #b79cff;
+}
+
+/* V. The audition ---------------------------------------------------------------- */
+/* One sentence at a time: the chosen one lights up, and its proof sits beside the list. */
+.hire__board {
+  position: relative;
+  margin-top: 4rem;
+}
+.hire__want {
+  margin-bottom: 2rem;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  color: #ede8dfcc;
+}
+.hire__board li + li {
+  margin-top: 1.25rem;
+}
+.hire__board button {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.875rem, 3.6vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-align: left;
+  text-wrap: balance;
+  color: #ede8df99;
+  transition: color 0.3s;
+}
+.hire__board [data-on] button {
+  color: color-mix(in srgb, var(--scene) 82%, white);
+}
+.hire__proof {
+  padding: 1rem 0 1.25rem;
+  animation: turn 0.35s ease-out;
+}
+.hire__proof[hidden] {
+  display: none;
+}
+.hire__proof strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.hire__proof p {
+  max-width: 24rem;
+  margin: 0.5rem 0 1rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+@media (min-width: 900px) {
+  .hire__board {
+    padding-right: 38%;
+  }
+  .hire__board li + li {
+    margin-top: 1.75rem;
+  }
+  .hire__proof {
+    position: absolute;
+    top: 3.75rem;
+    right: 0;
+    width: 32%;
+    padding: 0.25rem 0 0.5rem 2rem;
+    border-left: 2px solid var(--scene);
+  }
+  .hire__proof strong {
+    font-size: clamp(5rem, 8vw, 8rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hire__proof {
+    animation: none;
+  }
+}
+.hire__close {
+  display: grid;
+  gap: 3.5rem var(--gutter);
+  margin-top: 4rem;
+  --scene: var(--color-signal);
+}
+.hire__close > div > p:first-child {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 5vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hire__close em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--color-signal);
+}
+.hire__terms {
+  max-width: 40rem;
+  margin-top: 1.75rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  line-height: 1.45;
+}
+.hire__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2.5rem;
+}
+.hire__more {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid #ede8df40;
+  border-radius: 12px;
+  background: #141418e6;
+  transition: border-color 0.3s;
+}
+.hire__more:hover {
+  border-color: #ffc045;
+}
+.hire__more img {
+  border-radius: 6px;
+}
+/* Beside the sentence, as a portrait card with the picture on top. */
+@media (min-width: 900px) {
+  .hire__close {
+    grid-template-columns: 1fr minmax(16rem, 23rem);
+    align-items: center;
+  }
+  .hire__more {
+    grid-template-columns: 1fr;
+  }
+  .hire__more img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+}
+.hire__more strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.hire__go {
+  display: block;
+  margin-top: 0.5rem;
+  color: #ffc045;
+  font-weight: 500;
+}
+.hire__close .work__link {
+  margin-top: 0;
+}
+@media (min-width: 900px) {
+  .reading__table {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+@media (min-width: 640px) {
+  .focus__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .services__tier {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    column-gap: 2rem;
+    padding: 1.5rem;
+  }
+  .services__plan {
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin: 0;
+  }
+}
+@media (min-width: 900px) {
+  .services__tiers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  .focus__list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 768px) {
+  .skills__top {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+  .skills__intro {
+    justify-self: end;
+  }
+  .encore__foot {
+    grid-template-columns: 7fr 5fr;
+  }
+  .finale__contact {
+    grid-template-columns: 6fr 6fr;
+  }
+  .manifesto__sheet {
+    grid-template-columns: 9fr 3fr;
+  }
+  .manifesto__sheet > .mono {
+    grid-column: 1 / -1;
+  }
+  .manifesto__stats {
+    grid-area: 2 / 2 / span 2 / 3;
+    align-content: end;
+  }
+}
+@media (min-width: 1024px) {
+  .time {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--gutter);
+  }
+  .time > .act__heading {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+  .time__list {
+    margin-top: 0;
+  }
+  .time__entry {
+    padding-left: 5rem;
+  }
+  .time__svg {
+    left: 0;
+  }
+}
+
+/* Held scenes. Must match `media.wide` in stagecraft.ts. */
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .manifesto {
+    height: 250vh;
+    padding-block: 0;
+  }
+  .manifesto__sheet {
+    position: sticky;
+    top: 3vh;
+    height: 94vh;
+    padding-block: 3rem 2.75rem;
+    grid-template-rows: auto 1fr auto;
+  }
+  .manifesto__statement {
+    align-self: center;
+  }
+
+  .pipe {
+    height: 640vh;
+  }
+  .pipe__stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 5rem var(--margin) 2.25rem;
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1rem var(--gutter);
+    overflow: clip;
+  }
+  .pipe__stage .act__heading {
+    grid-column: 1 / -1;
+  }
+  .pipe__stage .act__title {
+    max-width: none;
+    font-size: clamp(2rem, 3.4vw, 3.5rem);
+  }
+  .pipe__stage .nod {
+    position: absolute;
+    top: 5rem;
+    right: var(--margin);
+  }
+  .pipe__shared {
+    display: block;
+    align-self: center;
+    justify-self: center;
+    height: min(26rem, 52vh);
+    overflow: visible;
+  }
+  .pipe__own {
+    display: none;
+  }
+  .pipe__window {
+    align-self: center;
+    overflow: clip;
+  }
+  .pipe__track {
+    display: flex;
+    gap: 0;
+    width: 700%;
+    margin: 0;
+  }
+  .pipe__scene {
+    width: calc(100% / 7);
+    padding-right: 2rem;
+  }
+  .pipe__rail {
+    position: relative;
+    display: block;
+    grid-column: 1 / -1;
+    margin-right: 4.5rem; /* the way back to the top sits there */
+  }
+  .pipe__line {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #ede8df44;
+  }
+  .pipe__return {
+    position: absolute;
+    right: 7px;
+    bottom: calc(100% - 0.25rem);
+    left: 7px;
+    height: 1.5rem;
+    border: 2px dashed #ff5c5c;
+    border-bottom: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    clip-path: inset(0% 0% 0% 100%);
+  }
+  .pipe__return::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -7px;
+    border: 6px solid transparent;
+    border-top: 8px solid #ff5c5c;
+    border-bottom: 0;
+  }
+  .pipe__progress {
+    display: block;
+    height: 100%;
+    background: var(--color-bone);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  .pipe__nodes {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+  }
+  .pipe__nodes li {
+    color: var(--color-bone);
+  }
+  .pipe__nodes li::before {
+    content: '';
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin-bottom: 0.5rem;
+    border: 2px solid var(--scene);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--scene) calc(var(--on) * 100%), var(--color-ink));
+  }
+  /* Every dot sits at an even step, whatever the length of its word. */
+  .pipe__nodes li {
+    display: flex;
+    flex-direction: column;
+    width: 14px;
+    white-space: nowrap;
+  }
+  .pipe__nodes li::before {
+    flex: none;
+  }
+  .pipe__nodes li:last-child {
+    align-items: flex-end;
+  }
+
+  .work__stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 0;
+    overflow: clip;
+  }
+  .work__track {
+    display: flex;
+    align-items: center;
+    gap: 6vw;
+    width: max-content;
+    height: 100%;
+    padding: 0 8vw 0 var(--margin);
+  }
+  .work__track .act__heading {
+    width: 34vw;
+  }
+  /* Sized by height as well, so cover and text always fit one screen. */
+  .work__card {
+    width: min(56vw, calc((100vh - 21rem) * 1.6));
+  }
+  .work__facts {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 0 2rem;
+  }
+  .work__facts > .mono {
+    grid-column: 1 / -1;
+  }
+  .work__line {
+    grid-area: 2 / 2 / span 2 / 3;
+    margin: 0.5rem 0;
+  }
+  .work__facts .chips {
+    grid-column: 2;
+    grid-row: 4 / span 2;
+    align-self: start;
+    align-items: start;
+  }
+  .work__kind {
+    align-self: start;
+  }
+  .work__links {
+    grid-column: 1;
+    margin-top: 0.25rem;
+  }
+  .work__link {
+    margin-top: 0;
+  }
+}
+
+/* Short screens: the scene needs the height more than the tableau does. */
+@media (max-height: 820px) and (min-width: 1024px) {
+  .pipe__stage .nod,
+  .work__track .nod {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work__plan,
+  .toast,
+  .form__send {
+    transition-duration: 0.15s;
+  }
+}
+
+/* Short laptop screens: the manifesto still fits its sheet. Same scene as above. */
+@media (min-width: 1024px) and (min-height: 620px) and (max-height: 800px) and (prefers-reduced-motion: no-preference) {
+  .manifesto__sheet {
+    padding-block: 2.5rem 1.75rem;
+    row-gap: 0.75rem;
+  }
+  .manifesto .manifesto__statement {
+    font-size: min(5vw, 8.2vh);
+  }
+  .manifesto__sheet :is(p, dd, dt, a) {
+    line-height: 1.35;
+  }
+}
