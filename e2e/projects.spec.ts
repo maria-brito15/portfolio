@@ -112,6 +112,8 @@ test('the back button returns to the place left behind, however many projects la
   page,
 }) => {
   await page.goto('/en/projects');
+  // The saved HTML is swapped for the running page: wait for that before holding on to a link.
+  await expect(page.locator('#still')).toHaveCount(0);
   const link = page.getByRole('link', { name: /case study ?: ReColhe/ });
   await link.scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);

@@ -69,7 +69,7 @@ test('the side index names the acts, marks the current one and goes there', asyn
   const index = page.getByRole('navigation', { name: 'Acts on this page' });
   await index.getByRole('link', { name: 'Why hire me' }).click();
   await expect(index.locator('[aria-current]')).toHaveText('Why hire me', { timeout: 10_000 });
-  await expect(page.getByRole('heading', { name: 'Why hire me' })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Why you should hire me' })).toBeInViewport();
 });
 
 test('each reason to hire shows its own proof, and the close leads to About', async ({ page }) => {
