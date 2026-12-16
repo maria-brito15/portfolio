@@ -1,0 +1,12 @@
+function ordenarPorProximidadePonderada(
+  candidatos: CandidatoMatch[],
+): CandidatoMatch[] {
+  return candidatos
+    .map((candidato) => {
+      const peso = 1 / (candidato.distanciaKm + 0.5);
+      const chave = Math.pow(Math.random(), 1 / peso);
+      return { candidato, chave };
+    })
+    .sort((a, b) => b.chave - a.chave)
+    .map(({ candidato }) => candidato);
+}

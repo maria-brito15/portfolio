@@ -1,0 +1,6 @@
+export function contactLink(message: string): ContactLink {
+  const wa = buildWhatsAppUrl(message);
+  if (wa) return { href: wa, external: true };
+  if (hasInstagram) return { href: business.instagramUrl, external: true };
+  return { href: '#contato', external: false };
+}

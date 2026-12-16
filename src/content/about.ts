@@ -1,0 +1,167 @@
+/** Facts and voice come from Duda's résumé and profile text; nothing here is estimated. */
+export const about = {
+  label: { pt: 'Elenco / Quem é quem', en: 'The cast / Who’s who' },
+  title: { pt: 'Prazer, *Duda*.', en: 'Hi, I’m *Duda*.' },
+  photo: {
+    pt: 'Duda sorrindo, de óculos, cabelo ondulado na altura dos ombros e camiseta preta com detalhes em azul.',
+    en: 'Duda smiling, wearing glasses, with wavy shoulder-length hair and a black T-shirt with blue details.',
+  },
+  lead: {
+    pt: 'Estudo Engenharia de Software na PUC Minas e construo minha carreira no encontro entre arquitetura de software, system design, engenharia de produto e IA.',
+    en: 'I’m a Software Engineering student at PUC Minas, building my career where software architecture, system design, product engineering and AI meet.',
+  },
+  bio: [
+    {
+      pt: 'Quero aprender a projetar sistemas com intenção: entender o problema, pesar as decisões de arquitetura e construir o que o produto realmente precisa. Ainda falta muito para chegar lá, mas é exatamente esse destino que me move.',
+      en: 'I want to learn how to design systems with intention: understand the problem, weigh the architectural decisions, and build what the product actually needs. I’m still far from being an architect, but that’s exactly the destination that drives me.',
+    },
+    {
+      pt: 'Faço sistemas full-stack com foco em back-end, em Node.js, Java e TypeScript, e sites com Astro. Também gosto de chegar perto do hardware, com C/C++ e Arduino. Três princípios guiam o que faço: código que escala, documentar o que importa e nunca parar de aprender.',
+      en: 'I build full-stack systems with a back-end focus, in Node.js, Java and TypeScript, and websites with Astro. I also like getting close to the hardware, with C/C++ and Arduino. Three principles guide my work: write code that scales, document what matters, and never stop learning.',
+    },
+  ],
+  resume: { pt: 'Baixar currículo', en: 'Download résumé' },
+  contact: { pt: 'Falar comigo', en: 'Get in touch' },
+  pulls: {
+    title: { pt: 'O que me *atrai*', en: 'What pulls me *in*' },
+    items: [
+      {
+        name: { pt: 'IA e agentes', en: 'AI and agents' },
+        text: {
+          pt: 'como construir, orquestrar e trabalhar bem com eles',
+          en: 'how to build them, orchestrate them and work with them effectively',
+        },
+      },
+      {
+        name: { pt: 'SDD e arquitetura', en: 'SDD and architecture' },
+        text: {
+          pt: 'rastreabilidade do requisito à implementação e à validação',
+          en: 'traceability from requirements to implementation to validation',
+        },
+      },
+      {
+        name: { pt: 'Sistemas embarcados e automação', en: 'Embedded systems and automation' },
+        text: {
+          pt: 'software que conversa com o mundo físico',
+          en: 'software that talks to the physical world',
+        },
+      },
+      {
+        name: { pt: 'Gestão de projetos e processos', en: 'Project and process management' },
+        text: {
+          pt: 'como equipes planejam, decidem e entregam',
+          en: 'how teams plan, decide and deliver',
+        },
+      },
+      {
+        name: { pt: 'Pessoas e liderança técnica', en: 'People and technical leadership' },
+        text: {
+          pt: 'colaborar, ensinar e adaptar a linguagem técnica a cada público',
+          en: 'collaborating, teaching, and adapting technical language to each audience',
+        },
+      },
+    ],
+  },
+  work: {
+    title: { pt: 'Como eu *trabalho*', en: 'How I *work*' },
+    steps: [
+      {
+        name: { pt: 'A especificação vem primeiro', en: 'The specification comes first' },
+        text: {
+          pt: 'Requisitos e decisões ficam escritos antes da primeira linha, com o motivo de cada um.',
+          en: 'Requirements and decisions are written down before the first line, each with its reason.',
+        },
+      },
+      {
+        name: { pt: 'A IA executa, eu decido', en: 'AI does the typing, I decide' },
+        text: {
+          pt: 'Agentes trabalham a partir da especificação e uma pessoa aprova cada etapa.',
+          en: 'Agents work from the specification and a person approves each step.',
+        },
+      },
+      {
+        name: { pt: 'Prova antes de promessa', en: 'Proof before promises' },
+        text: {
+          pt: 'Se funciona, existe um teste que mostra.',
+          en: 'If it works, there is a test that shows it.',
+        },
+      },
+      {
+        name: { pt: 'Projeto é feito de gente', en: 'Projects are made of people' },
+        text: {
+          pt: 'No Reciclaki liderei a parte técnica e a gestão de um time de sete, e continuei programando.',
+          en: 'On Reciclaki I was tech lead and project manager of a team of seven, and I kept coding.',
+        },
+      },
+    ],
+  },
+  study: {
+    title: { pt: 'Formação e *idiomas*', en: 'Education and *languages*' },
+    place: 'PUC Minas',
+    degrees: [
+      {
+        name: { pt: 'Engenharia de Software', en: 'Software Engineering' },
+        period: { pt: '02/2026 até hoje', en: '02/2026 to now' },
+        stub: '2029',
+        stubNote: { pt: 'previsão', en: 'expected' },
+        color: '#FFC045',
+      },
+      {
+        name: { pt: 'Ciência da Computação', en: 'Computer Science' },
+        period: { pt: '01/2025 a 01/2026', en: '01/2025 to 01/2026' },
+        stub: '3',
+        stubNote: { pt: 'semestres', en: 'semesters' },
+        color: '#35A7FF',
+      },
+    ],
+    languages: [
+      { name: { pt: 'Português', en: 'Portuguese' }, level: { pt: 'nativo', en: 'native' } },
+      { name: { pt: 'Inglês', en: 'English' }, level: { pt: 'fluente', en: 'fluent' } },
+      { name: { pt: 'Francês', en: 'French' }, level: { pt: 'básico', en: 'basic' } },
+    ],
+    extrasTitle: { pt: 'Cursos e oficinas', en: 'Courses and workshops' },
+    extras: [
+      {
+        pt: 'Análise de dados com Python, Imersão Alura: pandas e matplotlib (2026)',
+        en: 'Data analysis with Python, Alura Immersion: pandas and matplotlib (2026)',
+      },
+      { pt: 'DevArt, desenvolvimento web (2026)', en: 'DevArt, web development (2026)' },
+      {
+        pt: 'Oficinas de programação competitiva, Cálculo II, matemática discreta e comunicação (2025)',
+        en: 'Workshops on competitive programming, Calculus II, discrete maths and communication (2025)',
+      },
+    ],
+  },
+  off: {
+    title: { pt: 'Fora do *palco*', en: 'Off *stage*' },
+    items: [
+      {
+        cue: { pt: 'Musicais', en: 'Musicals' },
+        text: {
+          pt: 'Hamilton e Wicked são os favoritos, e este site inteiro é culpa deles.',
+          en: 'Hamilton and Wicked are the favourites, and this whole site is their fault.',
+        },
+      },
+      {
+        cue: { pt: 'Café e arte', en: 'Coffee and art' },
+        text: { pt: 'O combustível, nessa ordem.', en: 'The fuel, in that order.' },
+      },
+      {
+        cue: { pt: 'Livros', en: 'Books' },
+        text: {
+          pt: 'A pilha de tecnologia cresce mais rápido do que eu leio.',
+          en: 'The tech pile grows faster than I can read.',
+        },
+        link: 'reading',
+      },
+      {
+        cue: { pt: 'Filmes', en: 'Films' },
+        text: {
+          pt: 'Tudo o que assisto vai para o diário.',
+          en: 'Everything I watch goes in the diary.',
+        },
+        link: 'watching',
+      },
+    ] as const,
+  },
+};

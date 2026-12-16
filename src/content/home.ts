@@ -1,0 +1,373 @@
+import type { Show } from '../canvas/gpgpu/tableaux';
+import type { Text } from '../lib/i18n';
+import { PROJECT_COUNT } from './repertoire';
+
+/** Small print under each act's tableau. Original wording; no lyrics are quoted. */
+export const nods: Record<Show, { title: string; line: Text }> = {
+  hamilton: {
+    title: 'Hamilton',
+    line: {
+      pt: 'escrever tudo, como quem tem pressa',
+      en: 'write it all down, there is a lot to do',
+    },
+  },
+  wicked: {
+    title: 'Wicked',
+    line: { pt: 'a engrenagem por trás da mágica', en: 'the machinery behind the magic' },
+  },
+  showman: {
+    title: 'The Greatest Showman',
+    line: { pt: 'respeitável público', en: 'ladies and gentlemen' },
+  },
+  heathers: {
+    title: 'Heathers',
+    line: { pt: 'cada grupo com a sua cor', en: 'every clique gets a colour' },
+  },
+  blonde: {
+    title: 'Legally Blonde',
+    line: { pt: 'parece fácil porque foi bem feito', en: 'looks easy because it was done well' },
+  },
+  woods: {
+    title: 'Into the Woods',
+    line: { pt: 'todo caminho leva a outro', en: 'every path leads to another' },
+  },
+  epic: {
+    title: 'EPIC: The Musical',
+    line: { pt: 'uma viagem, ilha por ilha', en: 'a voyage, island by island' },
+  },
+  mamma: {
+    title: 'Mamma Mia!',
+    line: { pt: 'você está na lista de convidados', en: 'you are on the guest list' },
+  },
+  lalaland: {
+    title: 'La La Land',
+    line: { pt: 'para quem sonha e constrói', en: 'for those who dream, and then build' },
+  },
+};
+
+/** "people & project management" is an interest here, not a job title. */
+export const focus = {
+  label: { pt: 'Ato I / O que me move', en: 'Act I / What moves me' },
+  title: { pt: 'Eu falaria disso por *horas*.', en: 'I could talk about this for *hours*.' },
+  see: { pt: 'Veja em', en: 'See it in' },
+  topics: [
+    {
+      title: { pt: 'Arquitetura de sistemas', en: 'System architecture' },
+      color: '#FF4F9E',
+      text: {
+        pt: 'Traçar os limites primeiro: um núcleo puro, adaptadores nas bordas e cada troca por escrito.',
+        en: 'Drawing the boundaries first: a pure core, adapters at the edges, and every trade-off in writing.',
+      },
+      proof: { id: 'juno', name: 'Juno' },
+    },
+    {
+      title: { pt: 'System design', en: 'System design' },
+      color: '#35A7FF',
+      text: {
+        pt: 'Como as peças se comportam no uso real: cache, filas, limites e o que acontece quando uma delas falha.',
+        en: 'How the pieces behave in real use: caches, queues, limits, and what happens when one of them fails.',
+      },
+      proof: { id: 'ecoshop', name: 'EcoShop' },
+    },
+    {
+      title: { pt: 'Engenharia aumentada por IA', en: 'AI-augmented engineering' },
+      color: '#8A5CFF',
+      text: {
+        pt: 'O assunto que mais me pega: agentes que partem de uma spec aprovada, com verificações e uma pessoa na decisão.',
+        en: 'The one I am most into: agents that start from an approved spec, with checks along the way and a person making the call.',
+      },
+      proof: { id: 'sammy', name: 'Sammy' },
+    },
+    {
+      title: { pt: 'Gestão de pessoas e projetos', en: 'People & project management' },
+      color: '#1FE08A',
+      text: {
+        pt: 'Transformar um objetivo em backlog, plano e um time que sabe qual é o próximo passo.',
+        en: 'Turning a goal into a backlog, a plan and a team that knows what comes next.',
+      },
+      proof: { id: 'reciclaki', name: 'Reciclaki' },
+    },
+  ],
+};
+
+export const services = {
+  label: { pt: 'Depois do show / Serviços', en: 'After the show / Services' },
+  title: { pt: 'Seu negócio no centro do *palco*.', en: 'Your business, centre *stage*.' },
+  intro: {
+    pt: 'Eu crio sites para negócios, de uma página simples a uma plataforma completa de e-commerce com painel de gestão. Começamos pelo que você precisa agora, e o resto pode crescer depois.',
+    en: 'I build websites for businesses, from a simple one-page site to a complete e-commerce platform with its own dashboard. We start with what you need now, and it can grow from there.',
+  },
+  tiers: [
+    {
+      id: 'page',
+      color: '#FFC045',
+      kind: { pt: 'SPA simples', en: 'Simple SPA' },
+      title: { pt: 'Site de uma página', en: 'One-page site' },
+      points: [
+        {
+          pt: 'Quem você é, o que faz e quanto custa',
+          en: 'Who you are, what you do and what it costs',
+        },
+        { pt: 'WhatsApp e Instagram a um toque', en: 'WhatsApp and Instagram one tap away' },
+        { pt: 'Pronto para o celular e para o Google', en: 'Ready for phones and for Google' },
+      ],
+    },
+    {
+      id: 'site',
+      color: '#FF4F9E',
+      kind: { pt: 'Várias páginas', en: 'Multi-page' },
+      title: { pt: 'Site completo', en: 'Full website' },
+      points: [
+        {
+          pt: 'Cardápio, galeria, catálogo ou agendamento',
+          en: 'Menu, gallery, catalog or booking',
+        },
+        { pt: 'Uma identidade visual só sua', en: 'A visual identity of your own' },
+        { pt: 'Conteúdo fácil de atualizar', en: 'Content that is easy to update' },
+      ],
+    },
+    {
+      id: 'shop',
+      color: '#1FE08A',
+      kind: { pt: 'Plataforma full-stack', en: 'Full-stack platform' },
+      title: { pt: 'E-commerce completo', en: 'Complete e-commerce' },
+      points: [
+        { pt: 'Loja com carrinho, pagamento e pedidos', en: 'Store with cart, payment and orders' },
+        {
+          pt: 'Painel para produtos, estoque e vendas',
+          en: 'Dashboard for products, stock and sales',
+        },
+        {
+          pt: 'Contas de clientes e integrações, se precisar',
+          en: 'Customer accounts and integrations, if needed',
+        },
+      ],
+    },
+  ],
+  live: { pt: 'Já em cartaz', en: 'Now showing' },
+  cta: { pt: 'Conte sobre o seu negócio', en: 'Tell me about your business' },
+};
+
+/** Section copy. TODO(duda): the manifesto and the pipeline texts are a first draft in your voice. */
+export const manifesto = {
+  label: { pt: 'Ato I / Manifesto', en: 'Act I / Manifesto' },
+  /** `*word*` is set in the italic accent. */
+  statement: {
+    pt: 'Eu transformo *especificações* em sistemas que se sustentam no mundo real.',
+    en: 'I turn *specifications* into systems that hold up in the real world.',
+  },
+  body: {
+    pt: 'Curso Engenharia de Software na PUC Minas e o que mais me interessa é arquitetura, system design e engenharia aumentada por IA, além das pessoas e dos projetos em volta. Escrevo a especificação primeiro, para que cada decisão tenha um motivo e cada requisito possa ser seguido até o código.',
+    en: 'I study Software Engineering at PUC Minas and care most about system architecture, system design and AI-augmented engineering, and about the people and projects around them. I write the spec first, so every decision has a reason and every requirement can be followed into the code.',
+  },
+  // TODO(duda): "years coding" was in the brief, but the old content has no start date for it.
+  stats: [
+    {
+      value: PROJECT_COUNT,
+      label: { pt: 'projetos no repertório', en: 'projects in the repertoire' },
+    },
+    { value: 23, label: { pt: 'jobs de CI passando no Juno', en: 'CI jobs passing on Juno' } },
+    {
+      value: 254,
+      label: { pt: 'testes de API passando no Juno', en: 'API tests passing on Juno' },
+    },
+  ],
+};
+
+export const pipeline = {
+  label: { pt: 'Ato II / Como eu construo', en: 'Act II / How I build' },
+  title: {
+    pt: 'Da *spec* ao sistema, e de novo.',
+    en: 'From *spec* to system, and again.',
+  },
+  stages: [
+    {
+      id: 'spec',
+      name: { pt: 'Spec', en: 'Spec' },
+      color: '#FFC045',
+      text: {
+        pt: 'O requisito vira uma especificação versionada antes de existir uma linha de código.',
+        en: 'The requirement becomes a versioned spec before a line of code exists.',
+      },
+      tools: ['Spec-Driven Development', 'Sammy'],
+    },
+    {
+      id: 'architecture',
+      name: { pt: 'Arquitetura de sistemas', en: 'Systems Architecture' },
+      short: { pt: 'Arquitetura', en: 'Architecture' },
+      color: '#FF4F9E',
+      text: {
+        pt: 'A estrutura fundamental: quais são os componentes, como se relacionam e que princípios os guiam. Cada decisão fica por escrito, com suas trocas.',
+        en: 'The fundamental structure: which components exist, how they relate and which principles guide them. Every decision is written down, with its trade-offs.',
+      },
+      tools: ['Clean Architecture', 'Domain-Driven Design', 'ADRs'],
+    },
+    {
+      id: 'design',
+      name: { pt: 'System Design', en: 'System Design' },
+      color: '#FF7A3D',
+      text: {
+        pt: 'Como o sistema funciona por dentro: por onde os dados passam, como os componentes conversam e o que acontece quando um deles falha.',
+        en: 'How the system works inside: where data travels, how components interact, and what happens when one of them fails.',
+      },
+      tools: ['PostgreSQL', 'Redis', 'Server-Sent Events', 'Docker'],
+    },
+    {
+      id: 'code',
+      name: { pt: 'Código', en: 'Code' },
+      color: '#8A5CFF',
+      text: {
+        pt: 'Agentes implementam o que a spec aprovada diz. As decisões continuam humanas.',
+        en: 'Agents implement what the approved spec says. The decisions stay human.',
+      },
+      tools: ['Claude Code', 'TypeScript', 'Java'],
+    },
+    {
+      id: 'tests',
+      name: { pt: 'Testes', en: 'Tests' },
+      color: '#35A7FF',
+      text: {
+        pt: 'As verificações falham de forma segura: sem evidência, não passa.',
+        en: 'Checks fail closed: no evidence, no pass.',
+      },
+      tools: ['JUnit 5', 'Playwright', 'Zod'],
+    },
+    {
+      id: 'ship',
+      name: { pt: 'Entrega', en: 'Ship' },
+      color: '#1FE08A',
+      text: {
+        pt: 'Contêiner, pipeline, produção. O mesmo caminho todas as vezes.',
+        en: 'Container, pipeline, production. The same path every time.',
+      },
+      tools: ['Docker', 'GitHub Actions'],
+    },
+    {
+      id: 'improve',
+      name: { pt: 'Melhorar', en: 'Improve' },
+      color: '#FF5C5C',
+      text: {
+        pt: 'Melhoria contínua: o que o uso, os testes e o feedback ensinam vira a próxima spec. E o ciclo recomeça.',
+        en: 'Continuous improvement: what usage, tests and feedback teach becomes the next spec. And the cycle starts again.',
+      },
+      tools: ['Feedback', 'Refactoring', 'Scrum'],
+    },
+  ],
+};
+
+export const work = {
+  label: { pt: 'Ato III / Trabalhos', en: 'Act III / Selected work' },
+  title: { pt: 'O *elenco* principal.', en: 'The leading *roles*.' },
+  note: {
+    pt: 'Estes são os que estão em desenvolvimento no momento. Há muitos outros projetos, e vale muito a pena dar uma olhada neles.',
+    en: 'These are the ones in development right now. There are many other projects, and they are well worth a look.',
+  },
+  others: { pt: 'Ver os outros {n}', en: 'See the other {n}' },
+  blueprint: { pt: 'Ver planta', en: 'See blueprint' },
+  set: { pt: 'Ver cenário', en: 'See the set' },
+  open: { pt: 'Ler o estudo de caso', en: 'Read the case study' },
+  active: { pt: 'Em desenvolvimento ativo', en: 'In active development' },
+  code: { pt: 'Código no GitHub', en: 'Code on GitHub' },
+  private: { pt: 'Repositório privado', en: 'Private repository' },
+};
+
+export const ensemble = {
+  label: { pt: 'Ato III / Repertório', en: 'Act III / Repertoire' },
+  title: { pt: 'E a *companhia* inteira.', en: 'And the full *company*.' },
+  note: {
+    pt: 'Este repertório nunca fecha de vez. De tempos em tempos volto a um projeto antigo para refatorar ou melhorar alguma coisa. Juno, Sammy e EcoShop estão em desenvolvimento ativo agora.',
+    en: 'This repertoire never really closes. From time to time I go back to an old project to refactor or improve it. Juno, Sammy and EcoShop are in active development right now.',
+  },
+  season: { pt: 'Passe da temporada', en: 'Season pass' },
+  all: { pt: 'Ver todos os projetos', en: 'See every project' },
+  admit: { pt: 'Entrada livre', en: 'Admit one' },
+  pieces: { pt: 'em cartaz', en: 'on the bill' },
+  live: { pt: 'Ver no ar', en: 'Live' },
+  code: { pt: 'Código', en: 'Code' },
+  private: { pt: 'Privado', en: 'Private' },
+};
+
+export const skills = {
+  label: { pt: 'Ato IV / Competências', en: 'Act IV / Capabilities' },
+  title: { pt: 'Cada habilidade, com *prova*.', en: 'Every skill, with *proof*.' },
+  body: {
+    pt: 'Escolha uma habilidade para ver onde ela foi usada, ou um projeto para ver do que ele é feito. Dá para arrastar.',
+    en: 'Pick a skill to see where it was used, or a project to see what it is made of. You can drag them, too.',
+  },
+  graph: { pt: 'Grafo', en: 'Graph' },
+  list: { pt: 'Lista', en: 'List' },
+  skill: { pt: 'Habilidade', en: 'Skill' },
+  usedIn: { pt: 'Usada em', en: 'Used in' },
+  none: { pt: 'Estudos e cursos', en: 'Studies and coursework' },
+};
+
+export const timeline = {
+  label: { pt: 'Ato V / Trajetória', en: 'Act V / Experience' },
+  title: { pt: 'Em *cena* até aqui.', en: 'On *stage* so far.' },
+};
+
+export const contact = {
+  label: { pt: 'Final / Contato', en: 'Finale / Contact' },
+  title: { pt: 'Vamos criar', en: 'Let’s build' },
+  egg: 'Spec OK',
+  copy: { pt: 'Copiar e-mail', en: 'Copy email' },
+  copied: { pt: 'Copiado ✓', en: 'Copied ✓' },
+  toast: { pt: 'E-mail copiado', en: 'Email copied' },
+  resume: { pt: 'Currículo', en: 'Résumé' },
+  formTitle: {
+    pt: 'Ou deixe um *bilhete* no camarim.',
+    en: 'Or leave a *note* at the stage door.',
+  },
+  name: { pt: 'Nome', en: 'Name' },
+  email: { pt: 'E-mail', en: 'Email' },
+  message: { pt: 'Mensagem', en: 'Message' },
+  send: { pt: 'Enviar', en: 'Send' },
+  sending: { pt: 'Enviando…', en: 'Sending…' },
+  sent: { pt: 'Enviado ✓', en: 'Sent ✓' },
+  opened: { pt: 'Abrindo seu e-mail…', en: 'Opening your email app…' },
+  failed: {
+    pt: 'Não foi possível enviar. Use o e-mail acima.',
+    en: 'That did not go through. Please use the email above.',
+  },
+  errors: {
+    name: { pt: 'Escreva seu nome.', en: 'Please add your name.' },
+    email: { pt: 'Confira o endereço de e-mail.', en: 'Please check the email address.' },
+    message: {
+      pt: 'Escreva pelo menos 10 caracteres.',
+      en: 'Please write at least 10 characters.',
+    },
+  },
+  built: { pt: 'Este site é feito com', en: 'This site is built with' },
+};
+
+/** How the site was made, told out loud right before the contact. */
+export const encore = {
+  label: { pt: 'Bastidores', en: 'Backstage' },
+  slug: { pt: 'Int. bastidores. Noite', en: 'Int. backstage. Night' },
+  action: {
+    pt: 'O palco fica vazio. Duda caminha até a beira, com o roteiro na mão.',
+    en: 'The stage empties. Duda walks to the edge, script in hand.',
+  },
+  cue: { pt: 'Duda', en: 'Duda' },
+  aside: { pt: '(para a plateia)', en: '(to the audience)' },
+  cut: { pt: 'digita o código', en: 'types the code' },
+  kept: { pt: 'escreve a especificação', en: 'writes the specification' },
+  exit: { pt: 'Corta para:', en: 'Cut to:' },
+  ask: { pt: 'Quer saber de uma coisa?', en: 'Wanna know something?' },
+  title: {
+    pt: 'Eu não toquei em *uma linha* de código deste site.',
+    en: 'I didn’t touch *one line* of code in this website.',
+  },
+  body: {
+    pt: 'Ele foi feito inteiramente por IA, a partir de especificação. Código virou commodity. O que vale é saber o que pedir, entender o que volta e ter uma pessoa que decide quando está certo.',
+    en: 'It was made entirely by AI, from specification. Code has become a commodity. What counts is knowing what to ask for, understanding what comes back, and a person deciding when it is right.',
+  },
+  credits: [
+    { what: { pt: 'Especificação', en: 'Specification' }, who: { pt: 'Duda', en: 'Duda' } },
+    { what: { pt: 'Código', en: 'Code' }, who: { pt: 'IA', en: 'AI' } },
+    {
+      what: { pt: 'Entendimento e aprovação', en: 'Understanding and approval' },
+      who: { pt: 'Duda', en: 'Duda' },
+    },
+  ],
+};
