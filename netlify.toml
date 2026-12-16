@@ -1,99 +1,26 @@
-# Configuração de publicação no Netlify (ver docs/DEPLOY.md).
+# SITE_URL: the public address once there is a domain; until then Netlify's own URL is used.
 [build]
-  command = "npm run build"
+  command = "npx playwright install chromium && npm run build"
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
-  # Os três IDs do EmailJS são públicos e ficam no JavaScript do site por
-  # projeto do SDK. Sem isto, o "secrets scanning" do Netlify poderia reprovar
-  # o build ao encontrá-los em dist/.
-  SECRETS_SCAN_OMIT_KEYS = "VITE_EMAILJS_SERVICE_ID,VITE_EMAILJS_TEMPLATE_ID,VITE_EMAILJS_PUBLIC_KEY"
+  NODE_VERSION = "24"
 
-[functions]
-  directory = "netlify/functions"
-
-# Sem regra "/* -> /index.html 200": o build grava um HTML por rota (projetos.html,
-# curriculo.html…) e a Netlify serve dist/404.html, com status 404 de verdade,
-# para qualquer endereço que não exista (antes, tudo respondia 200 = soft 404).
-
-# Cabeçalhos de segurança em todas as páginas.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-Frame-Options = "DENY"
 
-# JS e CSS do build levam hash no nome: cache de um ano, sem revalidar.
-[[headers]]
-  for = "/static/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-# Fonte hospedada no site: não muda sem trocar o nome do arquivo.
-[[headers]]
-  for = "/fonts/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-# Imagens fixas (sem hash): uma semana, depois revalidam.
+# File names change with their content, so these can be kept for a year.
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/cases/*"
+  for = "/fonts/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-# Endereços que não existem respondem 404 de verdade, na ordem abaixo (a primeira que casa vale) e
-# sem `force`: um arquivo que existe sempre vence. /en/ (com barra) vira /en; o resto de /en/ cai no
-# 404 em inglês; o resto do site, no 404 em português. Os HTMLs vêm do pré-render (spec 002, T4.2).
-[[redirects]]
-  from = "/en/"
-  to = "/en"
-  status = 301
-
-# Páginas que viraram seções do currículo (spec 007, T3.1, Q-D1): 301 sem `force`, antes do 404.
-[[redirects]]
-  from = "/sobre"
-  to = "/curriculo#sobre"
-  status = 301
-
-[[redirects]]
-  from = "/experiencias"
-  to = "/curriculo#experiencias"
-  status = 301
-
-[[redirects]]
-  from = "/habilidades"
-  to = "/curriculo#competencias"
-  status = 301
-
-[[redirects]]
-  from = "/en/about"
-  to = "/en/resume#sobre"
-  status = 301
-
-[[redirects]]
-  from = "/en/experience"
-  to = "/en/resume#experiencias"
-  status = 301
-
-[[redirects]]
-  from = "/en/skills"
-  to = "/en/resume#competencias"
-  status = 301
-
-[[redirects]]
-  from = "/en/*"
-  to = "/en/404.html"
-  status = 404
-
-[[redirects]]
-  from = "/*"
-  to = "/404.html"
-  status = 404
+    Cache-Control = "public, max-age=2592000"

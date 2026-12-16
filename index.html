@@ -2,46 +2,25 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fff7ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14181c" media="(prefers-color-scheme: dark)" />
-    <meta name="author" content="Maria Eduarda de Paula Brito" />
-    <!-- Tema e faixa de idioma antes do primeiro desenho (FR-005): scripts/seoPlugin.ts injeta aqui o
-         script de src/boot/boot.ts, síncrono e antes de qualquer CSS. O tema NÃO é fixado neste
-         arquivo: o script marca `data-theme` (a escolha gravada ou o sistema). -->
-    <!-- boot:script -->
-    <!-- Título, descrição, canonical, Open Graph, Twitter e JSON-LD: scripts/seoPlugin.ts
-         escreve este bloco por rota a partir de src/data/seo.ts. -->
-    <!-- seo:head -->
-    <!-- /seo:head -->
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A0A0C" />
+    <meta
+      name="description"
+      content="Maria Eduarda Brito, estudante de Engenharia de Software na PUC Minas. Arquitetura de software, sistemas full-stack e engenharia com IA guiada por especificação."
+    />
+    <title>Duda Brito · Da spec ao sistema</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
-      href="/fonts/ibm-plex-sans-latin-400.woff2"
+      href="/fonts/clash-display-600.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href="/fonts/ibm-plex-sans-latin-600.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/ibm-plex-mono-latin-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>
-    <!-- seo:body --><!-- /seo:body -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
