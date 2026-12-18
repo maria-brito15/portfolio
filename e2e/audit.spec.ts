@@ -9,7 +9,7 @@ test.describe('with the stage', () => {
   test('the text of the acts is on the page while the opening runs', async ({ page }) => {
     await page.goto('/en');
     await expect(page.locator('.hero__skip')).toBeVisible();
-    await expect(page.locator('main h2')).toHaveCount(14);
+    await expect(page.locator('main h2')).toHaveCount(15);
   });
 
   test('someone hiring can go straight to the audition', async ({ page }) => {
@@ -65,6 +65,8 @@ test.describe('still', () => {
   test('changing the language keeps the act', async ({ page }) => {
     test.skip(isPhone(), 'same link, one size is enough');
     await page.goto('/en#reading');
+    // The live acts replace the saved copy and settle first; until then the page is still moving.
+    await expect(page.locator('.acts-still')).toHaveCount(0, { timeout: 20_000 });
     await expect(page.locator('#reading')).toBeInViewport();
     await page.locator('.nav__end > .language').click();
     await expect(page).toHaveURL(/4173\/#reading$/);

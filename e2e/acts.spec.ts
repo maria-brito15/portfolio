@@ -27,6 +27,7 @@ test('every act is there, in order, with no sideways scroll', async ({ page }) =
     /From spec to system, and again/,
     /The leading roles/,
     /And the full company/,
+    /Backstage, by the numbers/,
     /Every skill, with proof/,
     /WebTech Network/,
     /On stage so far/,

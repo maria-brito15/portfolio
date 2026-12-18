@@ -32,6 +32,7 @@ test.describe('home in Portuguese', () => {
       /Da spec ao sistema/,
       /O elenco principal/,
       /companhia inteira/,
+      /Os bastidores/,
       /Cada habilidade/,
       /WebTech Network/,
       /Em cena/,
