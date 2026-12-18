@@ -2,7 +2,7 @@ import type { Text } from '../lib/i18n';
 
 /** Written from Duda's own description of the role, December 2026. */
 export const webtech = {
-  label: { pt: 'Ato V / Em cartaz agora', en: 'Act V / Now playing' },
+  label: { pt: 'Ato V / WebTech Network', en: 'Act V / WebTech Network' },
   title: { pt: 'WebTech *Network*.', en: 'WebTech *Network*.' },
   place: {
     pt: 'Projeto de extensão da PUC Minas, desde julho de 2026',

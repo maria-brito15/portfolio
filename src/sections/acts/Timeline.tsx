@@ -105,7 +105,7 @@ export function Timeline() {
   );
 
   return (
-    <section ref={root} className="time" aria-labelledby="timeline-title">
+    <section ref={root} id="experience" className="time" aria-labelledby="timeline-title">
       <ActHeading
         id="timeline-title"
         label={t(timeline.label)}
