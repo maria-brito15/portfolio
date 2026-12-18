@@ -48,8 +48,9 @@ const CALM_FRAME_MS = 1000 / 30;
 const calm = createStore(false);
 
 /**
- * Asks for frames: every display frame while something moves, half of them where only the lights
- * drift. Their haze moves too slowly for the difference to show, and the GPU does half the work.
+ * Where only the lights drift, the canvas waits to be asked and gets half the frames: the haze
+ * moves too slowly for the difference to show. Everywhere else it runs its own loop, untouched
+ * (asking for every frame from here made the speed check read a slow device and drop the stage).
  */
 function Pace() {
   const invalidate = useThree((state) => state.invalidate);
@@ -64,7 +65,7 @@ function Pace() {
         !flight.img &&
         planes.get().length === 0;
       calm.set(quiet);
-      if (!quiet || now - last >= CALM_FRAME_MS - 2) {
+      if (quiet && now - last >= CALM_FRAME_MS - 2) {
         last = now;
         invalidate();
       }
@@ -121,7 +122,7 @@ export default function Stage({ mode }: { mode: Exclude<RenderMode, 'static'> })
     <div className="stage" aria-hidden="true">
       <Canvas
         flat
-        frameloop={warm ? 'demand' : 'never'}
+        frameloop={!warm ? 'never' : quiet ? 'demand' : 'always'}
         dpr={lite ? 1 : [1, handheld ? 1.5 : 2]}
         camera={{ fov: 35, near: 10, far: 6000 }}
         gl={{ antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }}
