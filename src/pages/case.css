@@ -403,3 +403,15 @@
     }
   }
 }
+
+.case__trail {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-bone);
+}
+.case__trail a {
+  min-height: 1.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}

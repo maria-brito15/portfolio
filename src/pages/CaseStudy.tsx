@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { land } from '../components/transition/openCase';
 import { Active } from '../components/ui/Active';
 import { cases, type CaseStudy as Study } from '../content/cases';
@@ -8,7 +8,7 @@ import { featured, type Project } from '../content/projects';
 import { study as copy } from '../content/projectsPage';
 import { lastChange, online } from '../lib/online';
 import { nameOf } from '../content/names';
-import { t } from '../lib/i18n';
+import { routes, t } from '../lib/i18n';
 import { alreadyShown } from '../lib/served';
 import { useTitle } from '../lib/title';
 import { gsap, useGSAP } from '../motion/gsap';
@@ -84,6 +84,11 @@ function Hero({ project, study }: { project: Project; study: Study }) {
       <div className="case__shade" />
       <div className="inner__top" />
       <div className="case__intro">
+        <nav className="case__trail mono" aria-label={t({ pt: 'Você está em', en: 'You are in' })}>
+          <Link to={routes.projects}>{t({ pt: 'Projetos', en: 'Projects' })}</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{nameOf(project.name)}</span>
+        </nav>
         <h1 tabIndex={-1} className="case__title">
           {nameOf(project.name)}
         </h1>
@@ -132,7 +137,7 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 
 /** The body stands still on purpose: only the diagram moves, because there it explains something. */
 function Page({ project, study, next }: { project: Project; study: Study; next: Project }) {
-  useTitle(nameOf(project.name), t(project.line));
+  useTitle(`${nameOf(project.name)}: ${t(project.kind)}`, t(project.line));
   useRefreshOnResize();
   useInnerStage({
     left: project.color,
