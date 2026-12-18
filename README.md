@@ -33,7 +33,7 @@ Portfólio da Duda Brito, montado como um musical: a abertura, os atos, o elenco
 - Estante com o que já foi lido, o que está sendo lido e o que vem depois
 - Contato com validação, por EmailJS ou pelo programa de e-mail
 - Números do GitHub em Bastidores, atualizados por `npm run stats`
-- Acompanhamento diário dos repositórios (`npm run sync` e `npm run stats`, todo dia às 20h por um timer do systemd em `scripts/systemd/`), com rascunhos de texto que só entram com aprovação
+- Acompanhamento diário dos repositórios (`npm run sync` e `npm run stats`, todo dia às 20h por um timer do systemd em `scripts/systemd/`; os números novos são publicados sozinhos por `scripts/publish-data.mjs`), com rascunhos de texto que só entram com aprovação
 
 ## Tecnologias
 

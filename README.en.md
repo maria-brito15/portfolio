@@ -33,7 +33,7 @@ Duda Brito's portfolio, staged as a musical: the opening, the acts, the cast of 
 - A shelf of what has been read, what is being read and what comes next
 - Validated contact form, through EmailJS or the visitor's email program
 - GitHub numbers in Backstage, refreshed by `npm run stats`
-- Daily repository tracking (`npm run sync` and `npm run stats`, every day at 20:00 through a systemd timer in `scripts/systemd/`), with text drafts that only go in when approved
+- Daily repository tracking (`npm run sync` and `npm run stats`, every day at 20:00 through a systemd timer in `scripts/systemd/`; new numbers are published on their own by `scripts/publish-data.mjs`), with text drafts that only go in when approved
 
 ## Technologies
 
