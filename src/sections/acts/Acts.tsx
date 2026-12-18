@@ -5,6 +5,7 @@ import { ScrollTrigger } from '../../motion/scroll';
 import { useRefreshOnResize } from '../../motion/useRefreshOnResize';
 import '../../styles/shared.css';
 import './acts.css';
+import { Backstage } from './Backstage';
 import { Encore } from './Encore';
 import { Ensemble } from './Ensemble';
 import { Finale, Footer } from './Finale';
@@ -52,6 +53,7 @@ export default function Acts() {
       <Pipeline />
       <Work />
       <Ensemble />
+      <Backstage />
       <Skills />
       <WebTech />
       <Timeline />

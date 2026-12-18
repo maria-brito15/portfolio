@@ -73,6 +73,7 @@ Sem as chaves do EmailJS, o formulário abre o programa de e-mail com a mensagem
 | `npm run verify`  | Tipos, lint, formatação, testes, build e limite de JavaScript              |
 | `npm run e2e`     | Testes no navegador, acessibilidade e comparação visual em quatro larguras |
 | `npm run sync`    | Lê os repositórios e atualiza números, datas e links fora do ar            |
+| `npm run stats`   | Atualiza os números do GitHub mostrados em Bastidores (Ato III)            |
 | `npm run draft`   | O Claude escreve rascunhos para os projetos que mudaram                    |
 | `npm run approve` | Mostra cada rascunho, antes e depois, para aceitar ou descartar            |
 

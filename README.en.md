@@ -73,6 +73,7 @@ Without the EmailJS keys, the form opens the visitor's email program with the me
 | `npm run verify`  | Types, lint, formatting, tests, build and JavaScript budget       |
 | `npm run e2e`     | Browser tests, accessibility and visual comparison at four widths |
 | `npm run sync`    | Reads the repositories and updates numbers, dates and dead links  |
+| `npm run stats`   | Updates the GitHub numbers shown in Backstage (Act III)           |
 | `npm run draft`   | Claude drafts text for the projects that changed                  |
 | `npm run approve` | Shows each draft, before and after, to accept or drop             |
 
