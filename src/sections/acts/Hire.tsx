@@ -1,5 +1,8 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { scroller } from '../../lib/scroller';
+import { gsap, ScrollTrigger, useGSAP } from '../../motion/scroll';
+import { media } from '../../motion/stagecraft';
 import { Ticket } from '../../components/ui/Ticket';
 import { Accent } from '../../components/ui/Accent';
 import { hire as copy } from '../../content/hire';
@@ -28,6 +31,10 @@ function Proof({ reason, hidden }: { reason: Reason | undefined; hidden: boolean
 /** The closing argument: what a team looks for, and where to check that it is there. */
 export function Hire() {
   const root = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const trigger = useRef<ScrollTrigger | null>(null);
+  /** A reason that was clicked: the scroll glides there, and the ones on the way do not flash. */
+  const heading = useRef<number | null>(null);
   useLightCue(root, {
     left: '#FF4F9E',
     right: '#FFC045',
@@ -36,31 +43,100 @@ export function Hire() {
     boards: 0,
   });
   const [on, setOn] = useState(0);
+  const current = useRef(0);
+  const show = (i: number) => {
+    current.current = i;
+    setOn(i);
+  };
+  // Set while the scroll drives the board, which is every screen unless motion is reduced.
+  const [scrolling, setScrolling] = useState(false);
+  const count = copy.reasons.length;
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(media.motion, () => {
+        const el = track.current;
+        if (!el) return;
+        setScrolling(true);
+        trigger.current = ScrollTrigger.create({
+          trigger: el,
+          start: 'top top',
+          end: 'bottom bottom',
+          onUpdate: ({ progress }) => {
+            const exact = progress * count;
+            const i = Math.min(count - 1, Math.floor(exact));
+            el.style.setProperty('--fill', String(i === count - 1 ? 1 : exact - i));
+            if (heading.current !== null) {
+              if (heading.current !== i) return;
+              heading.current = null;
+            }
+            if (i !== current.current) show(i);
+          },
+        });
+        return () => {
+          trigger.current?.kill();
+          trigger.current = null;
+          setScrolling(false);
+        };
+      });
+    },
+    { scope: root },
+  );
+
+  /** With the scroll in charge, a click moves the page to that reason instead of fighting it. */
+  const choose = (i: number) => {
+    show(i);
+    const st = trigger.current;
+    if (!st) return;
+    const top = st.start + ((st.end - st.start) * (i + 0.5)) / count;
+    heading.current = i;
+    window.setTimeout(() => {
+      heading.current = null;
+    }, 1500);
+    if (scroller.lenis) scroller.lenis.scrollTo(top, { duration: 0.9 });
+    else window.scrollTo({ top, behavior: 'smooth' });
+  };
+
   return (
     <section ref={root} id="hire" className="hire" aria-labelledby="hire-title">
       <ActHeading id="hire-title" label={t(copy.label)} title={t(copy.title)} show="lalaland" />
-      <div className="hire__board">
-        <p className="hire__want">{t(copy.want)}</p>
-        <ul>
-          {copy.reasons.map(({ want, color, project }, i) => (
-            <li key={project.id} data-on={i === on ? '' : undefined} style={{ '--scene': color }}>
-              <button
-                type="button"
-                aria-expanded={i === on}
-                aria-controls={`proof-${project.id}`}
-                onClick={() => {
-                  setOn(i);
-                }}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === 'mouse') setOn(i);
-                }}
-              >
-                {t(want)}
-              </button>
-              <Proof reason={copy.reasons[i]} hidden={i !== on} />
-            </li>
-          ))}
-        </ul>
+      <div ref={track} className="hire__track" style={{ '--count': count }}>
+        <div className="hire__pin">
+          <div className="hire__board">
+            <p className="hire__want">{t(copy.want)}</p>
+            <p className="hire__hint mono">{t(scrolling ? copy.hint.scroll : copy.hint.tap)}</p>
+            <ul>
+              {copy.reasons.map(({ want, color, project }, i) => (
+                <li
+                  key={project.id}
+                  data-on={i === on ? '' : undefined}
+                  style={{ '--scene': color }}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={i === on}
+                    aria-controls={`proof-${project.id}`}
+                    onClick={() => {
+                      choose(i);
+                    }}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === 'mouse' && !trigger.current) show(i);
+                    }}
+                  >
+                    <span className="hire__n mono" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="hire__words">
+                      {t(want)}
+                      <span className="hire__plus" aria-hidden="true" />
+                    </span>
+                  </button>
+                  <Proof reason={copy.reasons[i]} hidden={i !== on} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
       <div className="hire__close">
         <div>

@@ -17,6 +17,16 @@ export const hire = {
   label: { pt: 'Ato VIII / A audição', en: 'Act VIII / The audition' },
   title: { pt: 'Por que me *contratar*.', en: 'Why you should *hire* me.' },
   want: { pt: 'Você procura alguém que', en: 'You want someone who' },
+  hint: {
+    scroll: {
+      pt: 'Cada item é uma prova: role para ver uma por uma, ou toque em um item para ir direto.',
+      en: 'Each one comes with proof: keep scrolling to see them in turn, or tap one to jump to it.',
+    },
+    tap: {
+      pt: 'Cada item é uma prova: toque em um item para ver a sua.',
+      en: 'Each one comes with proof: tap one to see it.',
+    },
+  },
   ticket: { pt: 'Audição', en: 'Audition' },
   see: { pt: 'Veja em', en: 'See it in' },
   reasons: [
