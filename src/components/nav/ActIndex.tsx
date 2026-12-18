@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { acts, actsLabel } from '../../content/acts';
+import { actOnScreen } from '../../lib/actOnScreen';
 import { t } from '../../lib/i18n';
 import { glideTo } from '../ui/glideTo';
 
@@ -8,25 +9,26 @@ import { glideTo } from '../ui/glideTo';
 export function ActIndex() {
   const navigate = useNavigate();
   const [now, setNow] = useState('');
+  // Esc folds the names away, so whatever they cover can be read. Leaving makes it ready again.
+  const [shut, setShut] = useState(false);
   useEffect(() => {
     let frame = 0;
     const look = () => {
       frame = 0;
-      let found = '';
-      for (const { id } of acts) {
-        const el = document.getElementById(id);
-        if (!el || el.getBoundingClientRect().top > window.innerHeight * 0.4) break;
-        found = id;
-      }
-      setNow(found);
+      setNow(actOnScreen());
     };
     const ask = () => {
       frame ||= requestAnimationFrame(look);
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShut(true);
+    };
     ask();
+    window.addEventListener('keydown', onKey);
     window.addEventListener('scroll', ask, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener('keydown', onKey);
       window.removeEventListener('scroll', ask);
     };
   }, []);
@@ -35,7 +37,14 @@ export function ActIndex() {
       className="index-rail"
       aria-label={t(actsLabel)}
       data-on={now ? '' : undefined}
+      data-shut={shut ? '' : undefined}
       inert={!now}
+      onPointerEnter={() => {
+        setShut(false);
+      }}
+      onFocus={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setShut(false);
+      }}
     >
       <ol>
         {acts.map(({ id, name }) => (

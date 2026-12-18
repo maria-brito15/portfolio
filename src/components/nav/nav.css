@@ -347,15 +347,15 @@ html.has-cursor .menu :is(a, button, a *, button *) {
   opacity: 0;
   transition: opacity 0.2s;
 }
-.index-rail:is(:hover, :focus-within)::before {
+.index-rail:not([data-shut]):is(:hover, :focus-within)::before {
   opacity: 1;
 }
-.index-rail:is(:hover, :focus-within) a {
+.index-rail:not([data-shut]):is(:hover, :focus-within) a {
   grid-template-columns: 1.5rem 1fr;
   min-height: 2.375rem;
   padding: 0 1.5rem 0 1.25rem;
 }
-.index-rail:is(:hover, :focus-within) .index-rail__name {
+.index-rail:not([data-shut]):is(:hover, :focus-within) .index-rail__name {
   padding-left: 0.875rem;
   opacity: 1;
 }

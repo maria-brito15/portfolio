@@ -10,6 +10,12 @@
     font-size: 100%;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
+    /* Whatever gets the focus stops clear of the bar above and the button below. */
+    scroll-padding: 5.5rem 0 5rem;
+  }
+  /* Acts have their own space at the top: they are shown from their very edge. */
+  main section[id] {
+    scroll-margin-top: -5.5rem;
   }
   body {
     font-size: 1.25rem;
@@ -126,6 +132,8 @@ html.lenis body {
   content-visibility: auto;
   contain-intrinsic-size: auto 100vh;
 }
+
+/* A ring that follows the pointer. The system's own pointer stays, at the size each person set. */
 .cursor {
   position: fixed;
   inset: 0 auto auto 0;
