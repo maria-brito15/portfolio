@@ -53,6 +53,12 @@ test('stats count up to the real numbers', async ({ page }) => {
 test('a book opens its synopsis', async ({ page }) => {
   await open(page);
   const book = page.getByRole('button', { name: /Clean Architecture/ });
+  // Phones show one shelf at a time: that book waits in the queue.
+  if (isPhone()) {
+    const tab = page.getByRole('button', { name: /In the queue/ });
+    await tab.scrollIntoViewIfNeeded();
+    await tab.tap();
+  }
   await book.scrollIntoViewIfNeeded();
   if (isPhone()) await book.tap();
   else await book.hover();
@@ -63,7 +69,7 @@ test('a book opens its synopsis', async ({ page }) => {
 });
 
 test('the side index names the acts, marks the current one and goes there', async ({ page }) => {
-  test.skip(isPhone(), 'the menu lists the acts there');
+  test.skip(isPhone(), 'phones have the act bar instead, checked with the pocket edition');
   await open(page);
   // It only shows once the opening is behind.
   await page.locator('#manifesto').evaluate((el) => el.scrollIntoView());
@@ -185,14 +191,27 @@ const scrollThrough = (page: Page, selector: string, share: number) =>
     window.scrollTo(0, top + (el.scrollHeight - window.innerHeight) * k);
   }, share);
 
-test('Act II holds still and moves through its scenes as the page scrolls', async ({ page }) => {
+test('Act II moves through its scenes: held by the scroll, or swiped on a phone', async ({
+  page,
+}) => {
   await open(page);
-  const stage = page.locator('.pipe__stage');
   const left = () =>
     page
       .locator('.pipe__scene')
       .first()
       .evaluate((el) => el.getBoundingClientRect().left);
+  const drawing = () => page.locator('.pipe__shared path').getAttribute('d');
+  if (isPhone()) {
+    await page.locator('#how').scrollIntoViewIfNeeded();
+    const first = await drawing();
+    await page.locator('.pipe__window').evaluate((el) => {
+      el.scrollTo({ left: el.clientWidth * 3 });
+    });
+    await expect.poll(left).toBeLessThan(-300);
+    await expect.poll(drawing).not.toBe(first);
+    return;
+  }
+  const stage = page.locator('.pipe__stage');
   await scrollThrough(page, '.pipe', 0.02);
   await expect(stage).toBeInViewport({ ratio: 0.9 });
   const start = await left();
@@ -201,17 +220,46 @@ test('Act II holds still and moves through its scenes as the page scrolls', asyn
   await expect.poll(left).toBeLessThan(start - 100);
 });
 
-test('the reasons to hire take turns as the page scrolls', async ({ page }) => {
+test('the reasons to hire take turns: with the scroll, or on their own on a phone', async ({
+  page,
+}) => {
   await open(page);
   const current = () =>
     page
       .locator('.hire__board li')
       .evaluateAll((items) => items.findIndex((li) => li.hasAttribute('data-on')));
+  if (isPhone()) {
+    await page.locator('.hire__board').scrollIntoViewIfNeeded();
+    await expect.poll(current, { timeout: 10_000 }).toBeGreaterThanOrEqual(1);
+    await page.locator('.hire__board li button').nth(3).click();
+    await expect.poll(current).toBe(3);
+    return;
+  }
   await scrollThrough(page, '.hire__track', 0.02);
   await expect.poll(current).toBe(0);
   await scrollThrough(page, '.hire__track', 0.75);
   await expect.poll(current).toBeGreaterThanOrEqual(3);
   await expect(page.locator('.hire__pin')).toBeInViewport({ ratio: 0.9 });
+});
+
+test('phones get the pocket edition, and say so once', async ({ page }) => {
+  test.skip(!isPhone(), 'phones only');
+  await open(page);
+  const notice = page.getByRole('complementary', { name: 'Pocket edition' });
+  await expect(notice).toBeVisible();
+  await page.locator('#manifesto').evaluate((el) => {
+    el.scrollIntoView();
+  });
+  await expect(page.locator('.index-rail')).toBeInViewport();
+  // The leading roles are a deck swiped sideways, not a column.
+  const cards = page.locator('.work__card');
+  await page.locator('#work').scrollIntoViewIfNeeded();
+  expect(await cards.nth(1).evaluate((el) => el.getBoundingClientRect().left)).toBeGreaterThan(200);
+  await notice.getByRole('button', { name: 'Got it' }).click();
+  await expect(notice).toHaveCount(0);
+  await page.reload();
+  await open(page);
+  await expect(notice).toHaveCount(0);
 });
 
 test('Backstage counts up to the numbers GitHub gave, month by month', async ({ page }) => {
