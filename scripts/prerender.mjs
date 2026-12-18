@@ -6,11 +6,14 @@ import { dirname } from 'node:path';
 import { chromium } from '@playwright/test';
 import { preview } from 'vite';
 import { heroCopy } from '../src/content/hero.ts';
+import { profile } from '../src/content/profile.ts';
 import { featured } from '../src/content/projects.ts';
 import { dur, opening } from '../src/motion/tokens.ts';
 
 // One file per address (`sobre.html`, not `sobre/index.html`): no redirect to a trailing slash.
 const site = (process.env.SITE_URL ?? process.env.URL ?? '').replace(/\/$/, '');
+if (!site && process.env.CI)
+  throw new Error('SITE_URL is not set: a published site needs its own address in its pages.');
 const ids = featured.map(({ id }) => id);
 /** One entry per page, with its address in each language. */
 const pages = [
@@ -53,6 +56,69 @@ const splash = (lang) =>
     .map((line) => `<p>${escape(line[lang]).replace(/\*(.+?)\*/g, '<em>$1</em>')}</p>`)
     .join('')}</div>`;
 
+/** What the page is about, for search engines. Only what the page itself says. */
+const facts = (entry, lang, title, description) => {
+  const url = `${site}${entry[lang]}`;
+  const person = {
+    '@type': 'Person',
+    '@id': `${site}/#duda`,
+    name: 'Maria Eduarda Brito',
+    alternateName: 'Duda Brito',
+    url: `${site}/`,
+    sameAs: [profile.github, profile.linkedin],
+  };
+  const page = { name: title, description, url, inLanguage: lang === 'pt' ? 'pt-BR' : 'en' };
+  const [, projects] = pages;
+  const graph =
+    entry.name === 'home'
+      ? [
+          { '@type': 'WebSite', ...page, name: 'Duda Brito', author: { '@id': person['@id'] } },
+          person,
+        ]
+      : entry.name === 'about'
+        ? [{ '@type': 'ProfilePage', ...page, mainEntity: person }]
+        : entry.name === 'projects'
+          ? [{ '@type': 'CollectionPage', ...page, author: person }]
+          : [
+              { '@type': 'WebPage', ...page, author: person },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  [lang === 'pt' ? 'Projetos' : 'Projects', projects[lang]],
+                  [title.split(':')[0], entry[lang]],
+                ].map(([name, path], i) => ({
+                  '@type': 'ListItem',
+                  position: i + 1,
+                  name,
+                  item: `${site}${path}`,
+                })),
+              },
+            ];
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  return `<script type="application/ld+json">${json.replaceAll('<', '\\u003c')}</script>`;
+};
+
+/**
+ * The scripts a page waits for before it can answer, all asked for at once. Left alone, the browser
+ * only finds each one after running the one before it. Low priority: the words and the main
+ * picture of the page still come first.
+ */
+const manifest = JSON.parse(readFileSync('dist/.vite/manifest.json', 'utf8'));
+const needs = (...keys) => {
+  const found = new Set();
+  const visit = (key) => {
+    const { file, imports = [] } = manifest[key];
+    if (found.has(file)) return;
+    found.add(file);
+    imports.forEach(visit);
+  };
+  keys.forEach(visit);
+  found.delete(manifest['index.html'].file); // the page asks for this one itself
+  return [...found].filter((file) => file.endsWith('.js'));
+};
+const views = { home: 'Home', projects: 'Projects', 404: 'NotFound' };
+const pageOf = ({ name }) => `src/pages/${views[name] ?? 'CaseStudy'}.tsx`;
+
 const results = [];
 for (const entry of pages)
   for (const lang of ['pt', 'en']) {
@@ -68,7 +134,7 @@ for (const entry of pages)
     const { title, description, body, styles } = await page.evaluate(() => {
       // Things that only make sense while the app is running.
       for (const el of document.querySelectorAll(
-        '.columns, .grain, .graph, dialog, .top, #root script',
+        '.columns, .grain, .graph, .menu__preview, .top, #root script',
       ))
         el.remove();
       for (const el of document.querySelectorAll('.nod canvas')) el.remove();
@@ -89,21 +155,35 @@ for (const entry of pages)
       ...styles
         .filter((href) => !shell.includes(href))
         .map((href) => `<link rel="stylesheet" crossorigin href="${href}" />`),
+      // Not on the about page, which opens on a portrait that needs the connection for itself.
+      ...(entry.name === 'about' ? [] : needs(pageOf(entry), 'src/components/nav/Nav.tsx')).map(
+        (file) => `<link rel="modulepreload" fetchpriority="low" crossorigin href="/${file}" />`,
+      ),
+      // The greeting is set in this one: it must not change shape while being read.
+      entry.name === 'home' &&
+        '<link rel="preload" href="/fonts/clash-display-500.woff2" as="font" type="font/woff2" crossorigin />',
       entry.hidden && '<meta name="robots" content="noindex" />',
       !entry.hidden && `<meta property="og:title" content="${escape(title)}" />`,
       !entry.hidden && `<meta property="og:description" content="${escape(description)}" />`,
       !entry.hidden && '<meta property="og:type" content="website" />',
       !entry.hidden &&
         `<meta property="og:locale" content="${lang === 'pt' ? 'pt_BR' : 'en_US'}" />`,
+      !entry.hidden &&
+        `<meta property="og:locale:alternate" content="${lang === 'pt' ? 'en_US' : 'pt_BR'}" />`,
+      !entry.hidden && '<meta property="og:site_name" content="Duda Brito" />',
       !entry.hidden && '<meta name="twitter:card" content="summary_large_image" />',
       ...(site && !entry.hidden
         ? [
             `<meta property="og:image" content="${site}/og/${lang}-${entry.name}.jpg" />`,
+            '<meta property="og:image:width" content="1200" />',
+            '<meta property="og:image:height" content="630" />',
+            `<meta property="og:image:alt" content="${escape(title)}" />`,
             `<meta property="og:url" content="${site}${entry[lang]}" />`,
             `<link rel="canonical" href="${site}${entry[lang]}" />`,
             `<link rel="alternate" hreflang="pt-BR" href="${site}${entry.pt}" />`,
             `<link rel="alternate" hreflang="en" href="${site}${entry.en}" />`,
             `<link rel="alternate" hreflang="x-default" href="${site}${entry.pt}" />`,
+            facts(entry, lang, title, description),
           ]
         : []),
       // Until the app takes over, sections below the first screen wait to be laid out.

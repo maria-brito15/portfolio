@@ -59,10 +59,10 @@ npm run dev                       # http://localhost:5173
 
 ### Environment variables
 
-| Variable                                                                         | Description                                                                                            |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `SITE_URL`                                                                       | Public address. Without it, Netlify's `URL` is used. Needed for share images, hreflang and the sitemap |
-| `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` | Sending the form, optional                                                                             |
+| Variable                                                                         | Description                                                                                                                                                        |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SITE_URL`                                                                       | Public address. Without it, Netlify's `URL` is used. Needed for share images, hreflang, structured data and the sitemap. With `CI` set, the build fails without it |
+| `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` | Sending the form, optional                                                                                                                                         |
 
 Without the EmailJS keys, the form opens the visitor's email program with the message ready.
 

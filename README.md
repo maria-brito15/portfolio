@@ -59,10 +59,10 @@ npm run dev                       # http://localhost:5173
 
 ### Variáveis de ambiente
 
-| Variável                                                                         | Descrição                                                                                                           |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `SITE_URL`                                                                       | Endereço público. Sem ela, vale a `URL` do Netlify. Necessária para imagens de compartilhamento, hreflang e sitemap |
-| `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` | Envio do formulário, opcional                                                                                       |
+| Variável                                                                         | Descrição                                                                                                                                                                         |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`                                                                       | Endereço público. Sem ela, vale a `URL` do Netlify. Necessária para imagens de compartilhamento, hreflang, dados estruturados e sitemap. Com `CI` definido, o build falha sem ela |
+| `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` | Envio do formulário, opcional                                                                                                                                                     |
 
 Sem as chaves do EmailJS, o formulário abre o programa de e-mail com a mensagem pronta.
 

@@ -1,3 +1,11 @@
+# Addresses typed in the other language's words.
+/projects        /projetos            301
+/projects/*      /projetos/:splat     301
+/about           /sobre               301
+/en/projetos     /en/projects         301
+/en/projetos/*   /en/projects/:splat  301
+/en/sobre        /en/about            301
+
 # Unknown addresses get the page in the right language, with a real 404 status.
 /en/*  /en/404.html  404
 /*     /404.html     404

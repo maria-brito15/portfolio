@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { t } from './i18n';
 
 const SITE = t({
-  pt: 'Duda Brito · Da spec ao sistema',
-  en: 'Duda Brito · From spec to system',
+  pt: 'Duda Brito · Engenharia de software, sistemas e IA',
+  en: 'Duda Brito · Software engineering, systems and AI',
 });
 const ABOUT = t({
   pt: 'Maria Eduarda Brito, estudante de Engenharia de Software na PUC Minas. Arquitetura de software, sistemas full-stack e engenharia com IA guiada por especificação.',
