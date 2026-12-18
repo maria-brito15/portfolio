@@ -11,10 +11,11 @@
   min-height: 100svh;
 }
 .index > .act__heading {
-  margin-top: clamp(3rem, 9vh, 7rem);
+  margin-top: clamp(2rem, 5vh, 4rem);
 }
 .index .act__title {
-  font-size: clamp(2.75rem, 8vw, 8rem);
+  max-width: 20ch;
+  font-size: clamp(2.75rem, 5vw, 5.5rem);
 }
 .index__intro {
   max-width: 36rem;
@@ -23,7 +24,7 @@
 .index__controls {
   display: grid;
   gap: 1rem;
-  margin: 3rem 0 2rem;
+  margin: 2rem 0;
 }
 .index__filters {
   display: flex;
@@ -56,8 +57,22 @@
 .index__bar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  margin-top: 0.5rem;
+  gap: 0.5rem 1rem;
+}
+.index__clear {
+  min-height: 2.75rem;
+  margin-right: auto;
+  padding: 0 1rem;
+  border-radius: 99px;
+  background: var(--color-signal);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.index__none .index__clear {
+  margin-top: 1rem;
 }
 .index__none {
   padding: 3rem 0;

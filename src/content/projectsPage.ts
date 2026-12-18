@@ -18,6 +18,12 @@ export const index = {
   stack: { pt: 'Tecnologias', en: 'Stack' },
   year: { pt: 'Ano', en: 'Year' },
   links: { pt: 'Links', en: 'Links' },
+  /** For search results and link previews */
+  summary: {
+    pt: 'Todos os projetos de Duda Brito: engenharia com agentes de IA, plataformas full-stack, APIs, sites para negócios e hardware, com código e estudos de caso.',
+    en: 'Every project by Duda Brito: engineering with AI agents, full-stack platforms, APIs, business websites and hardware, with code and case studies.',
+  },
+  clear: { pt: 'Limpar filtros', en: 'Clear filters' },
   count: { pt: 'projetos', en: 'projects' },
   none: {
     pt: 'Nenhum projeto com essa combinação. Tente tirar um dos filtros.',

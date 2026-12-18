@@ -265,18 +265,19 @@ export function Projects() {
   const group = params.get('type') ?? '';
   const tech = params.get('tech') ?? '';
   const view = params.get('view') === 'list' ? 'list' : 'grid';
-  const set = (name: string, value: string) => {
+  const set = (name: string, value: string, also?: string) => {
     setParams(
       (now) => {
         const next = new URLSearchParams(now);
         if (value) next.set(name, value);
         else next.delete(name);
+        if (also) next.delete(also);
         return next;
       },
       { replace: true, preventScrollReset: true },
     );
   };
-  useTitle(t(copy.all), t(copy.intro));
+  useTitle(t(copy.all), t(copy.summary));
   useRefreshOnResize();
   useInnerStage({ left: '#8A5CFF', right: '#35A7FF', follow: '#FFC045', level: 0.4, boards: 0 });
 
@@ -284,6 +285,17 @@ export function Projects() {
     (entry) => (!group || entry.group === group) && (!tech || entry.stack.includes(tech)),
   );
   const announced = useDeferredValue(shown.length);
+  const clear = (group || tech) && (
+    <button
+      type="button"
+      className="index__clear"
+      onClick={() => {
+        set('type', '', 'tech');
+      }}
+    >
+      {t(copy.clear)} <span aria-hidden="true">✕</span>
+    </button>
+  );
 
   return (
     <div className="index">
@@ -297,6 +309,26 @@ export function Projects() {
       />
       <p className="index__intro">{t(copy.intro)}</p>
       <div className="index__controls">
+        <div className="index__bar">
+          <p role="status">
+            {announced} {t(copy.count)}
+          </p>
+          {shown.length > 0 && clear}
+          <div className="toggle mono" role="group" aria-label={t(copy.view)}>
+            {(['grid', 'list'] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={view === id}
+                onClick={() => {
+                  set('view', id === 'grid' ? '' : id);
+                }}
+              >
+                {t(copy[id])}
+              </button>
+            ))}
+          </div>
+        </div>
         <Filters
           label={t(copy.type)}
           options={repertoire.map(({ id, title }) => ({ id, name: t(title) }))}
@@ -313,27 +345,13 @@ export function Projects() {
             set('tech', id);
           }}
         />
-        <div className="index__bar">
-          <p role="status">
-            {announced} {t(copy.count)}
-          </p>
-          <div className="toggle mono" role="group" aria-label={t(copy.view)}>
-            {(['grid', 'list'] as const).map((id) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={view === id}
-                onClick={() => {
-                  set('view', id === 'grid' ? '' : id);
-                }}
-              >
-                {t(copy[id])}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
-      {shown.length === 0 && <p className="index__none">{t(copy.none)}</p>}
+      {shown.length === 0 && (
+        <div className="index__none">
+          <p>{t(copy.none)}</p>
+          {clear}
+        </div>
+      )}
       {view === 'grid' ? (
         <Grid shown={new Set(shown.map(({ name }) => name))} />
       ) : (
