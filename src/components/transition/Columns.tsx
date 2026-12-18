@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useBlocker, useLocation, useNavigationType } from 'react-router';
 import { isHandheld, prefersReducedMotion } from '../../lib/renderMode';
 import { cover, coverNow, isCovered, lift, menuOpen } from './columns';
-import { isFlying } from './openCase';
+import { isFlying } from './flying';
 
 /** If a page never arrives, the visitor gets the old one back. */
 const PATIENCE = 6000;

@@ -98,7 +98,7 @@ e2e/              # browser tests
 - **Three modes.** `full`, `lite` (up to 4 cores) and `static` (reduced motion, data saving or no WebGL). In `static`, three.js is not even downloaded.
 - **Content without JavaScript.** Every page is saved as HTML after the build, in both languages.
 - **Nothing made up.** Every number has a source, and what is missing becomes `TODO(duda)`.
-- **A weight limit.** The build fails if the initial JavaScript goes over 150 KB.
+- **A weight limit.** The build fails if the initial JavaScript goes over 145 KB.
 
 ## Publishing
 

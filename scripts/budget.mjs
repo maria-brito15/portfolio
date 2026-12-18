@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
-const LIMIT_KB = 150;
+const LIMIT_KB = 145;
 const manifest = JSON.parse(readFileSync('dist/.vite/manifest.json', 'utf8'));
 const seen = new Set();
 const visit = (key) => {

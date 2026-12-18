@@ -6,6 +6,7 @@ import { prefersReducedMotion } from '../../lib/renderMode';
 import { routes, toRoute } from '../../lib/i18n';
 import { scroller } from '../../lib/scroller';
 import { gsap } from '../../motion/gsap';
+import { inFlight, isFlying } from './flying';
 
 gsap.registerPlugin(Flip);
 
@@ -13,10 +14,7 @@ gsap.registerPlugin(Flip);
 const MOVE = 1.1;
 const RATIO = 1.6;
 
-let current: { finish: () => void } | null = null;
-
-/** A cover is already on its way to another page. */
-export const isFlying = () => current !== null;
+export { isFlying };
 
 const page = () => document.getElementById('main');
 
@@ -91,8 +89,8 @@ export function openCase(
   if (!plain || !img || prefersReducedMotion()) return;
   const box = img.getBoundingClientRect();
   const visible = box.bottom > 0 && box.top < window.innerHeight && box.width > 0;
-  if (!visible || current) {
-    if (current) e.preventDefault();
+  if (!visible || inFlight.current) {
+    if (inFlight.current) e.preventDefault();
     return;
   }
   e.preventDefault();
@@ -106,28 +104,28 @@ export function openCase(
   const main = page();
   gsap.to(main, { opacity: 0, duration: MOVE / 3, ease: 'power2.out' });
   const finish = () => {
-    if (!current) return;
-    current = null;
+    if (!inFlight.current) return;
+    inFlight.current = null;
     gsap.killTweensOf([main, flight]);
     gsap.set(main, { clearProps: 'opacity' });
     clear();
     scroller.lenis?.start();
   };
-  current = { finish };
-  const mine = current;
+  inFlight.current = { finish };
+  const mine = inFlight.current;
   void move.then(() => {
     void navigate(to);
     // The new page normally calls `land`. If it never came up, give the stage back. This cannot
     // wait for the navigation: one that gets interrupted never reports back.
     window.setTimeout(() => {
-      if (current === mine) finish();
+      if (inFlight.current === mine) finish();
     }, 2500);
   });
 }
 
 /** The new page's hero picture takes over from the one that flew in. */
 export function land(img: HTMLImageElement | null) {
-  const flying = current;
+  const flying = inFlight.current;
   if (!flying || !img) return;
   gsap.killTweensOf(page());
   gsap.set(page(), { clearProps: 'opacity' });
