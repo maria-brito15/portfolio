@@ -76,7 +76,8 @@ function Portrait() {
       <img
         src="/images/duda-dots.webp"
         srcSet="/images/duda-dots-560.webp 560w, /images/duda-dots.webp 800w"
-        sizes="(min-width: 900px) 40vw, 92vw"
+        // Phones get the small one on purpose: dots this size look the same, at half the weight.
+        sizes="(min-width: 900px) 40vw, 50vw"
         alt=""
         width={800}
         height={800}
@@ -84,6 +85,7 @@ function Portrait() {
       />
       <img
         className="portrait__photo"
+        fetchPriority="low"
         src="/images/duda.webp"
         alt={t(copy.photo)}
         width={768}
