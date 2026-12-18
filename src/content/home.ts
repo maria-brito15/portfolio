@@ -184,6 +184,10 @@ export const pipeline = {
     pt: 'Da *spec* ao sistema, e de novo.',
     en: 'From *spec* to system, and again.',
   },
+  swipe: {
+    pt: 'Deslize para o lado, etapa por etapa →',
+    en: 'Swipe sideways, one stage at a time →',
+  },
   stages: [
     {
       id: 'spec',

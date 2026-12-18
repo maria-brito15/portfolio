@@ -48,16 +48,60 @@ export function Hire() {
     current.current = i;
     setOn(i);
   };
-  // Set while the scroll drives the board, which is every screen unless motion is reduced.
-  const [scrolling, setScrolling] = useState(false);
+  // Who drives the board: the scroll on most screens, a clock in the pocket edition, the reader
+  // alone when motion is reduced.
+  const [driver, setDriver] = useState<'scroll' | 'turn' | 'tap'>('tap');
+  /** In the pocket edition: start the turns again from reason i (after a tap, say). */
+  const restart = useRef<((i: number) => void) | null>(null);
   const count = copy.reasons.length;
 
   useGSAP(
     () => {
-      gsap.matchMedia().add(media.motion, () => {
+      gsap.matchMedia().add({ pocket: media.pocket, motion: media.motion }, ({ conditions }) => {
         const el = track.current;
-        if (!el) return;
-        setScrolling(true);
+        if (!el || !conditions?.motion) return;
+        if (conditions.pocket) {
+          // Pocket edition: no long held board. While it is on screen the reasons take turns, each
+          // one's line filling up as its time runs out; a tap picks one and the turns go on from it.
+          setDriver('turn');
+          const fill = { value: 0 };
+          let seen = false;
+          const turn = gsap.to(fill, {
+            value: 1,
+            duration: 4,
+            ease: 'none',
+            paused: true,
+            onUpdate: () => {
+              el.style.setProperty('--fill', String(fill.value));
+            },
+            onComplete: () => {
+              show((current.current + 1) % count);
+              turn.restart();
+            },
+          });
+          restart.current = (i: number) => {
+            show(i);
+            turn.restart();
+            if (!seen) turn.pause();
+          };
+          const watch = new IntersectionObserver(
+            ([entry]) => {
+              seen = Boolean(entry?.isIntersecting);
+              if (seen) turn.play();
+              else turn.pause();
+            },
+            { threshold: 0.5 },
+          );
+          watch.observe(el);
+          return () => {
+            watch.disconnect();
+            turn.kill();
+            restart.current = null;
+            el.style.removeProperty('--fill');
+            setDriver('tap');
+          };
+        }
+        setDriver('scroll');
         trigger.current = ScrollTrigger.create({
           trigger: el,
           start: 'top top',
@@ -76,7 +120,7 @@ export function Hire() {
         return () => {
           trigger.current?.kill();
           trigger.current = null;
-          setScrolling(false);
+          setDriver('tap');
         };
       });
     },
@@ -85,6 +129,10 @@ export function Hire() {
 
   /** With the scroll in charge, a click moves the page to that reason instead of fighting it. */
   const choose = (i: number) => {
+    if (restart.current) {
+      restart.current(i);
+      return;
+    }
     show(i);
     const st = trigger.current;
     if (!st) return;
@@ -100,11 +148,11 @@ export function Hire() {
   return (
     <section ref={root} id="hire" className="hire" aria-labelledby="hire-title">
       <ActHeading id="hire-title" label={t(copy.label)} title={t(copy.title)} show="lalaland" />
-      <div ref={track} className="hire__track" style={{ '--count': count }}>
+      <div ref={track} className="hire__track" data-driver={driver} style={{ '--count': count }}>
         <div className="hire__pin">
           <div className="hire__board">
             <p className="hire__want">{t(copy.want)}</p>
-            <p className="hire__hint mono">{t(scrolling ? copy.hint.scroll : copy.hint.tap)}</p>
+            <p className="hire__hint mono">{t(copy.hint[driver])}</p>
             <ul>
               {copy.reasons.map(({ want, color, project }, i) => (
                 <li

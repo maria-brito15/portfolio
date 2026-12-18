@@ -2,10 +2,12 @@ import { useRef } from 'react';
 import { services as copy } from '../../content/home';
 import { featured } from '../../content/projects';
 import { t } from '../../lib/i18n';
+import { usePocket } from '../../lib/pocket';
 import { gsap, useGSAP } from '../../motion/scroll';
 import { media } from '../../motion/stagecraft';
 import { dur, stagger } from '../../motion/tokens';
 import { useLightCue } from '../../motion/useLightCue';
+import { Dots } from '../../components/ui/Deck';
 import { ActHeading } from './ActHeading';
 
 /** Wireframes that grow with the service: a page, a site, a shop with its dashboard. */
@@ -17,6 +19,9 @@ const plans: Record<string, string> = {
 
 export function Services() {
   const root = useRef<HTMLElement>(null);
+  const deck = useRef<HTMLUListElement>(null);
+  // Swiped on phones: a keyboard reaches it too, and moves it with the arrow keys.
+  const pocket = usePocket();
   const live = featured.find(({ id }) => id === 'sites')?.links ?? [];
   useLightCue(root, {
     left: '#FFC045',
@@ -52,7 +57,7 @@ export function Services() {
     <section ref={root} id="services" className="services" aria-labelledby="services-title">
       <ActHeading id="services-title" label={t(copy.label)} title={t(copy.title)} show="blonde" />
       <p className="services__intro">{t(copy.intro)}</p>
-      <ul className="services__tiers">
+      <ul ref={deck} className="services__tiers" tabIndex={pocket ? 0 : undefined}>
         {copy.tiers.map(({ id, color, kind, title, points }) => (
           <li key={id} className="services__tier" style={{ '--scene': color }}>
             <svg className="services__plan" viewBox="0 0 320 180" aria-hidden="true">
@@ -68,6 +73,7 @@ export function Services() {
           </li>
         ))}
       </ul>
+      <Dots deck={deck} count={copy.tiers.length} />
       <div className="services__end">
         <a href="#contact" className="services__cta">
           {t(copy.cta)}

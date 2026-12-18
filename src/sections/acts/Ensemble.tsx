@@ -8,11 +8,13 @@ import { gsap, useGSAP } from '../../motion/scroll';
 import { media } from '../../motion/stagecraft';
 import { dur, stagger } from '../../motion/tokens';
 import { useLightCue } from '../../motion/useLightCue';
+import { Dots } from '../../components/ui/Deck';
 import { ActHeading } from './ActHeading';
 
 /** The rest of the company, one ticket per group. The full list has its own page. */
 export function Ensemble() {
   const root = useRef<HTMLElement>(null);
+  const deck = useRef<HTMLUListElement>(null);
   useLightCue(root, {
     left: '#35A7FF',
     right: '#FFC045',
@@ -41,7 +43,7 @@ export function Ensemble() {
     <section ref={root} className="cast" aria-labelledby="ensemble-title">
       <ActHeading id="ensemble-title" label={t(copy.label)} title={t(copy.title)} show="heathers" />
       <p className="cast__note">{t(copy.note)}</p>
-      <ul className="cast__tickets">
+      <ul ref={deck} className="cast__tickets">
         {repertoire.map(({ id, title, color, pieces }) => (
           <li key={id}>
             <Link to={`${routes.projects}?type=${id}`} style={{ '--scene': color }}>
@@ -73,6 +75,7 @@ export function Ensemble() {
           </Link>
         </li>
       </ul>
+      <Dots deck={deck} count={repertoire.length + 1} />
     </section>
   );
 }

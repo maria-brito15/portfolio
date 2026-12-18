@@ -5,6 +5,7 @@ import { ScrollTrigger } from '../../motion/scroll';
 import { useRefreshOnResize } from '../../motion/useRefreshOnResize';
 import '../../styles/shared.css';
 import './acts.css';
+import './pocket.css';
 import { Backstage } from './Backstage';
 import { Encore } from './Encore';
 import { Ensemble } from './Ensemble';

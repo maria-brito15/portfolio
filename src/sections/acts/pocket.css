@@ -1,0 +1,225 @@
+/* Pocket edition ------------------------------------------------------------------------------ */
+/* Phones held upright: the acts laid out for one thumb. Long held scenes become decks swiped
+   sideways, so the page is about a third as long. Must match POCKET (lib/pocket.ts) and
+   media.pocket (motion/stagecraft.ts). Loaded after acts.css, so these rules win. */
+
+.dots,
+.pipe__swipe {
+  display: none;
+}
+/* Outside the pocket edition the box around the cards adds nothing. */
+.work__cards {
+  display: contents;
+}
+
+@media (max-width: 699.98px) {
+  /* Decks: one card in front, the next one peeking in from the right. */
+  .work__cards,
+  .cast__tickets,
+  .services__tiers,
+  .focus__list,
+  .now__roles {
+    /* Positioned, so the hidden labels inside are clipped with the cards and do not widen the page. */
+    position: relative;
+    display: flex;
+    gap: 0.875rem;
+    margin: 0 calc(-1 * var(--margin));
+    padding: 0.25rem var(--margin) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    scrollbar-width: none;
+  }
+  :is(
+    .work__cards,
+    .cast__tickets,
+    .services__tiers,
+    .focus__list,
+    .now__roles
+  )::-webkit-scrollbar {
+    display: none;
+  }
+  .work__cards > *,
+  .services__tiers > li,
+  .focus__list > li,
+  .now__roles > li {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+  .cast__tickets {
+    margin-block: 1.5rem 0;
+  }
+  .cast__tickets > li {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+  .services__tiers,
+  .focus__list,
+  .now__roles {
+    margin-top: 2rem;
+  }
+  .services__tier {
+    height: 100%;
+  }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.875rem;
+    color: #ede8dfb3;
+    font-size: 0.75rem;
+  }
+  .dots__row {
+    display: flex;
+    gap: 0.375rem;
+  }
+  .dots button {
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0;
+    border-radius: 99px;
+    background: #ede8df4d;
+    transition:
+      width 0.3s,
+      background-color 0.3s;
+  }
+  .dots button[data-on] {
+    width: 1.5rem;
+    background: var(--color-bone);
+  }
+
+  /* The musicals that sign each act: a small picture beside its line, not a screen of their own. */
+  .nod {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+  }
+  .nod figcaption {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  /* III. The leading roles: the heading, then the cards in a deck. */
+  .work__stage {
+    padding-block: 4.5rem 3rem;
+  }
+  /* A deck must not widen the column it sits in (and with it the whole page). */
+  .work__track,
+  .reading__table {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .work__cards,
+  .reading__shelf {
+    min-width: 0;
+  }
+
+  /* II. Seven scenes swiped sideways under the shared drawing, instead of seven screens held. */
+  .pipe {
+    height: auto;
+  }
+  .pipe__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 4.5rem var(--margin) 2.5rem;
+    overflow: visible;
+  }
+  .pipe__window {
+    position: relative;
+    align-self: stretch; /* as wide as the screen, not as the seven scenes inside */
+    margin: 0 calc(-1 * var(--margin));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .pipe__window::-webkit-scrollbar {
+    display: none;
+  }
+  .pipe__track {
+    transform: none !important; /* the held version moves it; here the finger does */
+  }
+  .pipe__scene {
+    padding: 0 var(--margin);
+    scroll-snap-align: start;
+  }
+  .pipe__swipe {
+    display: block;
+    margin-top: -0.25rem;
+    color: #ede8dfb3;
+    font-size: 0.75rem;
+  }
+  .pipe__rail {
+    margin-right: 0;
+  }
+
+  /* VIII. The reasons take turns on their own: no long held board. */
+  .hire__track {
+    height: auto;
+  }
+  .hire__pin {
+    position: relative;
+    height: auto;
+    padding-top: 0;
+  }
+  .hire__board {
+    margin-top: 2rem;
+  }
+
+  /* Studies: a row of tabs, one shelf at a time. */
+  .reading__tabs {
+    display: flex;
+    gap: 0.375rem;
+    margin: 0 calc(-1 * var(--margin)) 1rem;
+    padding: 0 var(--margin);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .reading__tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .reading__tabs button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border: 1px solid #ede8df33;
+    border-radius: 99px;
+    font-size: 0.875rem;
+  }
+  .reading__tabs button[aria-pressed='true'] {
+    border-color: var(--color-bone);
+    background: var(--color-bone);
+    color: var(--color-ink);
+  }
+  .reading__tabs .mono {
+    opacity: 0.7;
+  }
+  .reading__group > h3 {
+    display: none;
+  }
+
+  /* Finale: the title forms over a shorter run. */
+  .finale__run {
+    height: 150svh;
+  }
+
+  /* Room for the act bar at the bottom of the screen. */
+  .footer {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+/* A deck reached with the keyboard says so. */
+:is(.pipe__window, .services__tiers):focus-visible {
+  outline: 2px solid var(--color-bone);
+  outline-offset: -2px;
+}

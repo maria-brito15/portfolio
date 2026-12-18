@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { books, reading as copy, type Book, type State } from '../../content/books';
 import { profile } from '../../content/profile';
 import { t } from '../../lib/i18n';
+import { usePocket } from '../../lib/pocket';
 import { hasFinePointer } from '../../lib/renderMode';
 import { gsap, useGSAP } from '../../motion/scroll';
 import { media } from '../../motion/stagecraft';
@@ -34,6 +35,9 @@ function Synopsis({ book }: { book: Book }) {
 export function Reading() {
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(books[0]);
+  // Pocket edition: one shelf at a time, picked from a row of tabs, instead of all four stacked.
+  const pocket = usePocket();
+  const [shelf, setShelf] = useState<State>(books[0]?.state ?? 'reading');
   useLightCue(root, {
     left: '#35A7FF',
     right: '#8A5CFF',
@@ -87,8 +91,25 @@ export function Reading() {
           </div>
         </div>
         <div className="reading__shelf">
+          {pocket && (
+            <div className="reading__tabs" role="group" aria-label={t(copy.label)}>
+              {copy.states.map(({ id, name }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={shelf === id}
+                  onClick={() => {
+                    setShelf(id);
+                  }}
+                >
+                  <Mark state={id} /> {t(name)}{' '}
+                  <span className="mono">{books.filter((book) => book.state === id).length}</span>
+                </button>
+              ))}
+            </div>
+          )}
           {copy.states.map(({ id, name }) => (
-            <div key={id} className="reading__group">
+            <div key={id} className="reading__group" hidden={pocket && shelf !== id}>
               <h3>
                 <Mark state={id} /> {t(name)}
               </h3>

@@ -1,3 +1,4 @@
+import { usePocket } from '../../lib/pocket';
 import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { skills as copy } from '../../content/home';
 import { projectsUsing, skillGroups } from '../../content/skills';
@@ -250,7 +251,9 @@ export function Skills() {
     },
     () => window.matchMedia(NARROW).matches,
   );
-  const view = choice ?? 'graph';
+  // The pocket edition opens on the folded list, one group at a time; the graph is a tap away.
+  const pocket = usePocket();
+  const view = choice ?? (pocket ? 'list' : 'graph');
   useLightCue(root, {
     left: '#1FE08A',
     right: '#FF4F9E',

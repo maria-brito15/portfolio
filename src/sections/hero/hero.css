@@ -5,6 +5,12 @@
   position: relative;
   height: 200svh;
 }
+/* Pocket edition: the name comes apart over a shorter scroll, with no empty screen after it. */
+@media (max-width: 699.98px) {
+  .hero:not([data-mode='static']) {
+    height: 150svh;
+  }
+}
 .hero__stage {
   position: sticky;
   top: 0;

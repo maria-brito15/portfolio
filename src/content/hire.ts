@@ -22,6 +22,10 @@ export const hire = {
       pt: 'Cada item é uma prova: role para ver uma por uma, ou toque em um item para ir direto.',
       en: 'Each one comes with proof: keep scrolling to see them in turn, or tap one to jump to it.',
     },
+    turn: {
+      pt: 'Cada item é uma prova: elas se revezam sozinhas, ou toque em um item para ver o seu.',
+      en: 'Each one comes with proof: they take turns on their own, or tap one to see it.',
+    },
     tap: {
       pt: 'Cada item é uma prova: toque em um item para ver a sua.',
       en: 'Each one comes with proof: tap one to see it.',

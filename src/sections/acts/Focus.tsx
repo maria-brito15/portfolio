@@ -6,11 +6,13 @@ import { gsap, useGSAP } from '../../motion/scroll';
 import { media } from '../../motion/stagecraft';
 import { dur, stagger } from '../../motion/tokens';
 import { useLightCue } from '../../motion/useLightCue';
+import { Dots } from '../../components/ui/Deck';
 import { ActHeading } from './ActHeading';
 
 /** The four subjects this portfolio is really about, each with the project that shows it. */
 export function Focus() {
   const root = useRef<HTMLElement>(null);
+  const deck = useRef<HTMLUListElement>(null);
   useLightCue(root, {
     left: '#8A5CFF',
     right: '#FF4F9E',
@@ -36,7 +38,7 @@ export function Focus() {
   return (
     <section ref={root} className="focus" aria-labelledby="focus-title">
       <ActHeading id="focus-title" label={t(copy.label)} title={t(copy.title)} show="hamilton" />
-      <ul className="focus__list">
+      <ul ref={deck} className="focus__list">
         {copy.topics.map(({ title, text, color, proof }) => (
           <li key={title.en} className="focus__topic" style={{ '--scene': color }}>
             <h3>{t(title)}</h3>
@@ -47,6 +49,7 @@ export function Focus() {
           </li>
         ))}
       </ul>
+      <Dots deck={deck} count={copy.topics.length} />
     </section>
   );
 }

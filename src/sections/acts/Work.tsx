@@ -13,6 +13,7 @@ import { gsap, ScrollTrigger, useGSAP } from '../../motion/scroll';
 import { media } from '../../motion/stagecraft';
 import { dur } from '../../motion/tokens';
 import { useLightCue } from '../../motion/useLightCue';
+import { Dots } from '../../components/ui/Deck';
 import { ActHeading } from './ActHeading';
 
 const src = (id: string) => `/images/work/${id}.webp`;
@@ -149,6 +150,7 @@ function Card({ project, index }: { project: Project; index: number }) {
 export function Work() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const deck = useRef<HTMLDivElement>(null);
   const mode = renderMode.use();
   const onCanvas = planesReady.use();
   useLightCue(root, {
@@ -273,9 +275,13 @@ export function Work() {
               </Link>
             </div>
           </ActHeading>
-          {leads.map((project, i) => (
-            <Card key={project.id} project={project} index={i} />
-          ))}
+          {/* One box only for the pocket edition, where the cards are swiped; elsewhere it adds nothing. */}
+          <div ref={deck} className="work__cards">
+            {leads.map((project, i) => (
+              <Card key={project.id} project={project} index={i} />
+            ))}
+          </div>
+          <Dots deck={deck} count={leads.length} />
         </div>
       </div>
     </section>

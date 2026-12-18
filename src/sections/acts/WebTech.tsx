@@ -7,11 +7,13 @@ import { gsap, useGSAP } from '../../motion/scroll';
 import { media } from '../../motion/stagecraft';
 import { dur, stagger } from '../../motion/tokens';
 import { useLightCue } from '../../motion/useLightCue';
+import { Dots } from '../../components/ui/Deck';
 import { ActHeading } from './ActHeading';
 
 /** The role of the moment gets a scene of its own, before the rest of the timeline. */
 export function WebTech() {
   const root = useRef<HTMLElement>(null);
+  const deck = useRef<HTMLUListElement>(null);
   useLightCue(root, {
     left: '#1FE08A',
     right: '#FF4F9E',
@@ -51,7 +53,7 @@ export function WebTech() {
           </Ticket>
         </div>
       </div>
-      <ul className="now__roles">
+      <ul ref={deck} className="now__roles">
         {copy.roles.map(({ name, text, color, projects }) => (
           <li key={name.en} style={{ '--scene': color }}>
             <h3>{t(name)}</h3>
@@ -68,6 +70,7 @@ export function WebTech() {
           </li>
         ))}
       </ul>
+      <Dots deck={deck} count={copy.roles.length} />
       <div className="now__network">
         <div>
           <h3>{t(copy.around.title)}</h3>
