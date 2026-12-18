@@ -14,6 +14,7 @@ const sceneColor = {
   reciclaki: '#FF8A1F',
   recolhe: '#1FE08A',
   sites: '#FFC045',
+  rabisco: '#35A7FF',
 };
 
 const W = 1600;
@@ -89,6 +90,22 @@ const sets = {
     <g filter="url(#shadow)"><rect x="270" y="170" width="1060" height="576" rx="22" fill="#08130e"/><image x="290" y="196" width="1020" height="503" href="${art('ecoshop')}" preserveAspectRatio="xMidYMid slice"/><rect x="270" y="170" width="1060" height="576" rx="22" fill="none" stroke="#1FE08A" stroke-width="5"/></g>
     <path d="M740 746h120l26 84H714z" fill="#0d3a27"/>
     <g transform="translate(1330 720)" filter="url(#shadow)"><path d="M0 110C-120 60-110-90 60-130 110 10 80 90 0 110z" fill="#1FE08A"/><path d="M4 106C10 30 26-30 54-104" stroke="#08130e" stroke-width="7" fill="none"/></g>`,
+  ),
+  rabisco: stage(
+    '#35A7FF',
+    '#8A5CFF',
+    `<g filter="url(#shadow)"><path d="M520 790l120-620h320l120 620" fill="none" stroke="#6b4a2a" stroke-width="18" stroke-linecap="round"/><rect x="330" y="160" width="940" height="580" rx="14" fill="#f4efe6"/></g>
+    <g>${range(14, (i) =>
+      range(9, (j) => {
+        const k = (i * 7 + j * 3) % 5;
+        return i < 7 && (i + j) % 3 !== 0
+          ? `<rect x="${360 + i * 64}" y="${190 + j * 60}" width="58" height="54" fill="${['#35A7FF', '#8A5CFF', '#FF4F9E', '#FFC045', '#1FE08A'][k]}" opacity="${0.35 + ((i * j) % 4) * 0.15}"/>`
+          : '';
+      }),
+    )}</g>
+    <g fill="none" stroke-linecap="round"><path d="M820 620C860 330 1000 250 1230 300" stroke="#0a0a0c" stroke-width="10"/><path d="M820 620C900 560 1060 600 1220 520" stroke="#8A5CFF" stroke-width="8"/><path d="M820 620L860 330M1000 250L1230 300" stroke="#35A7FF" stroke-width="3" stroke-dasharray="6 8"/></g>
+    <g fill="#fff" stroke="#35A7FF" stroke-width="5"><rect x="808" y="608" width="24" height="24"/><rect x="1218" y="288" width="24" height="24"/><circle cx="860" cy="330" r="12"/><circle cx="1000" cy="250" r="12"/></g>
+    <g transform="translate(1250 560) rotate(35)" filter="url(#shadow)"><rect x="-16" y="-220" width="32" height="200" rx="8" fill="#0a0a0c"/><rect x="-16" y="-220" width="32" height="40" rx="8" fill="#35A7FF"/><path d="M-16-20h32L0 30z" fill="#ede8df"/></g>`,
   ),
   reciclaki: stage(
     '#FF8A1F',
@@ -179,8 +196,11 @@ const save = async (name, svg) => {
   ]);
   rmSync(png);
 };
-for (const [id, svg] of Object.entries(sets)) await save(id, svg);
+// `node scripts/renderWork.mjs rabisco` draws one project; with no name, all of them.
+const only = process.argv[2];
+for (const [id, svg] of Object.entries(sets)) if (!only || id === only) await save(id, svg);
 for (const id of Object.keys(diagrams)) {
+  if (only && id !== only) continue;
   await save(`${id}-blueprint`, blueprint(id, 'en'));
   await save(`${id}-blueprint-pt`, blueprint(id, 'pt'));
 }

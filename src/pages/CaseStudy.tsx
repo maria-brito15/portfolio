@@ -211,13 +211,15 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
             </p>
           ))}
         </Part>
-        <Part id="lessons" title={t(copy.lessons)}>
-          <ul className="case__lessons">
-            {study.lessons.map((text) => (
-              <li key={text.en}>{t(text)}</li>
-            ))}
-          </ul>
-        </Part>
+        {study.lessons.length > 0 && (
+          <Part id="lessons" title={t(copy.lessons)}>
+            <ul className="case__lessons">
+              {study.lessons.map((text) => (
+                <li key={text.en}>{t(text)}</li>
+              ))}
+            </ul>
+          </Part>
+        )}
       </div>
       <Next project={next} />
     </article>

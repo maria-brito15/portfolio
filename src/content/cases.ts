@@ -310,6 +310,117 @@ export const cases: Record<string, CaseStudy> = {
       },
     ],
   },
+  rabisco: {
+    role: {
+      pt: 'Fundadora: especificação, arquitetura e governança',
+      en: 'Founder: specification, architecture and governance',
+    },
+    team: {
+      pt: 'Sozinha na fase de preparação; de 5 a 8 pessoas previstas para o código',
+      en: 'Solo in the preparation phase; 5 to 8 people planned for the build',
+    },
+    problem: [
+      {
+        pt: 'Uma ferramenta de arte digital precisa juntar pixels pintados e formas vetoriais no mesmo quadro, responder à caneta na hora e nunca estragar o arquivo de quem desenha.',
+        en: 'A digital art tool has to bring painted pixels and vector shapes together on one canvas, answer the pen at once, and never damage the artist’s file.',
+      },
+      {
+        pt: 'O Rabisco é essa plataforma, feita no Brasil: núcleo em Rust, desenho na GPU, clientes Flutter e web e backend Java. Antes de qualquer código de produto, cada parte é especificada, decidida e aprovada por outra pessoa.',
+        en: 'Rabisco is that platform, made in Brazil: a Rust core, drawing on the GPU, Flutter and web clients and a Java backend. Before any product code, every part is specified, decided and approved by someone else.',
+      },
+    ],
+    constraints: [
+      {
+        pt: 'Nenhum código de produto antes da aprovação das tarefas',
+        en: 'No product code before the tasks are approved',
+      },
+      { pt: 'Quem escreve nunca aprova', en: 'Whoever writes never approves' },
+      { pt: 'Cada fato mora em um lugar só', en: 'Every fact lives in one place' },
+      { pt: 'O arquivo local vem primeiro', en: 'The local file comes first' },
+      {
+        pt: 'Metas medidas: caneta em até 30 ms e 60 quadros por segundo',
+        en: 'Measured targets: the pen within 30 ms and 60 frames per second',
+      },
+    ],
+    decisions: [
+      {
+        what: {
+          pt: 'Um formato nativo em SQLite, no modo WAL',
+          en: 'A native format on SQLite, in WAL mode',
+        },
+        instead: { pt: 'um ZIP com JSON e arquivos', en: 'a ZIP of JSON and files' },
+        why: {
+          pt: 'O ZIP reescreve o arquivo inteiro a cada salvamento e não é atômico. Em um experimento, o SQLite passou por 2.000 interrupções forçadas sem nenhuma corrupção, e a parte visível de um documento de 419 MiB abriu em cerca de 50 ms.',
+          en: 'A ZIP rewrites the whole file on every save and is not atomic. In an experiment, SQLite went through 2,000 forced crashes with no corruption, and the visible part of a 419 MiB document opened in about 50 ms.',
+        },
+      },
+      {
+        what: { pt: 'Um núcleo em Rust', en: 'A Rust core' },
+        instead: { pt: 'C++', en: 'C++' },
+        why: {
+          pt: 'Segurança de memória sem coletor de lixo, e o mesmo núcleo compila para os aplicativos nativos e para WebAssembly, no navegador.',
+          en: 'Memory safety without a garbage collector, and the same core compiles for the native apps and for WebAssembly in the browser.',
+        },
+      },
+      {
+        what: {
+          pt: 'Cinco portões, de requisitos a revisão',
+          en: 'Five gates, from requirements to review',
+        },
+        why: {
+          pt: 'Cada especificação só avança com a aprovação de uma pessoa diferente da autora, registrada em pull request. As regras da branch principal não abrem exceção nem para administradores.',
+          en: 'A specification only moves on with approval from someone other than its author, recorded in a pull request. The main branch rules make no exception, not even for administrators.',
+        },
+      },
+      {
+        what: {
+          pt: 'Contratos legíveis por máquina',
+          en: 'Machine-readable contracts',
+        },
+        why: {
+          pt: 'O formato de arquivo, as operações e o pincel são descritos uma vez. Os documentos apontam para eles em vez de copiar, e uma verificação em todo pull request confere requisitos, rastreabilidade, links e arquivos gerados.',
+          en: 'The file format, the operations and the brush are described once. Documents point to them instead of copying, and a check on every pull request covers requirements, traceability, links and generated files.',
+        },
+      },
+    ],
+    results: [
+      {
+        value: '132',
+        label: { pt: 'requisitos catalogados', en: 'requirements catalogued' },
+      },
+      {
+        value: '18',
+        label: { pt: 'decisões de arquitetura registradas', en: 'architecture decisions recorded' },
+      },
+      {
+        value: '0',
+        label: {
+          pt: 'corrupções em 2.000 interrupções forçadas',
+          en: 'corruptions in 2,000 forced crashes',
+        },
+      },
+    ],
+    status: [
+      {
+        pt: 'O projeto do meu verão e do próximo ano, pensado para virar produto. Hoje faço sozinha a fase em cascata, de preparação; quando o código começar, o time deve ter de 5 a 8 pessoas, e o processo já está pronto para recebê-las.',
+        en: 'My project for the summer and the year ahead, meant to become a product. Right now I am doing the waterfall preparation phase alone; when coding starts, the team should be 5 to 8 people, and the process is already set up to take them in.',
+      },
+      {
+        pt: 'Em fase de especificação: 4 das 37 especificações estão escritas, ainda em rascunho, e todas as decisões de arquitetura continuam como propostas. Ainda não há código de produto.',
+        en: 'In its specification phase: 4 of the 37 specifications are written, still as drafts, and every architecture decision is still a proposal. There is no product code yet.',
+      },
+      {
+        pt: 'O experimento do formato mostrou um limite: no navegador o SQLite não tem o modo WAL, então a versão web vai precisar de um modo próprio.',
+        en: 'The format experiment found a limit: in the browser SQLite has no WAL mode, so the web version will need a mode of its own.',
+      },
+      {
+        pt: 'O repositório é público para consulta, com licença proprietária.',
+        en: 'The repository is public to read, under a proprietary licence.',
+      },
+    ],
+    // TODO(duda): what Rabisco taught you, in your words. The section stays hidden while this is empty.
+    lessons: [],
+  },
   reciclaki: {
     role: {
       pt: 'Liderança técnica, gestão do projeto, full-stack e integração',

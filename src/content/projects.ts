@@ -98,6 +98,31 @@ export const featured: Project[] = [
     },
   },
   {
+    id: 'rabisco',
+    active: true,
+    name: 'Rabisco',
+    kind: {
+      pt: 'Plataforma de arte digital, especificada antes do código',
+      en: 'Digital art platform, specified before code',
+    },
+    line: {
+      pt: 'Pixels e vetores no mesmo quadro, com núcleo em Rust e desenho na GPU. Uma organização no GitHub com portões de aprovação, contratos e um formato de arquivo já testado contra 2.000 interrupções.',
+      en: 'Pixels and vectors on one canvas, with a Rust core drawing on the GPU. A GitHub organization with approval gates, contracts and a file format already tested against 2,000 forced crashes.',
+    },
+    stack: ['Spec-Driven Development', 'Rust', 'SQLite', 'Python', 'GitHub Actions'],
+    year: '2026',
+    repo: 'https://github.com/rabisco-studio/platform',
+    color: '#35A7FF',
+    alt: {
+      pt: 'Ilustração: uma tela de pintura no palco, metade em pixels e metade em curvas vetoriais',
+      en: 'Illustration: a canvas on stage, half in pixels and half in vector curves',
+    },
+    plan: {
+      pt: 'Arquitetura planejada: clientes Flutter e web e um backend Java falam com um núcleo em Rust, que desenha na GPU e grava no formato .rbsc. Contratos e portões de aprovação governam tudo.',
+      en: 'Planned architecture: Flutter and web clients and a Java backend talk to a Rust core, which draws on the GPU and saves to the .rbsc format. Contracts and approval gates govern all of it.',
+    },
+  },
+  {
     id: 'reciclaki',
     name: 'Reciclaki',
     kind: { pt: 'Coleta seletiva com recompensas', en: 'Recycling with rewards' },

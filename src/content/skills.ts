@@ -12,7 +12,7 @@ export const skillGroups: SkillGroup[] = [
     id: 'languages',
     title: { pt: 'Linguagens', en: 'Languages' },
     color: '#FFC045',
-    skills: ['Java', 'JavaScript', 'TypeScript', 'Python', 'C', 'C++', 'PHP'],
+    skills: ['Java', 'JavaScript', 'TypeScript', 'Python', 'C', 'C++', 'PHP', 'Rust'],
   },
   {
     id: 'frontend',
@@ -106,6 +106,8 @@ export const skillProjects: Record<string, string[]> = {
     'axe',
   ],
   Sammy: ['Claude Code', 'Python', 'GitHub Actions'],
+  // Spec tooling in Python, CI workflows, and the Rust harness of the file-format spike
+  Rabisco: ['Rust', 'Python', 'GitHub Actions', 'Claude Code'],
   // The Java and Spark version (TI2), then the Next.js rewrite
   EcoShop: [
     'Java',

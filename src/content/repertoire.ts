@@ -57,11 +57,13 @@ export const repertoire: Group[] = [
       },
       {
         name: 'Rabisco',
+        caseId: 'rabisco',
+        active: true,
         line: {
           pt: 'Plataforma de arte digital, em fase de especificação: requisitos, decisões e contratos antes do código.',
           en: 'Digital art platform in its specification phase: requirements, decisions and contracts before code.',
         },
-        stack: ['Spec-Driven Development', 'Python'],
+        stack: ['Spec-Driven Development', 'Rust', 'SQLite', 'Python', 'GitHub Actions'],
         year: '2026',
         repo: 'https://github.com/rabisco-studio/platform',
       },

@@ -3,7 +3,9 @@ import { expect, test } from '@playwright/test';
 
 test.use({ launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } });
 
-const slugs = ['juno', 'sammy', 'ecoshop', 'reciclaki', 'recolhe', 'sites'];
+const slugs = ['juno', 'sammy', 'ecoshop', 'rabisco', 'reciclaki', 'recolhe', 'sites'];
+/** Lessons are Duda's own words: until she writes them, the section stays out. */
+const noLessonsYet = new Set(['rabisco']);
 
 for (const slug of slugs)
   test(`case study ${slug}: complete, no sideways scroll, axe clean`, async ({ page }) => {
@@ -16,7 +18,7 @@ for (const slug of slugs)
       'Architecture',
       'Key decisions',
       'Where it stands',
-      'What I learned',
+      ...(noLessonsYet.has(slug) ? [] : ['What I learned']),
     ])
       await expect(page.getByRole('heading', { name, exact: true })).toBeAttached();
     const extra = await page.evaluate(

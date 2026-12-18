@@ -108,7 +108,7 @@ test('tabbing through the projects brings each one into view', async ({ page }) 
 test('skills switch between graph and list', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Graph' }).click();
-  await expect(page.locator('.graph__chip')).toHaveCount(68); // 49 skills and 19 projects
+  await expect(page.locator('.graph__chip')).toHaveCount(70); // 50 skills and 20 projects
   await page.getByRole('button', { name: 'List' }).click();
   await expect(page.locator('.graph')).toHaveCount(0);
   if (isPhone()) {
