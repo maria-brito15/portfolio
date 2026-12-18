@@ -44,11 +44,11 @@ describe('_redirects', () => {
 
   it('sends every old or translated address to a page that exists, before the 404 rules', () => {
     const firstMissing = rules.findIndex(([, , code]) => code === '404');
-    rules.forEach(([from, to, code], i) => {
+    rules.forEach(([from, to = '', code], i) => {
       if (code === '404') return;
       expect(i, from).toBeLessThan(firstMissing);
       expect(code, from).toBe('301');
-      const [path, hash] = to.split('#');
+      const [path = '', hash] = to.split('#');
       expect(pages.includes(path) || /^\/(en\/)?(projetos|projects)\/:splat$/.test(path), to).toBe(
         true,
       );
