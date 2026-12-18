@@ -294,8 +294,13 @@ export const skills = {
   label: { pt: 'Ato IV / Competências', en: 'Act IV / Capabilities' },
   title: { pt: 'Cada habilidade, com *prova*.', en: 'Every skill, with *proof*.' },
   body: {
-    pt: 'Escolha uma habilidade para ver onde ela foi usada, ou um projeto para ver do que ele é feito. Dá para arrastar.',
-    en: 'Pick a skill to see where it was used, or a project to see what it is made of. You can drag them, too.',
+    pt: 'Escolha uma habilidade para ver em quais projetos ela foi usada, ou um projeto para ver do que ele é feito. Cada ligação foi conferida no código do repositório.',
+    en: 'Pick a skill to see which projects use it, or a project to see what it is made of. Every line was checked against the code in its repository.',
+  },
+  projects: { pt: 'Projetos', en: 'Projects' },
+  hint: {
+    pt: 'Toque ou passe o mouse em um item para acender as ligações.',
+    en: 'Tap or hover over any item to light up its links.',
   },
   graph: { pt: 'Grafo', en: 'Graph' },
   list: { pt: 'Lista', en: 'List' },

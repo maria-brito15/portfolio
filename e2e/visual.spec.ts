@@ -36,8 +36,9 @@ for (const width of [375, 768, 1280, 1920])
       await page.waitForTimeout(400);
       await expect(page).toHaveScreenshot(`${name}-${width}.png`, {
         fullPage: true,
+        timeout: 20_000, // the widest pages take several seconds to capture
         maxDiffPixelRatio: 0.01,
-        // Both change on their own: the clock, and where the skill graph settles.
-        mask: [page.locator('.hero__top'), page.locator('.graph__box')],
+        // The clock changes on its own.
+        mask: [page.locator('.hero__top')],
       });
     });

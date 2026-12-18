@@ -512,64 +512,135 @@
   gap: 1.25rem;
   max-width: 28rem;
 }
+/* Projects down the middle, skills either side; stacked on narrow screens. */
 .graph__box {
-  height: min(52rem, 88svh);
-}
-.graph svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: pan-y;
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
   user-select: none;
 }
-.graph line {
+.graph__wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.graph__wires path {
+  fill: none;
   stroke-width: 1.25;
-  opacity: 0.3;
+  opacity: 0.16;
   transition: opacity 0.3s;
 }
-.graph__node {
-  transition: opacity 0.3s;
+.graph__box[data-lit] .graph__wires path {
+  opacity: 0.04;
 }
-.graph__node rect {
-  fill: var(--color-ink);
-  stroke: var(--scene);
-  stroke-width: 1.5;
-  transition: fill 0.3s;
+.graph__box[data-lit] .graph__wires path[data-on] {
+  stroke-width: 1.75;
+  opacity: 0.95;
 }
-.graph__node text {
-  fill: var(--color-bone);
-  font-size: 16px;
+.graph__side {
+  display: grid;
+  gap: 1.75rem;
 }
-.graph__node--project rect {
-  fill: var(--color-bone);
+.graph__group,
+.graph__projects {
+  position: relative; /* above the wires */
 }
-.graph__node--project text {
-  fill: var(--color-ink);
-  font-size: 16px;
+.graph__title {
+  margin-bottom: 0.625rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--scene, var(--color-bone)) 80%, white);
+}
+.graph__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.graph__chip {
+  padding: 0.3rem 0.75rem;
+  border: 1.5px solid color-mix(in srgb, var(--scene) 70%, transparent);
+  border-radius: 99px;
+  background: var(--color-ink);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    opacity 0.3s,
+    background-color 0.3s,
+    color 0.3s;
+}
+.graph__chip--project {
+  --scene: var(--color-bone);
+  background: var(--color-bone);
+  color: var(--color-ink);
   font-weight: 500;
 }
-.graph svg[data-lit] :is(line, .graph__node):not([data-on]) {
-  opacity: 0.12;
+.graph__box[data-lit] .graph__chip:not([data-on]) {
+  opacity: 0.25;
 }
-.graph svg[data-lit] line[data-on] {
-  opacity: 1;
-}
-.graph__node--skill[data-on] rect {
-  fill: var(--scene);
-}
-.graph__node--skill[data-on] text {
-  fill: var(--color-ink);
+.graph__chip--skill[data-on] {
+  background: var(--scene);
+  color: var(--color-ink);
   font-weight: 500;
+}
+.graph__chip--project[data-on] {
+  box-shadow: 0 0 0 3px #ede8df55;
 }
 .graph__proof {
   min-height: 3.5rem;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
+  color: #ede8dfcc;
 }
 .graph__proof strong {
   margin-right: 0.5rem;
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 600;
+  color: var(--color-bone);
+}
+@media (min-width: 1024px) {
+  .graph__box {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 13.5rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(3.5rem, 8vw, 9rem);
+  }
+  .graph__side:first-of-type :is(.graph__chips, .graph__title) {
+    justify-content: flex-end;
+    text-align: right;
+  }
+  .graph__projects .graph__chips {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+  }
+  .graph__projects .graph__title {
+    text-align: center;
+  }
+  .graph__chip--project {
+    text-align: center;
+  }
+}
+/* Stacked, the lines are only drawn for the chosen item: all of them would hide the words. */
+@media (max-width: 1023.98px) {
+  .graph__box:not([data-lit]) .graph__wires {
+    opacity: 0;
+  }
+  .graph__chip {
+    font-size: 0.875rem;
+  }
+  .graph__proof {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 2;
+    margin-right: 4rem; /* clear of the back-to-top button */
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: #0a0a0ce6;
+  }
 }
 .skills__table {
   width: 100%;
@@ -2021,4 +2092,43 @@
   .manifesto__sheet :is(p, dd, dt, a) {
     line-height: 1.35;
   }
+}
+
+/* Skills on phones: one group open at a time instead of a very long table. */
+.skills__folds {
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.skills__folds details {
+  border-top: 1px solid var(--color-line);
+}
+.skills__folds summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  font-weight: 500;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.skills__folds summary::after {
+  content: '+';
+  font-size: 1.5rem;
+}
+.skills__folds [open] summary::after {
+  content: '−';
+}
+.skills__folds dl {
+  padding-bottom: 1.25rem;
+}
+.skills__folds dl > div {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.skills__folds dt {
+  font-weight: 500;
 }

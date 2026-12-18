@@ -3,7 +3,7 @@ import { featured } from '../../content/projects';
 import { repertoire } from '../../content/repertoire';
 import { projectsUsing, skillGroups, skillProjects } from '../../content/skills';
 import { mailto, validate } from './contactForm';
-import { buildGraph, createSimulation, roomFor, scatter, tidy } from './skillGraph';
+import { graphLinks, graphProjects, relatedTo, wire } from './skillGraph';
 import { stagePaths } from './stagePaths';
 
 test('every skill a project claims exists in a group', () => {
@@ -19,26 +19,30 @@ test('every skill a project claims exists in a group', () => {
   for (const { id, name } of featured) if (id !== 'sites') expect(names).toContain(name);
 });
 
-test.each([860, 944, 1200, 1360, 1840])(
-  'graph labels settle inside a frame %i wide without covering each other',
-  (width) => {
-    const graph = buildGraph();
-    const height = Math.max(700, roomFor(graph.nodes, width));
-    scatter(graph.nodes, width, height);
-    const simulation = createSimulation(graph, width, height);
-    simulation.tick(300);
-    tidy(simulation);
-    for (const a of graph.nodes) {
-      expect(Math.abs((a.x ?? 0) - width / 2) + a.w / 2).toBeLessThanOrEqual(width / 2);
-      for (const b of graph.nodes) {
-        if (a === b) continue;
-        const apartX = Math.abs((a.x ?? 0) - (b.x ?? 0)) - (a.w + b.w) / 2;
-        const apartY = Math.abs((a.y ?? 0) - (b.y ?? 0)) - (a.h + b.h) / 2;
-        expect(Math.max(apartX, apartY), `${a.id} / ${b.id}`).toBeGreaterThan(-2);
-      }
-    }
-  },
-);
+test('every skill on show is backed by at least one project, and every project by a skill', () => {
+  const used = new Set(graphLinks.map(({ skill }) => skill));
+  const unproven = skillGroups.flatMap(({ skills }) => skills).filter((skill) => !used.has(skill));
+  expect(unproven).toEqual([]);
+  for (const project of graphProjects) expect(skillProjects[project]?.length).toBeGreaterThan(0);
+});
+
+test('choosing a node lights it and exactly what it is linked to', () => {
+  expect([...relatedTo('PHP')]).toEqual(['PHP', 'Water Reminder']);
+  expect(relatedTo('XAVi')).toEqual(new Set(['XAVi', 'Java', 'JUnit']));
+});
+
+test('wires meet the facing edges side by side, and the near ends when stacked', () => {
+  const project = { left: 400, top: 100, right: 520, bottom: 130 };
+  expect(wire(project, { left: 700, top: 300, right: 760, bottom: 330 })).toMatch(
+    /^M520 115C.* 700 315$/,
+  );
+  expect(wire(project, { left: 100, top: 0, right: 160, bottom: 30 })).toMatch(
+    /^M400 115C.* 160 15$/,
+  );
+  expect(wire(project, { left: 420, top: 400, right: 480, bottom: 430 })).toMatch(
+    /^M460 130C.* 450 400$/,
+  );
+});
 
 test('every pipeline drawing has seven strokes, so each line has a partner to morph into', () => {
   for (const path of Object.values(stagePaths)) expect(path.match(/M/g)).toHaveLength(7);

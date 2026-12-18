@@ -107,10 +107,16 @@ test('tabbing through the projects brings each one into view', async ({ page }) 
 test('skills switch between graph and list', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Graph' }).click();
-  await expect(page.locator('.graph__node')).toHaveCount(60);
+  await expect(page.locator('.graph__chip')).toHaveCount(68); // 49 skills and 19 projects
   await page.getByRole('button', { name: 'List' }).click();
   await expect(page.locator('.graph')).toHaveCount(0);
-  await expect(page.getByRole('row', { name: /^Astro/ })).toContainText('Business Sites');
+  if (isPhone()) {
+    // Folded by group there: opening one closes the other.
+    const group = page.locator('.skills__folds details', { hasText: 'Astro' }).first();
+    await group.locator('summary').click();
+    await expect(group).toContainText('Business Sites');
+    await expect(page.locator('.skills__folds details[open]')).toHaveCount(1);
+  } else await expect(page.getByRole('row', { name: /^Astro/ })).toContainText('Business Sites');
 });
 
 test('the form points at the first problem instead of sending', async ({ page }) => {
