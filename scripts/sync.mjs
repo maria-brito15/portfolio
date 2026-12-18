@@ -44,6 +44,8 @@ const counts = {
     (paths) => paths.filter((p) => /^\.claude\/skills\/[^/]+\/SKILL\.md$/.test(p)),
   ],
 };
+/** Shown on the site but not countable from file names: check them by hand against Juno's CI. */
+const byHand = ['junoApiTests', 'junoCiJobs'];
 /** Repositories of yours that are deliberately not on the site. */
 const ignored = new Set(load('scripts/sync-ignore.json', []));
 
@@ -239,6 +241,7 @@ writeFileSync(
     list('Needs your eyes', review, 'Nothing to review.'),
     list('Problems', problems, 'None.'),
     `## Not tracked\n\n${untracked.join(', ') || 'None'}: no repository I can read.\n`,
+    `## Typed by hand\n\n${byHand.map((key) => `\`${key}\`: ${facts.values[key]}`).join(', ')}. Still true?\n`,
     'When you have reviewed the texts: `npm run sync -- --done`\n',
   ].join('\n'),
 );

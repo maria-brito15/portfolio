@@ -52,7 +52,7 @@ export const hire = {
     },
     {
       want: { pt: 'prova que funciona', en: 'proves that it works' },
-      value: '254',
+      value: String(facts.values.junoApiTests),
       proof: {
         pt: 'testes de API passando no Juno, com CI em três sistemas operacionais.',
         en: 'API tests passing on Juno, with CI on three operating systems.',

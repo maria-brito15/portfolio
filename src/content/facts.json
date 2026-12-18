@@ -4,7 +4,9 @@
     "ecoshopDecisions": 22,
     "sammyAgents": 12,
     "sammySkills": 13,
-    "reciclakiCommits": 93
+    "reciclakiCommits": 93,
+    "junoApiTests": 254,
+    "junoCiJobs": 23
   },
   "updated": {
     "Sammy": "2026-12-15",

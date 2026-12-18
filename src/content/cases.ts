@@ -97,7 +97,10 @@ export const cases: Record<string, CaseStudy> = {
       },
     ],
     results: [
-      { value: '254/254', label: { pt: 'testes de API passando', en: 'API tests passing' } },
+      {
+        value: `${facts.values.junoApiTests}/${facts.values.junoApiTests}`,
+        label: { pt: 'testes de API passando', en: 'API tests passing' },
+      },
       { value: '39/39', label: { pt: 'testes visuais passando', en: 'visual tests passing' } },
       { value: '3', label: { pt: 'sistemas operacionais na CI', en: 'operating systems in CI' } },
     ],

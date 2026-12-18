@@ -1,6 +1,7 @@
 import type { Show } from '../canvas/gpgpu/tableaux';
 import type { Text } from '../lib/i18n';
 import { PROJECT_COUNT } from './repertoire';
+import facts from './facts.json';
 
 /** Small print under each act's tableau. Original wording; no lyrics are quoted. */
 export const nods: Record<Show, { title: string; line: Text }> = {
@@ -166,9 +167,12 @@ export const manifesto = {
       value: PROJECT_COUNT,
       label: { pt: 'projetos no repertório', en: 'projects in the repertoire' },
     },
-    { value: 23, label: { pt: 'jobs de CI passando no Juno', en: 'CI jobs passing on Juno' } },
     {
-      value: 254,
+      value: facts.values.junoCiJobs,
+      label: { pt: 'jobs de CI passando no Juno', en: 'CI jobs passing on Juno' },
+    },
+    {
+      value: facts.values.junoApiTests,
       label: { pt: 'testes de API passando no Juno', en: 'API tests passing on Juno' },
     },
   ],
