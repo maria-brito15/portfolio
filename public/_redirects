@@ -6,6 +6,32 @@
 /en/projetos/*   /en/projects/:splat  301
 /en/sobre        /en/about            301
 
+# Addresses of the previous site, so old links and search results still land somewhere useful.
+/sobre-mim                  /sobre               301
+/curriculo                  /sobre               301
+/academico                  /sobre               301
+/agora                      /sobre               301
+/pessoal                    /sobre               301
+/setup                      /sobre               301
+/contato                    /#contact            301
+/servicos                   /#services           301
+/github                     /#backstage          301
+/terminal                   /                    301
+/estudos-de-caso            /projetos            301
+/estudos-de-caso/*          /projetos            301
+/en/about-me                /en/about            301
+/en/resume                  /en/about            301
+/en/academics               /en/about            301
+/en/now                     /en/about            301
+/en/personal                /en/about            301
+/en/uses                    /en/about            301
+/en/contact                 /en#contact          301
+/en/services                /en#services         301
+/en/github                  /en#backstage        301
+/en/terminal                /en                  301
+/en/case-studies            /en/projects         301
+/en/case-studies/*          /en/projects         301
+
 # Unknown addresses get the page in the right language, with a real 404 status.
 /en/*  /en/404.html  404
 /*     /404.html     404
