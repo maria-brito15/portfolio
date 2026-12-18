@@ -393,3 +393,131 @@ html.has-cursor .menu :is(a, button, a *, button *) {
     display: none;
   }
 }
+
+/* Pocket edition ------------------------------------------------------------------------------ */
+/* Phones held upright. The acts go to a bar under the thumb, the pills at the top get a backdrop
+   so the text never runs under them, and a one-time note says this is a different cut. */
+@media (max-width: 699.98px) {
+  .nav {
+    padding-bottom: 0.75rem;
+    background: linear-gradient(#0a0a0cf2 55%, #0a0a0c00);
+  }
+  .nav__mark,
+  .nav__menu,
+  .nav .language {
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+  }
+
+  .index-rail {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 39;
+    display: block;
+    padding: 0.5rem 0 max(0.5rem, env(safe-area-inset-bottom));
+    border-top: 1px solid #ede8df1f;
+    background: #0a0a0cf2;
+    backdrop-filter: blur(12px);
+    transform: translateY(110%);
+    transition: transform 0.4s cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  .index-rail[data-on] {
+    transform: none;
+  }
+  .index-rail::before {
+    content: none;
+  }
+  .index-rail ol {
+    display: flex;
+    gap: 0.375rem;
+    overflow-x: auto;
+    padding: 0 var(--margin);
+    scrollbar-width: none;
+  }
+  .index-rail ol::-webkit-scrollbar {
+    display: none;
+  }
+  .index-rail a,
+  .index-rail:not([data-shut]):is(:hover, :focus-within) a {
+    display: flex;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border: 1px solid #ede8df33;
+    border-radius: 99px;
+    font-size: 0.875rem;
+  }
+  .index-rail a[aria-current] {
+    border-color: var(--color-bone);
+    background: var(--color-bone);
+    color: var(--color-ink);
+  }
+  .index-rail__tick {
+    display: none;
+  }
+  .index-rail__name,
+  .index-rail:not([data-shut]):is(:hover, :focus-within) .index-rail__name {
+    padding: 0;
+    opacity: 1;
+  }
+  /* The back-to-top button stands on the bar instead of under it. */
+  body:has(.index-rail[data-on]) .top {
+    bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+
+  .pocket-notice {
+    position: fixed;
+    top: calc(max(0.75rem, env(safe-area-inset-top)) + 3.25rem);
+    right: var(--margin);
+    left: var(--margin);
+    z-index: 41;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    border: 1px solid #ffc04566;
+    border-radius: 14px;
+    background: #141418f7;
+    box-shadow: 0 1rem 3rem #000a;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    animation: notice-in 0.5s cubic-bezier(0.625, 0.05, 0, 1) both;
+  }
+  .pocket-notice strong {
+    display: block;
+    margin-bottom: 0.125rem;
+    color: #ffc045;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pocket-notice button {
+    flex: none;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: 99px;
+    background: var(--color-bone);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+}
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+.pocket-notice {
+  display: none;
+}
+@media (max-width: 699.98px) {
+  .pocket-notice {
+    display: flex;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pocket-notice {
+    animation: none;
+  }
+}

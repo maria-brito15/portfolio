@@ -11,6 +11,8 @@ gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin, ScrambleTextPlugin, SplitText
 export const media = {
   motion: '(prefers-reduced-motion: no-preference)',
   wide: '(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)',
+  /** Phones held upright: the pocket edition, laid out for the thumb (see pocket.css). */
+  pocket: '(max-width: 699.98px) and (prefers-reduced-motion: no-preference)',
   narrow:
     '(max-width: 1023.98px) and (prefers-reduced-motion: no-preference), (max-height: 619.98px) and (prefers-reduced-motion: no-preference)',
 } as const;

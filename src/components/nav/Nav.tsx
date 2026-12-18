@@ -8,6 +8,7 @@ import { Back, useWayBack } from '../ui/Back';
 import { Language } from '../ui/Language';
 import { ActIndex } from './ActIndex';
 import { Menu } from './Menu';
+import { PocketNotice } from './PocketNotice';
 import { Top } from './Top';
 import './nav.css';
 
@@ -67,6 +68,7 @@ export function Nav() {
           <Menu />
         </div>
       </header>
+      {!hidden && <PocketNotice />}
       {pathname === '/' && <ActIndex />}
       <nav aria-label={t(copy.top)}>
         <Top />

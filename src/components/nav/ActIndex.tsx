@@ -1,16 +1,31 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { acts, actsLabel } from '../../content/acts';
 import { actOnScreen } from '../../lib/actOnScreen';
 import { t } from '../../lib/i18n';
+import { usePocket } from '../../lib/pocket';
 import { glideTo } from '../ui/glideTo';
 
-/** A ruler down the left margin, one line per act. Pointing at it opens the names. */
+/**
+ * A ruler down the left margin, one line per act. Pointing at it opens the names. In the pocket
+ * edition it is a bar along the bottom instead, its names in a row that keeps the current act in view.
+ */
 export function ActIndex() {
   const navigate = useNavigate();
   const [now, setNow] = useState('');
   // Esc folds the names away, so whatever they cover can be read. Leaving makes it ready again.
   const [shut, setShut] = useState(false);
+  const pocket = usePocket();
+  const row = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const list = row.current;
+    const link = list?.querySelector<HTMLElement>('[aria-current]');
+    if (!pocket || !list || !link) return;
+    list.scrollTo({
+      left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2,
+      behavior: 'smooth',
+    });
+  }, [now, pocket]);
   useEffect(() => {
     let frame = 0;
     const look = () => {
@@ -46,7 +61,7 @@ export function ActIndex() {
         if (!e.currentTarget.contains(e.relatedTarget)) setShut(false);
       }}
     >
-      <ol>
+      <ol ref={row}>
         {acts.map(({ id, name }) => (
           <li key={id}>
             <a
