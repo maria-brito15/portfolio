@@ -1,0 +1,14 @@
+# Copy to ~/.config/systemd/user/, then: systemctl --user daemon-reload && systemctl --user enable --now portfolio-sync.timer
+# The node path is the one fnm installed; change it if Node lives elsewhere.
+[Unit]
+Description=Checks every project repository and updates the portfolio facts
+
+[Service]
+Type=oneshot
+Restart=on-failure
+RestartSec=15min
+WorkingDirectory=%h/Projects/my-repos/portfolio-spec-system
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/share/fnm/node-versions/v24.23.0/installation/bin/node scripts/sync.mjs --notify
+ExecStart=%h/.local/share/fnm/node-versions/v24.23.0/installation/bin/node scripts/stats.mjs
+ExecStart=%h/.local/share/fnm/node-versions/v24.23.0/installation/bin/node scripts/draft.mjs --notify
