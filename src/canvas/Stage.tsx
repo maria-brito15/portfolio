@@ -3,6 +3,7 @@ import { Canvas, useThree } from '@react-three/fiber';
 import { Bloom, EffectComposer } from '@react-three/postprocessing';
 import { useCallback, useEffect, useState } from 'react';
 import { setConsoleFunction } from 'three';
+import { compileAhead } from './warm';
 import { loadProgress } from '../lib/loadProgress';
 import { isHandheld, renderMode, type RenderMode } from '../lib/renderMode';
 import { heroReady } from '../sections/hero/heroReady';
@@ -21,7 +22,7 @@ setConsoleFunction((type, message, ...params) => {
 });
 
 /** Compiles the shaders off the main thread, so the first frame does not stop the page to wait. */
-function Warm({ onReady }: { onReady: () => void }) {
+function Warm({ composed, onReady }: { composed: boolean; onReady: () => void }) {
   const gl = useThree((state) => state.gl);
   const scene = useThree((state) => state.scene);
   const camera = useThree((state) => state.camera);
@@ -30,13 +31,11 @@ function Warm({ onReady }: { onReady: () => void }) {
     const ready = () => {
       if (here) onReady();
     };
-    // Without this extension there is no background to compile in, and three would warn about it.
-    const able = gl.getContext().getExtension('KHR_parallel_shader_compile');
-    (able ? gl.compileAsync(scene, camera) : Promise.resolve()).then(ready, ready);
+    void compileAhead(gl, scene, camera, composed).then(ready, ready);
     return () => {
       here = false;
     };
-  }, [gl, scene, camera, onReady]);
+  }, [gl, scene, camera, composed, onReady]);
   return null;
 }
 
@@ -47,6 +46,7 @@ export default function Stage({ mode }: { mode: Exclude<RenderMode, 'static'> })
   const [handheld] = useState(isHandheld);
   // 0 all · 1 half the particles · 2 no bloom · then the static fallback
   const [step, setStep] = useState(0);
+  const composed = !lite && !handheld && step < 2;
   const introDone = heroReady.use();
   const [warm, setWarm] = useState(false);
   const onReady = useCallback(() => {
@@ -79,12 +79,12 @@ export default function Stage({ mode }: { mode: Exclude<RenderMode, 'static'> })
         <Curtain />
         <Confetti count={lite || handheld ? 220 : 520} />
         <Marquee />
-        {!lite && !handheld && step < 2 && (
+        {composed && (
           <EffectComposer multisampling={0} enableNormalPass={false} depthBuffer={false}>
             <Bloom mipmapBlur intensity={0.32} luminanceThreshold={0.35} radius={0.6} />
           </EffectComposer>
         )}
-        <Warm onReady={onReady} />
+        <Warm composed={composed} onReady={onReady} />
         {introDone && <PerformanceMonitor onDecline={decline} bounds={() => [45, 58]} />}
       </Canvas>
     </div>

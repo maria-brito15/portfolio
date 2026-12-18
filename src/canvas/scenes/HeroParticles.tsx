@@ -7,6 +7,8 @@ import {
   DataTexture,
   FloatType,
   HalfFloatType,
+  Mesh,
+  PlaneGeometry,
   ShaderMaterial,
   Vector2,
   Vector3,
@@ -23,6 +25,7 @@ import { sampleTitle } from '../gpgpu/sampleTitle';
 import { act, outroTitle } from '../acts';
 import { formation, hero, heroTitle, POINTER_RADIUS } from '../heroState';
 import { heroReady } from '../../sections/hero/heroReady';
+import { offstage } from '../warm';
 import { pictureTargets, tableaux } from '../gpgpu/tableaux';
 import { live, palette } from '../looks';
 import offsetShader from '../shaders/offset.frag.glsl';
@@ -122,6 +125,10 @@ function createSystem(gl: WebGLRenderer, side: number) {
     count,
     geometry,
     material,
+    /** The simulation's two programs, only to have them compiled ahead of time. */
+    programs: [velocity, offset].map(
+      ({ material: each }) => new Mesh(new PlaneGeometry(2, 2), each),
+    ),
     shared,
     sim,
     render,
@@ -207,12 +214,13 @@ export function HeroParticles({ side, thin }: { side: number; thin: boolean }) {
   const still = import.meta.env.DEV && window.location.search.includes('still');
 
   const system = useMemo(() => createSystem(gl, side), [gl, side]);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    offstage.add(...system.programs);
+    return () => {
+      offstage.remove(...system.programs);
       system.dispose();
-    },
-    [system],
-  );
+    };
+  }, [system]);
 
   useEffect(() => {
     system.geometry.setDrawRange(0, thin ? system.count / 2 : system.count);
