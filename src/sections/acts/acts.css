@@ -1475,6 +1475,174 @@
   }
 }
 
+/* Act II on phones, tablets and short screens: the same held scenes as above, in a compact frame.
+   Must match `media.narrow` in stagecraft.ts. */
+@media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference),
+  (max-height: 619.98px) and (prefers-reduced-motion: no-preference) {
+  .pipe {
+    height: 560vh;
+  }
+  .pipe__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 4.5rem var(--margin) 1.25rem;
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    gap: 0.75rem;
+    overflow: clip;
+  }
+  .pipe__stage .act__heading {
+    gap: 0;
+  }
+  .pipe__stage .act__label {
+    margin-bottom: 0.5rem;
+  }
+  .pipe__stage .act__title {
+    max-width: none;
+    font-size: clamp(1.625rem, 7vw, 2.75rem);
+  }
+  .pipe__stage .nod,
+  .pipe__own {
+    display: none;
+  }
+  .pipe__shared {
+    display: block;
+    justify-self: start;
+    height: clamp(4.5rem, 17svh, 11rem);
+    width: auto;
+    overflow: visible;
+  }
+  .pipe__window {
+    align-self: start;
+    overflow: clip;
+  }
+  .pipe__track {
+    display: flex;
+    gap: 0;
+    width: 700%;
+    margin: 0;
+  }
+  .pipe__scene {
+    width: calc(100% / 7);
+    padding-right: 1.5rem;
+  }
+  .pipe__scene .mono {
+    font-size: 0.875rem;
+  }
+  .pipe__name,
+  .pipe__name[data-long] {
+    font-size: clamp(2rem, 9vw, 3.75rem);
+  }
+  .pipe__text {
+    margin: 0.5rem 0 0.875rem;
+    font-size: clamp(1rem, 2.6vw, 1.25rem);
+    line-height: 1.35;
+  }
+  .pipe__scene .chips li {
+    font-size: 0.875rem;
+  }
+  .pipe__rail {
+    position: relative;
+    display: block;
+    margin: 1.75rem 4rem 0 0; /* clear of the back-to-top button */
+  }
+  .pipe__line {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #ede8df44;
+  }
+  .pipe__return {
+    position: absolute;
+    right: 6px;
+    bottom: calc(100% - 0.25rem);
+    left: 6px;
+    height: 1.1rem;
+    border: 2px dashed #ff5c5c;
+    border-bottom: 0;
+    border-radius: 1.1rem 1.1rem 0 0;
+    clip-path: inset(0% 0% 0% 100%);
+  }
+  .pipe__return::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -6px;
+    border: 5px solid transparent;
+    border-top: 7px solid #ff5c5c;
+    border-bottom: 0;
+  }
+  .pipe__progress {
+    display: block;
+    height: 100%;
+    background: var(--color-bone);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  /* Only the dots: seven words do not fit across a phone, and the scene already names itself. */
+  .pipe__nodes {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0;
+  }
+  .pipe__nodes li {
+    width: 12px;
+  }
+  .pipe__nodes li::before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--scene);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--scene) calc(var(--on) * 100%), var(--color-ink));
+  }
+
+  /* Landscape phones and short windows: shape beside the words, as on a desktop. */
+  @media (min-aspect-ratio: 4/3) {
+    .pipe__stage {
+      grid-template: auto minmax(0, 1fr) auto / minmax(0, 2fr) minmax(0, 5fr);
+      padding-top: 4rem;
+      column-gap: var(--gutter);
+    }
+    .pipe__stage .act__heading,
+    .pipe__rail {
+      grid-column: 1 / -1;
+    }
+    .pipe__stage .act__title {
+      font-size: clamp(1.375rem, 5svh, 2.25rem);
+    }
+    .pipe__shared {
+      align-self: center;
+      justify-self: center;
+      height: min(10rem, 40svh);
+    }
+    .pipe__window {
+      align-self: center;
+    }
+    .pipe__name,
+    .pipe__name[data-long] {
+      font-size: clamp(1.75rem, 9svh, 3rem);
+    }
+    .pipe__text {
+      font-size: clamp(0.9375rem, 3.6svh, 1.125rem);
+    }
+    .pipe__rail {
+      margin-top: 1.25rem;
+    }
+  }
+  /* Very short portrait screens: the tools give way to the sentence. */
+  @media (max-height: 600px) and (max-aspect-ratio: 4/3) {
+    .pipe__scene .chips {
+      display: none;
+    }
+  }
+}
+
 /* Short screens: the scene needs the height more than the tableau does. */
 @media (max-height: 820px) and (min-width: 1024px) {
   .pipe__stage .nod,

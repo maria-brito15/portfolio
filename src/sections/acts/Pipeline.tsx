@@ -4,7 +4,6 @@ import { pipeline } from '../../content/home';
 import { t } from '../../lib/i18n';
 import { gsap, useGSAP } from '../../motion/scroll';
 import { media } from '../../motion/stagecraft';
-import { dur } from '../../motion/tokens';
 import { useLightCue } from '../../motion/useLightCue';
 import { ActHeading } from './ActHeading';
 import { stagePaths } from './stagePaths';
@@ -24,7 +23,8 @@ export function Pipeline() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(media.wide, () => {
+      // Every screen size gets the same scene changes; only reduced motion keeps the plain list.
+      mm.add(media.motion, () => {
         const last = stages.length - 1;
         let scene = -1;
         const tl = gsap.timeline({
@@ -63,21 +63,6 @@ export function Pipeline() {
           tl.to(`.pipe__nodes li:nth-child(${i + 1})`, { '--on': 1, duration: 0.1 }, at + 0.4);
         }
         tl.to({}, { duration: 0.35 });
-      });
-      mm.add(media.narrow, () => {
-        gsap.utils.toArray<SVGPathElement>('.pipe__own path').forEach((path, i) => {
-          const previous = stages[i - 1];
-          const scrollTrigger = { trigger: path, start: 'top 75%', once: true };
-          if (previous)
-            gsap.from(path, {
-              morphSVG: stagePaths[previous.id] ?? '',
-              stroke: previous.color,
-              duration: dur.xl,
-              ease: 'assemble',
-              scrollTrigger,
-            });
-          else gsap.from(path, { drawSVG: 0, duration: dur.xl, ease: 'assemble', scrollTrigger });
-        });
       });
     },
     { scope: root },
