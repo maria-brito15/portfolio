@@ -4,6 +4,9 @@ import { Bloom, EffectComposer } from '@react-three/postprocessing';
 import { useCallback, useEffect, useState } from 'react';
 import { setConsoleFunction } from 'three';
 import { compileAhead } from './warm';
+import { flight, planes } from './acts';
+import { hero } from './heroState';
+import { createStore } from '../lib/store';
 import { loadProgress } from '../lib/loadProgress';
 import { isHandheld, renderMode, type RenderMode } from '../lib/renderMode';
 import { heroReady } from '../sections/hero/heroReady';
@@ -39,6 +42,56 @@ function Warm({ composed, onReady }: { composed: boolean; onReady: () => void })
   return null;
 }
 
+/** Pages where only the slow stage lights move: no particles, covers, curtain or confetti. */
+const INNER = /^(\/en)?\/(sobre|about|projetos|projects)(\/|$)/;
+const CALM_FRAME_MS = 1000 / 30;
+const calm = createStore(false);
+
+/**
+ * Asks for frames: every display frame while something moves, half of them where only the lights
+ * drift. Their haze moves too slowly for the difference to show, and the GPU does half the work.
+ */
+function Pace() {
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    let frame = 0;
+    let last = 0;
+    const tick = (now: number) => {
+      frame = requestAnimationFrame(tick);
+      const quiet =
+        INNER.test(window.location.pathname) &&
+        hero.curtain < 0.001 &&
+        !flight.img &&
+        planes.get().length === 0;
+      calm.set(quiet);
+      if (!quiet || now - last >= CALM_FRAME_MS - 2) {
+        last = now;
+        invalidate();
+      }
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [invalidate]);
+  return null;
+}
+
+/** A lost GPU context (a driver reset, a phone reclaiming memory) leaves the still page, not a black one. */
+function Guard() {
+  const canvas = useThree((state) => state.gl.domElement);
+  useEffect(() => {
+    const lost = () => {
+      renderMode.set('static');
+    };
+    canvas.addEventListener('webglcontextlost', lost);
+    return () => {
+      canvas.removeEventListener('webglcontextlost', lost);
+    };
+  }, [canvas]);
+  return null;
+}
+
 /** The one persistent canvas. Scenes swap inside it; it is never unmounted by a route change. */
 export default function Stage({ mode }: { mode: Exclude<RenderMode, 'static'> }) {
   const lite = mode === 'lite';
@@ -48,6 +101,8 @@ export default function Stage({ mode }: { mode: Exclude<RenderMode, 'static'> })
   const [step, setStep] = useState(0);
   const composed = !lite && !handheld && step < 2;
   const introDone = heroReady.use();
+  // Half the frames on purpose is not a slow device: the monitor only judges full-speed pages.
+  const quiet = calm.use();
   const [warm, setWarm] = useState(false);
   const onReady = useCallback(() => {
     setWarm(true);
@@ -66,7 +121,7 @@ export default function Stage({ mode }: { mode: Exclude<RenderMode, 'static'> })
     <div className="stage" aria-hidden="true">
       <Canvas
         flat
-        frameloop={warm ? 'always' : 'never'}
+        frameloop={warm ? 'demand' : 'never'}
         dpr={lite ? 1 : [1, handheld ? 1.5 : 2]}
         camera={{ fov: 35, near: 10, far: 6000 }}
         gl={{ antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }}
@@ -85,7 +140,9 @@ export default function Stage({ mode }: { mode: Exclude<RenderMode, 'static'> })
           </EffectComposer>
         )}
         <Warm composed={composed} onReady={onReady} />
-        {introDone && <PerformanceMonitor onDecline={decline} bounds={() => [45, 58]} />}
+        {warm && <Pace />}
+        <Guard />
+        {introDone && !quiet && <PerformanceMonitor onDecline={decline} bounds={() => [45, 58]} />}
       </Canvas>
     </div>
   );
