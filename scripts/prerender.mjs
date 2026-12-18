@@ -1,6 +1,7 @@
 // Runs after `vite build`. Opens every page in a browser and saves what it shows as plain HTML, so
 // search engines, link previews and visitors without JavaScript get the whole text.
 // SITE_URL (or URL, which Netlify sets) is the public address; canonical links need it.
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { chromium } from '@playwright/test';
@@ -228,4 +229,31 @@ if (site) {
   );
   writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 } else console.warn('SITE_URL is not set: share pictures, canonical and hreflang links left out.');
+
+/**
+ * Content-Security-Policy, as a Netlify `_headers` file: the inline scripts above are allowed by
+ * their hash, so the policy follows them whenever they change. Reported only, not yet enforced.
+ */
+const hashes = new Set(
+  results.flatMap(({ html }) =>
+    [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+      ([, code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`,
+    ),
+  ),
+);
+const policy = [
+  "default-src 'self'",
+  `script-src 'self' ${[...hashes].join(' ')}`,
+  // React and GSAP set styles on elements; the opening's hold is a small inline sheet.
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self' https://api.emailjs.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+writeFileSync('dist/_headers', `/*\n  Content-Security-Policy-Report-Only: ${policy}\n`);
 console.log(`prerendered ${results.length} pages`);
