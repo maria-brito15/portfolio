@@ -20,6 +20,7 @@ Portfólio da Duda Brito, montado como um musical: a abertura, os atos, o elenco
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Decisões de implementação](#decisões-de-implementação)
 - [Publicação](#publicação)
+- [Licença](#licença)
 
 ## Funcionalidades
 
@@ -31,7 +32,8 @@ Portfólio da Duda Brito, montado como um musical: a abertura, os atos, o elenco
 - Grafo de habilidades ligado aos projetos, com versão em lista
 - Estante com o que já foi lido, o que está sendo lido e o que vem depois
 - Contato com validação, por EmailJS ou pelo programa de e-mail
-- Acompanhamento diário dos repositórios, com rascunhos de texto que só entram com aprovação
+- Números do GitHub em Bastidores, atualizados por `npm run stats`
+- Acompanhamento diário dos repositórios (`npm run sync` e `npm run stats`, todo dia às 20h por um timer do systemd em `scripts/systemd/`), com rascunhos de texto que só entram com aprovação
 
 ## Tecnologias
 
@@ -49,7 +51,7 @@ Portfólio da Duda Brito, montado como um musical: a abertura, os atos, o elenco
 
 ## Como executar
 
-É preciso ter Node.js 22.12 ou mais novo.
+É preciso ter Node.js 24 (a versão está em `.nvmrc`).
 
 ```bash
 npm install
@@ -102,7 +104,16 @@ e2e/              # testes no navegador
 
 ## Publicação
 
-O `netlify.toml` já traz o comando, a pasta e os cabeçalhos. Basta conectar o repositório no Netlify e, quando houver domínio próprio, definir `SITE_URL`.
+O site fica em <https://dudabrito.netlify.app>. O Netlify publica sozinho cada push na `main`, com o comando, a pasta e os cabeçalhos do `netlify.toml`.
+
+- **No Netlify:** defina `SITE_URL` e, para o formulário enviar de verdade, as três `VITE_EMAILJS_*`. No painel do EmailJS, deixe o serviço aceitar só o domínio do site.
+- **Antes do push:** o GitHub Actions (`.github/workflows/ci.yml`) roda `npm run verify` e os testes no navegador. Se ele falhar, o Netlify publica mesmo assim, então corrija antes.
+- **Para voltar atrás:** no Netlify, em _Deploys_, escolha o anterior e clique em _Publish deploy_. Depois reverta o commit, para o próximo build não trazer o problema de volta.
+- **Endereços antigos:** `public/_redirects` leva os endereços do site anterior para as páginas novas.
+
+## Licença
+
+Todos os direitos reservados. O código está público para consulta, não para reutilização. As fontes seguem as próprias licenças, em `public/fonts`.
 
 ---
 
