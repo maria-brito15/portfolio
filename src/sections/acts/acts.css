@@ -716,6 +716,10 @@
 .form__field :is(input, textarea)[aria-invalid='true'] {
   border-color: var(--color-signal);
 }
+/* Not the colour of an error, so the two are never mistaken. */
+.form__field :is(input, textarea):focus-visible {
+  outline-color: var(--color-bone);
+}
 .form label {
   color: var(--color-bone);
 }

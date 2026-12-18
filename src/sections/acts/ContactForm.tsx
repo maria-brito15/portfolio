@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Accent } from '../../components/ui/Accent';
 import { contact as copy } from '../../content/home';
 import { t } from '../../lib/i18n';
-import { send, validate, type Field } from './contactForm';
+import { readDraft, saveDraft, send, validate, type Field } from './contactForm';
 
 type Status = 'idle' | 'sending' | 'sent' | 'opened' | 'failed';
 const fields: { id: Field; autoComplete?: string; type?: string }[] = [
@@ -12,10 +12,13 @@ const fields: { id: Field; autoComplete?: string; type?: string }[] = [
 ];
 
 export function ContactForm() {
-  const [values, setValues] = useState({ name: '', email: '', message: '' });
+  const [values, setValues] = useState(readDraft);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const { data, errors } = validate(values);
+  useEffect(() => {
+    saveDraft(values);
+  }, [values]);
 
   const submit = async (form: HTMLFormElement) => {
     setTouched({ name: true, email: true, message: true });
@@ -98,8 +101,9 @@ export function ContactForm() {
       <button type="submit" className="form__send" data-status={status}>
         {t(label)}
       </button>
-      <p className="form__error" role="status">
-        {status === 'failed' && t(copy.failed)}
+      {/* The button says it too, but a label that changes is not read out. */}
+      <p className={status === 'failed' ? 'form__error' : 'sr-only'} role="status">
+        {status === 'failed' ? t(copy.failed) : status !== 'idle' && t(label)}
       </p>
     </form>
   );

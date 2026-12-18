@@ -44,3 +44,24 @@ export async function send(message: Message): Promise<'sent' | 'opened'> {
   await emailjs.send(service, template, { ...message }, { publicKey });
   return 'sent';
 }
+
+const DRAFT = 'contact:draft';
+const empty: Record<Field, string> = { name: '', email: '', message: '' };
+
+/** What was typed survives a look at another page. It never leaves this tab. */
+export function readDraft(): Record<Field, string> {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(DRAFT) ?? '{}') as Partial<typeof empty>;
+    return { ...empty, ...saved };
+  } catch {
+    return empty;
+  }
+}
+export function saveDraft(values: Record<Field, string>) {
+  try {
+    if (Object.values(values).some(Boolean)) sessionStorage.setItem(DRAFT, JSON.stringify(values));
+    else sessionStorage.removeItem(DRAFT);
+  } catch {
+    // Storage can be switched off: the form works the same, without a draft.
+  }
+}
