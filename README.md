@@ -106,4 +106,4 @@ O `netlify.toml` já traz o comando, a pasta e os cabeçalhos. Basta conectar o 
 
 ---
 
-Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
+Desenvolvido por [Maria Brito](https://dudabrito.netlify.app/)
