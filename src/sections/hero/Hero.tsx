@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
+import { Link } from 'react-router';
 import { Accent } from '../../components/ui/Accent';
 import { heroTitle } from '../../canvas/heroState';
 import { heroCopy } from '../../content/hero';
@@ -95,9 +96,15 @@ export function Hero() {
               ))}
             </div>
             <p className="hero__billing" aria-hidden="true" />
-            <button type="button" className="hero__skip" hidden>
-              {t(heroCopy.skip)} <span aria-hidden="true">→</span>
-            </button>
+            {/* Either one ends the opening. The link also goes straight to the case for hiring. */}
+            <div className="hero__skip" hidden>
+              <button type="button">
+                {t(heroCopy.skip)} <span aria-hidden="true">→</span>
+              </button>
+              <Link to="#hire">
+                {t(heroCopy.hiring)} <span aria-hidden="true">↓</span>
+              </Link>
+            </div>
           </>
         )}
         {mode !== 'static' && (

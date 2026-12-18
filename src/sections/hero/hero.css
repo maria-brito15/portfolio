@@ -226,20 +226,42 @@
   z-index: 1;
   right: var(--margin);
   top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+.hero__skip[hidden] {
+  display: none;
+}
+.hero__skip > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
   min-height: 3rem;
   padding: 0 1.5rem;
+  border: 1px solid var(--color-bone);
   border-radius: 99px;
   background: var(--color-bone);
   color: var(--color-ink);
   font-size: 1.125rem;
   font-weight: 500;
-  transition: background-color 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
-.hero__skip:hover {
+.hero__skip > a {
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+.hero__skip > :hover {
   background: #ffc045;
+  color: var(--color-ink);
 }
-.hero__skip[hidden] {
-  display: none;
+@media (min-width: 640px) {
+  .hero__skip {
+    flex-direction: row-reverse;
+  }
 }
 
 .hero__bar {

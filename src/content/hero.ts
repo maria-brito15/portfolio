@@ -26,6 +26,7 @@ export const heroCopy = {
     { pt: 'Estes são alguns dos meus favoritos.', en: 'These are some of my favourites.' },
   ],
   skip: { pt: 'Pular abertura', en: 'Skip intro' },
+  hiring: { pt: 'Estou recrutando', en: 'I’m hiring' },
   /** Title block of the drawing around the name */
   sheet: [
     [
