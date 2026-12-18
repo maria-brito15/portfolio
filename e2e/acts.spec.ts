@@ -177,3 +177,51 @@ test.describe('reduced motion', () => {
     expect(scripts.filter((s) => /Stage|lenis/i.test(s))).toEqual([]);
   });
 });
+
+/** Scrolls to a share of the way through a held scene (0 = its start, 1 = its end). */
+const scrollThrough = (page: Page, selector: string, share: number) =>
+  page.locator(selector).evaluate((el, k) => {
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, top + (el.scrollHeight - window.innerHeight) * k);
+  }, share);
+
+test('Act II holds still and moves through its scenes as the page scrolls', async ({ page }) => {
+  await open(page);
+  const stage = page.locator('.pipe__stage');
+  const left = () =>
+    page
+      .locator('.pipe__scene')
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().left);
+  await scrollThrough(page, '.pipe', 0.02);
+  await expect(stage).toBeInViewport({ ratio: 0.9 });
+  const start = await left();
+  await scrollThrough(page, '.pipe', 0.6);
+  await expect(stage).toBeInViewport({ ratio: 0.9 });
+  await expect.poll(left).toBeLessThan(start - 100);
+});
+
+test('the reasons to hire take turns as the page scrolls', async ({ page }) => {
+  await open(page);
+  const current = () =>
+    page
+      .locator('.hire__board li')
+      .evaluateAll((items) => items.findIndex((li) => li.hasAttribute('data-on')));
+  await scrollThrough(page, '.hire__track', 0.02);
+  await expect.poll(current).toBe(0);
+  await scrollThrough(page, '.hire__track', 0.75);
+  await expect.poll(current).toBeGreaterThanOrEqual(3);
+  await expect(page.locator('.hire__pin')).toBeInViewport({ ratio: 0.9 });
+});
+
+test('Backstage counts up to the numbers GitHub gave, month by month', async ({ page }) => {
+  await open(page);
+  await page.locator('#backstage').scrollIntoViewIfNeeded();
+  const values = page.locator('.backstage__value');
+  await expect(values).toHaveCount(4);
+  for (const value of await values.all()) {
+    const total = await value.getAttribute('data-value');
+    await expect.poll(async () => (await value.textContent())?.replace(/\D/g, '')).toBe(total);
+  }
+  await expect(page.locator('.backstage__months li')).toHaveCount(12);
+});
