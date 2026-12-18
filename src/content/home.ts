@@ -302,7 +302,7 @@ export const skills = {
 };
 
 export const timeline = {
-  label: { pt: 'Ato V / Trajetória', en: 'Act V / Experience' },
+  label: { pt: 'Ato VI / Trajetória', en: 'Act VI / Experience' },
   title: { pt: 'Em *cena* até aqui.', en: 'On *stage* so far.' },
 };
 

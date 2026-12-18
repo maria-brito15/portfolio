@@ -14,7 +14,7 @@ interface Reason {
  * The closing argument for recruiters. Each claim stands on something a visitor can open.
  */
 export const hire = {
-  label: { pt: 'Ato VII / A audição', en: 'Act VII / The audition' },
+  label: { pt: 'Ato VIII / A audição', en: 'Act VIII / The audition' },
   title: { pt: 'Por que me *contratar*.', en: 'Why you should *hire* me.' },
   want: { pt: 'Você procura alguém que', en: 'You want someone who' },
   ticket: { pt: 'Audição', en: 'Audition' },

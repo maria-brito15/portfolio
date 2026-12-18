@@ -17,7 +17,7 @@ export interface Book {
 const same = (text: string): Text => ({ pt: text, en: text });
 
 export const reading = {
-  label: { pt: 'Ato VI / Estudos', en: 'Act VI / Studies' },
+  label: { pt: 'Ato VII / Estudos', en: 'Act VII / Studies' },
   title: { pt: 'Sempre em *ensaio*.', en: 'Always in *rehearsal*.' },
   intro: {
     pt: 'O que já li, o que estou lendo e o que vem depois. Escolha um livro para ver a sinopse.',
