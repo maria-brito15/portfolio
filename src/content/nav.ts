@@ -37,8 +37,11 @@ export const nav = {
 export const lost = {
   title: { pt: 'Esta cena não existe.', en: 'This scene does not exist.' },
   body: {
-    pt: 'O endereço mudou ou nunca entrou no roteiro. Espalhe os números antes de ir.',
-    en: 'The address moved, or never made it into the script. Scatter the numbers before you go.',
+    pt: 'O endereço mudou ou nunca entrou no roteiro.',
+    en: 'The address moved, or never made it into the script.',
   },
+  /** Only where the numbers are made of particles */
+  play: { pt: 'Espalhe os números antes de ir.', en: 'Scatter the numbers before you go.' },
+  name: { pt: 'Página não encontrada', en: 'Page not found' },
   back: { pt: 'Voltar ao início', en: 'Back to home' },
 };

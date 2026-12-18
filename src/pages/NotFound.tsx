@@ -25,7 +25,7 @@ function Lost() {
   const title = useRef<HTMLHeadingElement>(null);
   const button = useRef<HTMLAnchorElement>(null);
   const mode = renderMode.use();
-  useTitle('404');
+  useTitle(t(lost.name), t(lost.body));
   useMagnetic(button);
 
   useEffect(() => {
@@ -51,7 +51,9 @@ function Lost() {
       </h1>
       <div className="lost__text">
         <p className="lost__title">{t(lost.title)}</p>
-        <p>{t(lost.body)}</p>
+        <p>
+          {t(lost.body)} {mode !== 'static' && t(lost.play)}
+        </p>
         <Link ref={button} to="/" className="lost__back">
           {t(lost.back)}
         </Link>
