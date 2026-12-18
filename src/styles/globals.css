@@ -121,10 +121,10 @@ html.lenis body {
   }
 }
 
-/* Cursor */
-html.has-cursor,
-html.has-cursor * {
-  cursor: none;
+/* Only until the live acts replace them (see `Home`). */
+.acts-still > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100vh;
 }
 .cursor {
   position: fixed;
@@ -133,17 +133,10 @@ html.has-cursor * {
   pointer-events: none;
   mix-blend-mode: difference;
 }
-.cursor__dot,
 .cursor__ring {
   position: absolute;
   border-radius: 50%;
   will-change: transform;
-}
-.cursor__dot {
-  width: 8px;
-  height: 8px;
-  margin: -4px;
-  background: var(--color-signal);
 }
 /* 88px at scale 0.5 is the 44px resting ring; the larger states scale up without blurring. */
 .cursor__ring {

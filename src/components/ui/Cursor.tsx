@@ -16,7 +16,6 @@ function stateFor(target: EventTarget | null) {
 export function Cursor() {
   const [enabled] = useState(() => hasFinePointer() && !prefersReducedMotion());
   const root = useRef<HTMLDivElement>(null);
-  const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const [state, setState] = useState('default');
 
@@ -29,11 +28,9 @@ export function Cursor() {
       pos.x = e.clientX;
       pos.y = e.clientY;
       if (!pos.seen) {
-        // The native cursor only goes away once ours has a position to show.
         pos.seen = true;
         pos.rx = pos.x;
         pos.ry = pos.y;
-        html.classList.add('has-cursor');
         gsap.set(root.current, { autoAlpha: 1 });
       }
       setState(stateFor(e.target));
@@ -42,7 +39,6 @@ export function Cursor() {
       const k = damp(RING_LERP, deltaMs / 1000);
       pos.rx += (pos.x - pos.rx) * k;
       pos.ry += (pos.y - pos.ry) * k;
-      if (dot.current) dot.current.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
       if (ring.current) ring.current.style.transform = `translate(${pos.rx}px, ${pos.ry}px)`;
     };
     // Scrolling moves the page under a resting pointer, so look again once it settles.
@@ -67,7 +63,6 @@ export function Cursor() {
       html.removeEventListener('pointerleave', leave);
       html.removeEventListener('pointerenter', enter);
       gsap.ticker.remove(tick);
-      html.classList.remove('has-cursor');
     };
   }, [enabled]);
 
@@ -78,7 +73,6 @@ export function Cursor() {
         <span className="cursor__disc" />
         <span className="cursor__label mono">{LABELS[state]}</span>
       </div>
-      <div ref={dot} className="cursor__dot" />
     </div>
   );
 }
