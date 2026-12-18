@@ -20,7 +20,7 @@ for (const width of [375, 768, 1280, 1920])
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       await page.waitForLoadState('networkidle');
-      if (name.startsWith('home')) await expect(page.locator('.footer')).toBeAttached();
+      if (name.startsWith('home')) await expect(page.locator('main > .footer')).toBeAttached();
       await page.evaluate(async () => {
         await document.fonts.ready;
         // Pictures load when they come near: bring them all in.

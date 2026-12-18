@@ -13,7 +13,7 @@ for (const [device, width, height] of [
     const page = await browser.newPage({ viewport: { width, height } });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(url + path);
-    if (path === '/') await page.waitForSelector('.footer', { state: 'attached' });
+    if (path === '/') await page.waitForSelector('main > .footer', { state: 'attached' });
     await page.waitForTimeout(800);
     const texts = await page.evaluate(() => {
       const out = [];

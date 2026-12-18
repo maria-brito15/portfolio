@@ -13,7 +13,7 @@ const open = async (options = {}) => {
   const page = await context.newPage();
   page.on('pageerror', (e) => console.log('pageerror', e.message));
   await page.goto(url);
-  await page.waitForSelector('.footer', { state: 'attached', timeout: 30000 });
+  await page.waitForSelector('main > .footer', { state: 'attached', timeout: 30000 });
   await page.waitForTimeout(1500);
   return { context, page };
 };

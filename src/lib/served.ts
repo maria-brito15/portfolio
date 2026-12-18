@@ -4,6 +4,8 @@ export const served = {
   page: false,
   /** Milliseconds into the greeting, or -1 when the page did not open with it. */
   greeting: -1,
+  /** The acts as saved HTML. They stay under the opening until the live ones replace them. */
+  acts: '',
 };
 
 export const alreadyShown = (el: Element | null) =>

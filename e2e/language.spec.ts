@@ -25,7 +25,7 @@ test.describe('home in Portuguese', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
   test('every heading is translated and nothing scrolls sideways', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.footer')).toBeAttached({ timeout: 20_000 });
+    await expect(page.locator('main > .footer')).toBeAttached({ timeout: 20_000 });
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
       /Eu transformo/,
       /Eu falaria disso/,

@@ -6,7 +6,7 @@ test.use({ launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-s
 /** The acts mount when the opening ends; scrolling ends it early. */
 async function open(page: Page) {
   await page.goto('/en');
-  const footer = page.locator('.footer');
+  const footer = page.locator('main > .footer');
   await expect
     .poll(
       async () => {
@@ -152,7 +152,7 @@ test.describe('reduced motion', () => {
     const scripts: string[] = [];
     page.on('request', (r) => r.resourceType() === 'script' && scripts.push(r.url()));
     await page.goto('/en');
-    await expect(page.locator('.footer')).toBeAttached();
+    await expect(page.locator('main > .footer')).toBeAttached();
     await expect(page.locator('.stage')).toHaveCount(0);
     for (const selector of [
       '.manifesto__statement',

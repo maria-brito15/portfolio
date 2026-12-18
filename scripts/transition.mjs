@@ -36,8 +36,8 @@ const state = () =>
     title: document.title,
   }));
 await page.goto(process.env.URL ?? 'http://localhost:5173/');
-await page.locator('.hero__skip').click({ timeout: 9000 });
-await page.waitForSelector('.footer', { state: 'attached', timeout: 30000 });
+await page.locator('.hero__skip button').click({ timeout: 9000 });
+await page.waitForSelector('main > .footer', { state: 'attached', timeout: 30000 });
 await page.waitForTimeout(1500);
 await page.evaluate(() => {
   const work = document.querySelector('.work');

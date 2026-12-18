@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
+import { served } from '../lib/served';
 import { useTitle } from '../lib/title';
 import { Hero } from '../sections/hero/Hero';
 import { heroReady } from '../sections/hero/heroReady';
@@ -10,6 +11,18 @@ const LazyActs = lazy(async () => {
   loaded = Acts;
   return { default: Acts };
 });
+
+/**
+ * The text of the acts is never missing from the page, whatever a reader or a crawler makes of the
+ * opening. It is our own saved HTML, and out of reach until the live version takes its place.
+ */
+function Still() {
+  return served.acts ? (
+    <div className="acts-still" inert dangerouslySetInnerHTML={{ __html: served.acts }} />
+  ) : (
+    <div className="min-h-svh" />
+  );
+}
 
 export function Home() {
   // The acts are built once the opening number is over, so they cannot cost it a frame.
@@ -28,11 +41,11 @@ export function Home() {
     <>
       <Hero />
       {open ? (
-        <Suspense fallback={<div className="min-h-svh" />}>
+        <Suspense fallback={<Still />}>
           <Acts />
         </Suspense>
       ) : (
-        <div className="min-h-svh" />
+        <Still />
       )}
     </>
   );

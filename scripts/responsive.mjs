@@ -51,10 +51,10 @@ for (const [size, [width, height]] of Object.entries(sizes)) {
     await page.goto(base + path);
     if (name === 'home') {
       await page
-        .locator('.hero__skip')
+        .locator('.hero__skip button')
         .click({ timeout: 9000 })
         .catch(() => undefined);
-      await page.waitForSelector('.footer', { state: 'attached', timeout: 30000 });
+      await page.waitForSelector('main > .footer', { state: 'attached', timeout: 30000 });
       await page.waitForTimeout(2500);
     } else await page.waitForTimeout(1500);
     const shots = [];

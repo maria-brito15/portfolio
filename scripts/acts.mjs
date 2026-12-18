@@ -26,7 +26,7 @@ page.on('console', (m) => {
     console.log(m.type(), m.text().slice(0, 400));
 });
 await page.goto(process.env.URL ?? 'http://localhost:5173/');
-await page.waitForSelector('.footer', { state: 'attached', timeout: 30000 });
+await page.waitForSelector('main > .footer', { state: 'attached', timeout: 30000 });
 await page.waitForTimeout(800);
 
 const shot = async (label) => page.screenshot({ path: `${dir}/${label}.png` });

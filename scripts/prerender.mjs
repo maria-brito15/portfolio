@@ -60,7 +60,7 @@ for (const entry of pages)
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(`http://localhost:4199${entry[lang]}`);
-    await page.waitForSelector(entry.name === 'home' ? '.footer' : 'main h1', {
+    await page.waitForSelector(entry.name === 'home' ? 'main > .footer' : 'main h1', {
       state: 'attached',
     });
     await page.waitForSelector('.nav', { state: 'attached' });

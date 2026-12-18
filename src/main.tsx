@@ -22,6 +22,9 @@ const start = async () => {
   await import('./components/nav/Nav'); // the bar is on screen already: it must not blink
   served.page = root.childElementCount > 0 && !waiting();
   served.greeting = Number(splash?.lastElementChild?.getAnimations()[0]?.currentTime ?? -1);
+  served.acts = [...document.querySelectorAll('main > :not(.hero)')]
+    .map(({ outerHTML }) => outerHTML)
+    .join('');
   document.getElementById('still')?.remove();
   flushSync(() => {
     createRoot(root).render(
