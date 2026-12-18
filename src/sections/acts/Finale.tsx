@@ -8,6 +8,7 @@ import { profile } from '../../content/profile';
 import { stack } from '../../content/stack';
 import { t } from '../../lib/i18n';
 import { smoothstep } from '../../lib/math';
+import { lastUpdate, updatedOn } from '../../lib/updated';
 import { prefersReducedMotion, renderMode } from '../../lib/renderMode';
 import { gsap, ScrollTrigger, useGSAP } from '../../motion/scroll';
 import { dur } from '../../motion/tokens';
@@ -209,6 +210,11 @@ export function Footer() {
         <span>
           Belo Horizonte <LocalTime />
         </span>
+        {lastUpdate && (
+          <span>
+            {t(copy.updated)} <time dateTime={lastUpdate}>{updatedOn(lastUpdate)}</time>
+          </span>
+        )}
       </p>
     </footer>
   );

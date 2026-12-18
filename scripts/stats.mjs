@@ -130,6 +130,8 @@ const rest = Math.round((100 - top.reduce((total, { share }) => total + share, 0
 
 const stats = {
   checked: new Date().toLocaleDateString('sv'), // today here, as YYYY-MM-DD
+  /** The moment it was read, shown on the site as the last update */
+  at: new Date().toISOString(),
   since: user.createdAt.slice(0, 10),
   year: {
     contributions: user.contributionsCollection.contributionCalendar.totalContributions,

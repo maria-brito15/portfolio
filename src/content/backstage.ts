@@ -39,6 +39,6 @@ export const backstage = {
     other: { pt: 'Outras', en: 'Other' },
   },
   profile: { pt: 'Ver o perfil no GitHub', en: 'See the GitHub profile' },
-  checked: { pt: 'Atualizado em', en: 'Updated' },
+  checked: { pt: 'Atualizado em', en: 'Updated on' },
   github,
 };

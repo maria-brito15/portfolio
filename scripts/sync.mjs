@@ -226,6 +226,7 @@ for (const { name, description } of fresh)
   );
 
 facts.checked = today;
+facts.at = new Date().toISOString();
 save(files.facts, facts);
 save(files.state, state);
 mkdirSync('drafts', { recursive: true });

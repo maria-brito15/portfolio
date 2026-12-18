@@ -356,6 +356,7 @@ export const contact = {
   /** Shown with the mail app fallback, in case no mail app opens. */
   noApp: { pt: 'Se nada abrir, escreva para', en: 'If nothing opens, write to' },
   built: { pt: 'Este site é feito com', en: 'This site is built with' },
+  updated: { pt: 'Última atualização:', en: 'Last updated:' },
 };
 
 /** How the site was made, told out loud right before the contact. */

@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { backstage as copy } from '../../content/backstage';
 import { profile } from '../../content/profile';
 import { lang, t } from '../../lib/i18n';
+import { updatedOn } from '../../lib/updated';
 import { gsap, useGSAP } from '../../motion/scroll';
 import { media } from '../../motion/stagecraft';
 import { dur, stagger } from '../../motion/tokens';
@@ -135,13 +136,7 @@ export function Backstage() {
             {t(copy.profile)} ↗
           </a>
           <p className="backstage__checked mono">
-            {t(copy.checked)}{' '}
-            {new Date(`${github.checked}T12:00:00Z`).toLocaleDateString(locale, {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-              timeZone: 'UTC',
-            })}
+            {t(copy.checked)} <time dateTime={github.at}>{updatedOn(github.at)}</time>
           </p>
         </figure>
       </div>
