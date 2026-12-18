@@ -29,6 +29,7 @@ Portfólio da Duda Brito, montado como um musical: a abertura, os atos, o elenco
 - Estudos de caso com decisões, diagramas e limites de cada projeto
 - Índice de projetos com filtros que ficam no endereço
 - Índice lateral com os atos e o que está na tela
+- Edição de bolso para celular em pé (`src/sections/acts/pocket.css`): barra de atos embaixo, cenas e listas em cartas que se deslizam para o lado, e um aviso, uma vez só, de que o formato é outro
 - Grafo de habilidades ligado aos projetos, com versão em lista
 - Estante com o que já foi lido, o que está sendo lido e o que vem depois
 - Contato com validação, por EmailJS ou pelo programa de e-mail
