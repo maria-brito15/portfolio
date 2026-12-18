@@ -257,10 +257,13 @@ export const pipeline = {
 
 export const work = {
   label: { pt: 'Ato III / Trabalhos', en: 'Act III / Selected work' },
-  title: { pt: 'O *elenco* principal.', en: 'The leading *roles*.' },
+  title: {
+    pt: 'O *elenco* principal: em desenvolvimento ativo.',
+    en: 'The leading *roles*: in active development.',
+  },
   note: {
-    pt: 'Estes são os que estão em desenvolvimento no momento. Há muitos outros projetos, e vale muito a pena dar uma olhada neles.',
-    en: 'These are the ones in development right now. There are many other projects, and they are well worth a look.',
+    pt: 'Os papéis principais são só os projetos em desenvolvimento ativo, aqueles em que estou trabalhando agora. Todos os outros já estão em cartaz, e vale muito a pena dar uma olhada neles.',
+    en: 'The leading roles are only the projects in active development: the ones I am working on right now. Every other project is already on the bill, and well worth a look.',
   },
   others: { pt: 'Ver os outros {n}', en: 'See the other {n}' },
   blueprint: { pt: 'Ver planta', en: 'See blueprint' },

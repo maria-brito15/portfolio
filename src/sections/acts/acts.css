@@ -218,6 +218,9 @@
   margin-top: 1.5rem;
   --scene: #ffc045;
 }
+.work__note .active {
+  margin: 0 0 0.5rem;
+}
 
 /* What moves me ------------------------------------------------------------- */
 .focus,
