@@ -136,15 +136,46 @@ export const about = {
     title: { pt: 'Fora do *palco*', en: 'Off *stage*' },
     items: [
       {
-        cue: { pt: 'Musicais', en: 'Musicals' },
+        cue: { pt: 'Música, teatro e cinema', en: 'Music, theatre and film' },
         text: {
-          pt: 'Hamilton e Wicked são os favoritos, e este site inteiro é culpa deles.',
-          en: 'Hamilton and Wicked are the favourites, and this whole site is their fault.',
+          pt: 'Sou apaixonada pelos três. Hamilton e Wicked são os musicais favoritos, e este site inteiro é culpa deles.',
+          en: 'I love all three. Hamilton and Wicked are my favourite musicals, and this whole site is their fault.',
         },
       },
       {
-        cue: { pt: 'Café e arte', en: 'Coffee and art' },
-        text: { pt: 'O combustível, nessa ordem.', en: 'The fuel, in that order.' },
+        cue: { pt: 'Arte e instrumentos', en: 'Art and instruments' },
+        text: {
+          pt: 'Gosto muito de arte e toco vários instrumentos. O café é o combustível.',
+          en: 'I love art and play several instruments. Coffee is the fuel.',
+        },
+      },
+      {
+        cue: { pt: 'Esporte', en: 'Sport' },
+        text: {
+          pt: 'Futebol, basquete, vôlei, jiu-jitsu, academia, corrida, ioga e o que mais aparecer.',
+          en: 'Football, basketball, volleyball, jiu-jitsu, the gym, running, yoga and whatever comes next.',
+        },
+      },
+      {
+        cue: { pt: 'Jogos online', en: 'Online games' },
+        text: {
+          pt: 'Principalmente FPS, como o CS2.',
+          en: 'Mostly shooters, CS2 above all.',
+        },
+      },
+      {
+        cue: { pt: 'Causas sociais', en: 'Social causes' },
+        text: {
+          pt: 'Luto por elas, e quero deixar o mundo um lugar melhor.',
+          en: 'I fight for them, and I want to leave the world a better place.',
+        },
+      },
+      {
+        cue: { pt: 'Sempre aprendendo', en: 'Always learning' },
+        text: {
+          pt: 'Tem sempre algo novo em andamento. Minha maior inimiga é a ideia incrível que aparece assim que eu deito para dormir.',
+          en: 'There is always something new under way. My worst enemy is the brilliant idea that shows up the moment I go to bed.',
+        },
       },
       {
         cue: { pt: 'Livros', en: 'Books' },
@@ -155,7 +186,7 @@ export const about = {
         link: 'reading',
       },
       {
-        cue: { pt: 'Filmes', en: 'Films' },
+        cue: { pt: 'Diário de filmes', en: 'Film diary' },
         text: {
           pt: 'Tudo o que assisto vai para o diário.',
           en: 'Everything I watch goes in the diary.',
