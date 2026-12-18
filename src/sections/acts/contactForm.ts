@@ -5,10 +5,25 @@ import { t } from '../../lib/i18n';
 
 const { errors } = contact;
 
+/** Longest accepted value per field. The fields stop typing there too. */
+export const LIMITS = { name: 120, email: 254, message: 5000 } as const;
+
+/**
+ * A field people never see or reach, but form-filling bots do. Anything typed in it means the
+ * message is dropped, while the bot is told it went through.
+ */
+export const TRAP = 'website';
+
 export const messageSchema = z.object({
-  name: z.string().check(z.trim(), z.minLength(1, t(errors.name))),
-  email: z.string().check(z.trim(), z.email(t(errors.email))),
-  message: z.string().check(z.trim(), z.minLength(10, t(errors.message))),
+  name: z.string().check(z.trim(), z.minLength(1, t(errors.name)), z.maxLength(LIMITS.name)),
+  email: z.string().check(z.trim(), z.email(t(errors.email)), z.maxLength(LIMITS.email)),
+  message: z
+    .string()
+    .check(
+      z.trim(),
+      z.minLength(10, t(errors.message)),
+      z.maxLength(LIMITS.message, t(errors.long)),
+    ),
 });
 export type Message = z.infer<typeof messageSchema>;
 export type Field = keyof Message;

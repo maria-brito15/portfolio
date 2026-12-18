@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { featured } from '../../content/projects';
 import { repertoire } from '../../content/repertoire';
 import { projectsUsing, skillGroups, skillProjects } from '../../content/skills';
-import { mailto, validate } from './contactForm';
+import { LIMITS, mailto, validate } from './contactForm';
 import { graphLinks, graphProjects, relatedTo, wire } from './skillGraph';
 import { stagePaths } from './stagePaths';
 
@@ -54,4 +54,10 @@ test('the contact form explains what is wrong and builds a safe mailto', () => {
   const good = validate({ name: ' Ana ', email: 'ana@example.com', message: 'Hello there & hi?' });
   expect(good.data?.name).toBe('Ana');
   expect(good.data && mailto(good.data)).toContain('Hello%20there%20%26%20hi%3F');
+});
+
+test('the contact form refuses a message longer than its limit', () => {
+  const message = 'a'.repeat(LIMITS.message + 1);
+  const { errors } = validate({ name: 'Ana', email: 'ana@example.com', message });
+  expect(errors.message).toMatch(/5[.,]000/);
 });

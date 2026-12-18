@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Accent } from '../../components/ui/Accent';
 import { contact as copy } from '../../content/home';
 import { t } from '../../lib/i18n';
-import { readDraft, saveDraft, send, validate, type Field } from './contactForm';
+import { profile } from '../../content/profile';
+import { LIMITS, readDraft, saveDraft, send, TRAP, validate, type Field } from './contactForm';
 
 type Status = 'idle' | 'sending' | 'sent' | 'opened' | 'failed';
 const fields: { id: Field; autoComplete?: string; type?: string }[] = [
@@ -28,6 +29,11 @@ export function ContactForm() {
       return;
     }
     setStatus('sending');
+    const trap = form.elements.namedItem(TRAP);
+    if (trap instanceof HTMLInputElement && trap.value) {
+      setStatus('sent');
+      return;
+    }
     try {
       const result = await send(data);
       setStatus(result);
@@ -68,6 +74,7 @@ export function ContactForm() {
           name: id,
           value: values[id],
           required: true,
+          maxLength: LIMITS[id],
           'aria-invalid': Boolean(error),
           'aria-describedby': error ? `contact-${id}-error` : undefined,
           onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -98,6 +105,10 @@ export function ContactForm() {
           </div>
         );
       })}
+      <div className="form__trap" aria-hidden="true">
+        <label htmlFor={`contact-${TRAP}`}>Website</label>
+        <input id={`contact-${TRAP}`} name={TRAP} tabIndex={-1} autoComplete="off" />
+      </div>
       <button type="submit" className="form__send" data-status={status}>
         {t(label)}
       </button>
@@ -105,6 +116,11 @@ export function ContactForm() {
       <p className={status === 'failed' ? 'form__error' : 'sr-only'} role="status">
         {status === 'failed' ? t(copy.failed) : status !== 'idle' && t(label)}
       </p>
+      {status === 'opened' && (
+        <p className="form__fallback">
+          {t(copy.noApp)} <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </p>
+      )}
     </form>
   );
 }

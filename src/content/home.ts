@@ -344,7 +344,13 @@ export const contact = {
       pt: 'Escreva pelo menos 10 caracteres.',
       en: 'Please write at least 10 characters.',
     },
+    long: {
+      pt: 'A mensagem passou de 5.000 caracteres.',
+      en: 'The message is over 5,000 characters.',
+    },
   },
+  /** Shown with the mail app fallback, in case no mail app opens. */
+  noApp: { pt: 'Se nada abrir, escreva para', en: 'If nothing opens, write to' },
   built: { pt: 'Este site é feito com', en: 'This site is built with' },
 };
 

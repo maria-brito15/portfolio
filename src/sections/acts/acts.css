@@ -921,6 +921,7 @@
 }
 
 .form {
+  position: relative;
   padding: clamp(1.25rem, 3vw, 2.5rem);
   border-radius: 10px;
   background: var(--color-ink-2);
@@ -957,6 +958,22 @@
   padding-top: 0.25rem;
   font-size: 1.125rem;
   color: #ff7a58;
+}
+.form__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.form__fallback {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+.form__fallback a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 .form__send {
   min-height: 3.25rem;
