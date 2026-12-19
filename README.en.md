@@ -108,7 +108,7 @@ e2e/              # browser tests
 The site lives at <https://dudabrito.netlify.app>. Netlify publishes every push to `main` on its own, using the command, folder and headers in `netlify.toml`.
 
 - **On Netlify:** set `SITE_URL` and, for the form to really send, the three `VITE_EMAILJS_*`. In the EmailJS dashboard, let the service accept only the site's domain.
-- **Before pushing:** GitHub Actions (`.github/workflows/ci.yml`) runs `npm run verify` and the browser tests. If it fails, Netlify still publishes, so fix it first.
+- **Before pushing:** GitHub Actions (`.github/workflows/ci.yml`) runs `npm run verify` and the browser tests. Netlify runs `verify` too and does not publish if it fails. The browser tests only run on GitHub: if they fail the site still goes out, so fix them soon.
 - **To roll back:** on Netlify, under _Deploys_, pick the previous one and click _Publish deploy_. Then revert the commit, so the next build does not bring the problem back.
 - **Old addresses:** `public/_redirects` sends the previous site's addresses to the new pages.
 
