@@ -4,6 +4,7 @@ import { profile } from '../../content/profile';
 import { lang, t } from '../../lib/i18n';
 import { updatedOn } from '../../lib/updated';
 import { gsap, useGSAP } from '../../motion/scroll';
+import { countUp } from '../../motion/countUp';
 import { media } from '../../motion/stagecraft';
 import { dur, stagger } from '../../motion/tokens';
 import { useLightCue } from '../../motion/useLightCue';
@@ -35,19 +36,7 @@ export function Backstage() {
   useGSAP(
     () => {
       gsap.matchMedia().add(media.motion, () => {
-        gsap.utils.toArray<HTMLElement>('.backstage__value').forEach((el) => {
-          const count = { n: 0 };
-          const total = Number(el.dataset.value);
-          gsap.to(count, {
-            n: total,
-            duration: dur.xl,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-            onUpdate: () => {
-              el.textContent = number(Math.round(count.n));
-            },
-          });
-        });
+        const restore = countUp('.backstage__value', number);
         gsap.from('.backstage__bar', {
           scaleY: 0,
           duration: dur.lg,
@@ -62,11 +51,7 @@ export function Backstage() {
           stagger: stagger.line,
           scrollTrigger: { trigger: '.backstage__languages', start: 'top 90%', once: true },
         });
-        return () => {
-          gsap.utils.toArray<HTMLElement>('.backstage__value').forEach((el) => {
-            el.textContent = number(Number(el.dataset.value));
-          });
-        };
+        return restore;
       });
     },
     { scope: root },
