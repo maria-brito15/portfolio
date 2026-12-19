@@ -137,7 +137,7 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 
 /** The body stands still on purpose: only the diagram moves, because there it explains something. */
 function Page({ project, study, next }: { project: Project; study: Study; next: Project }) {
-  useTitle(`${nameOf(project.name)}: ${t(project.kind)}`, t(project.line));
+  useTitle(`${nameOf(project.name)}: ${t(project.title ?? project.kind)}`, t(project.line));
   useRefreshOnResize();
   useInnerStage({
     left: project.color,
