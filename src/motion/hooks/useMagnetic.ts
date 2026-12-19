@@ -1,13 +1,14 @@
 import { useEffect, type RefObject } from 'react';
-import { hasFinePointer, prefersReducedMotion } from '../../lib/renderMode';
+import { hasFinePointer, useReducedMotion } from '../../lib/renderMode';
 import { gsap } from '../gsap';
 import { dur } from '../tokens';
 
 /** The element leans towards a pointer that comes close, and springs back. */
 export function useMagnetic(ref: RefObject<HTMLElement | null>, pull = 0.35) {
+  const reduced = useReducedMotion();
   useEffect(() => {
     const el = ref.current;
-    if (!el || !hasFinePointer() || prefersReducedMotion()) return;
+    if (!el || !hasFinePointer() || reduced) return;
     const move = (e: PointerEvent) => {
       const box = el.getBoundingClientRect();
       const x = e.clientX - box.left - box.width / 2;
@@ -23,6 +24,7 @@ export function useMagnetic(ref: RefObject<HTMLElement | null>, pull = 0.35) {
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerleave', leave);
       gsap.killTweensOf(el);
+      gsap.set(el, { x: 0, y: 0 });
     };
-  }, [ref, pull]);
+  }, [ref, pull, reduced]);
 }

@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { createStore } from './store';
 
 /**
@@ -22,6 +23,17 @@ export function pickMode({ reducedMotion, webgl, saveData, cores }: Signals): Re
 const matches = (query: string) => window.matchMedia(query).matches;
 export const REDUCED = '(prefers-reduced-motion: reduce)';
 export const prefersReducedMotion = () => matches(REDUCED);
+/** Runs `fn` each time the visitor turns the system setting on or off. */
+export const onReducedMotion = (fn: () => void) => {
+  const list = window.matchMedia(REDUCED);
+  list.addEventListener('change', fn);
+  return () => {
+    list.removeEventListener('change', fn);
+  };
+};
+/** For effects that listen for as long as they are mounted: they end when the setting is on. */
+export const useReducedMotion = () =>
+  useSyncExternalStore(onReducedMotion, prefersReducedMotion, () => false);
 export const hasFinePointer = () => matches('(hover: hover) and (pointer: fine)');
 export const isHandheld = () => matches('(pointer: coarse), (max-width: 767px)');
 

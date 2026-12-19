@@ -4,7 +4,7 @@ import { acts, actsLabel } from '../../content/acts';
 import { nav as copy } from '../../content/nav';
 import { profile } from '../../content/profile';
 import { t } from '../../lib/i18n';
-import { hasFinePointer, prefersReducedMotion } from '../../lib/renderMode';
+import { hasFinePointer, prefersReducedMotion, useReducedMotion } from '../../lib/renderMode';
 import { scroller } from '../../lib/scroller';
 import { gsap } from '../../motion/gsap';
 import { dur, stagger } from '../../motion/tokens';
@@ -29,6 +29,7 @@ export function Menu() {
   const seen = useRef(pathname);
   /** The preview stays to the right of the words of the link under the pointer. */
   const edge = useRef(0);
+  const reduced = useReducedMotion();
 
   const show = () => {
     const el = dialog.current;
@@ -102,7 +103,7 @@ export function Menu() {
   useEffect(() => {
     const el = preview.current;
     const panel = dialog.current;
-    if (!el || !panel || !hasFinePointer() || prefersReducedMotion()) return;
+    if (!el || !panel || !hasFinePointer() || reduced) return;
     const x = gsap.quickTo(el, 'x', { duration: dur.md, ease: 'power3.out' });
     const y = gsap.quickTo(el, 'y', { duration: dur.md, ease: 'power3.out' });
     const follow = (e: PointerEvent) => {
@@ -113,7 +114,7 @@ export function Menu() {
     return () => {
       panel.removeEventListener('pointermove', follow);
     };
-  }, []);
+  }, [reduced]);
 
   const follow = (to: string) => (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
