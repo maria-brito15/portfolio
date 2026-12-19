@@ -4,11 +4,16 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
 import { router } from './app/router';
 import { lang } from './lib/i18n';
-import { detectMode, renderMode } from './lib/renderMode';
+import { detectMode, onReducedMotion, prefersReducedMotion, renderMode } from './lib/renderMode';
 import { served } from './lib/served';
 import './styles/globals.css';
 
 renderMode.set(detectMode());
+// Asked for less movement during the visit: the stage goes still. Turned off again, it comes back
+// with the next page load, rather than starting a show nobody asked for.
+onReducedMotion(() => {
+  if (prefersReducedMotion()) renderMode.set('static');
+});
 document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
 
 const root = document.getElementById('root');
