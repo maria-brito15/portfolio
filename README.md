@@ -108,7 +108,7 @@ e2e/              # testes no navegador
 O site fica em <https://dudabrito.netlify.app>. O Netlify publica sozinho cada push na `main`, com o comando, a pasta e os cabeçalhos do `netlify.toml`.
 
 - **No Netlify:** defina `SITE_URL` e, para o formulário enviar de verdade, as três `VITE_EMAILJS_*`. No painel do EmailJS, deixe o serviço aceitar só o domínio do site.
-- **Antes do push:** o GitHub Actions (`.github/workflows/ci.yml`) roda `npm run verify` e os testes no navegador. Se ele falhar, o Netlify publica mesmo assim, então corrija antes.
+- **Antes do push:** o GitHub Actions (`.github/workflows/ci.yml`) roda `npm run verify` e os testes no navegador. O Netlify também roda o `verify` e não publica se ele falhar. Os testes no navegador ficam só no GitHub: se eles falharem, o site sai mesmo assim, então corrija logo.
 - **Para voltar atrás:** no Netlify, em _Deploys_, escolha o anterior e clique em _Publish deploy_. Depois reverta o commit, para o próximo build não trazer o problema de volta.
 - **Endereços antigos:** `public/_redirects` leva os endereços do site anterior para as páginas novas.
 

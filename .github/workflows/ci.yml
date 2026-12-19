@@ -1,5 +1,5 @@
 # Runs the same checks as `npm run verify`, then the browser tests, on every push and pull request.
-# Netlify publishes `main` on its own; this is what tells you whether that push was safe.
+# Netlify runs `verify` itself before publishing `main`; only the browser tests are checked here alone.
 name: ci
 
 on:
