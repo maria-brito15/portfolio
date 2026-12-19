@@ -1,0 +1,81 @@
+/* Encore: paper again, like the manifesto it answers */
+.encore {
+  margin-block: 3rem;
+  padding: clamp(4rem, 8vw, 7rem) calc(var(--margin) * 0.75);
+}
+.script {
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+}
+.script__slug,
+.script__cue,
+.script__exit {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.script__slug {
+  margin-bottom: 1rem;
+}
+.script__cue,
+.script__aside {
+  padding-left: clamp(2rem, 22vw, 20rem);
+}
+.script__cue {
+  margin-top: 2rem;
+}
+.script__edit {
+  margin-bottom: 1rem;
+}
+.script__edit del {
+  text-decoration: line-through 2px var(--color-signal-paper);
+}
+.script__edit ins {
+  color: var(--color-signal-paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+.script__exit {
+  margin-top: 3rem;
+  text-align: right;
+}
+.encore__ask {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  line-height: 1.1;
+}
+.encore__title {
+  max-width: 16ch;
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 8vw, 8.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.encore__title em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--color-signal-paper);
+}
+.encore__foot {
+  display: grid;
+  gap: 2rem var(--gutter);
+  margin-top: 3rem;
+}
+.encore__foot > div {
+  max-width: 36rem;
+  font-size: 1.25rem;
+}
+.encore__foot dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #0a0a0c33;
+}
+.encore__foot dd {
+  font-weight: 500;
+}

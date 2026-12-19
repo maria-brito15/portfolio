@@ -1,0 +1,200 @@
+/* Finale ---------------------------------------------------------------------------- */
+.finale {
+  position: relative;
+}
+.finale__run {
+  height: 190svh;
+}
+.finale__stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  overflow: clip;
+}
+.finale__label {
+  position: absolute;
+  top: 2rem;
+  left: var(--margin);
+  color: var(--color-bone);
+}
+.finale__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(4rem, 15vw, 17rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.finale__title span {
+  display: block;
+}
+.finale[data-mode='static'] .finale__run {
+  height: auto;
+}
+.finale[data-mode='static'] .finale__stage {
+  position: relative;
+  height: 80svh;
+  background:
+    radial-gradient(60% 60% at 25% 0%, #ff4f9e55, transparent),
+    radial-gradient(60% 60% at 75% 0%, #1fe08a44, transparent),
+    radial-gradient(70% 50% at 50% 100%, #ffc04544, transparent);
+}
+.finale__contact {
+  position: relative;
+  display: grid;
+  gap: 4rem var(--gutter);
+  padding: 6rem var(--margin) 6rem;
+}
+.finale__email {
+  display: block;
+  justify-self: start;
+  grid-column: 1 / -1;
+  max-width: 100%;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid var(--color-signal);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.125rem, 6.4vw, 5.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: left;
+  white-space: nowrap;
+}
+.finale__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 50;
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  background: #1fe08a;
+  color: var(--color-ink);
+  opacity: 0;
+  transform: translate(-50%, 1rem);
+  transition:
+    opacity 0.2s,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+.toast[data-on] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.form {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 10px;
+  background: var(--color-ink-2);
+}
+.form__title {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.form__field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--color-mute);
+  background: none;
+  font-size: 1.125rem;
+  resize: vertical;
+}
+.form__field :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--color-signal);
+}
+/* Not the colour of an error, so the two are never mistaken. */
+.form__field :is(input, textarea):focus-visible {
+  outline-color: var(--color-bone);
+}
+.form label {
+  color: var(--color-bone);
+}
+.form__error {
+  min-height: 1.75rem;
+  padding-top: 0.25rem;
+  font-size: 1.125rem;
+  color: #ff7a58;
+}
+.form__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.form__fallback {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+.form__fallback a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.form__send {
+  min-height: 3.25rem;
+  padding: 0 2.25rem;
+  border-radius: 99px;
+  background: var(--color-signal);
+  color: var(--color-ink);
+  font-weight: 500;
+  transition:
+    background-color 0.3s,
+    padding 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.form__send:is([data-status='sending'], [data-status='sent'], [data-status='opened']) {
+  padding: 0 3.25rem;
+}
+.form__send:is([data-status='sent'], [data-status='opened']) {
+  background: #1fe08a;
+}
+.footer {
+  position: relative;
+  padding: 4rem var(--margin) 1.5rem;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-ink);
+}
+.footer .mono {
+  color: var(--color-bone);
+}
+.footer__title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+}
+.footer__stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 2.5rem var(--gutter);
+  margin-top: 2rem;
+}
+.footer .footer__stack dt {
+  margin-bottom: 0.75rem;
+  color: #ffc045;
+}
+.footer__stack dd {
+  padding-block: 0.125rem;
+}
+.footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}

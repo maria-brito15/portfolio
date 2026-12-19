@@ -7,7 +7,7 @@ import { gsap } from './gsap';
 
 gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin, ScrambleTextPlugin, SplitText);
 
-/** Must match the media queries in acts.css. */
+/** Must match the media queries in sections/acts/styles (checked by media.test.ts). */
 export const media = {
   motion: '(prefers-reduced-motion: no-preference)',
   wide: '(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)',

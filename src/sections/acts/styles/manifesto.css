@@ -1,0 +1,54 @@
+/* I. Manifesto --------------------------------------------------------------- */
+.manifesto {
+  position: relative;
+  padding-block: 3rem;
+}
+.manifesto__sheet {
+  display: grid;
+  gap: 2rem var(--gutter);
+  padding: 4rem calc(var(--margin) * 0.75) 3.5rem;
+}
+.manifesto .mono {
+  color: var(--color-mute-paper);
+}
+.manifesto__body a {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding-block: 0.25rem;
+  border-bottom: 2px solid var(--color-signal-paper);
+  font-weight: 500;
+}
+.manifesto__statement {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.375rem, 6vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.manifesto__word {
+  display: inline-block;
+}
+.manifesto__statement em {
+  color: var(--color-signal-paper);
+}
+.manifesto__body {
+  max-width: 34rem;
+}
+.manifesto__stats {
+  display: grid;
+  gap: 1.25rem;
+}
+.manifesto__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-top: 0.75rem;
+  border-top: 1px solid #0a0a0c33;
+}
+.manifesto__value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
