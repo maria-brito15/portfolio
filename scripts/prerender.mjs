@@ -232,7 +232,7 @@ if (site) {
 
 /**
  * Content-Security-Policy, as a Netlify `_headers` file: the inline scripts above are allowed by
- * their hash, so the policy follows them whenever they change. Reported only, not yet enforced.
+ * their hash, so the policy follows them whenever they change. Anything else is blocked.
  */
 const hashes = new Set(
   results.flatMap(({ html }) =>
@@ -255,5 +255,5 @@ const policy = [
   "form-action 'self'",
   "frame-ancestors 'none'",
 ].join('; ');
-writeFileSync('dist/_headers', `/*\n  Content-Security-Policy-Report-Only: ${policy}\n`);
+writeFileSync('dist/_headers', `/*\n  Content-Security-Policy: ${policy}\n`);
 console.log(`prerendered ${results.length} pages`);
