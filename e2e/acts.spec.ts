@@ -247,6 +247,7 @@ test('phones get the pocket edition, and say so once', async ({ page }) => {
   await open(page);
   const notice = page.getByRole('complementary', { name: 'Pocket edition' });
   await expect(notice).toBeVisible();
+  await expect(notice).toContainText('much better on a laptop or a monitor');
   await page.locator('#manifesto').evaluate((el) => {
     el.scrollIntoView();
   });

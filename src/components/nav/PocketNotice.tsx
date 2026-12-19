@@ -2,12 +2,17 @@ import { useState } from 'react';
 import { t } from '../../lib/i18n';
 import { usePocket } from '../../lib/pocket';
 
-const KEY = 'pocket:seen';
+// Numbered: whoever closed the first, vaguer version gets to read this one.
+const KEY = 'pocket:seen:2';
 const copy = {
   label: { pt: 'Edição de bolso', en: 'Pocket edition' },
+  title: {
+    pt: 'Este site é muito melhor no notebook ou num monitor.',
+    en: 'This site is much better on a laptop or a monitor.',
+  },
   text: {
-    pt: 'No celular, o site tem um formato só dele. O espetáculo completo passa numa tela maior.',
-    en: 'On phones this site has a layout of its own. The full show plays on a bigger screen.',
+    pt: 'O espetáculo completo foi feito para a tela grande. No celular, você vê uma versão mais simples.',
+    en: 'The full show was made for a big screen. On a phone, you get a simpler version.',
   },
   close: { pt: 'Entendi', en: 'Got it' },
 };
@@ -20,7 +25,7 @@ const seen = () => {
   }
 };
 
-/** Says once, on phones, that this is a different cut of the site. Closing it is remembered. */
+/** Says once, on phones, that the site is at its best on a bigger screen. Closing it is remembered. */
 export function PocketNotice() {
   const pocket = usePocket();
   const [open, setOpen] = useState(() => !seen());
@@ -28,7 +33,8 @@ export function PocketNotice() {
   return (
     <aside className="pocket-notice" aria-label={t(copy.label)}>
       <p>
-        <strong className="mono">{t(copy.label)}</strong> {t(copy.text)}
+        <span className="mono">{t(copy.label)}</span>
+        <strong>{t(copy.title)}</strong> {t(copy.text)}
       </p>
       <button
         type="button"
