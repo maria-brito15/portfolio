@@ -1,0 +1,38 @@
+/* Skills on phones: one group open at a time instead of a very long table. */
+.skills__folds {
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.skills__folds details {
+  border-top: 1px solid var(--color-line);
+}
+.skills__folds summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  font-weight: 500;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.skills__folds summary::after {
+  content: '+';
+  font-size: 1.5rem;
+}
+.skills__folds [open] summary::after {
+  content: '−';
+}
+.skills__folds dl {
+  padding-bottom: 1.25rem;
+}
+.skills__folds dl > div {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.skills__folds dt {
+  font-weight: 500;
+}

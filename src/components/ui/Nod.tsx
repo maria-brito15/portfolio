@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { drawings, pictureTargets, type Show } from '../../canvas/gpgpu/tableaux';
 import { nods } from '../../content/home';
 import { t } from '../../lib/i18n';
-import { isHandheld, prefersReducedMotion } from '../../lib/renderMode';
+import { isHandheld, useReducedMotion } from '../../lib/renderMode';
 import { gsap } from '../../motion/gsap';
 import { onArrive } from '../../motion/onArrive';
 import { dur } from '../../motion/tokens';
@@ -18,6 +18,7 @@ const SCALE = 2;
 export function Nod({ show }: { show: Show }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
+  const reduced = useReducedMotion();
   useEffect(() => {
     const el = canvas.current;
     const c = el?.getContext('2d');
@@ -55,7 +56,7 @@ export function Nod({ show }: { show: Show }) {
         c.fillRect(x + fx * loose, y + fy * loose, DOT, DOT);
       }
     };
-    if (prefersReducedMotion()) {
+    if (reduced) {
       state.p = 1;
       paint();
       return;
@@ -77,7 +78,7 @@ export function Nod({ show }: { show: Show }) {
       gsap.killTweensOf(state);
       el.removeEventListener('pointerenter', again);
     };
-  }, [show]);
+  }, [show, reduced]);
 
   const { title, line } = nods[show];
   return (

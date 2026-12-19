@@ -1,0 +1,81 @@
+/* Columns that open up as the screen widens, for several acts at once. */
+@media (min-width: 900px) {
+  .reading__table {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+@media (min-width: 640px) {
+  .focus__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .services__tier {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    column-gap: 2rem;
+    padding: 1.5rem;
+  }
+  .services__plan {
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin: 0;
+  }
+}
+@media (min-width: 900px) {
+  .services__tiers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  .focus__list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 768px) {
+  .skills__top {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+  .skills__intro {
+    justify-self: end;
+  }
+  .encore__foot {
+    grid-template-columns: 7fr 5fr;
+  }
+  .finale__contact {
+    grid-template-columns: 6fr 6fr;
+  }
+  .manifesto__sheet {
+    grid-template-columns: 9fr 3fr;
+  }
+  .manifesto__sheet > .mono {
+    grid-column: 1 / -1;
+  }
+  .manifesto__stats {
+    grid-area: 2 / 2 / span 2 / 3;
+    align-content: end;
+  }
+}
+@media (min-width: 1024px) {
+  .time {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--gutter);
+  }
+  .time > .act__heading {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+  .time__list {
+    margin-top: 0;
+  }
+  .time__entry {
+    padding-left: 5rem;
+  }
+  .time__svg {
+    left: 0;
+  }
+}

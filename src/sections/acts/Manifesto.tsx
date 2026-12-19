@@ -3,8 +3,8 @@ import { hire } from '../../content/hire';
 import { manifesto } from '../../content/home';
 import { t } from '../../lib/i18n';
 import { gsap, useGSAP } from '../../motion/scroll';
+import { countUp } from '../../motion/countUp';
 import { media } from '../../motion/stagecraft';
-import { dur } from '../../motion/tokens';
 
 /** Split in the markup rather than by script, which would measure the whole page word by word. */
 const words = t(manifesto.statement)
@@ -36,25 +36,7 @@ export function Manifesto() {
                 },
           },
         );
-        gsap.utils.toArray<HTMLElement>('.manifesto__value').forEach((el) => {
-          const count = { n: 0 };
-          // From the markup, not the text: the text is what this animates.
-          const total = Number(el.dataset.value);
-          gsap.to(count, {
-            n: total,
-            duration: dur.xl,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-            onUpdate: () => {
-              el.textContent = String(Math.round(count.n));
-            },
-          });
-        });
-        return () => {
-          gsap.utils.toArray<HTMLElement>('.manifesto__value').forEach((el) => {
-            el.textContent = el.dataset.value ?? '';
-          });
-        };
+        return countUp('.manifesto__value');
       });
     },
     { scope: root },

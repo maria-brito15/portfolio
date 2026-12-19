@@ -9,7 +9,7 @@ export default defineConfig({
   build: { target: 'es2023', manifest: true, chunkSizeWarningLimit: 1200 },
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
     setupFiles: ['src/test-setup.ts'],
   },
 });

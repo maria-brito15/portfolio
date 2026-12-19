@@ -1,6 +1,7 @@
 # SITE_URL: the public address once there is a domain; until then Netlify's own URL is used.
+# `verify` ends with the build: if types, lint, unit tests or the JavaScript budget fail, nothing is published.
 [build]
-  command = "npx playwright install chromium && npm run build"
+  command = "npx playwright install chromium && npm run verify"
   publish = "dist"
 
 [build.environment]

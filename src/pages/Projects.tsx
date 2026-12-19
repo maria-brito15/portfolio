@@ -9,7 +9,7 @@ import { repertoire, type Piece } from '../content/repertoire';
 import { online } from '../lib/online';
 import { nameOf } from '../content/names';
 import { routes, t } from '../lib/i18n';
-import { hasFinePointer, prefersReducedMotion } from '../lib/renderMode';
+import { hasFinePointer, prefersReducedMotion, useReducedMotion } from '../lib/renderMode';
 import { useTitle } from '../lib/title';
 import { gsap, useGSAP } from '../motion/gsap';
 import { dur } from '../motion/tokens';
@@ -179,12 +179,13 @@ function List({ shown }: { shown: Entry[] }) {
   const root = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const [over, setOver] = useState<Entry | null>(null);
+  const reduced = useReducedMotion();
 
   // The preview trails the pointer.
   useGSAP(
     (_, contextSafe) => {
       const el = preview.current;
-      if (!el || !contextSafe || !hasFinePointer() || prefersReducedMotion()) return;
+      if (!el || !contextSafe || !hasFinePointer() || reduced) return;
       const move = { duration: dur.md, ease: 'power3.out' };
       const x = gsap.quickTo(el, 'x', move);
       const y = gsap.quickTo(el, 'y', move);
@@ -199,7 +200,7 @@ function List({ shown }: { shown: Entry[] }) {
         table?.removeEventListener('pointermove', follow);
       };
     },
-    { scope: root },
+    { scope: root, dependencies: [reduced], revertOnUpdate: true },
   );
 
   return (

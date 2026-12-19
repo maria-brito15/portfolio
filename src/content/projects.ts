@@ -4,6 +4,8 @@ export interface Project {
   id: string;
   name: string;
   kind: Text;
+  /** A shorter `kind` for the browser tab and search results, which cut long titles. */
+  title?: Text;
   line: Text;
   stack: string[];
   year: string;
@@ -51,6 +53,10 @@ export const featured: Project[] = [
     id: 'sammy',
     active: true,
     name: 'Sammy',
+    title: {
+      pt: 'Engenharia com specs para o Claude Code',
+      en: 'Spec-driven engineering for Claude Code',
+    },
     kind: {
       pt: 'Engenharia orientada a especificação para o Claude Code',
       en: 'Spec-driven engineering for Claude Code',
@@ -76,6 +82,10 @@ export const featured: Project[] = [
     id: 'ecoshop',
     active: true,
     name: 'EcoShop',
+    title: {
+      pt: 'Catálogo sustentável com scanner de IA',
+      en: 'Sustainable catalog with an AI scanner',
+    },
     kind: {
       pt: 'Catálogo sustentável e scanner de materiais com IA',
       en: 'Sustainable catalog and AI material scanner',
@@ -101,6 +111,10 @@ export const featured: Project[] = [
     id: 'rabisco',
     active: true,
     name: 'Rabisco',
+    title: {
+      pt: 'Arte digital com specs antes do código',
+      en: 'Digital art, specified before code',
+    },
     kind: {
       pt: 'Plataforma de arte digital, especificada antes do código',
       en: 'Digital art platform, specified before code',
@@ -167,6 +181,10 @@ export const featured: Project[] = [
   {
     id: 'sites',
     name: 'Local Business Sites',
+    title: {
+      pt: 'Três no ar em BH',
+      en: 'Three live in Brazil',
+    },
     kind: {
       pt: 'Três negócios de Belo Horizonte, no ar',
       en: 'Three Belo Horizonte businesses, live',

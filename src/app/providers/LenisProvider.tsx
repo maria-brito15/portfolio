@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { prefersReducedMotion } from '../../lib/renderMode';
+import { useReducedMotion } from '../../lib/renderMode';
 import { scroller } from '../../lib/scroller';
 import { loadedScrollTrigger } from '../../motion/loadedScrollTrigger';
 import { gsap } from '../../motion/gsap';
@@ -9,8 +9,9 @@ import { gsap } from '../../motion/gsap';
  * Loaded after first paint: until it arrives, the page simply scrolls natively.
  */
 export function LenisProvider({ children }: { children: ReactNode }) {
+  const reduced = useReducedMotion();
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (reduced) return;
     let stop: (() => void) | undefined;
     let cancelled = false;
     void import('lenis').then(({ default: Lenis }) => {
@@ -33,6 +34,6 @@ export function LenisProvider({ children }: { children: ReactNode }) {
       cancelled = true;
       stop?.();
     };
-  }, []);
+  }, [reduced]);
   return children;
 }

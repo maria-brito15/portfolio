@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { damp } from '../../lib/math';
-import { hasFinePointer, prefersReducedMotion } from '../../lib/renderMode';
+import { hasFinePointer, useReducedMotion } from '../../lib/renderMode';
 import { gsap } from '../../motion/gsap';
 
 const RING_LERP = 0.15;
@@ -14,7 +14,8 @@ function stateFor(target: EventTarget | null) {
 }
 
 export function Cursor() {
-  const [enabled] = useState(() => hasFinePointer() && !prefersReducedMotion());
+  const [fine] = useState(hasFinePointer);
+  const enabled = !useReducedMotion() && fine;
   const root = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const [state, setState] = useState('default');

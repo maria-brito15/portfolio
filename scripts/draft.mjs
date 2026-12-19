@@ -4,6 +4,7 @@
 import { execFile, spawn } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { promisify } from 'node:util';
+import { supported } from './evidence.mjs';
 import { numbered, textsOf } from './texts.mjs';
 
 const run = promisify(execFile);
@@ -86,12 +87,6 @@ function ask(prompt) {
   });
 }
 
-const flat = (text) =>
-  text
-    .replace(/[\s`*_>#|]+/g, ' ')
-    .toLowerCase()
-    .trim();
-
 async function draft(item) {
   const raw = async (path) =>
     run('gh', ['api', path, '-H', 'Accept: application/vnd.github.raw'], { maxBuffer: 64e6 }).then(
@@ -109,18 +104,7 @@ async function draft(item) {
   const changes = await ask(
     `Project: ${item.name}\n\n<portfolio>\n${numbered(item)}\n</portfolio>\n\n<repository>\n${material}\n</repository>`,
   );
-  const texts = new Map(textsOf(item).map((text) => [text.id, text]));
-  const source = flat(material);
-  const good = changes
-    .map(({ edits, ...change }) => ({
-      ...change,
-      edits: edits
-        .filter(({ id, text }) => texts.has(id) && text.trim() && texts.get(id).text !== text)
-        .map(({ id, text }) => ({ id, before: texts.get(id).text, after: text })),
-    }))
-    .filter(
-      ({ edits, evidence }) => edits.length && flat(evidence) && source.includes(flat(evidence)),
-    );
+  const good = supported(changes, textsOf(item), material);
   return { ...item, changes: good, dropped: changes.length - good.length };
 }
 
