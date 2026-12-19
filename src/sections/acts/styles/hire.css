@@ -1,0 +1,353 @@
+/* V. The audition ---------------------------------------------------------------- */
+/* One sentence at a time: the chosen one lights up, and its proof sits beside the list. */
+.hire__board {
+  position: relative;
+  margin-top: 4rem;
+}
+.hire__want {
+  margin-bottom: 2rem;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  color: #ede8dfcc;
+}
+.hire__board li + li {
+  margin-top: 1.25rem;
+}
+.hire__board button {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.875rem, 3.6vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-align: left;
+  text-wrap: balance;
+  color: #ede8df99;
+  transition: color 0.3s;
+}
+.hire__board [data-on] button {
+  color: color-mix(in srgb, var(--scene) 82%, white);
+}
+/* Says out loud that the list can be used: each line is a door to its proof. */
+.hire__hint {
+  margin: -1.25rem 0 2rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: #ede8df99;
+}
+.hire__board button {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+.hire__n {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  color: var(--scene);
+}
+.hire__words {
+  text-decoration: underline dotted 0.06em;
+  text-decoration-color: #ede8df33;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.3s;
+}
+.hire__board button:hover .hire__words,
+.hire__board button:focus-visible .hire__words {
+  text-decoration-color: currentColor;
+}
+.hire__board [data-on] .hire__words {
+  text-decoration-color: transparent;
+}
+/* A plus that turns into a minus when its proof is open. */
+.hire__plus {
+  position: relative;
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.3em;
+  vertical-align: 0.1em;
+  opacity: 0.7;
+}
+.hire__plus::before,
+.hire__plus::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.3s;
+}
+.hire__plus::after {
+  transform: rotate(90deg);
+}
+.hire__board [data-on] .hire__plus::after {
+  transform: rotate(0deg);
+}
+.hire__proof {
+  padding: 1rem 0 1.25rem;
+  animation: turn 0.35s ease-out;
+}
+.hire__proof[hidden] {
+  display: none;
+}
+.hire__proof strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.hire__proof p {
+  max-width: 24rem;
+  margin: 0.5rem 0 1rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+@media (min-width: 900px) {
+  .hire__board {
+    padding-right: 38%;
+  }
+  .hire__board li + li {
+    margin-top: 1.75rem;
+  }
+  .hire__proof {
+    position: absolute;
+    top: 3.75rem;
+    right: 0;
+    width: 32%;
+    padding: 0.25rem 0 0.5rem 2rem;
+    border-left: 2px solid var(--scene);
+  }
+  .hire__proof strong {
+    font-size: clamp(5rem, 8vw, 8rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hire__proof {
+    animation: none;
+  }
+}
+
+/* The board holds still while the scroll walks through the reasons, on every screen size. */
+@media (prefers-reduced-motion: no-preference) {
+  .hire__track {
+    height: calc(var(--count) * 70svh + 100svh);
+  }
+  .hire__pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    height: 100svh;
+    padding-top: 4rem;
+  }
+  .hire__board {
+    margin-top: 0;
+  }
+  /* How far the scroll is through the reason on stage. */
+  .hire__board [data-on] button::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.5rem;
+    height: 2px;
+    max-width: 24rem;
+    background: var(--scene);
+    transform: scaleX(var(--fill, 0));
+    transform-origin: 0 50%;
+  }
+}
+/* Phones and narrow tablets: the proof has a fixed place under the list, so nothing jumps. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 899.98px) {
+  .hire__board {
+    padding-bottom: 10.5rem;
+  }
+  .hire__want {
+    margin-bottom: 1.75rem;
+  }
+  .hire__hint {
+    margin: -1rem 0 1.25rem;
+  }
+  .hire__board li + li {
+    margin-top: 0.75rem;
+  }
+  .hire__board button {
+    font-size: clamp(1.25rem, 5.2vw, 1.875rem);
+  }
+  .hire__board [data-on] button::after {
+    bottom: -0.3rem;
+  }
+  .hire__proof {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 9.5rem;
+    padding: 0.75rem 0 0 1rem;
+    border-left: 2px solid var(--scene);
+  }
+  .hire__proof strong {
+    font-size: 2.5rem;
+  }
+  .hire__proof p {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1rem;
+  }
+}
+/* Short phones (an iPhone SE, say): tighter lines so the proof and its link stay on screen. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 899.98px) and (max-height: 700px) {
+  .hire__pin {
+    padding-top: 3.75rem;
+  }
+  .hire__board {
+    padding-bottom: 8.5rem;
+  }
+  .hire__want {
+    margin-bottom: 1.25rem;
+    font-size: 1.125rem;
+  }
+  .hire__hint {
+    margin: -0.75rem 0 0.75rem;
+    font-size: 0.75rem;
+  }
+  .hire__board li + li {
+    margin-top: 0.45rem;
+  }
+  .hire__board button {
+    font-size: clamp(1.125rem, 5vw, 1.5rem);
+  }
+  .hire__proof {
+    height: 8rem;
+    padding-top: 0.5rem;
+  }
+  .hire__proof strong {
+    font-size: 2rem;
+  }
+  .hire__proof p {
+    font-size: 0.9375rem;
+  }
+}
+/* Phones on their side: the proof moves beside the list, as on a wide screen. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 899.98px) and (max-height: 560px) and (min-width: 600px) {
+  .hire__board {
+    padding: 0 42% 0 0;
+  }
+  .hire__want {
+    margin-bottom: 1rem;
+  }
+  .hire__hint {
+    margin: -0.5rem 0 0.75rem;
+  }
+  .hire__board li + li {
+    margin-top: 0.35rem;
+  }
+  .hire__board button {
+    font-size: clamp(1rem, 3.4vh, 1.375rem);
+  }
+  .hire__proof {
+    top: 0;
+    bottom: auto;
+    left: auto;
+    width: 38%;
+    height: auto;
+  }
+}
+/* Short wide screens: less space between the lines so all five fit. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (max-height: 820px) {
+  .hire__board button {
+    font-size: clamp(1.5rem, 5.4vh, 3rem);
+  }
+  .hire__board li + li {
+    margin-top: 1rem;
+  }
+}
+.hire__close {
+  display: grid;
+  gap: 3.5rem var(--gutter);
+  margin-top: 4rem;
+  --scene: var(--color-signal);
+}
+.hire__close > div > p:first-child {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 5vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hire__close em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--color-signal);
+}
+.hire__terms {
+  max-width: 40rem;
+  margin-top: 1.75rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  line-height: 1.45;
+}
+.hire__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2.5rem;
+}
+.hire__more {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid #ede8df40;
+  border-radius: 12px;
+  background: #141418e6;
+  transition: border-color 0.3s;
+}
+.hire__more:hover {
+  border-color: #ffc045;
+}
+.hire__more img {
+  border-radius: 6px;
+}
+/* Beside the sentence, as a portrait card with the picture on top. */
+@media (min-width: 900px) {
+  .hire__close {
+    grid-template-columns: 1fr minmax(16rem, 23rem);
+    align-items: center;
+  }
+  .hire__more {
+    grid-template-columns: 1fr;
+  }
+  .hire__more img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+}
+.hire__more strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.hire__go {
+  display: block;
+  margin-top: 0.5rem;
+  color: #ffc045;
+  font-weight: 500;
+}
+.hire__close .work__link {
+  margin-top: 0;
+}

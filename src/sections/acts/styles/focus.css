@@ -1,0 +1,33 @@
+/* What moves me ------------------------------------------------------------- */
+.focus,
+.services {
+  position: relative;
+  padding: 7rem var(--margin);
+}
+.focus__list {
+  display: grid;
+  gap: 2.5rem var(--gutter);
+  margin-top: 3rem;
+}
+.focus__topic {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--scene);
+}
+.focus__topic h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.5vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.focus__topic p {
+  max-width: 34rem;
+  margin: 0.875rem 0 1.25rem;
+}
+.focus__topic .work__link {
+  margin-top: auto;
+}

@@ -1,0 +1,84 @@
+/* Services -------------------------------------------------------------------- */
+.services__intro {
+  max-width: 42rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  line-height: 1.45;
+}
+.services__tiers {
+  display: grid;
+  gap: var(--gutter);
+  margin-top: 3.5rem;
+}
+.services__tier {
+  padding: 1.25rem 1.5rem 2rem;
+  border-radius: 10px;
+  border-top: 3px solid var(--scene);
+  background:
+    conic-gradient(
+      from 156deg at 50% -12%,
+      transparent,
+      color-mix(in srgb, var(--scene) 38%, transparent) 24deg,
+      transparent 48deg
+    ),
+    var(--color-ink-2);
+}
+.services__plan {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+.services__plan path {
+  fill: none;
+  stroke: var(--scene);
+  stroke-width: 2;
+}
+.services__tier .mono {
+  color: color-mix(in srgb, var(--scene) 72%, white);
+}
+.services__tier h3 {
+  margin: 0.25rem 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.services__tier li {
+  padding: 0.625rem 0;
+  border-top: 1px solid #ede8df2e;
+  line-height: 1.35;
+}
+.services__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.services__cta {
+  display: inline-block;
+  padding: 1rem 1.75rem;
+  border-radius: 99px;
+  background: var(--color-signal);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+.services__cta:hover {
+  background: var(--color-bone);
+}
+.services__end p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  --scene: #ffc045;
+}
+.services__end .mono {
+  color: var(--color-bone);
+}
+.services__end .work__link {
+  margin-top: 0;
+}

@@ -1,0 +1,46 @@
+/* II. How I build ------------------------------------------------------------ */
+.pipe {
+  position: relative;
+}
+.pipe__stage {
+  padding: 6rem var(--margin);
+}
+.pipe svg path {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pipe__shared,
+.pipe__rail {
+  display: none;
+}
+.pipe__track {
+  display: grid;
+  gap: 4.5rem;
+  margin-top: 3.5rem;
+}
+.pipe__own {
+  width: min(13rem, 56vw);
+  margin-bottom: 1.5rem;
+  overflow: visible;
+}
+.pipe__scene .mono {
+  color: color-mix(in srgb, var(--scene) 72%, white);
+}
+.pipe__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 8.5vw, 8.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.pipe__name[data-long] {
+  font-size: clamp(2.5rem, 6.2vw, 6.25rem);
+}
+.pipe__text {
+  max-width: 30rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
