@@ -23,7 +23,7 @@ test('every act is there, in order, with no sideways scroll', async ({ page }) =
   await open(page);
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
     /I turn specifications/,
-    /I could talk about this/,
+    /Things I love learning about/,
     /From spec to system, and again/,
     /The leading roles/,
     /And the full company/,

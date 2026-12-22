@@ -28,7 +28,7 @@ test.describe('home in Portuguese', () => {
     await expect(page.locator('main > .footer')).toBeAttached({ timeout: 20_000 });
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
       /Eu transformo/,
-      /Eu falaria disso/,
+      /Coisas que gosto de aprender/,
       /Da spec ao sistema/,
       /O elenco principal/,
       /companhia inteira/,

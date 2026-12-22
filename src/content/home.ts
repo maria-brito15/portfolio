@@ -49,7 +49,7 @@ export const nods: Record<Show, { title: string; line: Text }> = {
 /** "people & project management" is an interest here, not a job title. */
 export const focus = {
   label: { pt: 'Ato I / O que me move', en: 'Act I / What moves me' },
-  title: { pt: 'Eu falaria disso por *horas*.', en: 'I could talk about this for *hours*.' },
+  title: { pt: 'Coisas que gosto de *aprender*.', en: 'Things I love *learning* about.' },
   see: { pt: 'Veja em', en: 'See it in' },
   topics: [
     {
@@ -266,8 +266,8 @@ export const pipeline = {
 export const work = {
   label: { pt: 'Ato III / Trabalhos', en: 'Act III / Selected work' },
   title: {
-    pt: 'O *elenco* principal: em desenvolvimento ativo.',
-    en: 'The leading *roles*: in active development.',
+    pt: 'O *elenco* principal.',
+    en: 'The leading *roles*.',
   },
   note: {
     pt: 'Os papéis principais são só os projetos em desenvolvimento ativo, aqueles em que estou trabalhando agora. Todos os outros já estão em cartaz, e vale muito a pena dar uma olhada neles.',
@@ -286,8 +286,8 @@ export const ensemble = {
   label: { pt: 'Ato III / Repertório', en: 'Act III / Repertoire' },
   title: { pt: 'E a *companhia* inteira.', en: 'And the full *company*.' },
   note: {
-    pt: 'Este repertório nunca fecha de vez. De tempos em tempos volto a um projeto antigo para refatorar ou melhorar alguma coisa. Juno, Sammy e EcoShop estão em desenvolvimento ativo agora.',
-    en: 'This repertoire never really closes. From time to time I go back to an old project to refactor or improve it. Juno, Sammy and EcoShop are in active development right now.',
+    pt: 'Este repertório nunca fecha de vez. De tempos em tempos volto a um projeto antigo para refatorar ou melhorar alguma coisa. Juno, Rabisco, EcoShop e Sammy estão em desenvolvimento ativo agora.',
+    en: 'This repertoire never really closes. From time to time I go back to an old project to refactor or improve it. Juno, Rabisco, EcoShop and Sammy are in active development right now.',
   },
   season: { pt: 'Passe da temporada', en: 'Season pass' },
   all: { pt: 'Ver todos os projetos', en: 'See every project' },
