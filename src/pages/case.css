@@ -80,7 +80,36 @@
 .case__body > section {
   min-width: 0;
 }
-.case h2 {
+/* Each half of the page opens with its own title */
+.case__half {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem var(--gutter);
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--scene);
+}
+.case__half h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  scroll-margin-top: 6rem;
+}
+.case__half a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.case__stack {
+  margin-top: 1.5rem;
+}
+.case__body section > h3 {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.75rem, 2.8vw, 2.75rem);
@@ -118,7 +147,7 @@
   content: '✓';
   color: var(--scene);
 }
-.case__wide h2 {
+.case__wide > h3 {
   margin-bottom: 2rem;
 }
 .case__decisions {
@@ -131,7 +160,7 @@
   border-radius: 10px;
   background: var(--color-ink-2);
 }
-.case__decisions h3,
+.case__decisions h4,
 .case__snippet {
   font-family: var(--font-display);
   font-weight: 500;

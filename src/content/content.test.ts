@@ -44,7 +44,10 @@ const projectSchema = z.strictObject({
 const caseSchema = z.strictObject({
   role: text,
   team: text.optional(),
-  problem: texts,
+  story: texts,
+  steps: z.array(z.strictObject({ name: text, text })).min(1),
+  today: text,
+  summary: text,
   constraints: texts,
   decisions: z.array(z.strictObject({ what: text, why: text, instead: text.optional() })).min(1),
   code: z

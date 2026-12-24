@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { land } from '../components/transition/openCase';
 import { Active } from '../components/ui/Active';
+import { glideTo } from '../components/ui/glideTo';
 import { cases, type CaseStudy as Study } from '../content/cases';
 import { work } from '../content/home';
 import { featured, type Project } from '../content/projects';
@@ -67,7 +68,6 @@ function Hero({ project, study }: { project: Project; study: Study }) {
     { label: copy.when, value: project.year },
     ...(changed ? [{ label: copy.changed, value: changed }] : []),
     { label: copy.team, value: t(study.team ?? copy.solo) },
-    { label: copy.stack, value: project.stack.join(', ') },
   ];
   return (
     <header ref={root} className="case__hero">
@@ -129,15 +129,19 @@ function Hero({ project, study }: { project: Project; study: Study }) {
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section className="case__part" aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
+      <h3 id={id}>{title}</h3>
       <div>{children}</div>
     </section>
   );
 }
 
-/** The body stands still on purpose: only the diagram moves, because there it explains something. */
+/**
+ * Two halves: plain words first, then the technical part.
+ * The body stands still on purpose: only the diagram moves, because there it explains something.
+ */
 function Page({ project, study, next }: { project: Project; study: Study; next: Project }) {
   useTitle(`${nameOf(project.name)}: ${t(project.title ?? project.kind)}`, t(project.line));
+  const navigate = useNavigate();
   useRefreshOnResize();
   useInnerStage({
     left: project.color,
@@ -150,12 +154,48 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
     <article className="case" style={{ '--scene': project.color }}>
       <Hero project={project} study={study} />
       <div className="case__body">
-        <Part id="problem" title={t(copy.problem)}>
-          {study.problem.map((text) => (
+        <header className="case__half">
+          <h2 id="plain">{t(copy.plain)}</h2>
+          <a
+            href="#technical"
+            onClick={(e) => {
+              if (glideTo('technical', navigate)) e.preventDefault();
+            }}
+          >
+            {t(copy.skip)} ↓
+          </a>
+        </header>
+        <Part id="story" title={t(copy.story)}>
+          {study.story.map((text) => (
             <p key={text.en} className="case__text">
               {t(text)}
             </p>
           ))}
+        </Part>
+        <section className="case__wide" aria-labelledby="steps">
+          <h3 id="steps">{t(copy.steps)}</h3>
+          <ol className="case__decisions">
+            {study.steps.map(({ name, text }) => (
+              <li key={name.en}>
+                <h4>{t(name)}</h4>
+                <p>{t(text)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <Part id="today" title={t(copy.today)}>
+          <p className="case__text">{t(study.today)}</p>
+        </Part>
+        <header className="case__half">
+          <h2 id="technical">{t(copy.technical)}</h2>
+        </header>
+        <Part id="summary" title={t(copy.summary)}>
+          <p className="case__text">{t(study.summary)}</p>
+          <ul className="chips case__stack" aria-label={t(copy.stack)}>
+            {project.stack.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
         </Part>
         <Part id="constraints" title={t(copy.constraints)}>
           <ul className="case__checks">
@@ -165,15 +205,15 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
           </ul>
         </Part>
         <section className="case__wide" aria-labelledby="architecture">
-          <h2 id="architecture">{t(copy.architecture)}</h2>
+          <h3 id="architecture">{t(copy.architecture)}</h3>
           <Architecture project={project} />
         </section>
         <section className="case__wide" aria-labelledby="decisions">
-          <h2 id="decisions">{t(copy.decisions)}</h2>
+          <h3 id="decisions">{t(copy.decisions)}</h3>
           <ol className="case__decisions">
             {study.decisions.map(({ what, instead, why }) => (
               <li key={what.en}>
-                <h3>{t(what)}</h3>
+                <h4>{t(what)}</h4>
                 {instead && (
                   <p className="case__instead">
                     {t(copy.instead)} {t(instead)}
@@ -189,7 +229,7 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
         </section>
         {study.code && (
           <Part id="code" title={t(copy.code)}>
-            <h3 className="case__snippet">{t(study.code.title)}</h3>
+            <h4 className="case__snippet">{t(study.code.title)}</h4>
             <p className="case__text">{t(study.code.note)}</p>
             <Code code={study.code} />
           </Part>
