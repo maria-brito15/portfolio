@@ -47,7 +47,7 @@ test('every act is there, in order, with no sideways scroll', async ({ page }) =
 test('stats count up to the real numbers', async ({ page }) => {
   await open(page);
   await page.locator('.manifesto__stats').scrollIntoViewIfNeeded();
-  await expect(page.locator('.manifesto__value')).toHaveText(['33', '547', '373']);
+  await expect(page.locator('.manifesto__value')).toHaveText(['34', '547', '373']);
 });
 
 test('a book opens its synopsis', async ({ page }) => {
@@ -114,7 +114,7 @@ test('tabbing through the projects brings each one into view', async ({ page }) 
 test('skills switch between graph and list', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Graph' }).click();
-  await expect(page.locator('.graph__chip')).toHaveCount(70); // 50 skills and 20 projects
+  await expect(page.locator('.graph__chip')).toHaveCount(87); // 54 skills and 33 projects
   await page.getByRole('button', { name: 'List' }).click();
   await expect(page.locator('.graph')).toHaveCount(0);
   if (isPhone()) {

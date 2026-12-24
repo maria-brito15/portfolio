@@ -57,7 +57,7 @@ test('a cover opens its case study, and back returns to the same place', async (
 
 test('filters combine, live in the address and say so when nothing matches', async ({ page }) => {
   await page.goto('/en/projects');
-  await expect(page.getByRole('status')).toHaveText('33 projects');
+  await expect(page.getByRole('status')).toHaveText('34 projects');
   await page.getByRole('button', { name: 'Websites for businesses' }).click();
   await expect(page.getByRole('status')).toHaveText('3 projects');
   await expect(page).toHaveURL(/type=sites/);
