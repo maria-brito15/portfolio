@@ -11,12 +11,7 @@ export interface Snippet {
 export interface CaseStudy {
   role: Text;
   team?: Text;
-  /** First half, in plain words: no jargon, and first person where Duda is the one acting. */
-  story: Text[];
-  /** What using it is like, step by step. */
-  steps: { name: Text; text: Text }[];
-  today: Text;
-  /** Second half, for technical readers, from here on. */
+  /** For technical readers. The story in plain words lives in films.ts. */
   summary: Text;
   constraints: Text[];
   decisions: {
@@ -40,54 +35,6 @@ export const cases: Record<string, CaseStudy> = {
   juno: {
     role: { pt: 'Arquitetura, specs e desenvolvimento', en: 'Architecture, specs and development' },
     team: { pt: 'WebTech Network', en: 'WebTech Network' },
-    story: [
-      {
-        pt: 'Hoje dá para pedir uma tela a uma IA e receber em minutos. O difícil é saber se ela faz o que foi pedido, se combina com o sistema que a empresa já usa e quem disse que estava boa.',
-        en: 'Today you can ask an AI for a screen and get it in minutes. The hard part is knowing whether it does what was asked, whether it fits the system the company already uses, and who said it was good.',
-      },
-      {
-        pt: 'A Juno cuida dessas perguntas. Ela pega a lista do que o produto precisa fazer, já aprovada, e monta um protótipo: telas em que dá para clicar e navegar antes de alguém construir a versão final.',
-        en: 'Juno takes care of those questions. It takes the approved list of what the product needs to do and builds a prototype: screens you can click through before anyone builds the final version.',
-      },
-      {
-        pt: 'É como olhar a maquete antes de levantar a casa. Mudar uma parede ali sai bem mais barato.',
-        en: 'It is like looking at the scale model before building the house. Moving a wall there is much cheaper.',
-      },
-    ],
-    steps: [
-      {
-        name: { pt: 'Você conta o que precisa', en: 'Say what you need' },
-        text: {
-          pt: 'É uma conversa, no terminal ou em uma tela no navegador. A Juno lê os requisitos e pergunta o que falta sobre público, estilo e funcionalidades.',
-          en: 'It is a conversation, in the terminal or on a screen in the browser. Juno reads the requirements and asks what is missing about audience, style and features.',
-        },
-      },
-      {
-        name: { pt: 'Ela monta as telas', en: 'It builds the screens' },
-        text: {
-          pt: 'Cada versão fica guardada, e dá para comparar uma com a outra. O que é só simulação, como um login, aparece marcado.',
-          en: 'Every version is kept, so you can compare them. Anything simulated, such as a login, is labelled.',
-        },
-      },
-      {
-        name: { pt: 'Ela confere o próprio trabalho', en: 'It checks its own work' },
-        text: {
-          pt: 'Procura erros e partes que ficaram de fora. Quando não consegue ter certeza, avisa.',
-          en: 'It looks for mistakes and missing parts. When it cannot be sure, it says so.',
-        },
-      },
-      {
-        name: { pt: 'Uma pessoa decide', en: 'A person decides' },
-        text: {
-          pt: 'A equipe abre as telas, comenta e pede mudanças. A palavra final nunca é da IA.',
-          en: 'The team opens the screens, comments and asks for changes. The final word is never the AI’s.',
-        },
-      },
-    ],
-    today: {
-      pt: 'Já funciona e continua crescendo. Ainda falta passar pela prova mais importante: acompanhar um projeto real do começo ao fim.',
-      en: 'It works and keeps growing. The most important test is still ahead: following a real project from start to finish.',
-    },
     summary: {
       pt: 'Transforma requisitos aprovados em protótipos rastreáveis, com referências travadas por SHA-256 e decisões humanas assinadas com Ed25519.',
       en: 'Turns approved requirements into traceable prototypes, with SHA-256 locked references and Ed25519-signed human decisions.',
@@ -228,50 +175,6 @@ export const cases: Record<string, CaseStudy> = {
       en: 'Architecture, method and development',
     },
     team: { pt: 'WebTech Network', en: 'WebTech Network' },
-    story: [
-      {
-        pt: 'Programar com IA é rápido, e aí mora o risco: se ninguém combina antes o que deve ser feito, ela constrói depressa a coisa errada.',
-        en: 'Coding with AI is fast, and that is the risk: if nobody agrees first on what should be done, it quickly builds the wrong thing.',
-      },
-      {
-        pt: 'O Sammy trabalha como um maestro. Você fala só com ele, e ele chama o especialista certo para cada parte, do pedido até a entrega.',
-        en: 'Sammy works like a conductor. You talk only to it, and it brings in the right specialist for each part, from the request to the delivery.',
-      },
-    ],
-    steps: [
-      {
-        name: { pt: 'Você explica o que quer', en: 'Explain what you want' },
-        text: {
-          pt: 'Em uma conversa só, sem precisar saber qual especialista chamar.',
-          en: 'In a single conversation, without having to know which specialist to call.',
-        },
-      },
-      {
-        name: { pt: 'Ele mede o desafio', en: 'It sizes up the challenge' },
-        text: {
-          pt: 'Tarefa simples segue um caminho curto. Se há risco, ele pede mais cuidado e mais etapas.',
-          en: 'A simple task takes a short path. If there is risk, it asks for more care and more steps.',
-        },
-      },
-      {
-        name: { pt: 'Os especialistas trabalham', en: 'The specialists get to work' },
-        text: {
-          pt: 'Cada um faz a sua parte, e você recebe uma resposta só, já organizada.',
-          en: 'Each one does its part, and you get a single, organised answer.',
-        },
-      },
-      {
-        name: { pt: 'Você aprova', en: 'You approve' },
-        text: {
-          pt: 'As decisões importantes esperam por você.',
-          en: 'The important decisions wait for you.',
-        },
-      },
-    ],
-    today: {
-      pt: 'É uma primeira versão, ainda em construção. A ideia é trabalhar em dupla com a Juno: ela mostra como o produto vai ser, e ele ajuda a construir.',
-      en: 'It is a first version, still being built. The idea is to pair it with Juno: she shows what the product will look like, and Sammy helps build it.',
-    },
     summary: {
       pt: 'Um agente orquestrador coordena especialistas, do requisito à implementação, com portões de aprovação no caminho.',
       en: 'An orchestrator coordinates specialist agents from requirement to implementation, with approval gates along the way.',
@@ -356,47 +259,6 @@ export const cases: Record<string, CaseStudy> = {
       en: 'Tech lead, back end and AI on v1; everything on v2',
     },
     team: { pt: 'v1 em equipe, v2 individual', en: 'v1 in a team, v2 solo' },
-    story: [
-      {
-        pt: 'Você quer comprar algo mais sustentável, olha o rótulo e fica na dúvida: dá para acreditar? A informação existe, mas está espalhada e é difícil de conferir.',
-        en: 'You want to buy something more sustainable, you look at the label and wonder: can I believe this? The information exists, but it is scattered and hard to check.',
-      },
-      {
-        pt: 'O EcoShop junta tudo em um lugar só: um catálogo de produtos com suas certificações e um scanner. Você fotografa um material, e ele conta o que é e o quanto é sustentável.',
-        en: 'EcoShop brings it together: a catalog of products with their certifications, and a scanner. You photograph a material, and it tells you what it is and how sustainable it is.',
-      },
-      {
-        pt: 'Começou como trabalho de faculdade, em equipe, e foi finalista entre os melhores da PUC Minas. Depois eu refiz tudo do zero, sozinha.',
-        en: 'It started as a university team project and was a finalist among PUC Minas’ best. Later I rebuilt it from scratch, on my own.',
-      },
-    ],
-    steps: [
-      {
-        name: { pt: 'Procure um produto', en: 'Look up a product' },
-        text: {
-          pt: 'O catálogo mostra as certificações de cada um.',
-          en: 'The catalog shows the certifications of each one.',
-        },
-      },
-      {
-        name: { pt: 'Fotografe um material', en: 'Photograph a material' },
-        text: {
-          pt: 'A IA reconhece o que está na foto e explica se é uma boa escolha para o planeta.',
-          en: 'The AI recognises what is in the photo and explains how good a choice it is for the planet.',
-        },
-      },
-      {
-        name: { pt: 'Não fique sem resposta', en: 'Never left without an answer' },
-        text: {
-          pt: 'Se a explicação da IA falha, entra um texto que já estava pronto.',
-          en: 'If the AI’s explanation fails, a ready-made text steps in.',
-        },
-      },
-    ],
-    today: {
-      pt: 'Estou refazendo partes dele com mais planejamento, por isso não está no ar agora. Quem tiver curiosidade pode ver o código, que é público.',
-      en: 'I am reworking parts of it with more planning, so it is not live right now. If you are curious, the code is public.',
-    },
     summary: {
       pt: 'Nasceu em Java na faculdade e foi reescrito em Next.js, com cache em duas camadas e degradação graciosa quando a IA falha.',
       en: 'Born in Java at university, rewritten in Next.js, with a two-layer cache and graceful degradation when the AI services fail.',
@@ -489,47 +351,6 @@ export const cases: Record<string, CaseStudy> = {
       pt: 'Sozinha na fase de preparação; de 5 a 8 pessoas previstas para o código',
       en: 'Solo in the preparation phase; 5 to 8 people planned for the build',
     },
-    story: [
-      {
-        pt: 'Em arte digital existem dois jeitos de desenhar: pintar, como em uma tela, ou montar formas que continuam nítidas em qualquer tamanho. Quero os dois no mesmo desenho.',
-        en: 'In digital art there are two ways to draw: painting, as on a canvas, or building shapes that stay sharp at any size. I want both in the same drawing.',
-      },
-      {
-        pt: 'O Rabisco vai ser esse aplicativo, feito no Brasil. A caneta tem que responder na hora, e ninguém pode perder um desenho porque o computador desligou.',
-        en: 'Rabisco will be that app, made in Brazil. The pen has to answer at once, and nobody should lose a drawing because the computer shut down.',
-      },
-      {
-        pt: 'Comecei pelo planejamento. Antes de programar, descrevo cada parte, anoto o motivo das escolhas e só sigo quando outra pessoa aprova.',
-        en: 'I started with the planning. Before coding, I describe each part, write down the reason for each choice, and only move on when someone else approves.',
-      },
-    ],
-    steps: [
-      {
-        name: { pt: 'Pintar e montar formas', en: 'Paint and build shapes' },
-        text: {
-          pt: 'Os dois jeitos de desenhar vão conviver no mesmo quadro.',
-          en: 'Both ways of drawing will live on the same canvas.',
-        },
-      },
-      {
-        name: { pt: 'Desenhar onde preferir', en: 'Draw wherever you like' },
-        text: {
-          pt: 'No aplicativo ou no navegador, com a mesma base.',
-          en: 'In the app or in the browser, on the same foundation.',
-        },
-      },
-      {
-        name: { pt: 'Salvar sem medo', en: 'Save without fear' },
-        text: {
-          pt: 'Testei o jeito de guardar os desenhos com 2.000 quedas forçadas, e nenhum arquivo se estragou.',
-          en: 'I tested the way drawings are saved with 2,000 forced crashes, and not one file was damaged.',
-        },
-      },
-    ],
-    today: {
-      pt: 'Ainda não dá para usar: estou na fase de planejamento, sozinha. Quando a programação começar, a ideia é ter um time de 5 a 8 pessoas e fazer dele um produto.',
-      en: 'You cannot use it yet: I am in the planning phase, on my own. When coding starts, the idea is to have a team of 5 to 8 people and turn it into a product.',
-    },
     summary: {
       pt: 'Pixels e vetores no mesmo quadro, com núcleo em Rust e desenho na GPU. Uma organização no GitHub com portões de aprovação, contratos e um formato de arquivo já testado contra 2.000 interrupções.',
       en: 'Pixels and vectors on one canvas, with a Rust core drawing on the GPU. A GitHub organization with approval gates, contracts and a file format already tested against 2,000 forced crashes.',
@@ -573,8 +394,8 @@ export const cases: Record<string, CaseStudy> = {
           en: 'Five gates, from requirements to review',
         },
         why: {
-          pt: 'Cada especificação só avança com a aprovação de uma pessoa diferente da autora, registrada em pull request. As regras da branch principal não abrem exceção nem para administradores.',
-          en: 'A specification only moves on with approval from someone other than its author, recorded in a pull request. The main branch rules make no exception, not even for administrators.',
+          pt: 'Cada especificação só avança com a aprovação de uma pessoa diferente da autora, registrada em pull request. Enquanto estou sozinha, a regra é relaxada só na hora do merge, e cada exceção fica anotada.',
+          en: 'A specification only moves on with approval from someone other than its author, recorded in a pull request. While I am on my own, the rule is relaxed only for the merge, and every exception is written down.',
         },
       },
       {
@@ -632,54 +453,6 @@ export const cases: Record<string, CaseStudy> = {
       en: 'Tech lead, project manager, full-stack and integration',
     },
     team: { pt: '7 estudantes da PUC Minas', en: '7 PUC Minas students' },
-    story: [
-      {
-        pt: 'Sabe quando você separa o reciclável e não faz ideia de onde levar? Em Belo Horizonte também é assim e, sem uma resposta fácil, ele acaba no lixo comum.',
-        en: 'You know when you sort your recycling and have no idea where to take it? It is the same in Belo Horizonte and, without an easy answer, it ends up in the regular trash.',
-      },
-      {
-        pt: 'O Reciclaki mostra no mapa quem recebe cada material e dá pontos pelo que você entrega. Também serve para avisar sobre lixo acumulado e acompanhar o que foi resolvido.',
-        en: 'Reciclaki shows on a map who takes each material and gives you points for what you deliver. You can also report piled-up waste and follow what gets solved.',
-      },
-      {
-        pt: 'Fomos sete estudantes da PUC Minas. Eu liderei a parte técnica, cuidei da organização do projeto e programei junto com o time.',
-        en: 'We were seven PUC Minas students. I led the technical side, kept the project organised and coded along with the team.',
-      },
-    ],
-    steps: [
-      {
-        name: { pt: 'Ache onde levar', en: 'Find where to take it' },
-        text: {
-          pt: 'Escolha o material e veja no mapa os pontos que aceitam.',
-          en: 'Pick the material and see on the map which points accept it.',
-        },
-      },
-      {
-        name: { pt: 'Entregue e ganhe pontos', en: 'Deliver and earn points' },
-        text: {
-          pt: 'Quanto mais peso, mais pontos, que depois viram recompensas.',
-          en: 'The more it weighs, the more points you get, and points turn into rewards.',
-        },
-      },
-      {
-        name: { pt: 'Avise sobre um problema', en: 'Report a problem' },
-        text: {
-          pt: 'Viu lixo acumulado? Registre e acompanhe até ser resolvido.',
-          en: 'Seen piled-up waste? Report it and follow it until it is solved.',
-        },
-      },
-      {
-        name: { pt: 'Veja o resultado', en: 'See the results' },
-        text: {
-          pt: 'Os números da cidade são públicos, sem expor ninguém.',
-          en: 'The city’s figures are public, without exposing anyone.',
-        },
-      },
-    ],
-    today: {
-      pt: 'Está no ar. Dá para abrir agora mesmo, no celular ou no computador.',
-      en: 'It is live. You can open it right now, on a phone or a computer.',
-    },
     summary: {
       pt: 'Mapa de pontos de coleta, descarte que vira pontos, denúncias e painel de transparência para Belo Horizonte. Projeto em equipe.',
       en: 'A map of drop-off points, recycling that earns rewards, citizen reports and a transparency panel for Belo Horizonte. Team project.',
@@ -754,50 +527,6 @@ export const cases: Record<string, CaseStudy> = {
   },
   recolhe: {
     role: { pt: 'Full-stack', en: 'Full-stack' },
-    story: [
-      {
-        pt: 'No fim da feira, sobra comida boa que vai para o lixo. A poucos quilômetros dali, uma cozinha solidária precisa dela. O que falta é alguém avisar, e a tempo.',
-        en: 'When the market closes, good food is left over and thrown away. A few kilometres away, a community kitchen needs it. What is missing is someone to say so, in time.',
-      },
-      {
-        pt: 'A ReColhe faz essa ponte. Quem tem comida sobrando avisa, e ela convida as instituições que estão por perto.',
-        en: 'ReColhe is that bridge. Whoever has surplus food says so, and it invites the institutions nearby.',
-      },
-    ],
-    steps: [
-      {
-        name: { pt: 'Avise que sobrou', en: 'Say what is left' },
-        text: {
-          pt: 'Quem doa conta o que tem, a quantidade e até quando dá para buscar.',
-          en: 'The donor says what there is, how much, and until when it can be collected.',
-        },
-      },
-      {
-        name: { pt: 'Os convites saem', en: 'The invites go out' },
-        text: {
-          pt: 'Até três instituições são chamadas por vez, com duas horas para responder. Quem está perto tem mais chance, mas não ganha sempre.',
-          en: 'Up to three institutions are called at a time, with two hours to answer. The closest have better odds, but do not always win.',
-        },
-      },
-      {
-        name: { pt: 'Alguém busca', en: 'Someone collects it' },
-        text: {
-          pt: 'A instituição que aceita retira o alimento.',
-          en: 'The institution that accepts picks up the food.',
-        },
-      },
-      {
-        name: { pt: 'Veja o que foi salvo', en: 'See what was saved' },
-        text: {
-          pt: 'Cada doação mostra as refeições, a água, o CO₂ e a área de plantio que deixaram de ser desperdiçados.',
-          en: 'Each donation shows the meals, water, CO₂ and farmland that did not go to waste.',
-        },
-      },
-    ],
-    today: {
-      pt: 'É um projeto de faculdade, e o código está público para quem quiser ver.',
-      en: 'It is a university project, and the code is public for anyone who wants to look.',
-    },
     summary: {
       pt: 'Convida até três ONGs próximas por vez, em uma fila com sorteio ponderado pela distância, e mede o impacto de cada doação.',
       en: 'Invites up to three nearby NGOs at a time from a distance-weighted queue, and measures the impact of every donation.',
@@ -889,43 +618,6 @@ export const cases: Record<string, CaseStudy> = {
   },
   sites: {
     role: { pt: 'Design e desenvolvimento', en: 'Design and development' },
-    story: [
-      {
-        pt: 'Quem procura uma aula de direção, um salão ou um restaurante no bairro quase sempre está com o celular na mão e quer resolver logo. O site tem que ajudar nisso.',
-        en: 'Someone looking for a driving lesson, a beauty studio or a restaurant nearby is nearly always holding a phone and wants to sort it out quickly. The website has to help.',
-      },
-      {
-        pt: 'Fiz três para negócios de Belo Horizonte: uma instrutora de direção, um salão de beleza e um restaurante. Cada um tem a sua cara, e todos levam ao mesmo lugar: uma conversa no WhatsApp.',
-        en: 'I made three for businesses in Belo Horizonte: a driving instructor, a beauty studio and a restaurant. Each has its own look, and they all lead to the same place: a WhatsApp conversation.',
-      },
-    ],
-    steps: [
-      {
-        name: { pt: 'Abra no celular', en: 'Open it on your phone' },
-        text: {
-          pt: 'Cada página foi pensada primeiro para a tela pequena.',
-          en: 'Every page was designed for the small screen first.',
-        },
-      },
-      {
-        name: { pt: 'Encontre o que precisa', en: 'Find what you need' },
-        text: {
-          pt: 'As informações do negócio ficam à vista. Nada é inventado: o que ainda falta não aparece.',
-          en: 'The business’s information is in plain view. Nothing is made up: whatever is still missing stays out.',
-        },
-      },
-      {
-        name: { pt: 'Chame no WhatsApp', en: 'Say hello on WhatsApp' },
-        text: {
-          pt: 'A mensagem já vai escrita, dizendo o que a pessoa quer, como o pacote que escolheu.',
-          en: 'The message is already written and says what the person wants, such as the package they picked.',
-        },
-      },
-    ],
-    today: {
-      pt: 'Os três estão no ar. O do restaurante ainda espera as fotos definitivas.',
-      en: 'All three are live. The restaurant’s is still waiting for its final photos.',
-    },
     summary: {
       pt: 'Uma instrutora de direção, um salão e um restaurante. Rápidos, acessíveis e prontos para o contato pelo WhatsApp.',
       en: 'A driving instructor, a beauty studio and a restaurant. Fast, accessible and one tap away from WhatsApp.',

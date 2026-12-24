@@ -14,20 +14,24 @@ for (const slug of slugs)
     await page.goto(`/en/projects/${slug}`);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     for (const name of [
-      'The story',
-      'In practice',
-      'And today?',
       'In short',
       'Architecture',
       'Key decisions',
+      'Production log',
       'Figures and limits',
       ...(noLessonsYet.has(slug) ? [] : ['What I learned']),
     ])
       await expect(page.getByRole('heading', { name, exact: true })).toBeAttached();
     // Plain words first, then the technical part.
-    await expect(page.locator('.case__half h2')).toHaveText([
-      'In plain words',
-      'The technical part',
+    await expect(page.locator('.case__half h2')).toHaveText(['The story', 'Behind the scenes']);
+    await expect(page.locator('.film__beat')).toHaveText([
+      'Scene 1: Context',
+      'Scene 2: The problem',
+      'Scene 3: Why I made it',
+      'Scene 4: The turning point',
+      'Scene 5: The product',
+      'Scene 6: How it evolved',
+      'Scene 7: Next scene',
     ]);
     const extra = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

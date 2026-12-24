@@ -106,6 +106,123 @@
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
+/* The story: a frame that gets built beside (or above, on phones) the scenes */
+.film {
+  display: grid;
+  gap: 3rem var(--gutter);
+}
+.film__stage {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-inline: calc(var(--margin) * -1);
+  padding: 4.5rem var(--margin) 0.75rem;
+  background: var(--color-ink);
+}
+.film__frame {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  overflow: clip;
+  border: 1px solid color-mix(in srgb, var(--scene) 55%, transparent);
+  border-radius: 10px;
+  background:
+    linear-gradient(#ede8df0d 1px, transparent 1px) 0 0 / 100% 40px,
+    linear-gradient(90deg, #ede8df0d 1px, transparent 1px) 0 0 / 40px 100%,
+    var(--color-ink);
+}
+.film__frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film__slate {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.625rem;
+}
+.film__script {
+  display: grid;
+  gap: clamp(5rem, 16svh, 9rem);
+  min-width: 0;
+}
+.film__scene h3 {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.film__beat {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: color-mix(in srgb, var(--scene) 72%, white);
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+.film__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem var(--gutter);
+  margin-top: 2rem;
+}
+.film__steps h4 {
+  margin-bottom: 0.375rem;
+  font-weight: 500;
+  font-size: 1.25rem;
+}
+.takes {
+  max-width: 48rem;
+}
+.film .takes {
+  margin-top: 2rem;
+}
+.takes li {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid #ede8df2e;
+}
+.takes strong {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--scene) 72%, white);
+}
+@media (min-width: 600px) {
+  .takes li {
+    grid-template-columns: 9rem 1fr;
+  }
+}
+@media (min-width: 900px) {
+  .film {
+    grid-template-columns: 5fr 6fr;
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .film__stage {
+    top: 22svh;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  .film__frame {
+    aspect-ratio: 16 / 10;
+  }
+  .film__script {
+    gap: 28svh;
+    padding-block: 8svh 12svh;
+  }
+}
+/* A phone on its side has no height to spare for a frame that stays */
+@media (max-width: 899.98px) and (max-height: 540px) {
+  .film__stage {
+    position: static;
+    padding-top: 0;
+  }
+}
 .case__stack {
   margin-top: 1.5rem;
 }

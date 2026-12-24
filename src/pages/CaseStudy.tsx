@@ -4,6 +4,7 @@ import { land } from '../components/transition/openCase';
 import { Active } from '../components/ui/Active';
 import { glideTo } from '../components/ui/glideTo';
 import { cases, type CaseStudy as Study } from '../content/cases';
+import { films } from '../content/films';
 import { work } from '../content/home';
 import { featured, type Project } from '../content/projects';
 import { study as copy } from '../content/projectsPage';
@@ -20,6 +21,7 @@ import { useRefreshOnResize } from '../motion/useRefreshOnResize';
 import { Architecture } from '../sections/case/Architecture';
 import { Code } from '../sections/case/Code';
 import { Next } from '../sections/case/Next';
+import { Story, Takes } from '../sections/case/Story';
 import '../styles/shared.css';
 import { NotFound } from './NotFound';
 import './projects.css';
@@ -136,12 +138,13 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 }
 
 /**
- * Two halves: plain words first, then the technical part.
- * The body stands still on purpose: only the diagram moves, because there it explains something.
+ * Two halves: the story in plain words, then the technical part.
+ * The words stand still on purpose: only the story's frame and the diagram move, as they get built.
  */
 function Page({ project, study, next }: { project: Project; study: Study; next: Project }) {
   useTitle(`${nameOf(project.name)}: ${t(project.title ?? project.kind)}`, t(project.line));
   const navigate = useNavigate();
+  const film = films[project.id];
   useRefreshOnResize();
   useInnerStage({
     left: project.color,
@@ -156,6 +159,7 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
       <div className="case__body">
         <header className="case__half">
           <h2 id="plain">{t(copy.plain)}</h2>
+          <p>{t(copy.plainNote)}</p>
           <a
             href="#technical"
             onClick={(e) => {
@@ -165,29 +169,10 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
             {t(copy.skip)} ↓
           </a>
         </header>
-        <Part id="story" title={t(copy.story)}>
-          {study.story.map((text) => (
-            <p key={text.en} className="case__text">
-              {t(text)}
-            </p>
-          ))}
-        </Part>
-        <section className="case__wide" aria-labelledby="steps">
-          <h3 id="steps">{t(copy.steps)}</h3>
-          <ol className="case__decisions">
-            {study.steps.map(({ name, text }) => (
-              <li key={name.en}>
-                <h4>{t(name)}</h4>
-                <p>{t(text)}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <Part id="today" title={t(copy.today)}>
-          <p className="case__text">{t(study.today)}</p>
-        </Part>
+        <Story project={project} />
         <header className="case__half">
           <h2 id="technical">{t(copy.technical)}</h2>
+          <p>{t(copy.technicalNote)}</p>
         </header>
         <Part id="summary" title={t(copy.summary)}>
           <p className="case__text">{t(study.summary)}</p>
@@ -227,6 +212,16 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
             ))}
           </ol>
         </section>
+        {film && (
+          <Part id="log" title={t(copy.log)}>
+            <Takes
+              items={film.evolution.takes.map(({ when, tech }) => ({
+                when: t(when),
+                text: t(tech),
+              }))}
+            />
+          </Part>
+        )}
         {study.code && (
           <Part id="code" title={t(copy.code)}>
             <h4 className="case__snippet">{t(study.code.title)}</h4>

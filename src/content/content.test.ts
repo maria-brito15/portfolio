@@ -4,6 +4,7 @@ import * as z from 'zod';
 import { acts } from './acts';
 import { books, reading } from './books';
 import { cases } from './cases';
+import { films } from './films';
 import facts from './facts.json';
 import github from './github.json';
 import { hire } from './hire';
@@ -41,12 +42,25 @@ const projectSchema = z.strictObject({
   alt: text,
   plan: text,
 });
+const scene = { title: text, text: texts };
+const filmSchema = z.strictObject({
+  context: z.strictObject(scene),
+  problem: z.strictObject(scene),
+  reason: z.strictObject(scene),
+  turn: z.strictObject(scene),
+  product: z.strictObject({
+    ...scene,
+    steps: z.array(z.strictObject({ name: text, text })).min(1),
+  }),
+  evolution: z.strictObject({
+    ...scene,
+    takes: z.array(z.strictObject({ when: text, text, tech: text })).min(1),
+  }),
+  next: z.strictObject(scene),
+});
 const caseSchema = z.strictObject({
   role: text,
   team: text.optional(),
-  story: texts,
-  steps: z.array(z.strictObject({ name: text, text })).min(1),
-  today: text,
   summary: text,
   constraints: texts,
   decisions: z.array(z.strictObject({ what: text, why: text, instead: text.optional() })).min(1),
@@ -100,6 +114,9 @@ describe('every entry is complete, in both languages', () => {
   it.each(featured.map((project) => [project.id, project] as const))('project %s', (_, project) => {
     check(projectSchema, project);
   });
+  it.each(Object.entries(films))('film %s', (_, film) => {
+    expect(filmSchema.safeParse(film).error?.issues).toBeUndefined();
+  });
   it.each(Object.entries(cases))('case study %s', (_, study) => {
     check(caseSchema, study);
   });
@@ -130,6 +147,7 @@ describe('entries agree with each other', () => {
   });
   it('each project has its case study, and the other way round', () => {
     expect(Object.keys(cases).sort()).toEqual(featured.map(({ id }) => id).sort());
+    expect(Object.keys(films).sort()).toEqual(featured.map(({ id }) => id).sort());
   });
   it('each reason to hire points at a project with a page', () => {
     for (const { project } of hire.reasons)
