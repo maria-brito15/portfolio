@@ -168,12 +168,12 @@ export const manifesto = {
       label: { pt: 'projetos no repertório', en: 'projects in the repertoire' },
     },
     {
-      value: facts.values.junoCiJobs,
-      label: { pt: 'jobs de CI passando no Juno', en: 'CI jobs passing on Juno' },
+      value: facts.values.junoEngineTests,
+      label: { pt: 'testes do motor passando na Juno', en: 'engine tests passing on Juno' },
     },
     {
       value: facts.values.junoApiTests,
-      label: { pt: 'testes de API passando no Juno', en: 'API tests passing on Juno' },
+      label: { pt: 'testes de API passando na Juno', en: 'API tests passing on Juno' },
     },
   ],
 };

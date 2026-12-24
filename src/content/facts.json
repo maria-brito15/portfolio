@@ -5,8 +5,8 @@
     "sammyAgents": 12,
     "sammySkills": 13,
     "reciclakiCommits": 93,
-    "junoApiTests": 254,
-    "junoCiJobs": 23
+    "junoApiTests": 373,
+    "junoEngineTests": 547
   },
   "updated": {
     "Sammy": "2026-12-15",

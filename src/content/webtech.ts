@@ -33,7 +33,7 @@ export const webtech = {
     {
       name: { pt: 'Frameworks de agentes', en: 'Agent frameworks' },
       text: {
-        pt: 'Trabalho no Juno e no Sammy, separando as responsabilidades de requisitos, prototipação interativa e engenharia.',
+        pt: 'Trabalho na Juno e no Sammy, separando as responsabilidades de requisitos, prototipação interativa e engenharia.',
         en: 'I work on Juno and Sammy, separating the responsibilities of product requirements, interactive prototyping and engineering.',
       },
       color: '#FF4F9E',

@@ -44,8 +44,8 @@ const counts = {
     (paths) => paths.filter((p) => /^\.claude\/skills\/[^/]+\/SKILL\.md$/.test(p)),
   ],
 };
-/** Shown on the site but not countable from file names: check them by hand against Juno's CI. */
-const byHand = ['junoApiTests', 'junoCiJobs'];
+/** Shown on the site but not countable from file names: run Juno's test suites and type them in. */
+const byHand = ['junoApiTests', 'junoEngineTests'];
 /** Repositories of yours that are deliberately not on the site. */
 const ignored = new Set(load('scripts/sync-ignore.json', []));
 

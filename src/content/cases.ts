@@ -40,7 +40,7 @@ export const cases: Record<string, CaseStudy> = {
         en: 'An AI agent can draw a screen in minutes. The hard part is knowing whether it answers the right requirement, whether it respects the system already in place, and who decided it was good.',
       },
       {
-        pt: 'O Juno transforma requisitos aprovados em protótipos interativos e mantém essa ligação: cada geração é imutável, é verificada e só avança com a decisão de uma pessoa.',
+        pt: 'A Juno transforma requisitos aprovados em protótipos interativos e mantém essa ligação: cada geração é imutável, é verificada e só avança com a decisão de uma pessoa.',
         en: 'Juno turns approved requirements into interactive prototypes and keeps that link intact: every generation is immutable, gets verified, and only moves on when a person decides it should.',
       },
     ],
@@ -59,6 +59,10 @@ export const cases: Record<string, CaseStudy> = {
         en: 'Keep sensitive files out of the agent’s reach',
       },
       { pt: 'Funcionar em Linux, macOS e Windows', en: 'Work on Linux, macOS and Windows' },
+      {
+        pt: 'Servir também a quem não quer decorar comandos',
+        en: 'Also work for people who would rather not memorise commands',
+      },
     ],
     decisions: [
       {
@@ -91,18 +95,59 @@ export const cases: Record<string, CaseStudy> = {
           en: 'Human decisions signed with Ed25519',
         },
         why: {
-          pt: 'A aprovação vale para uma geração específica e pode ser conferida depois.',
-          en: 'An approval belongs to one specific generation and can be checked later.',
+          pt: 'Só uma pessoa confirma que o visual é novo ou abre uma exceção. A assinatura permite conferir depois, e a confirmação cai se os requisitos mudarem.',
+          en: 'Only a person can confirm that the look is new or grant an exception. The signature can be checked later, and the confirmation lapses if the requirements change.',
+        },
+      },
+      {
+        what: {
+          pt: 'Uma conversa, no terminal ou em uma tela',
+          en: 'A conversation, in the terminal or on a screen',
+        },
+        instead: {
+          pt: 'comandos longos, com parâmetros para cada passo',
+          en: 'long commands, with parameters for every step',
+        },
+        why: {
+          pt: 'A Juno diz como o projeto está, sugere o próximo passo e explica os erros. A tela abre no navegador, sem conta nem Docker, e roda a mesma conversa do terminal, sem duplicar regras.',
+          en: 'Juno says where the project stands, suggests the next step and explains errors. The screen opens in the browser, with no account or Docker, and runs the same conversation as the terminal, so no rule is duplicated.',
+        },
+      },
+      {
+        what: {
+          pt: 'Instalar e atualizar com um comando',
+          en: 'Install and update with one command',
+        },
+        instead: {
+          pt: 'clonar o repositório e copiar as pastas à mão',
+          en: 'cloning the repository and copying folders by hand',
+        },
+        why: {
+          pt: 'O hash de cada arquivo instalado fica registrado. Se alguém mudou um deles, a atualização pede permissão e guarda uma cópia antes de trocar.',
+          en: 'The hash of every installed file is recorded. If someone changed one, the update asks first and keeps a copy before replacing it.',
+        },
+      },
+      {
+        what: {
+          pt: 'Telas enviadas à parte, presas ao código da geração',
+          en: 'Screens sent separately, tied to the generation’s code',
+        },
+        why: {
+          pt: 'A equipe abre o protótipo no Workspace sem que o servidor execute o código dele. Se o código muda, as telas antigas saem do ar.',
+          en: 'The team opens the prototype in the Workspace without the server ever running its code. If the code changes, the old screens are taken down.',
         },
       },
     ],
     results: [
       {
-        value: `${facts.values.junoApiTests}/${facts.values.junoApiTests}`,
+        value: String(facts.values.junoEngineTests),
+        label: { pt: 'testes do motor passando', en: 'engine tests passing' },
+      },
+      {
+        value: String(facts.values.junoApiTests),
         label: { pt: 'testes de API passando', en: 'API tests passing' },
       },
-      { value: '39/39', label: { pt: 'testes visuais passando', en: 'visual tests passing' } },
-      { value: '3', label: { pt: 'sistemas operacionais na CI', en: 'operating systems in CI' } },
+      { value: '173', label: { pt: 'testes de interface passando', en: 'UI tests passing' } },
     ],
     lessons: [
       {
@@ -116,8 +161,12 @@ export const cases: Record<string, CaseStudy> = {
     ],
     status: [
       {
-        pt: 'Números do checkpoint de release de dezembro de 2026, com 23 jobs de CI bem-sucedidos e um opcional ignorado.',
-        en: 'Figures from the December 2026 release checkpoint, with 23 successful CI jobs and one optional job skipped.',
+        pt: 'Testes executados em Linux em 23 de dezembro de 2026, sem falhas; no motor, 6 que exigem rede bloqueada foram ignorados. A CI passou em Linux, macOS e Windows em 6 de dezembro e está pausada desde o dia 10.',
+        en: 'Tests run on Linux on 23 December 2026, with no failures; in the engine, 6 that need a blocked network were skipped. CI passed on Linux, macOS and Windows on 6 December and has been paused since the 10th.',
+      },
+      {
+        pt: 'O que ainda falta provar: a comparação visual em um projeto real, a instalação e a tela local em Windows e Mac reais e o Workspace em um servidor público.',
+        en: 'Still to be proven: the visual comparison on a real project, installation and the local screen on real Windows and Mac machines, and the Workspace on a public server.',
       },
       {
         pt: 'Em desenvolvimento ativo. O repositório é privado, por isso não há código nesta página.',
@@ -210,7 +259,7 @@ export const cases: Record<string, CaseStudy> = {
         en: 'An early foundation, in development: it does not yet cover everything its documentation describes.',
       },
       {
-        pt: 'Trabalha junto com o Juno. O repositório é privado.',
+        pt: 'Trabalha junto com a Juno. O repositório é privado.',
         en: 'It works together with Juno. The repository is private.',
       },
     ],

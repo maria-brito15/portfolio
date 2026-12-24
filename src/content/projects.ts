@@ -45,8 +45,8 @@ export const featured: Project[] = [
       en: 'Illustration: three generations of a prototype stacked up, the last one locked and approved',
     },
     plan: {
-      pt: 'Arquitetura: requisitos aprovados e referências travadas entram em um núcleo puro, com executores local e hospedado, Workspace em PostgreSQL, verificação visual e decisão humana assinada.',
-      en: 'Architecture: approved requirements and locked references feed a pure core with local and hosted runners, a PostgreSQL workspace, visual checks and a signed human decision.',
+      pt: 'Arquitetura: requisitos aprovados e referências travadas entram em um núcleo puro, usado por uma conversa no terminal ou no navegador, com executores local e hospedado, Workspace em PostgreSQL, verificação visual e decisão humana assinada.',
+      en: 'Architecture: approved requirements and locked references feed a pure core, used through a conversation in the terminal or the browser, with local and hosted runners, a PostgreSQL workspace, visual checks and a signed human decision.',
     },
   },
   {

@@ -47,7 +47,7 @@ test('every act is there, in order, with no sideways scroll', async ({ page }) =
 test('stats count up to the real numbers', async ({ page }) => {
   await open(page);
   await page.locator('.manifesto__stats').scrollIntoViewIfNeeded();
-  await expect(page.locator('.manifesto__value')).toHaveText(['33', '23', '254']);
+  await expect(page.locator('.manifesto__value')).toHaveText(['33', '547', '373']);
 });
 
 test('a book opens its synopsis', async ({ page }) => {

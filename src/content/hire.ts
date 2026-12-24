@@ -58,8 +58,8 @@ export const hire = {
       want: { pt: 'prova que funciona', en: 'proves that it works' },
       value: String(facts.values.junoApiTests),
       proof: {
-        pt: 'testes de API passando no Juno, com CI em três sistemas operacionais.',
-        en: 'API tests passing on Juno, with CI on three operating systems.',
+        pt: 'testes de API passando na Juno, com um PostgreSQL de verdade.',
+        en: 'API tests passing on Juno, against a real PostgreSQL.',
       },
       color: '#FF4F9E',
       project: { id: 'juno', name: 'Juno' },
