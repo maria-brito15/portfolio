@@ -4,6 +4,7 @@ import * as z from 'zod';
 import { acts } from './acts';
 import { books, reading } from './books';
 import { cases } from './cases';
+import { discovery } from './discovery';
 import { faqs } from './faqs';
 import { films } from './films';
 import facts from './facts.json';
@@ -13,7 +14,7 @@ import { nameOf } from './names';
 import { problems } from './problems';
 import { profile } from './profile';
 import { featured } from './projects';
-import { repertoire } from './repertoire';
+import { coverOf, repertoire } from './repertoire';
 import { skillGroups, skillProjects } from './skills';
 import { walkthroughs } from './walkthroughs';
 
@@ -68,10 +69,29 @@ const block = z.discriminatedUnion('kind', [
 ]);
 const walkSchema = z.strictObject({
   role: text,
-  planned: z.boolean().optional(),
+  unreleased: z.boolean().optional(),
   steps: z
     .array(z.strictObject({ tell: text, blocks: z.array(block).min(1), action: text.optional() }))
     .min(4),
+});
+const discoverySchema = z.strictObject({
+  intro: text,
+  who: z.array(z.strictObject({ name: text, needs: text })).min(1),
+  inspirations: z
+    .array(z.strictObject({ name: words, href: https.optional(), took: text }))
+    .optional(),
+  focus: text,
+  edges: z
+    .array(
+      z.strictObject({
+        pain: text,
+        source: z.strictObject({ label: text, href: https }).optional(),
+        answer: text,
+        state: z.enum(['works', 'coded', 'rule', 'next']),
+      }),
+    )
+    .min(3),
+  note: text.optional(),
 });
 const caseSchema = z.strictObject({
   role: text,
@@ -149,6 +169,13 @@ describe('every entry is complete, in both languages', () => {
     ).toBeUndefined();
     for (const beat of Object.keys(filmSchema.shape))
       expect(existsSync(`public/images/work/${id}-scene-${beat}.webp`), beat).toBe(true);
+  });
+  it.each(Object.entries(discovery))('what %s does differently', (id, found) => {
+    check(discoverySchema, found);
+    expect(featured.map((project) => project.id)).toContain(id);
+  });
+  it.each(pieces.map((piece) => [piece.name, piece] as const))('%s has a cover', (_, piece) => {
+    expect(existsSync(`public/images/work/${coverOf(piece)}.webp`)).toBe(true);
   });
   it.each(Object.entries(films))('film %s', (_, film) => {
     expect(filmSchema.safeParse(film).error?.issues).toBeUndefined();

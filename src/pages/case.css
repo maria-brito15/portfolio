@@ -123,6 +123,101 @@
 .why__label {
   color: color-mix(in srgb, var(--scene) 72%, white);
 }
+/* What it does differently: the pain on one side, the answer on the other */
+.edges {
+  display: grid;
+  gap: 3rem;
+}
+.edges__top {
+  display: grid;
+  gap: 1.5rem var(--gutter);
+}
+.edges__intro {
+  max-width: 38rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.4;
+}
+.edges__list {
+  border-top: 1px solid #ede8df40;
+}
+.edges__list li {
+  display: grid;
+  gap: 1rem var(--gutter);
+  padding: 1.75rem 0;
+  border-bottom: 1px solid #ede8df40;
+}
+.edges__list li > div {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  justify-items: start;
+}
+.edges__pain {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.edges a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.edges__state {
+  color: color-mix(in srgb, var(--scene) 72%, white);
+}
+.edges__state::before {
+  content: '';
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.625rem;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+}
+.edges__state:is([data-state='works'], [data-state='rule'])::before {
+  background: currentcolor;
+}
+.edges__state[data-state='coded']::before {
+  background: linear-gradient(90deg, currentcolor 50%, transparent 50%);
+}
+.edges__note {
+  max-width: 38rem;
+  margin-top: -1.5rem;
+}
+.edges__more {
+  display: grid;
+  gap: 2.5rem var(--gutter);
+}
+.edges__more > div,
+.edges__more :is(dl, ul) {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.edges__more ul {
+  gap: 0.375rem;
+}
+.edges__more > div {
+  max-width: 34rem;
+}
+.edges__more h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+.edges__more :is(dt, strong) {
+  font-weight: 600;
+}
+@media (min-width: 900px) {
+  .edges__top,
+  .edges__list li,
+  .edges__more {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 /* The story: a frame that stays beside (or above, on phones) the scenes, one picture each */
 .film {
   display: grid;
@@ -478,7 +573,8 @@
 .case__stack {
   margin-top: 1.5rem;
 }
-.case__body section > h3 {
+.case__body section > h3,
+.edges__top h3 {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.75rem, 2.8vw, 2.75rem);

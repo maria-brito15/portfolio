@@ -123,8 +123,8 @@ export const faqs: Record<string, { ask: Text; answer: Text }[]> = {
     qa(
       x('Já posso baixar?', 'Can I download it?'),
       x(
-        'Ainda não. O Rabisco está na fase de planejamento, e o código do aplicativo não começou.',
-        'Not yet. Rabisco is being planned, and the code of the app has not started.',
+        'Ainda não. O aplicativo já está sendo programado, mas nenhuma versão foi lançada.',
+        'Not yet. The app is being coded, but no version has been released.',
       ),
     ),
     qa(
@@ -154,8 +154,8 @@ export const faqs: Record<string, { ask: Text; answer: Text }[]> = {
     qa(
       x('O código vai ser aberto?', 'Will it be open source?'),
       x(
-        'Você pode ler o repositório, que é público, mas a licença é proprietária.',
-        'You can read the repository, which is public, but the licence is proprietary.',
+        'Não. O repositório é privado, e a licença é proprietária.',
+        'No. The repository is private, and the licence is proprietary.',
       ),
     ),
   ],

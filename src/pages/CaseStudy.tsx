@@ -22,6 +22,7 @@ import { useInnerStage } from '../motion/useInnerStage';
 import { useRefreshOnResize } from '../motion/useRefreshOnResize';
 import { Architecture } from '../sections/case/Architecture';
 import { Code } from '../sections/case/Code';
+import { Discovery } from '../sections/case/Discovery';
 import { Faq } from '../sections/case/Faq';
 import { Next } from '../sections/case/Next';
 import { Story, Takes } from '../sections/case/Story';
@@ -165,7 +166,7 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
         {problem && (
           <section className="why" aria-labelledby="why">
             <h2 id="why" className="why__label mono">
-              {t(walkthroughs[project.id]?.planned ? copy.willSolve : copy.solves)}
+              {t(walkthroughs[project.id]?.unreleased ? copy.willSolve : copy.solves)}
             </h2>
             <p className="why__problem">{t(problem.solves)}</p>
             <p className="case__text">
@@ -186,6 +187,7 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
           </a>
         </header>
         <Story project={project} />
+        <Discovery id={project.id} />
         <Walkthrough project={project} />
         <Faq id={project.id} />
         <header className="case__half">

@@ -9,7 +9,8 @@ const GREEN = '#1FE08A';
 const GOLD = '#FFC045';
 const BLUE = '#35A7FF';
 
-export function drawScenes({ stage, screen, figure, range }) {
+/** The props every picture is built from. */
+export function props({ range }) {
   const bars = (x, y, widths, fill, h = 16, gap = 32) =>
     `<g fill="${fill}">${widths.map((w, i) => `<rect x="${x}" y="${y + i * gap}" width="${w}" height="${h}" rx="${h / 2}"/>`).join('')}</g>`;
   /** A speech bubble; `tail` is where it points, relative to its corner. */
@@ -83,6 +84,83 @@ export function drawScenes({ stage, screen, figure, range }) {
   const WAVE = 'M24-142l58-62M-24-142l-58-62';
   const POINT = 'M24-142l62-30M-24-142l-34 52';
   const POINT_LEFT = 'M24-142l34 52M-24-142l-62-30';
+
+  return {
+    bars,
+    bubble,
+    tick,
+    glyph,
+    house,
+    page3,
+    phone,
+    leaf,
+    bottle,
+    bin,
+    bag,
+    pin,
+    clock,
+    arrow,
+    dashed,
+    crate,
+    stall,
+    pot,
+    kitchen,
+    bolt,
+    skyline,
+    strokes,
+    curve,
+    canvas,
+    wheel,
+    scissors,
+    cutlery,
+    disc,
+    stairs,
+    list,
+    code,
+    WAVE,
+    POINT,
+    POINT_LEFT,
+  };
+}
+
+export function drawScenes(kit) {
+  const { stage, screen, figure, range } = kit;
+  const {
+    bars,
+    bubble,
+    tick,
+    glyph,
+    house,
+    page3,
+    phone,
+    leaf,
+    bottle,
+    bin,
+    bag,
+    pin,
+    clock,
+    arrow,
+    dashed,
+    crate,
+    stall,
+    pot,
+    kitchen,
+    bolt,
+    skyline,
+    strokes,
+    curve,
+    canvas,
+    wheel,
+    scissors,
+    cutlery,
+    disc,
+    stairs,
+    list,
+    code,
+    WAVE,
+    POINT,
+    POINT_LEFT,
+  } = props(kit);
 
   return {
     juno: {
@@ -349,12 +427,12 @@ export function drawScenes({ stage, screen, figure, range }) {
       <g transform="rotate(-24 760 690)" filter="url(#shadow)"><rect x="560" y="680" width="400" height="44" rx="6" fill="${GOLD}"/>${range(15, (i) => `<path d="M${584 + i * 25} 680v${i % 2 ? 14 : 24}" stroke="${INK}" stroke-width="4"/>`)}</g>
       ${dashed('M1020 180V850', PINK, 9)}<g opacity=".45">${screen(1090, 330, 360, 280, '#141418', `<path d="M120 130l-46 40 46 40M240 130l46 40-46 40M200 112l-40 116" stroke="${GREEN}" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)}</g>${figure(240, 860, 1.5, '#d9ecff', POINT)}`,
       ),
-      // Not built yet, so it is only outlined.
+      // Paint, shapes and text on one canvas, on a computer.
       product: stage(
         BLUE,
         PINK,
-        `<g fill="#35a7ff1f"><rect x="230" y="220" width="680" height="430" rx="20"/><rect x="980" y="300" width="400" height="480" rx="24"/></g>${dashed('M250 220H890a20 20 0 0 1 20 20V630a20 20 0 0 1-20 20H250a20 20 0 0 1-20-20V240a20 20 0 0 1 20-20zM500 650l-20 120h180l-20-120M410 780h320', BLUE, 8)}${dashed('M1004 300h352a24 24 0 0 1 24 24v432a24 24 0 0 1-24 24h-352a24 24 0 0 1-24-24V324a24 24 0 0 1 24-24z', BLUE, 8)}
-      ${strokes(290, 350, 1)}<g transform="translate(570 350)"><path d="M0 160C20-40 140-60 260 20" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g>${strokes(1050, 420, 0.85)}<path d="M1050 700C1080 560 1200 560 1310 640" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>${arrow(930, 440, 966, 440, '#fff', 9)}`,
+        `<path d="M720 740h160l24 90H696z" fill="#8d98a8"/><rect x="600" y="822" width="400" height="24" rx="12" fill="#c7ccd6"/>${screen(330, 170, 940, 580, '#22222c', `<rect x="24" y="76" width="70" height="480" rx="14" fill="#33333f"/><g>${[PINK, GOLD, BLUE, GREEN, '#fff'].map((c, i) => `<circle cx="59" cy="${118 + i * 68}" r="19" fill="${c}"/>`).join('')}</g><rect x="118" y="76" width="590" height="480" rx="8" fill="#f4efe6"/><g transform="translate(732 76)">${range(4, (i) => `<rect y="${i * 92}" width="184" height="78" rx="12" fill="${i === 1 ? '#35a7ff' : '#33333f'}"/><rect x="14" y="${14 + i * 92}" width="54" height="50" rx="6" fill="#f4efe6"/><rect x="84" y="${32 + i * 92}" width="${[70, 84, 60, 76][i]}" height="13" rx="6" fill="#fff" opacity=".7"/>`)}</g>`)}
+      ${strokes(490, 390, 0.95)}${curve(770, 420, 0.95)}${glyph('Aa', 730, 700, 104, INK)}${tick(1270, 730, 56)}`,
       ),
       // Two thousand crashes, and the file still whole.
       evolution: stage(
@@ -374,11 +452,12 @@ export function drawScenes({ stage, screen, figure, range }) {
           .join('')}
       <g filter="url(#shadow)"><path d="M800 170c90 60 170 76 250 76 0 260-60 440-250 540-190-100-250-280-250-540 80 0 160-16 250-76z" fill="${BLUE}"/><path d="M690 330h160l70 70v230H690z" fill="#f4efe6"/><path d="M850 330v70h70z" fill="#c9c0ae"/></g>${strokes(722, 470, 0.68)}${tick(930, 640, 70)}`,
       ),
+      // One founder, one computer working and two still to light up.
       next: stage(
         BLUE,
         GOLD,
         `<g transform="translate(560 220)" filter="url(#shadow)"><rect y="110" width="480" height="300" rx="16" fill="#141418"/><g transform="rotate(-14 0 100)"><rect y="20" width="480" height="76" rx="8" fill="#fff"/>${range(5, (i) => `<path d="M${30 + i * 96} 20h50l-30 76h-50z" fill="${INK}"/>`)}</g><path d="M190 190l-60 60 60 60M290 190l60 60-60 60" stroke="${GREEN}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-      ${[PINK, GOLD, GREEN, '#fff', '#8A5CFF', '#FF8A1F'].map((c, i) => figure(260 + i * 216, 865, 1.15, c, i % 2 ? WAVE : 'M24-142l34 52M-24-142l-34 52')).join('')}`,
+      ${figure(330, 865, 1.6, '#d9ecff', WAVE)}<g filter="url(#shadow)">${[GREEN, GOLD, PINK].map((c, i) => `<rect x="${1090 + i * 130}" y="${660 - i * 90}" width="150" height="100" rx="10" fill="${INK}"/><rect x="${1102 + i * 130}" y="${672 - i * 90}" width="126" height="76" rx="5" fill="${c}" opacity="${i ? 0.35 : 1}"/><path d="M${1150 + i * 130} ${760 - i * 90}h30v${90 + i * 90}h-30z" fill="#8d98a8"/>`).join('')}</g>`,
       ),
     },
     reciclaki: {

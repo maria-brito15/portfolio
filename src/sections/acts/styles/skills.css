@@ -138,109 +138,127 @@
   }
 }
 
-/* Graph */
-.net {
+/* Solar system. --unit is how many drawing units make a pixel: names keep their size on any screen. */
+.sun {
+  --unit: 1.2;
   display: block;
   width: 100%;
-  max-width: 52rem;
+  max-width: 62rem;
   height: auto;
   margin-inline: auto;
+  overflow: visible;
   cursor: pointer;
   user-select: none;
 }
-.net path {
-  stroke-width: 1.2;
-  opacity: 0.1;
-}
-.net path[data-step='0'] {
-  stroke-width: 2.5;
-  opacity: 1;
-}
-.net path[data-step='1'] {
-  opacity: 0.4;
-}
-.net__node circle {
-  stroke: var(--color-ink);
-  stroke-width: 2;
-}
-.net__node :is(circle, text) {
-  transition: opacity 0.35s var(--wait);
-}
-.net__node text {
+.sun__stars {
   fill: var(--color-bone);
-  font-size: 15px;
+  opacity: 0.35;
 }
-.net__node[data-kind='project'] text {
-  font-size: 14px;
-  font-weight: 500;
+.sun__orbits {
+  fill: none;
+  stroke: var(--color-bone);
+  stroke-opacity: 0.3;
+  stroke-width: 1.2;
+  stroke-dasharray: 2 6;
+}
+:is(.sun__web, .sun__rays) path {
+  fill: none;
+  stroke-width: calc(1px * var(--unit));
+}
+.sun__web {
+  stroke: var(--color-bone);
+  opacity: 0.2;
+  transition: opacity 0.4s;
+}
+.sun__web[data-quiet] {
+  opacity: 0.06;
+}
+.sun__rays path {
+  stroke-width: calc(2px * var(--unit));
+}
+.sun text {
+  fill: var(--color-bone);
   stroke: var(--color-ink);
-  stroke-width: 5;
+  stroke-width: calc(4px * var(--unit));
+  stroke-linejoin: round;
   paint-order: stroke;
+  font-size: calc(13px * var(--unit));
+  font-weight: 500;
+  transition: opacity 0.3s;
 }
-/* Projects are named only when they matter: all of them at once would cover the drawing. */
-.net__node[data-kind='project']:not([data-step='0'], [data-step='1'], :hover) text {
-  opacity: 0;
-}
-.net__node[data-kind='skill']:is([data-step='2'], [data-step='3']) text {
-  opacity: 0.62;
-}
-.net__node[data-step='3'] circle {
-  opacity: 0.4;
-}
-.net__node[data-step='0'] circle {
-  stroke: #fff;
-  stroke-width: 4;
-}
-.net__node[data-step='0'] text {
-  font-size: 19px;
+.sun .sun__me {
+  fill: var(--color-ink);
+  stroke: none;
+  font-family: var(--font-display);
+  font-size: 27px;
   font-weight: 600;
 }
-.net__steps {
+.sun [data-planet] > g {
+  transition: opacity 0.3s;
+}
+.sun [data-state='far'] > g {
+  opacity: 0.28;
+}
+.sun__halo {
+  fill: none;
+  stroke-width: 2;
+  opacity: 0;
+}
+.sun [data-state='chosen'] .sun__halo {
+  opacity: 1;
+}
+.sun__ring {
+  fill: none;
+  stroke: var(--color-bone);
+  stroke-width: 2.5;
+  stroke-opacity: 0.8;
+}
+.sun__moon {
+  fill: var(--scene);
+}
+.sun__stop {
+  display: block;
+  margin: 1rem auto 0;
+}
+.sun__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.sun__skills button {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--scene);
+  border-radius: 99px;
+  font-size: 0.875rem;
+}
+.sun__skills button[aria-pressed='true'] {
+  background: var(--scene);
+  color: var(--color-ink);
+}
+.sun__kin ul {
   display: grid;
-  gap: 0.625rem;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
 }
-.net__steps li {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: 0.75rem;
+.sun__kin button,
+.sun__open {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .net path[data-step='0'] {
-    stroke-dasharray: 600;
-    animation: spread 0.9s ease-out backwards;
-  }
-  .net path[data-step='1'] {
-    animation: arrive 0.5s 0.45s backwards;
-  }
-  @keyframes spread {
-    from {
-      stroke-dashoffset: 600;
-      opacity: 0;
-    }
-  }
-  @keyframes arrive {
-    from {
-      opacity: 0;
-    }
+@media (min-width: 1024px) {
+  /* Room for the longest answer, so the page does not jump between planets. */
+  .lab:has(.sun) .lab__answer {
+    min-height: 24rem;
   }
 }
-
-/* Small drawing: fewer names, large enough to read. */
-@media (max-width: 767.98px) {
-  .net {
-    overflow: visible;
+@media (pointer: coarse) {
+  .sun__skills button {
+    min-height: 2.75rem;
   }
-  .net .net__node text {
-    font-size: 24px;
-  }
-  .net .net__node[data-step='0'] text {
-    font-size: 30px;
-  }
-  .net .net__node:is([data-step='2'], [data-step='3'], [data-kind='project'][data-step='1']) text {
-    opacity: 0;
-  }
-  .net .net__node circle {
-    scale: 1.35;
+  .sun__kin button {
+    min-height: 2.75rem;
   }
 }
 

@@ -501,8 +501,8 @@ export const films: Record<string, Film> = {
           en: 'People who need both often jump from one program to another, and the drawing loses something with each jump.',
         },
         {
-          pt: 'Muitas ferramentas profissionais também são caras e difíceis para quem está começando.',
-          en: 'Many professional tools are also expensive and hard for beginners.',
+          pt: 'Quem usa esses programas todo dia conhece outros problemas: trabalho perdido, internet obrigatória, telas complicadas demais.',
+          en: 'People who use these programs every day know other problems too: lost work, required internet, screens that are far too complicated.',
         },
       ],
     },
@@ -510,8 +510,8 @@ export const films: Record<string, Film> = {
       title: { pt: 'Quero os dois no mesmo quadro', en: 'I want both on the same canvas' },
       text: [
         {
-          pt: 'O Rabisco vai ser esse aplicativo, feito no Brasil e pensado para virar um produto de verdade. É o meu projeto deste verão e do próximo ano.',
-          en: 'Rabisco will be that app, made in Brazil and meant to become a real product. It is my project for this summer and the year ahead.',
+          pt: 'O Rabisco é esse aplicativo, feito no Brasil e pensado para competir com os grandes. É ambicioso de propósito, e é o meu projeto deste verão e do próximo ano.',
+          en: 'Rabisco is that app, made in Brazil and meant to compete with the big ones. It is ambitious on purpose, and it is my project for this summer and the year ahead.',
         },
       ],
     },
@@ -529,39 +529,39 @@ export const films: Record<string, Film> = {
       ],
     },
     product: {
-      title: { pt: 'Como vai ser', en: 'What it will be' },
+      title: { pt: 'O que já está em código', en: 'What is already in code' },
       text: [
         {
-          pt: 'Esta cena ainda não foi filmada. É o que está no roteiro:',
-          en: 'This scene has not been shot yet. Here is what the script says:',
+          pt: 'Esta cena está sendo filmada agora. Ainda não dá para baixar, mas isto já funciona no meu computador:',
+          en: 'This scene is being shot right now. You cannot download it yet, but this already works on my computer:',
         },
       ],
       steps: [
         {
           name: { pt: 'Pintar e montar formas', en: 'Paint and build shapes' },
           text: {
-            pt: 'Os dois jeitos de desenhar no mesmo quadro.',
-            en: 'Both ways of drawing on the same canvas.',
+            pt: 'Os dois jeitos de desenhar no mesmo quadro, com texto também.',
+            en: 'Both ways of drawing on the same canvas, with text too.',
           },
         },
         {
           name: { pt: 'Desenhar sem internet', en: 'Draw offline' },
           text: {
-            pt: 'O desenho mora primeiro no seu aparelho.',
-            en: 'The drawing lives on your device first.',
+            pt: 'O desenho mora no seu computador, e nem precisa de conta.',
+            en: 'The drawing lives on your computer, and you do not even need an account.',
           },
         },
         {
-          name: { pt: 'Criar em conjunto', en: 'Create together' },
+          name: { pt: 'Não perder nada', en: 'Lose nothing' },
           text: {
-            pt: 'Mais adiante, com outras pessoas, ao mesmo tempo.',
-            en: 'Later on, with other people, at the same time.',
+            pt: 'Cada traço terminado já fica salvo, e dá para desfazer até no outro dia.',
+            en: 'Every finished stroke is saved, and you can undo even the next day.',
           },
         },
       ],
     },
     evolution: {
-      title: { pt: 'A pré-produção', en: 'Pre-production' },
+      title: { pt: 'Do papel para a tela', en: 'From paper to screen' },
       text: [
         {
           pt: 'O roteiro avança em fases, e cada uma prepara a próxima.',
@@ -592,14 +592,25 @@ export const films: Record<string, Film> = {
           },
         },
         {
-          when: { pt: 'Agora', en: 'Now' },
+          when: { pt: '20 a 22/12', en: '20–22 Dec' },
           text: {
-            pt: 'Escrevo as partes que faltam antes de programar.',
-            en: 'I am writing the remaining parts before coding.',
+            pt: 'Com o roteiro escrito, começam as filmagens: pincéis, formas, texto e as primeiras telas.',
+            en: 'With the script written, shooting begins: brushes, shapes, text and the first screens.',
           },
           tech: {
-            pt: '4 das 37 especificações escritas, em rascunho.',
-            en: '4 of the 37 specifications written, as drafts.',
+            pt: '40 especificações escritas. Núcleo em Rust com pincéis, vetores, texto, máscaras, filtros, importação e exportação, e a interface em Flutter.',
+            en: '40 specifications written. A Rust core with brushes, vectors, text, masks, filters, import and export, and the Flutter interface.',
+          },
+        },
+        {
+          when: { pt: '23 e 24/12', en: '23–24 Dec' },
+          text: {
+            pt: 'O primeiro traço ao vivo. Fecho o aplicativo à força no meio do desenho, e ele volta.',
+            en: 'The first live stroke. I kill the app halfway through a drawing, and it comes back.',
+          },
+          tech: {
+            pt: 'Tela nativa na GPU, pacote para Linux instalado e testado em um Debian 12 limpo, e conta e sincronização no servidor em Java.',
+            en: 'A native GPU canvas, a Linux package installed and tested on a clean Debian 12, and accounts and sync on the Java server.',
           },
         },
       ],
@@ -608,8 +619,8 @@ export const films: Record<string, Film> = {
       title: { pt: 'Luz, câmera, código', en: 'Lights, camera, code' },
       text: [
         {
-          pt: 'Ainda não dá para usar. A primeira versão planejada é para o computador e funciona sem internet. Quando a programação começar, a ideia é ter um time de 5 a 8 pessoas.',
-          en: 'You cannot use it yet. The first planned version is for the computer and works offline. When coding starts, the idea is to have a team of 5 to 8 people.',
+          pt: 'Ainda não dá para usar. A primeira versão será para o computador e funciona sem internet. Falta terminar, testar em outros computadores e lançar.',
+          en: 'You cannot use it yet. The first version will be for the computer and works offline. It still has to be finished, tested on other computers and released.',
         },
       ],
     },

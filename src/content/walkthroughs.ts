@@ -14,8 +14,8 @@ export interface Step {
 export interface Walkthrough {
   /** Whose shoes the visitor steps into. */
   role: Text;
-  /** Rabisco has no product yet: its walkthrough shows the plan. */
-  planned?: boolean;
+  /** Nobody can use it yet, and the simulation says so. */
+  unreleased?: boolean;
   steps: Step[];
 }
 
@@ -256,7 +256,7 @@ export const walkthroughs: Record<string, Walkthrough> = {
   },
   rabisco: {
     role: x('Você quer ilustrar um cartaz.', 'You want to illustrate a poster.'),
-    planned: true,
+    unreleased: true,
     steps: [
       {
         tell: x(

@@ -1,11 +1,12 @@
 // Draws the project artwork for Act III and saves it as WebP: node scripts/renderWork.mjs
-//   <id>.webp            the built set, lit in the project's colour
+//   <id>.webp            the built set, lit in the project's colour (sets here, the rest in covers.mjs)
 //   <id>-blueprint.webp  the same project as its architecture
 //   <id>-scene-<beat>.webp  one picture per scene of its film
 // Blueprint boxes come from the project's own documentation. Nothing here is invented.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, rmSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { drawCovers } from './covers.mjs';
 import { drawScenes } from './scenes.mjs';
 import { BOX, diagrams, edgePath, word } from '../src/content/diagrams.ts';
 
@@ -198,10 +199,13 @@ const save = async (name, svg) => {
   ]);
   rmSync(png);
 };
-// `node scripts/renderWork.mjs rabisco` draws one project; with no name, all of them.
+// `node scripts/renderWork.mjs rabisco` draws one project, `covers` the ones without a case study; with no name, all of them.
 const only = process.argv[2];
 for (const [id, svg] of Object.entries(sets)) if (!only || id === only) await save(id, svg);
-for (const [id, film] of Object.entries(drawScenes({ stage, screen, figure, range })))
+const kit = { stage, screen, figure, range };
+for (const [id, svg] of Object.entries(drawCovers(kit)))
+  if (!only || id === only || only === 'covers') await save(id, svg);
+for (const [id, film] of Object.entries(drawScenes(kit)))
   if (!only || id === only)
     for (const [beat, svg] of Object.entries(film)) await save(`${id}-scene-${beat}`, svg);
 for (const id of Object.keys(diagrams)) {

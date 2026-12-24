@@ -24,8 +24,8 @@ export const problems: Record<string, { because: Text; solves: Text }> = {
   },
   ecoshop: {
     because: {
-      pt: 'muita embalagem traz uma folhinha verde, e quase nenhuma explica o que ela quer dizer',
-      en: 'plenty of packages carry a little green leaf, and hardly any explain what it means',
+      pt: 'faltava um lugar só, centralizado, para encontrar produtos sustentáveis e certificados',
+      en: 'there was no single place to find sustainable, certified products',
     },
     solves: {
       pt: 'Não saber em qual selo confiar, nem onde jogar fora depois.',
@@ -34,12 +34,12 @@ export const problems: Record<string, { because: Text; solves: Text }> = {
   },
   rabisco: {
     because: {
-      pt: 'quem pinta e também desenha formas costuma precisar de dois programas',
-      en: 'people who paint and also draw shapes often need two programs',
+      pt: 'quem desenha todo dia nos grandes aplicativos esbarra nos mesmos problemas, e eles continuam lá',
+      en: 'people who draw every day in the big apps run into the same problems, and the problems are still there',
     },
     solves: {
-      pt: 'Perder um pedaço do desenho a cada troca de aplicativo.',
-      en: 'Losing a piece of the drawing every time you switch apps.',
+      pt: 'Lutar contra o aplicativo na hora de desenhar.',
+      en: 'Fighting the app when you should be drawing.',
     },
   },
   reciclaki: {

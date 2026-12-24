@@ -344,16 +344,16 @@ export const cases: Record<string, CaseStudy> = {
   },
   rabisco: {
     role: {
-      pt: 'Fundadora: especificação, arquitetura e governança',
-      en: 'Founder: specification, architecture and governance',
+      pt: 'Fundadora: produto, arquitetura e desenvolvimento',
+      en: 'Founder: product, architecture and development',
     },
     team: {
-      pt: 'Sozinha na fase de preparação; de 5 a 8 pessoas previstas para o código',
-      en: 'Solo in the preparation phase; 5 to 8 people planned for the build',
+      pt: 'Sozinha por enquanto',
+      en: 'Solo for now',
     },
     summary: {
-      pt: 'Pixels e vetores no mesmo quadro, com núcleo em Rust e desenho na GPU. Uma organização no GitHub com portões de aprovação, contratos e um formato de arquivo já testado contra 2.000 interrupções.',
-      en: 'Pixels and vectors on one canvas, with a Rust core drawing on the GPU. A GitHub organization with approval gates, contracts and a file format already tested against 2,000 forced crashes.',
+      pt: 'Pixels, vetores e texto no mesmo quadro: núcleo em Rust com desenho na GPU, aplicativo em Flutter e servidor em Java. O formato de arquivo passou por 2.000 interrupções forçadas, e tudo é especificado antes de virar código.',
+      en: 'Pixels, vectors and text on one canvas: a Rust core drawing on the GPU, a Flutter app and a Java server. The file format went through 2,000 forced crashes, and everything is specified before it becomes code.',
     },
     constraints: [
       {
@@ -411,11 +411,11 @@ export const cases: Record<string, CaseStudy> = {
     ],
     results: [
       {
-        value: '132',
+        value: '143',
         label: { pt: 'requisitos catalogados', en: 'requirements catalogued' },
       },
       {
-        value: '18',
+        value: '19',
         label: { pt: 'decisões de arquitetura registradas', en: 'architecture decisions recorded' },
       },
       {
@@ -428,20 +428,16 @@ export const cases: Record<string, CaseStudy> = {
     ],
     status: [
       {
-        pt: 'O projeto do meu verão e do próximo ano, pensado para virar produto. Hoje faço sozinha a fase em cascata, de preparação; quando o código começar, o time deve ter de 5 a 8 pessoas, e o processo já está pronto para recebê-las.',
-        en: 'My project for the summer and the year ahead, meant to become a product. Right now I am doing the waterfall preparation phase alone; when coding starts, the team should be 5 to 8 people, and the process is already set up to take them in.',
+        pt: 'As 40 especificações estão escritas, e o editor local já está sendo programado: o núcleo em Rust e o aplicativo de desktop existem em código, e o servidor da nuvem começou. Nenhuma versão foi lançada.',
+        en: 'All 40 specifications are written, and the local editor is being coded: the Rust core and the desktop app exist in code, and the cloud server has been started. No version has been released.',
       },
       {
-        pt: 'Em fase de especificação: 4 das 37 especificações estão escritas, ainda em rascunho, e todas as decisões de arquitetura continuam como propostas. Ainda não há código de produto.',
-        en: 'In its specification phase: 4 of the 37 specifications are written, still as drafts, and every architecture decision is still a proposal. There is no product code yet.',
+        pt: 'O aplicativo só foi compilado e testado no Linux. Em um desenho pesado, de 30 camadas, pintar cumpre a meta de 60 quadros por segundo, mas mover e ampliar a tela ainda não.',
+        en: 'The app has only been built and tested on Linux. In a heavy drawing with 30 layers, painting meets the 60 frames per second target, but moving and zooming the canvas do not yet.',
       },
       {
-        pt: 'O experimento do formato mostrou um limite: no navegador o SQLite não tem o modo WAL, então a versão web vai precisar de um modo próprio.',
-        en: 'The format experiment found a limit: in the browser SQLite has no WAL mode, so the web version will need a mode of its own.',
-      },
-      {
-        pt: 'O repositório é público para consulta, com licença proprietária.',
-        en: 'The repository is public to read, under a proprietary licence.',
+        pt: 'O repositório é privado, com licença proprietária.',
+        en: 'The repository is private, under a proprietary licence.',
       },
     ],
     // TODO(duda): what Rabisco taught you, in your words. The section stays hidden while this is empty.

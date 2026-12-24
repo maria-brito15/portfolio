@@ -47,7 +47,7 @@ export const study = {
   technicalNote: { pt: 'A parte técnica', en: 'The technical part' },
   skip: { pt: 'Ir para a parte técnica', en: 'Go to the technical part' },
   solves: { pt: 'O problema que ele resolve', en: 'The problem it solves' },
-  /** For what is still only a plan. */
+  /** For what nobody can use yet. */
   willSolve: { pt: 'O problema que ele quer resolver', en: 'The problem it sets out to solve' },
   because: { pt: 'Existe porque', en: 'It exists because' },
   walkthrough: { pt: 'Experimente, passo a passo', en: 'Try it, step by step' },
@@ -56,7 +56,21 @@ export const study = {
   again: { pt: 'Fazer de novo', en: 'Do it again' },
   picked: { pt: 'escolhida', en: 'picked' },
   example: { pt: 'Simulação com dados de exemplo', en: 'Simulation with example data' },
-  planned: { pt: 'Simulação do que está planejado', en: 'Simulation of what is planned' },
+  unreleased: {
+    pt: 'Simulação: o aplicativo ainda não foi lançado',
+    en: 'Simulation: the app has not been released yet',
+  },
+  edges: { pt: 'O que ele faz diferente', en: 'What it does differently' },
+  who: { pt: 'Para quem', en: 'Who it is for' },
+  inspirations: { pt: 'De onde vêm as ideias', en: 'Where the ideas come from' },
+  focus: { pt: 'O foco', en: 'The focus' },
+  /** Where each answer of discovery.ts stands. */
+  states: {
+    works: { pt: 'Já funciona', en: 'Already works' },
+    coded: { pt: 'Em código, ainda não lançado', en: 'Coded, not released yet' },
+    rule: { pt: 'Regra do produto', en: 'A product rule' },
+    next: { pt: 'Próximo passo', en: 'Next step' },
+  },
   faq: { pt: 'Perguntas frequentes', en: 'Common questions' },
   scene: { pt: 'Cena', en: 'Scene' },
   /** The scenes of films.ts, in order. */

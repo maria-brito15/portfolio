@@ -5,7 +5,7 @@ import { openCase } from '../components/transition/openCase';
 import { Active } from '../components/ui/Active';
 import { ensemble, work } from '../content/home';
 import { index as copy } from '../content/projectsPage';
-import { repertoire, type Piece } from '../content/repertoire';
+import { coverOf, repertoire, type Piece } from '../content/repertoire';
 import { online } from '../lib/online';
 import { nameOf } from '../content/names';
 import { routes, t } from '../lib/i18n';
@@ -35,20 +35,15 @@ const techs = [...new Set(entries.flatMap(({ stack }) => stack))]
   .filter(({ uses }) => uses > 2)
   .sort((a, b) => b.uses - a.uses);
 
-/** The cover when there is one, otherwise the name under a light of its group's colour. */
 function Cover({ entry }: { entry: Entry }) {
-  return entry.caseId ? (
+  return (
     <img
-      src={`/images/work/${entry.cover ?? entry.caseId}.webp`}
+      src={`/images/work/${coverOf(entry)}.webp`}
       alt=""
       width={1600}
       height={1000}
       loading="lazy"
     />
-  ) : (
-    <span className="index__poster" aria-hidden="true">
-      {nameOf(entry.name)}
-    </span>
   );
 }
 

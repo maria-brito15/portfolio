@@ -60,12 +60,11 @@ export const repertoire: Group[] = [
         caseId: 'rabisco',
         active: true,
         line: {
-          pt: 'Plataforma de arte digital, em fase de especificação: requisitos, decisões e contratos antes do código.',
-          en: 'Digital art platform in its specification phase: requirements, decisions and contracts before code.',
+          pt: 'Pintura, formas e texto no mesmo desenho. Aplicativo em desenvolvimento, ainda sem lançamento.',
+          en: 'Painting, shapes and text in the same drawing. The app is in development, not released yet.',
         },
-        stack: ['Spec-Driven Development', 'Rust', 'SQLite', 'Python', 'GitHub Actions'],
+        stack: ['Rust', 'Flutter', 'Java', 'Spring Boot', 'PostgreSQL', 'SQLite'],
         year: '2026',
-        repo: 'https://github.com/rabisco-studio/platform',
       },
     ],
   },
@@ -433,5 +432,14 @@ export const repertoire: Group[] = [
     ],
   },
 ];
+
+/** The picture of a piece in public/images/work, drawn by scripts/renderWork.mjs. */
+export const coverOf = ({ name, caseId, cover }: Piece) =>
+  cover ??
+  caseId ??
+  name
+    .toLowerCase()
+    .replace('&', 'and')
+    .replace(/[^a-z0-9]+/g, '-');
 
 export const PROJECT_COUNT = repertoire.reduce((total, { pieces }) => total + pieces.length, 0);

@@ -34,7 +34,7 @@ export function Walkthrough({ project }: { project: Project }) {
   const [now, setNow] = useState(0);
   const tell = useRef<HTMLDivElement>(null);
   if (!walk) return null;
-  const { role, steps, planned } = walk;
+  const { role, steps, unreleased } = walk;
   // The button that was pressed goes away with its step, so the focus moves to the new text.
   const go = (to: number) => {
     setNow(to);
@@ -65,7 +65,7 @@ export function Walkthrough({ project }: { project: Project }) {
       <div className="walk__window">
         <p className="walk__bar mono">
           <span>{nameOf(project.name)}</span>
-          <span>{t(planned ? copy.planned : copy.example)}</span>
+          <span>{t(unreleased ? copy.unreleased : copy.example)}</span>
         </p>
         <div className="walk__screens">
           {steps.map(({ blocks, action, tell: name }, i) => (

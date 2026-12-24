@@ -12,7 +12,7 @@ export const skillGroups: SkillGroup[] = [
     id: 'languages',
     title: { pt: 'Linguagens', en: 'Languages' },
     color: '#FFC045',
-    skills: ['Java', 'JavaScript', 'TypeScript', 'Python', 'C', 'C++', 'PHP', 'Rust'],
+    skills: ['Java', 'JavaScript', 'TypeScript', 'Python', 'C', 'C++', 'PHP', 'Rust', 'Dart'],
   },
   {
     id: 'frontend',
@@ -28,6 +28,7 @@ export const skillGroups: SkillGroup[] = [
       'Bootstrap',
       'Three.js',
       'GSAP',
+      'Flutter',
       'Leaflet',
       'Chart.js',
       'Figma',
@@ -111,8 +112,23 @@ export const skillProjects: Record<string, string[]> = {
     'Claude Code',
   ],
   Sammy: ['Claude Code', 'Python', 'GitHub Actions'],
-  // Spec tooling in Python, CI workflows, and the Rust harness of the file-format spike
-  Rabisco: ['Rust', 'SQLite', 'Python', 'GitHub Actions', 'Claude Code'],
+  // Engine in Rust, desktop app in Flutter, account and sync in Spring Boot, spec tooling in Python
+  Rabisco: [
+    'Rust',
+    'Dart',
+    'Flutter',
+    'Java',
+    'Spring Boot',
+    'PostgreSQL',
+    'SQLite',
+    'JDBC',
+    'Flyway',
+    'JUnit',
+    'Docker',
+    'Python',
+    'GitHub Actions',
+    'Claude Code',
+  ],
   // The Java and Spark version (TI2), then the Next.js rewrite
   EcoShop: [
     'Java',

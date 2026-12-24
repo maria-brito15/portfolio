@@ -1,12 +1,11 @@
 import { expect, test } from 'vitest';
-import { graphLinks } from './skillGraph';
-import { skillGroups } from '../../content/skills';
+import { kin, planets, web } from './solar';
+import { skillGroups, skillProjects } from '../../content/skills';
 import {
   bucketOf,
   buildTable,
   buildTrie,
   descend,
-  distancesFrom,
   extractMax,
   hashCode,
   heapify,
@@ -15,21 +14,21 @@ import {
 
 const skills = skillGroups.flatMap((group) => group.skills);
 
-test('breadth-first search counts the fewest steps and leaves out what it cannot reach', () => {
-  const steps = distancesFrom('a', [
-    ['a', 'b'],
-    ['b', 'c'],
-    ['c', 'd'],
-    ['a', 'd'],
-    ['x', 'y'],
+test('every project has its place in the solar system, and relatives go both ways', () => {
+  expect(planets.map(({ name }) => name)).toEqual(Object.keys(skillProjects));
+  expect(planets.filter(({ orbit }) => orbit === 0).map(({ name }) => name)).toEqual([
+    'Juno',
+    'Sammy',
+    'Rabisco',
+    'EcoShop',
   ]);
-  expect(Object.fromEntries(steps)).toEqual({ a: 0, b: 1, d: 1, c: 2 });
-  const php = distancesFrom(
-    'PHP',
-    graphLinks.map(({ project, skill }) => [project, skill] as const),
-  );
-  expect(php.get('Water Reminder')).toBe(1);
-  expect(php.get('Bootstrap')).toBe(2);
+  for (const [name, all] of kin)
+    for (const { name: other, shared } of all) {
+      expect(shared.length).toBeGreaterThan(0);
+      expect(kin.get(other)?.map((back) => back.name)).toContain(name);
+    }
+  expect(kin.get('SafeDoor')?.[0]?.name).toBe('Memory Game');
+  for (const [a, b] of web) expect(kin.get(a)?.map(({ name }) => name)).toContain(b);
 });
 
 test('the heap keeps every parent above its children and empties in order', () => {

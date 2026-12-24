@@ -3,26 +3,6 @@
  * Kept free of React, so each one can be read and tested on its own.
  */
 
-/** Breadth-first search: how many steps every node is from the start. Unreached nodes are absent. */
-export function distancesFrom(start: string, links: readonly (readonly [string, string])[]) {
-  const near = new Map<string, string[]>();
-  for (const [a, b] of links) {
-    near.set(a, [...(near.get(a) ?? []), b]);
-    near.set(b, [...(near.get(b) ?? []), a]);
-  }
-  const steps = new Map([[start, 0]]);
-  const queue = [start];
-  for (let head = 0; head < queue.length; head++) {
-    const node = queue[head] ?? start;
-    for (const next of near.get(node) ?? []) {
-      if (steps.has(next)) continue;
-      steps.set(next, (steps.get(node) ?? 0) + 1);
-      queue.push(next);
-    }
-  }
-  return steps;
-}
-
 export interface Weighted {
   name: string;
   weight: number;

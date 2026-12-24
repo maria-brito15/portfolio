@@ -3,7 +3,6 @@ import { featured } from '../../content/projects';
 import { repertoire } from '../../content/repertoire';
 import { projectsUsing, skillGroups, skillProjects } from '../../content/skills';
 import { LIMITS, mailto, validate } from './contactForm';
-import { graphLinks, graphProjects } from './skillGraph';
 import { stagePaths } from './stagePaths';
 
 test('every skill a project claims exists in a group', () => {
@@ -20,10 +19,10 @@ test('every skill a project claims exists in a group', () => {
 });
 
 test('every skill on show is backed by at least one project, and every project by a skill', () => {
-  const used = new Set(graphLinks.map(({ skill }) => skill));
+  const used = new Set(Object.values(skillProjects).flat());
   const unproven = skillGroups.flatMap(({ skills }) => skills).filter((skill) => !used.has(skill));
   expect(unproven).toEqual([]);
-  for (const project of graphProjects) expect(skillProjects[project]?.length).toBeGreaterThan(0);
+  for (const skills of Object.values(skillProjects)) expect(skills.length).toBeGreaterThan(0);
 });
 
 test('every pipeline drawing has seven strokes, so each line has a partner to morph into', () => {

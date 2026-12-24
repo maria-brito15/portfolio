@@ -1,4 +1,3 @@
-import { usePocket } from '../../lib/pocket';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { skills as copy } from '../../content/home';
 import { projectsUsing, skillGroups } from '../../content/skills';
@@ -6,7 +5,8 @@ import { nameOf } from '../../content/names';
 import { t } from '../../lib/i18n';
 import { useLightCue } from '../../motion/useLightCue';
 import { ActHeading } from './ActHeading';
-import { GraphView, HashView, HeapView, TrieView } from './Structures';
+import { SolarView } from './SolarView';
+import { HashView, HeapView, TrieView } from './Structures';
 
 const NARROW = '(max-width: 899px)';
 
@@ -65,13 +65,13 @@ function SkillFolds() {
   );
 }
 
-const views = { graph: GraphView, heap: HeapView, trie: TrieView, hash: HashView };
+const views = { solar: SolarView, heap: HeapView, trie: TrieView, hash: HashView };
 type View = keyof typeof views | 'list';
 
-/** Act IV: the skills inside working data structures, and as a plain list for a quick read. */
+/** Act IV: the projects as a solar system, their skills inside working data structures, and as a plain list for a quick read. */
 export function Skills() {
   const root = useRef<HTMLElement>(null);
-  const [choice, setView] = useState<View | null>(null);
+  const [view, setView] = useState<View>('solar');
   const narrow = useSyncExternalStore(
     (changed) => {
       const query = window.matchMedia(NARROW);
@@ -82,9 +82,6 @@ export function Skills() {
     },
     () => window.matchMedia(NARROW).matches,
   );
-  // The graph asks for room, so the pocket edition opens on the heap.
-  const pocket = usePocket();
-  const view = choice ?? (pocket ? 'heap' : 'graph');
   const Drawing = view === 'list' ? null : views[view];
   useLightCue(root, {
     left: '#1FE08A',
@@ -101,7 +98,7 @@ export function Skills() {
         <p className="skills__intro">{t(copy.body)}</p>
       </div>
       <div className="toggle skills__toggle mono" role="group" aria-label={t(copy.views)}>
-        {(['graph', 'heap', 'trie', 'hash', 'list'] as const).map((option) => (
+        {(['solar', 'heap', 'trie', 'hash', 'list'] as const).map((option) => (
           <button
             key={option}
             type="button"

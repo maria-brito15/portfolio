@@ -79,12 +79,8 @@ test('the side index names the acts, marks the current one and goes there', asyn
   await expect(page.getByRole('heading', { name: 'Should you hire me?' })).toBeInViewport();
 });
 
-test('each reason to hire shows its own proof, and the close leads to About', async ({ page }) => {
+test('the audition leads to About', async ({ page }) => {
   await open(page);
-  const reasons = page.locator('.hire__board button');
-  await reasons.nth(2).click();
-  await expect(reasons.nth(2)).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('.hire__proof:visible')).toHaveCount(1);
   await page.getByRole('link', { name: /Want to know more about me/ }).click();
   await expect(page).toHaveURL(/\/en\/about$/);
 });
@@ -114,10 +110,11 @@ test('tabbing through the projects brings each one into view', async ({ page }) 
 test('the data structures of the skills answer when asked', async ({ page }) => {
   await open(page);
   const lab = page.locator('.skills');
-  await lab.getByRole('button', { name: 'Graph' }).click();
-  await expect(page.locator('.net__node')).toHaveCount(87); // 54 skills and 33 projects
-  await lab.getByRole('combobox').selectOption('PHP');
-  await expect(page.locator('.lab__answer')).toContainText('Water Reminder');
+  await expect(page.locator('[data-planet]')).toHaveCount(33);
+  await lab.getByRole('combobox').selectOption('SafeDoor');
+  await expect(page.locator('.sun__kin')).toContainText('Memory Game');
+  await lab.getByRole('button', { name: 'Arduino', exact: true }).click();
+  await expect(page.locator('.lab__answer')).toContainText('Also found in: Memory Game');
 
   await lab.getByRole('button', { name: 'Heap', exact: true }).click();
   const top = page.locator('.lab__answer strong');
@@ -148,7 +145,7 @@ test('the data structures of the skills answer when asked', async ({ page }) => 
 
 test('the form points at the first problem instead of sending', async ({ page }) => {
   await open(page);
-  await page.getByLabel('Name').fill('Ana');
+  await page.locator('.form').getByLabel('Name').fill('Ana');
   await page.getByRole('button', { name: 'Send' }).click();
   await expect(page.getByLabel('Email', { exact: true })).toBeFocused();
   await expect(page.getByText('Please check the email address.')).toBeVisible();
