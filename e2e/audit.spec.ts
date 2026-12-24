@@ -16,7 +16,7 @@ test.describe('with the stage', () => {
     await page.goto('/en');
     await page.getByRole('link', { name: /hiring/ }).click();
     await expect(page.locator('.acts-still')).toHaveCount(0, { timeout: 20_000 });
-    await expect(page.getByRole('heading', { name: 'Why you should hire me' })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'Should you hire me?' })).toBeInViewport();
   });
 });
 

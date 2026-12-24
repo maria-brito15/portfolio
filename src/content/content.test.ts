@@ -4,15 +4,18 @@ import * as z from 'zod';
 import { acts } from './acts';
 import { books, reading } from './books';
 import { cases } from './cases';
+import { faqs } from './faqs';
 import { films } from './films';
 import facts from './facts.json';
 import github from './github.json';
 import { hire } from './hire';
 import { nameOf } from './names';
+import { problems } from './problems';
 import { profile } from './profile';
 import { featured } from './projects';
 import { repertoire } from './repertoire';
 import { skillGroups, skillProjects } from './skills';
+import { walkthroughs } from './walkthroughs';
 
 const words = z
   .string()
@@ -57,6 +60,18 @@ const filmSchema = z.strictObject({
     takes: z.array(z.strictObject({ when: text, text, tech: text })).min(1),
   }),
   next: z.strictObject(scene),
+});
+const block = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.enum(['user', 'app', 'done']), text }),
+  z.strictObject({ kind: z.literal('options'), items: texts, pick: count }),
+  z.strictObject({ kind: z.literal('card'), title: text, text, tag: text.optional() }),
+]);
+const walkSchema = z.strictObject({
+  role: text,
+  planned: z.boolean().optional(),
+  steps: z
+    .array(z.strictObject({ tell: text, blocks: z.array(block).min(1), action: text.optional() }))
+    .min(4),
 });
 const caseSchema = z.strictObject({
   role: text,
@@ -114,6 +129,27 @@ describe('every entry is complete, in both languages', () => {
   it.each(featured.map((project) => [project.id, project] as const))('project %s', (_, project) => {
     check(projectSchema, project);
   });
+  it.each(featured.map(({ id }) => id))('problem, walkthrough and questions of %s', (id) => {
+    expect(z.strictObject({ because: text, solves: text }).safeParse(problems[id]).success).toBe(
+      true,
+    );
+    const walk = walkthroughs[id];
+    expect(walkSchema.safeParse(walk).error?.issues).toBeUndefined();
+    // Every step but the last has a way forward, and every choice points at a real option.
+    expect(walk?.steps.map(({ action }) => Boolean(action))).toEqual(
+      walk?.steps.map((_, i) => i < walk.steps.length - 1),
+    );
+    for (const piece of walk?.steps.flatMap(({ blocks }) => blocks) ?? [])
+      if (piece.kind === 'options') expect(piece.items[piece.pick]).toBeDefined();
+    expect(
+      z
+        .array(z.strictObject({ ask: text, answer: text }))
+        .min(5)
+        .safeParse(faqs[id]).error?.issues,
+    ).toBeUndefined();
+    for (const beat of Object.keys(filmSchema.shape))
+      expect(existsSync(`public/images/work/${id}-scene-${beat}.webp`), beat).toBe(true);
+  });
   it.each(Object.entries(films))('film %s', (_, film) => {
     expect(filmSchema.safeParse(film).error?.issues).toBeUndefined();
   });
@@ -150,7 +186,7 @@ describe('entries agree with each other', () => {
     expect(Object.keys(films).sort()).toEqual(featured.map(({ id }) => id).sort());
   });
   it('each reason to hire points at a project with a page', () => {
-    for (const { project } of hire.reasons)
+    for (const { project } of hire.yes.points)
       expect(featured.map(({ id }) => id)).toContain(project.id);
   });
 });

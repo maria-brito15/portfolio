@@ -1,97 +1,90 @@
 import type { Text } from '../lib/i18n';
 import facts from './facts.json';
 
-interface Reason {
-  want: Text;
-  /** A number already shown, with its source, in the case study it links to. */
-  value: string;
-  proof: Text;
-  color: string;
-  project: { id: string; name: string };
+interface Point {
+  title: Text;
+  text: Text;
+  /** Where to check it: a project page. */
+  project?: { id: string; name: string };
 }
 
 /**
- * The closing argument for recruiters. Each claim stands on something a visitor can open.
+ * Both sides of hiring Duda. Every "yes" can be checked, and every "not yet" is a limit
+ * that the project pages already admit.
  */
 export const hire = {
   label: { pt: 'Ato VIII / A audição', en: 'Act VIII / The audition' },
-  title: { pt: 'Por que me *contratar*.', en: 'Why you should *hire* me.' },
-  want: { pt: 'Você procura alguém que', en: 'You want someone who' },
-  hint: {
-    scroll: {
-      pt: 'Cada item é uma prova: role para ver uma por uma, ou toque em um item para ir direto.',
-      en: 'Each one comes with proof: keep scrolling to see them in turn, or tap one to jump to it.',
-    },
-    turn: {
-      pt: 'Cada item é uma prova: elas se revezam sozinhas, ou toque em um item para ver o seu.',
-      en: 'Each one comes with proof: they take turns on their own, or tap one to see it.',
-    },
-    tap: {
-      pt: 'Cada item é uma prova: toque em um item para ver a sua.',
-      en: 'Each one comes with proof: tap one to see it.',
-    },
+  title: { pt: 'Vale a pena me *contratar*?', en: 'Should you *hire* me?' },
+  intro: {
+    pt: 'Depende do que você precisa. Aqui estão os dois lados, para você decidir com calma.',
+    en: 'It depends on what you need. Here are both sides, so you can decide for yourself.',
   },
-  ticket: { pt: 'Audição', en: 'Audition' },
-  see: { pt: 'Veja em', en: 'See it in' },
-  reasons: [
-    {
-      want: { pt: 'pensa antes de construir', en: 'thinks before building' },
-      value: String(facts.values.ecoshopDecisions),
-      proof: {
-        pt: 'decisões de arquitetura registradas no EcoShop, para que ninguém precise adivinhar o porquê.',
-        en: 'architecture decisions on record in EcoShop, so nobody has to guess why.',
+  see: { pt: 'Conferir em', en: 'Check it in' },
+  yes: {
+    title: { pt: 'Sim, se você quer…', en: 'Yes, if you want…' },
+    points: [
+      {
+        title: { pt: 'alguém que pergunta antes de fazer', en: 'someone who asks before building' },
+        text: {
+          pt: `Eu gosto de entender o problema primeiro e de deixar escrito o porquê. No EcoShop são ${facts.values.ecoshopDecisions} decisões anotadas.`,
+          en: `I like to understand the problem first and to write down the why. EcoShop has ${facts.values.ecoshopDecisions} decisions on record.`,
+        },
+        project: { id: 'ecoshop', name: 'EcoShop' },
       },
-      color: '#1FE08A',
-      project: { id: 'ecoshop', name: 'EcoShop' },
-    },
-    {
-      want: { pt: 'comanda a IA, e não o contrário', en: 'directs AI, not the other way round' },
-      value: String(facts.values.sammyAgents),
-      proof: {
-        pt: 'agentes especialistas no Sammy, com aprovação humana ao longo do caminho.',
-        en: 'specialist agents in Sammy, with human approval along the way.',
+      {
+        title: { pt: 'alguém que já trabalhou em equipe', en: 'someone who has worked in a team' },
+        text: {
+          pt: 'No Reciclaki éramos sete. Eu liderei a parte técnica, organizei o projeto e programei junto.',
+          en: 'There were seven of us on Reciclaki. I led the technical side, organised the project and coded along.',
+        },
+        project: { id: 'reciclaki', name: 'Reciclaki' },
       },
-      color: '#FFC045',
-      project: { id: 'sammy', name: 'Sammy' },
-    },
-    {
-      want: { pt: 'prova que funciona', en: 'proves that it works' },
-      value: String(facts.values.junoApiTests),
-      proof: {
-        pt: 'testes de API passando na Juno, com um PostgreSQL de verdade.',
-        en: 'API tests passing on Juno, against a real PostgreSQL.',
+      {
+        title: {
+          pt: 'alguém que já entregou fora da faculdade',
+          en: 'someone who has delivered outside university',
+        },
+        text: {
+          pt: 'Três negócios de Belo Horizonte têm no ar um site feito por mim.',
+          en: 'Three businesses in Belo Horizonte have a website of mine live right now.',
+        },
+        project: { id: 'sites', name: 'Local Business Sites' },
       },
-      color: '#FF4F9E',
-      project: { id: 'juno', name: 'Juno' },
-    },
-    {
-      want: { pt: 'lidera e põe a mão na massa', en: 'leads and still builds' },
-      value: String(facts.values.reciclakiCommits),
-      proof: {
-        pt: 'commits meus no Reciclaki, liderando a parte técnica e o projeto em um time de sete.',
-        en: 'commits of mine in Reciclaki, as tech lead and project manager of a team of seven.',
+    ] satisfies Point[],
+  },
+  no: {
+    title: { pt: 'Ainda não, se você precisa de…', en: 'Not yet, if you need…' },
+    points: [
+      {
+        title: { pt: 'anos de experiência', en: 'years of experience' },
+        text: {
+          pt: 'Sou estudante de Engenharia de Software e procuro estágio. Ainda falta muito para eu ser arquiteta.',
+          en: 'I am a Software Engineering student looking for an internship. I am still far from being an architect.',
+        },
       },
-      color: '#FF8A1F',
-      project: { id: 'reciclaki', name: 'Reciclaki' },
-    },
-    {
-      want: { pt: 'entrega para gente de verdade', en: 'ships for real people' },
-      value: '3',
-      proof: {
-        pt: 'sites no ar para negócios de Belo Horizonte.',
-        en: 'sites live for businesses in Belo Horizonte.',
+      {
+        title: {
+          pt: 'alguém que já cuidou de um sistema enorme',
+          en: 'someone who has run a huge system',
+        },
+        text: {
+          pt: 'Meus projetos ainda são pequenos em uso. O Reciclaki roda com dados de demonstração, e a Juno ainda não acompanhou um projeto real até o fim.',
+          en: 'My projects are still small in use. Reciclaki runs on demo data, and Juno has not followed a real project to the end yet.',
+        },
       },
-      color: '#35A7FF',
-      project: { id: 'sites', name: 'Local Business Sites' },
-    },
-  ] satisfies Reason[],
+      {
+        title: { pt: 'alguém que não use IA', en: 'someone who does not use AI' },
+        text: {
+          pt: 'Eu uso, e bastante. O código deste site foi escrito por IA. A especificação, a conferência e a responsabilidade são minhas.',
+          en: 'I use it, a lot. The code of this website was written by AI. The specification, the checking and the responsibility are mine.',
+        },
+      },
+    ] satisfies Point[],
+  },
+  want: { pt: 'O que eu procuro', en: 'What I am looking for' },
   terms: {
-    pt: 'Busco estágio em Engenharia de Software, remoto, híbrido ou presencial em Belo Horizonte. Início imediato.',
-    en: 'Looking for a Software Engineering internship: remote, or hybrid and on-site in Belo Horizonte. Available immediately.',
-  },
-  close: {
-    pt: 'Se é essa pessoa que falta no seu time, o *papel* é meu.',
-    en: 'If that is who your team is missing, I am ready for the *part*.',
+    pt: 'Um estágio em Engenharia de Software para aprender a projetar sistemas fazendo isso de verdade. Remoto, ou híbrido e presencial em Belo Horizonte. Posso começar já.',
+    en: 'A Software Engineering internship where I can learn to design systems by actually doing it. Remote, or hybrid and on-site in Belo Horizonte. I can start right away.',
   },
   more: {
     ask: { pt: 'Quer me conhecer melhor?', en: 'Want to know more about me?' },
@@ -101,6 +94,6 @@ export const hire = {
     },
     link: { pt: 'Conhecer a Duda', en: 'Meet Duda' },
   },
-  cta: { pt: 'Vamos conversar', en: 'Let’s talk' },
+  cta: { pt: 'Me escreva', en: 'Write to me' },
   shortcut: { pt: 'Recrutando? Vá direto à audição', en: 'Hiring? Skip to the audition' },
 };

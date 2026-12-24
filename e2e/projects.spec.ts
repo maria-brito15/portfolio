@@ -42,6 +42,26 @@ for (const slug of slugs)
     expect(errors).toEqual([]);
   });
 
+test('the walkthrough goes to the end and back, and the questions open', async ({ page }) => {
+  await page.goto('/en/projects/recolhe');
+  await expect(page.locator('#still')).toHaveCount(0);
+  await expect(page.getByText('The problem it solves')).toBeVisible();
+  const step = page.locator('.walk__tell .mono');
+  for (const name of [
+    'Tell the institutions',
+    'Wait for an answer',
+    'Hand over the tomatoes',
+    'See what was saved',
+  ])
+    await page.getByRole('button', { name }).click();
+  await expect(step).toHaveText('Step 5/5');
+  await expect(page.getByText('50 meals')).toBeVisible();
+  await page.getByRole('button', { name: 'Do it again' }).click();
+  await expect(step).toHaveText('Step 1/5');
+  await page.locator('.faq summary').first().click();
+  await expect(page.locator('.faq details[open]')).toHaveCount(1);
+});
+
 test('a cover opens its case study, and back returns to the same place', async ({ page }) => {
   await page.goto('/en/projects');
   const link = page.getByRole('link', { name: /case study ?: ReColhe/ });

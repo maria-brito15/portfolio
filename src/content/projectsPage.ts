@@ -46,6 +46,18 @@ export const study = {
   technical: { pt: 'Por trás das câmeras', en: 'Behind the scenes' },
   technicalNote: { pt: 'A parte técnica', en: 'The technical part' },
   skip: { pt: 'Ir para a parte técnica', en: 'Go to the technical part' },
+  solves: { pt: 'O problema que ele resolve', en: 'The problem it solves' },
+  /** For what is still only a plan. */
+  willSolve: { pt: 'O problema que ele quer resolver', en: 'The problem it sets out to solve' },
+  because: { pt: 'Existe porque', en: 'It exists because' },
+  walkthrough: { pt: 'Experimente, passo a passo', en: 'Try it, step by step' },
+  step: { pt: 'Passo', en: 'Step' },
+  back: { pt: 'Voltar', en: 'Back' },
+  again: { pt: 'Fazer de novo', en: 'Do it again' },
+  picked: { pt: 'escolhida', en: 'picked' },
+  example: { pt: 'Simulação com dados de exemplo', en: 'Simulation with example data' },
+  planned: { pt: 'Simulação do que está planejado', en: 'Simulation of what is planned' },
+  faq: { pt: 'Perguntas frequentes', en: 'Common questions' },
   scene: { pt: 'Cena', en: 'Scene' },
   /** The scenes of films.ts, in order. */
   beats: {

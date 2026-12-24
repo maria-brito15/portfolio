@@ -9,7 +9,7 @@ export const acts: { id: string; name: Text }[] = [
   { id: 'webtech', name: { pt: 'WebTech Network', en: 'WebTech Network' } },
   { id: 'experience', name: { pt: 'Trajetória', en: 'Experience' } },
   { id: 'reading', name: { pt: 'Estudos', en: 'Studies' } },
-  { id: 'hire', name: { pt: 'Por que me contratar', en: 'Why hire me' } },
+  { id: 'hire', name: { pt: 'Me contratar?', en: 'Hire me?' } },
   { id: 'contact', name: { pt: 'Contato', en: 'Contact' } },
   { id: 'services', name: { pt: 'Sites para negócios', en: 'Sites for businesses' } },
 ];

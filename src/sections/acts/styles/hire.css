@@ -1,296 +1,95 @@
-/* V. The audition ---------------------------------------------------------------- */
-/* One sentence at a time: the chosen one lights up, and its proof sits beside the list. */
-.hire__board {
-  position: relative;
-  margin-top: 4rem;
-}
-.hire__want {
-  margin-bottom: 2rem;
-  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
-  color: #ede8dfcc;
-}
-.hire__board li + li {
+/* The audition: one side in full light, the other in the dark ----------------------- */
+.hire__intro {
+  max-width: 34rem;
   margin-top: 1.25rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.45;
 }
-.hire__board button {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.875rem, 3.6vw, 3.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  text-align: left;
-  text-wrap: balance;
-  color: #ede8df99;
-  transition: color 0.3s;
+.hire__sides {
+  display: grid;
+  margin: 3.5rem calc(var(--margin) * -1) 0;
 }
-.hire__board [data-on] button {
-  color: color-mix(in srgb, var(--scene) 82%, white);
+.hire__half {
+  padding: clamp(2.5rem, 5vw, 5rem) var(--margin);
 }
-/* Says out loud that the list can be used: each line is a door to its proof. */
-.hire__hint {
-  margin: -1.25rem 0 2rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  color: #ede8df99;
+.hire__half[data-kind='yes'] {
+  background: var(--color-bone);
+  color: var(--color-ink);
 }
-.hire__board button {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  cursor: pointer;
+.hire__half[data-kind='no'] {
+  background: var(--color-ink-2);
 }
-.hire__n {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  letter-spacing: 0;
-  color: var(--scene);
-}
-.hire__words {
-  text-decoration: underline dotted 0.06em;
-  text-decoration-color: #ede8df33;
-  text-underline-offset: 0.18em;
-  transition: text-decoration-color 0.3s;
-}
-.hire__board button:hover .hire__words,
-.hire__board button:focus-visible .hire__words {
-  text-decoration-color: currentColor;
-}
-.hire__board [data-on] .hire__words {
-  text-decoration-color: transparent;
-}
-/* A plus that turns into a minus when its proof is open. */
-.hire__plus {
-  position: relative;
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin-left: 0.3em;
-  vertical-align: 0.1em;
-  opacity: 0.7;
-}
-.hire__plus::before,
-.hire__plus::after {
-  content: '';
-  position: absolute;
-  inset: calc(50% - 1px) 0 auto;
-  height: 2px;
-  background: currentColor;
-  transition: transform 0.3s;
-}
-.hire__plus::after {
-  transform: rotate(90deg);
-}
-.hire__board [data-on] .hire__plus::after {
-  transform: rotate(0deg);
-}
-.hire__proof {
-  padding: 1rem 0 1.25rem;
-  animation: turn 0.35s ease-out;
-}
-.hire__proof[hidden] {
-  display: none;
-}
-.hire__proof strong {
-  display: block;
+.hire__half h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 3.5rem;
+  font-size: clamp(2.25rem, 4.4vw, 4.5rem);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
-.hire__proof p {
-  max-width: 24rem;
-  margin: 0.5rem 0 1rem;
-  font-size: 1.25rem;
-  line-height: 1.4;
+.hire__half ul {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.hire__half li {
+  padding: 1.5rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.hire__half h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hire__half p {
+  max-width: 34rem;
+  margin-top: 0.625rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+.hire__half a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 @media (min-width: 900px) {
-  .hire__board {
-    padding-right: 38%;
+  .hire__sides {
+    grid-template-columns: 1fr 1fr;
   }
-  .hire__board li + li {
-    margin-top: 1.75rem;
+  /* The title and three rows line up across the two sides. */
+  .hire__half {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
   }
-  .hire__proof {
-    position: absolute;
-    top: 3.75rem;
-    right: 0;
-    width: 32%;
-    padding: 0.25rem 0 0.5rem 2rem;
-    border-left: 2px solid var(--scene);
-  }
-  .hire__proof strong {
-    font-size: clamp(5rem, 8vw, 8rem);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hire__proof {
-    animation: none;
-  }
-}
-
-/* The board holds still while the scroll walks through the reasons, on every screen size. */
-@media (prefers-reduced-motion: no-preference) {
-  .hire__track {
-    height: calc(var(--count) * 70svh + 100svh);
-  }
-  .hire__pin {
-    position: sticky;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: safe center;
-    height: 100svh;
-    padding-top: 4rem;
-  }
-  .hire__board {
-    margin-top: 0;
-  }
-  /* How far the scroll is through the reason on stage. */
-  .hire__board [data-on] button::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -0.5rem;
-    height: 2px;
-    max-width: 24rem;
-    background: var(--scene);
-    transform: scaleX(var(--fill, 0));
-    transform-origin: 0 50%;
-  }
-}
-/* Phones and narrow tablets: the proof has a fixed place under the list, so nothing jumps. */
-@media (prefers-reduced-motion: no-preference) and (max-width: 899.98px) {
-  .hire__board {
-    padding-bottom: 10.5rem;
-  }
-  .hire__want {
-    margin-bottom: 1.75rem;
-  }
-  .hire__hint {
-    margin: -1rem 0 1.25rem;
-  }
-  .hire__board li + li {
-    margin-top: 0.75rem;
-  }
-  .hire__board button {
-    font-size: clamp(1.25rem, 5.2vw, 1.875rem);
-  }
-  .hire__board [data-on] button::after {
-    bottom: -0.3rem;
-  }
-  .hire__proof {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 9.5rem;
-    padding: 0.75rem 0 0 1rem;
-    border-left: 2px solid var(--scene);
-  }
-  .hire__proof strong {
-    font-size: 2.5rem;
-  }
-  .hire__proof p {
-    margin: 0.25rem 0 0.5rem;
-    font-size: 1rem;
-  }
-}
-/* Short phones (an iPhone SE, say): tighter lines so the proof and its link stay on screen. */
-@media (prefers-reduced-motion: no-preference) and (max-width: 899.98px) and (max-height: 700px) {
-  .hire__pin {
-    padding-top: 3.75rem;
-  }
-  .hire__board {
-    padding-bottom: 8.5rem;
-  }
-  .hire__want {
-    margin-bottom: 1.25rem;
-    font-size: 1.125rem;
-  }
-  .hire__hint {
-    margin: -0.75rem 0 0.75rem;
-    font-size: 0.75rem;
-  }
-  .hire__board li + li {
-    margin-top: 0.45rem;
-  }
-  .hire__board button {
-    font-size: clamp(1.125rem, 5vw, 1.5rem);
-  }
-  .hire__proof {
-    height: 8rem;
-    padding-top: 0.5rem;
-  }
-  .hire__proof strong {
-    font-size: 2rem;
-  }
-  .hire__proof p {
-    font-size: 0.9375rem;
-  }
-}
-/* Phones on their side: the proof moves beside the list, as on a wide screen. */
-@media (prefers-reduced-motion: no-preference) and (max-width: 899.98px) and (max-height: 560px) and (min-width: 600px) {
-  .hire__board {
-    padding: 0 42% 0 0;
-  }
-  .hire__want {
-    margin-bottom: 1rem;
-  }
-  .hire__hint {
-    margin: -0.5rem 0 0.75rem;
-  }
-  .hire__board li + li {
-    margin-top: 0.35rem;
-  }
-  .hire__board button {
-    font-size: clamp(1rem, 3.4vh, 1.375rem);
-  }
-  .hire__proof {
-    top: 0;
-    bottom: auto;
-    left: auto;
-    width: 38%;
-    height: auto;
-  }
-}
-/* Short wide screens: less space between the lines so all five fit. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (max-height: 820px) {
-  .hire__board button {
-    font-size: clamp(1.5rem, 5.4vh, 3rem);
-  }
-  .hire__board li + li {
-    margin-top: 1rem;
+  .hire__half ul {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
   }
 }
 .hire__close {
   display: grid;
   gap: 3.5rem var(--gutter);
-  margin-top: 4rem;
+  margin-top: 5rem;
   --scene: var(--color-signal);
 }
-.hire__close > div > p:first-child {
-  max-width: 24ch;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.25rem, 5vw, 5.5rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-.hire__close em {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  color: var(--color-signal);
+.hire__close h3 {
+  color: #ffc045;
 }
 .hire__terms {
-  max-width: 40rem;
-  margin-top: 1.75rem;
-  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
-  line-height: 1.45;
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.625rem, 2.8vw, 2.75rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  max-width: 34ch;
+  text-wrap: pretty;
 }
 .hire__actions {
   display: flex;

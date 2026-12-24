@@ -270,8 +270,8 @@ export const work = {
     en: 'The leading *roles*.',
   },
   note: {
-    pt: 'Os papéis principais são só os projetos em desenvolvimento ativo, aqueles em que estou trabalhando agora. Todos os outros já estão em cartaz, e vale muito a pena dar uma olhada neles.',
-    en: 'The leading roles are only the projects in active development: the ones I am working on right now. Every other project is already on the bill, and well worth a look.',
+    pt: 'Cada projeto nasceu de um problema de verdade. Os papéis principais são só os projetos em desenvolvimento ativo, aqueles em que estou trabalhando agora. Todos os outros já estão em cartaz, e vale muito a pena dar uma olhada neles.',
+    en: 'Every project started from a real problem. The leading roles are only the projects in active development: the ones I am working on right now. Every other project is already on the bill, and well worth a look.',
   },
   others: { pt: 'Ver os outros {n}', en: 'See the other {n}' },
   blueprint: { pt: 'Ver planta', en: 'See blueprint' },
@@ -280,6 +280,7 @@ export const work = {
   active: { pt: 'Em desenvolvimento ativo', en: 'In active development' },
   code: { pt: 'Código no GitHub', en: 'Code on GitHub' },
   private: { pt: 'Repositório privado', en: 'Private repository' },
+  problem: { pt: 'O problema:', en: 'The problem:' },
 };
 
 export const ensemble = {
@@ -298,23 +299,90 @@ export const ensemble = {
   private: { pt: 'Privado', en: 'Private' },
 };
 
+const lab = (path: string) =>
+  `https://github.com/maria-brito15/algorithms-and-data-structures/blob/main/${path}`;
+
 export const skills = {
   label: { pt: 'Ato IV / Competências', en: 'Act IV / Capabilities' },
   title: { pt: 'Cada habilidade, com *prova*.', en: 'Every skill, with *proof*.' },
   body: {
-    pt: 'Escolha uma habilidade para ver em quais projetos ela foi usada, ou um projeto para ver do que ele é feito. Cada ligação foi conferida no código do repositório.',
-    en: 'Pick a skill to see which projects use it, or a project to see what it is made of. Every line was checked against the code in its repository.',
+    pt: 'As mesmas habilidades, guardadas em quatro estruturas de dados. Cada uma responde a uma pergunta diferente, e todas funcionam de verdade: pode mexer.',
+    en: 'The same skills, kept in four data structures. Each one answers a different question, and they all really work: go ahead and play.',
   },
-  projects: { pt: 'Projetos', en: 'Projects' },
-  hint: {
-    pt: 'Toque ou passe o mouse em um item para acender as ligações.',
-    en: 'Tap or hover over any item to light up its links.',
-  },
-  graph: { pt: 'Grafo', en: 'Graph' },
+  views: { pt: 'Estrutura', en: 'Structure' },
   list: { pt: 'Lista', en: 'List' },
   skill: { pt: 'Habilidade', en: 'Skill' },
   usedIn: { pt: 'Usada em', en: 'Used in' },
   none: { pt: 'Estudos e cursos', en: 'Studies and coursework' },
+  /** `mine`: Duda's own implementation, written for her studies. */
+  graph: {
+    name: { pt: 'Grafo', en: 'Graph' },
+    ask: { pt: 'O que se liga a quê?', en: 'What connects to what?' },
+    how: {
+      pt: 'Cada linha diz que um projeto usa uma habilidade. Escolha um ponto, e uma busca em largura se espalha a partir dele, um passo por vez.',
+      en: 'Every line says a project uses a skill. Pick a dot, and a breadth-first search spreads out from it, one step at a time.',
+    },
+    cost: { pt: 'Busca em largura: O(V + E)', en: 'Breadth-first search: O(V + E)' },
+    from: { pt: 'Partindo de', en: 'Starting from' },
+    step: { pt: 'passo', en: 'step' },
+    steps: { pt: 'passos', en: 'steps' },
+    node: { pt: 'ponto', en: 'node' },
+    nodes: { pt: 'pontos', en: 'nodes' },
+    unreached: { pt: 'Sem caminho até aqui', en: 'No path from here' },
+    pick: { pt: 'Escolher o ponto de partida', en: 'Choose where to start' },
+  },
+  heap: {
+    name: { pt: 'Heap', en: 'Heap' },
+    ask: { pt: 'O que eu mais uso?', en: 'What do I use the most?' },
+    how: {
+      pt: 'O topo é sempre a habilidade presente em mais projetos. Tire o topo, e a árvore se arruma sozinha para mostrar a próxima.',
+      en: 'The top is always the skill found in the most projects. Take it out, and the tree rearranges itself to show the next one.',
+    },
+    cost: {
+      pt: 'Ver o topo: O(1). Tirar: O(log n)',
+      en: 'See the top: O(1). Take it out: O(log n)',
+    },
+    take: { pt: 'Tirar o topo', en: 'Take the top' },
+    reset: { pt: 'Recomeçar', en: 'Start over' },
+    out: { pt: 'Já saíram, em ordem', en: 'Taken out, in order' },
+    below: { pt: 'mais abaixo', en: 'more below' },
+    empty: { pt: 'A heap está vazia.', en: 'The heap is empty.' },
+    mine: { path: lab('sorting/heap_sort.c'), name: 'heap_sort.c' },
+  },
+  trie: {
+    name: { pt: 'Trie', en: 'Trie' },
+    ask: { pt: 'Você conhece…?', en: 'Do you know…?' },
+    how: {
+      pt: 'Palavras que começam igual dividem o mesmo caminho. Digite uma tecnologia, ou siga as letras.',
+      en: 'Words that start the same share the same path. Type a technology, or follow the letters.',
+    },
+    cost: { pt: 'Buscar: O(tamanho da palavra)', en: 'Search: O(length of the word)' },
+    type: { pt: 'Digite uma tecnologia', en: 'Type a technology' },
+    root: { pt: 'Início', en: 'Root' },
+    miss: {
+      pt: 'O caminho termina aqui: nenhum projeto meu usa isso ainda.',
+      en: 'The path ends here: no project of mine uses that yet.',
+    },
+    mine: { path: lab('trees/ArvoreTrie.java'), name: 'ArvoreTrie.java' },
+  },
+  hash: {
+    name: { pt: 'Hash', en: 'Hash table' },
+    ask: { pt: 'Onde você usou isso?', en: 'Where did you use it?' },
+    how: {
+      pt: 'O nome vira um número, e o número diz em qual gaveta procurar. Quem cai na mesma gaveta forma uma fila.',
+      en: 'The name becomes a number, and the number says which bucket to look in. Names in the same bucket form a chain.',
+    },
+    cost: { pt: 'Buscar: O(1), em média', en: 'Look up: O(1), on average' },
+    found: { pt: 'comparações até achar', en: 'comparisons to find it' },
+    foundOne: { pt: 'comparação até achar', en: 'comparison to find it' },
+    mine: { path: lab('hash/HashMap.java'), name: 'HashMap.java' },
+  },
+  mine: { pt: 'Minha implementação de estudo:', en: 'My study implementation:' },
+  more: {
+    pt: 'Listas, filas, pilhas, AVL, rubro-negra, B+ e outras que estudei em C e Java',
+    en: 'Lists, queues, stacks, AVL, red-black, B+ and others I studied in C and Java',
+    url: 'https://github.com/maria-brito15/algorithms-and-data-structures',
+  },
 };
 
 export const timeline = {

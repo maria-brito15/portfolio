@@ -2,13 +2,12 @@ import { useRef, useState } from 'react';
 import { films, type Scene } from '../../content/films';
 import type { Project } from '../../content/projects';
 import { study as copy } from '../../content/projectsPage';
-import { lang, t } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
 import { gsap, ScrollTrigger, useGSAP } from '../../motion/scroll';
-import { media } from '../../motion/stagecraft';
 
 /**
- * The project as a film in seven scenes. Beside them, one frame is built as the story advances:
- * an empty sheet, then the plan, then the finished cover. Without motion it is simply finished.
+ * The project as a film in seven scenes. The frame beside them stays, and each scene
+ * slides its own picture over the one before.
  */
 export function Story({ project }: { project: Project }) {
   const root = useRef<HTMLDivElement>(null);
@@ -17,38 +16,20 @@ export function Story({ project }: { project: Project }) {
 
   useGSAP(
     () => {
-      const scenes = gsap.utils.toArray<HTMLElement>('.film__scene', root.current);
-      scenes.forEach((scene, i) => {
-        ScrollTrigger.create({
-          trigger: scene,
-          start: 'top 65%',
-          end: 'bottom 65%',
-          onToggle: ({ isActive }) => {
-            if (isActive) setNow(i);
-          },
-        });
-      });
-      gsap.matchMedia().add(media.motion, () => {
-        const [, , reason, , product] = scenes;
-        const wipe = (target: string, from?: HTMLElement, until?: HTMLElement) => {
-          gsap.fromTo(
-            target,
-            { clipPath: 'inset(0% 100% 0% 0%)' },
-            {
-              clipPath: 'inset(0% 0% 0% 0%)',
-              ease: 'none',
-              scrollTrigger: {
-                trigger: from,
-                start: 'top 75%',
-                endTrigger: until,
-                end: 'top 75%',
-                scrub: 0.4,
-              },
-            },
-          );
-        };
-        wipe('.film__plan', reason, product);
-        wipe('.film__cover', product, scenes[5]);
+      const starts = gsap.utils
+        .toArray<HTMLElement>('.film__scene', root.current)
+        .map((trigger) => ScrollTrigger.create({ trigger, start: 'top 65%' }));
+      // The last scene that has begun. Read from the position, so a jump cannot skip one.
+      const read = ({ scroll }: ScrollTrigger) => {
+        setNow(Math.max(0, starts.filter(({ start }) => scroll() >= start).length - 1));
+      };
+      ScrollTrigger.create({
+        trigger: root.current,
+        start: 'top bottom',
+        end: 'bottom top',
+        onUpdate: read,
+        onToggle: read,
+        onRefresh: read,
       });
     },
     { scope: root },
@@ -62,22 +43,17 @@ export function Story({ project }: { project: Project }) {
     <div ref={root} className="film">
       <div className="film__stage" aria-hidden="true">
         <div className="film__frame">
-          <img
-            className="film__plan"
-            src={`/images/work/${project.id}-blueprint${lang === 'pt' ? '-pt' : ''}.webp`}
-            alt=""
-            width={1600}
-            height={1000}
-            loading="lazy"
-          />
-          <img
-            className="film__cover"
-            src={`/images/work/${project.id}.webp`}
-            alt=""
-            width={1600}
-            height={1000}
-            loading="lazy"
-          />
+          {beats.map((beat, i) => (
+            <img
+              key={beat}
+              data-on={i <= now ? '' : undefined}
+              src={`/images/work/${project.id}-scene-${beat}.webp`}
+              alt=""
+              width={1600}
+              height={1000}
+              loading="lazy"
+            />
+          ))}
         </div>
         <p className="film__slate mono">
           <span>

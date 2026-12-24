@@ -10,139 +10,487 @@
   margin-bottom: 2rem;
 }
 .skills__intro {
-  display: grid;
-  gap: 1.25rem;
   max-width: 28rem;
 }
-/* Projects down the middle, skills either side; stacked on narrow screens. */
-.graph__box {
-  position: relative;
+.skills__toggle {
+  max-width: 100%;
+  margin-bottom: 2.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.skills__toggle button {
+  flex: none;
+}
+@media (max-width: 767.98px) {
+  .skills__toggle button {
+    padding: 0 0.625rem;
+    font-size: 0.875rem;
+  }
+}
+.skills__more {
+  margin-top: 2.5rem;
+}
+.skills__more a,
+.lab__mine a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* A structure at work: the question and its answer on one side, the drawing on the other. */
+.lab {
   display: grid;
-  gap: 2.5rem;
-  user-select: none;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
 }
-.graph__wires {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-.graph__wires path {
-  fill: none;
-  stroke-width: 1.25;
-  opacity: 0.16;
-  transition: opacity 0.3s;
-}
-.graph__box[data-lit] .graph__wires path {
-  opacity: 0.04;
-}
-.graph__box[data-lit] .graph__wires path[data-on] {
-  stroke-width: 1.75;
-  opacity: 0.95;
-}
-.graph__side {
+.lab__side {
   display: grid;
-  gap: 1.75rem;
+  gap: 1rem;
+  align-content: start;
 }
-.graph__group,
-.graph__projects {
-  position: relative; /* above the wires */
+.lab__side h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
-.graph__title {
-  margin-bottom: 0.625rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--scene, var(--color-bone)) 80%, white);
+.lab__cost {
+  color: #ffc045;
 }
-.graph__chips {
+.lab__drawing {
+  min-width: 0;
+}
+.lab__field {
+  display: grid;
+  gap: 0.375rem;
+}
+.lab__field :is(input, select) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  border: 1px solid #ede8df80;
+  border-radius: 8px;
+  background: var(--color-ink-2);
+  color: var(--color-bone);
+  font: inherit;
+}
+.lab__answer {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-height: 9rem;
+}
+.lab__answer strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+.lab__buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.75rem;
 }
-.graph__chip {
-  padding: 0.3rem 0.75rem;
-  border: 1.5px solid color-mix(in srgb, var(--scene) 70%, transparent);
+.lab__button {
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--color-bone);
   border-radius: 99px;
-  background: var(--color-ink);
-  font-size: 0.9375rem;
-  line-height: 1.3;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    opacity 0.3s,
-    background-color 0.3s,
-    color 0.3s;
-}
-.graph__chip--project {
-  --scene: var(--color-bone);
   background: var(--color-bone);
   color: var(--color-ink);
   font-weight: 500;
 }
-.graph__box[data-lit] .graph__chip:not([data-on]) {
-  opacity: 0.25;
+.lab__button--quiet {
+  background: transparent;
+  color: var(--color-bone);
 }
-.graph__chip--skill[data-on] {
+.lab__button:disabled {
+  opacity: 0.4;
+}
+@media (min-width: 1024px) {
+  .lab {
+    grid-template-columns: 4fr 8fr;
+  }
+}
+
+/* One column: the question and its controls, then the drawing, then the answer. */
+@media (max-width: 1023.98px) {
+  .lab {
+    gap: 1rem;
+  }
+  .lab__side {
+    display: contents;
+  }
+  .lab__drawing {
+    order: 1;
+  }
+  .lab__answer,
+  .lab__answer ~ * {
+    order: 2;
+  }
+  .lab__answer {
+    min-height: 0;
+    margin-top: 0.5rem;
+  }
+  /* The table is long: its answer stays above it, in sight. */
+  .lab:has(.hash) .lab__answer {
+    order: 0;
+  }
+}
+
+/* Graph */
+.net {
+  display: block;
+  width: 100%;
+  max-width: 52rem;
+  height: auto;
+  margin-inline: auto;
+  cursor: pointer;
+  user-select: none;
+}
+.net path {
+  stroke-width: 1.2;
+  opacity: 0.1;
+}
+.net path[data-step='0'] {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+.net path[data-step='1'] {
+  opacity: 0.4;
+}
+.net__node circle {
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+.net__node :is(circle, text) {
+  transition: opacity 0.35s var(--wait);
+}
+.net__node text {
+  fill: var(--color-bone);
+  font-size: 15px;
+}
+.net__node[data-kind='project'] text {
+  font-size: 14px;
+  font-weight: 500;
+  stroke: var(--color-ink);
+  stroke-width: 5;
+  paint-order: stroke;
+}
+/* Projects are named only when they matter: all of them at once would cover the drawing. */
+.net__node[data-kind='project']:not([data-step='0'], [data-step='1'], :hover) text {
+  opacity: 0;
+}
+.net__node[data-kind='skill']:is([data-step='2'], [data-step='3']) text {
+  opacity: 0.62;
+}
+.net__node[data-step='3'] circle {
+  opacity: 0.4;
+}
+.net__node[data-step='0'] circle {
+  stroke: #fff;
+  stroke-width: 4;
+}
+.net__node[data-step='0'] text {
+  font-size: 19px;
+  font-weight: 600;
+}
+.net__steps {
+  display: grid;
+  gap: 0.625rem;
+}
+.net__steps li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.75rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .net path[data-step='0'] {
+    stroke-dasharray: 600;
+    animation: spread 0.9s ease-out backwards;
+  }
+  .net path[data-step='1'] {
+    animation: arrive 0.5s 0.45s backwards;
+  }
+  @keyframes spread {
+    from {
+      stroke-dashoffset: 600;
+      opacity: 0;
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Small drawing: fewer names, large enough to read. */
+@media (max-width: 767.98px) {
+  .net {
+    overflow: visible;
+  }
+  .net .net__node text {
+    font-size: 24px;
+  }
+  .net .net__node[data-step='0'] text {
+    font-size: 30px;
+  }
+  .net .net__node:is([data-step='2'], [data-step='3'], [data-kind='project'][data-step='1']) text {
+    opacity: 0;
+  }
+  .net .net__node circle {
+    scale: 1.35;
+  }
+}
+
+/* Heap */
+.heap {
+  position: relative;
+  height: clamp(24rem, 42vw, 34rem);
+}
+.heap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.heap path {
+  stroke: #ede8df66;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.heap__node {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  max-width: 8.5rem;
+  padding: 0.375rem 0.75rem 0.5rem;
+  border: 2px solid var(--scene);
+  border-radius: 12px;
+  background: var(--color-ink);
+  line-height: 1.15;
+  text-align: center;
+  translate: -50% -50%;
+}
+.heap__node b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: color-mix(in srgb, var(--scene) 80%, white);
+}
+.heap__node[data-level='0'] {
+  background: var(--scene);
+  color: var(--color-ink);
+}
+.heap__node[data-level='0'] b {
+  font-size: 2.25rem;
+  color: inherit;
+}
+.heap__node[data-level='3'] {
+  max-width: 7rem;
+  padding-inline: 0.375rem;
+  font-size: 0.8125rem;
+}
+.heap__array {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.heap__array li {
+  min-width: 2.75rem;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid #ede8df40;
+  border-top: 3px solid var(--scene);
+  text-align: center;
+}
+.heap__array span {
+  display: block;
+  color: #b9b4ab;
+  font-size: 0.8125rem;
+}
+.heap__array .heap__rest {
+  display: grid;
+  align-items: center;
+  border: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heap__node {
+    transition:
+      left 0.55s cubic-bezier(0.3, 1.3, 0.5, 1),
+      top 0.55s cubic-bezier(0.3, 1.3, 0.5, 1);
+    animation: arrive 0.4s;
+  }
+}
+@media (max-width: 767.98px) {
+  .heap {
+    height: 19rem;
+    margin-bottom: -3rem;
+  }
+  .heap :is([data-level='3']) {
+    display: none;
+  }
+  .heap__node {
+    margin-top: 0.75rem;
+  }
+  .heap__node[data-level='2'] {
+    max-width: 5.5rem;
+    padding-inline: 0.25rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Trie */
+.trie__path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 0;
+}
+.trie__path li {
+  display: flex;
+  align-items: center;
+}
+.trie__path li + li::before {
+  content: '';
+  width: 1rem;
+  height: 2px;
+  background: #ffc045;
+}
+.trie__root,
+.trie__letter {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 2px solid #ffc045;
+  border-radius: 99px;
+  background: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+}
+.trie__root {
+  padding: 0 1rem;
+}
+.trie__path .trie__letter {
+  background: #ffc045;
+  color: var(--color-ink);
+}
+.trie__path .trie__letter[data-off] {
+  border-style: dashed;
+  background: transparent;
+  color: #ffc045;
+}
+.trie__branches {
+  columns: 19rem;
+  column-gap: 2.5rem;
+  margin: 0 0 0 1.375rem;
+  padding: 1.25rem 0 0;
+}
+.trie__branches > li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.3rem 0 0.3rem 1.25rem;
+  border-left: 2px solid #ffc04566;
+  break-inside: avoid;
+}
+.trie__branches > li::before {
+  content: '';
+  position: absolute;
+  top: 1.675rem;
+  left: 0;
+  width: 1.25rem;
+  height: 2px;
+  background: #ffc04566;
+}
+.trie__words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding-top: 0.3rem;
+}
+.trie__words button,
+.hash button {
+  min-height: 2.125rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid color-mix(in srgb, var(--scene) 70%, transparent);
+  border-radius: 99px;
+  background: var(--color-ink);
+}
+.trie__words button:hover,
+.hash button:hover {
+  border-color: var(--scene);
+  background: color-mix(in srgb, var(--scene) 25%, var(--color-ink));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trie__branches > li {
+    animation: arrive 0.35s;
+  }
+}
+
+/* Hash table */
+.hash {
+  display: grid;
+  gap: 0.375rem;
+}
+.hash li {
+  position: relative;
+  min-height: 2.375rem;
+  padding-left: 2.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0;
+}
+.hash__index {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.375rem;
+  border: 1px solid #ede8df55;
+  border-radius: 6px;
+  background: var(--color-ink-2);
+}
+.hash button::before {
+  content: '';
+  display: inline-block;
+}
+.hash li > button {
+  position: relative;
+  margin-left: 1.5rem;
+}
+.hash li > button::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 1.5rem;
+  height: 2px;
+  background: #ede8df55;
+}
+.hash [data-on] .hash__index {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-color: #ffc045;
+  background: #ffc045;
+  color: var(--color-ink);
+}
+.hash [aria-pressed='true'] {
   background: var(--scene);
   color: var(--color-ink);
   font-weight: 500;
 }
-.graph__chip--project[data-on] {
-  box-shadow: 0 0 0 3px #ede8df55;
+.hash :is([aria-pressed='true'], [data-passed])::before {
+  background: #ffc045;
 }
-.graph__proof {
-  min-height: 3.5rem;
-  margin-top: 1.5rem;
-  color: #ede8dfcc;
+.hash__sum {
+  overflow-wrap: anywhere;
 }
-.graph__proof strong {
-  margin-right: 0.5rem;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--color-bone);
-}
-@media (min-width: 1024px) {
-  .graph__box {
-    grid-template-columns: minmax(0, 1fr) minmax(10rem, 13.5rem) minmax(0, 1fr);
-    align-items: center;
-    column-gap: clamp(3.5rem, 8vw, 9rem);
-  }
-  .graph__side:first-of-type :is(.graph__chips, .graph__title) {
-    justify-content: flex-end;
-    text-align: right;
-  }
-  .graph__projects .graph__chips {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.3rem;
-  }
-  .graph__projects .graph__title {
-    text-align: center;
-  }
-  .graph__chip--project {
-    text-align: center;
-  }
-}
-/* Stacked, the lines are only drawn for the chosen item: all of them would hide the words. */
-@media (max-width: 1023.98px) {
-  .graph__box:not([data-lit]) .graph__wires {
-    opacity: 0;
-  }
-  .graph__chip {
-    font-size: 0.875rem;
-  }
-  .graph__proof {
-    position: sticky;
-    bottom: 0.75rem;
-    z-index: 2;
-    margin-right: 4rem; /* clear of the back-to-top button */
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.75rem;
-    background: #0a0a0ce6;
-  }
+.hash__sum b {
+  color: #ffc045;
 }
 .skills__table {
   width: 100%;

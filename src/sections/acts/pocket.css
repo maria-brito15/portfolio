@@ -160,19 +160,6 @@
     margin-right: 0;
   }
 
-  /* VIII. The reasons take turns on their own: no long held board. */
-  .hire__track {
-    height: auto;
-  }
-  .hire__pin {
-    position: relative;
-    height: auto;
-    padding-top: 0;
-  }
-  .hire__board {
-    margin-top: 2rem;
-  }
-
   /* Studies: a row of tabs, one shelf at a time. */
   .reading__tabs {
     display: flex;

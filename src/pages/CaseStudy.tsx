@@ -7,7 +7,9 @@ import { cases, type CaseStudy as Study } from '../content/cases';
 import { films } from '../content/films';
 import { work } from '../content/home';
 import { featured, type Project } from '../content/projects';
+import { problems } from '../content/problems';
 import { study as copy } from '../content/projectsPage';
+import { walkthroughs } from '../content/walkthroughs';
 import { lastChange, online } from '../lib/online';
 import { nameOf } from '../content/names';
 import { routes, t } from '../lib/i18n';
@@ -20,8 +22,10 @@ import { useInnerStage } from '../motion/useInnerStage';
 import { useRefreshOnResize } from '../motion/useRefreshOnResize';
 import { Architecture } from '../sections/case/Architecture';
 import { Code } from '../sections/case/Code';
+import { Faq } from '../sections/case/Faq';
 import { Next } from '../sections/case/Next';
 import { Story, Takes } from '../sections/case/Story';
+import { Walkthrough } from '../sections/case/Walkthrough';
 import '../styles/shared.css';
 import { NotFound } from './NotFound';
 import './projects.css';
@@ -145,6 +149,7 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
   useTitle(`${nameOf(project.name)}: ${t(project.title ?? project.kind)}`, t(project.line));
   const navigate = useNavigate();
   const film = films[project.id];
+  const problem = problems[project.id];
   useRefreshOnResize();
   useInnerStage({
     left: project.color,
@@ -157,6 +162,17 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
     <article className="case" style={{ '--scene': project.color }}>
       <Hero project={project} study={study} />
       <div className="case__body">
+        {problem && (
+          <section className="why" aria-labelledby="why">
+            <h2 id="why" className="why__label mono">
+              {t(walkthroughs[project.id]?.planned ? copy.willSolve : copy.solves)}
+            </h2>
+            <p className="why__problem">{t(problem.solves)}</p>
+            <p className="case__text">
+              {t(copy.because)} {t(problem.because)}.
+            </p>
+          </section>
+        )}
         <header className="case__half">
           <h2 id="plain">{t(copy.plain)}</h2>
           <p>{t(copy.plainNote)}</p>
@@ -170,6 +186,8 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
           </a>
         </header>
         <Story project={project} />
+        <Walkthrough project={project} />
+        <Faq id={project.id} />
         <header className="case__half">
           <h2 id="technical">{t(copy.technical)}</h2>
           <p>{t(copy.technicalNote)}</p>

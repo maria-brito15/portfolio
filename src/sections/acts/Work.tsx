@@ -5,6 +5,7 @@ import { flight, planes, planesReady, type Plane } from '../../canvas/acts';
 import { openCase } from '../../components/transition/openCase';
 import { Active } from '../../components/ui/Active';
 import { work } from '../../content/home';
+import { problems } from '../../content/problems';
 import { featured, type Project } from '../../content/projects';
 import { nameOf } from '../../content/names';
 import { lang, routes, t } from '../../lib/i18n';
@@ -45,6 +46,7 @@ function Card({ project, index }: { project: Project; index: number }) {
     openCase(e, cover.current?.querySelector<HTMLImageElement>('.work__set'), navigate);
   };
   const to = `${routes.projects}/${project.id}`;
+  const problem = problems[project.id];
 
   return (
     <article className="work__card" style={{ '--scene': project.color }}>
@@ -117,6 +119,11 @@ function Card({ project, index }: { project: Project; index: number }) {
           {t(project.kind)}
           {project.active && <Active />}
         </p>
+        {problem && (
+          <p className="work__problem">
+            <span className="mono">{t(work.problem)}</span> {t(problem.solves)}
+          </p>
+        )}
         <p className="work__line">{t(project.line)}</p>
         <ul className="chips">
           {project.stack.map((item) => (

@@ -32,7 +32,7 @@ test('every act is there, in order, with no sideways scroll', async ({ page }) =
     /WebTech Network/,
     /On stage so far/,
     /Always in rehearsal/,
-    /Why you should hire me/,
+    /Should you hire me/,
     /one line of code/,
     /Let’s build/i,
     /Your business/,
@@ -74,9 +74,9 @@ test('the side index names the acts, marks the current one and goes there', asyn
   // It only shows once the opening is behind.
   await page.locator('#manifesto').evaluate((el) => el.scrollIntoView());
   const index = page.getByRole('navigation', { name: 'Acts on this page' });
-  await index.getByRole('link', { name: 'Why hire me' }).click();
-  await expect(index.locator('[aria-current]')).toHaveText('Why hire me', { timeout: 10_000 });
-  await expect(page.getByRole('heading', { name: 'Why you should hire me' })).toBeInViewport();
+  await index.getByRole('link', { name: 'Hire me?' }).click();
+  await expect(index.locator('[aria-current]')).toHaveText('Hire me?', { timeout: 10_000 });
+  await expect(page.getByRole('heading', { name: 'Should you hire me?' })).toBeInViewport();
 });
 
 test('each reason to hire shows its own proof, and the close leads to About', async ({ page }) => {
@@ -111,12 +111,32 @@ test('tabbing through the projects brings each one into view', async ({ page }) 
     .toBe(true);
 });
 
-test('skills switch between graph and list', async ({ page }) => {
+test('the data structures of the skills answer when asked', async ({ page }) => {
   await open(page);
-  await page.getByRole('button', { name: 'Graph' }).click();
-  await expect(page.locator('.graph__chip')).toHaveCount(87); // 54 skills and 33 projects
-  await page.getByRole('button', { name: 'List' }).click();
-  await expect(page.locator('.graph')).toHaveCount(0);
+  const lab = page.locator('.skills');
+  await lab.getByRole('button', { name: 'Graph' }).click();
+  await expect(page.locator('.net__node')).toHaveCount(87); // 54 skills and 33 projects
+  await lab.getByRole('combobox').selectOption('PHP');
+  await expect(page.locator('.lab__answer')).toContainText('Water Reminder');
+
+  await lab.getByRole('button', { name: 'Heap', exact: true }).click();
+  const top = page.locator('.lab__answer strong');
+  const first = await top.textContent();
+  await lab.getByRole('button', { name: 'Take the top' }).click();
+  await expect(top).not.toHaveText(first ?? '');
+
+  await lab.getByRole('button', { name: 'Trie' }).click();
+  await lab.getByRole('textbox').fill('jav');
+  await expect(page.locator('.trie__words button')).toHaveText(['Java', 'JavaScript']);
+  await lab.getByRole('textbox').fill('cobol');
+  await expect(page.locator('.lab__answer')).toContainText('The path ends here');
+
+  await lab.getByRole('button', { name: 'Hash table' }).click();
+  await lab.getByRole('button', { name: 'Astro', exact: true }).click();
+  await expect(page.locator('.lab__answer')).toContainText('Business Sites');
+
+  await lab.getByRole('button', { name: 'List' }).click();
+  await expect(page.locator('.lab')).toHaveCount(0);
   if (isPhone()) {
     // Folded by group there: opening one closes the other.
     const group = page.locator('.skills__folds details', { hasText: 'Astro' }).first();
@@ -220,26 +240,15 @@ test('Act II moves through its scenes: held by the scroll, or swiped on a phone'
   await expect.poll(left).toBeLessThan(start - 100);
 });
 
-test('the reasons to hire take turns: with the scroll, or on their own on a phone', async ({
-  page,
-}) => {
+test('the audition shows both sides at once, and the reasons can be checked', async ({ page }) => {
   await open(page);
-  const current = () =>
-    page
-      .locator('.hire__board li')
-      .evaluateAll((items) => items.findIndex((li) => li.hasAttribute('data-on')));
-  if (isPhone()) {
-    await page.locator('.hire__board').scrollIntoViewIfNeeded();
-    await expect.poll(current, { timeout: 10_000 }).toBeGreaterThanOrEqual(1);
-    await page.locator('.hire__board li button').nth(3).click();
-    await expect.poll(current).toBe(3);
-    return;
-  }
-  await scrollThrough(page, '.hire__track', 0.02);
-  await expect.poll(current).toBe(0);
-  await scrollThrough(page, '.hire__track', 0.75);
-  await expect.poll(current).toBeGreaterThanOrEqual(3);
-  await expect(page.locator('.hire__pin')).toBeInViewport({ ratio: 0.9 });
+  await expect(page.locator('.hire__half h3')).toHaveText([
+    'Yes, if you want…',
+    'Not yet, if you need…',
+  ]);
+  await expect(page.locator('.hire__half li')).toHaveCount(6);
+  await page.locator('.hire').getByRole('link', { name: 'Check it in Reciclaki' }).click();
+  await expect(page).toHaveURL(/projects\/reciclaki$/);
 });
 
 test('phones get the pocket edition, and say so once', async ({ page }) => {

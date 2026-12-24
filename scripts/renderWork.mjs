@@ -1,10 +1,12 @@
 // Draws the project artwork for Act III and saves it as WebP: node scripts/renderWork.mjs
 //   <id>.webp            the built set, lit in the project's colour
 //   <id>-blueprint.webp  the same project as its architecture
+//   <id>-scene-<beat>.webp  one picture per scene of its film
 // Blueprint boxes come from the project's own documentation. Nothing here is invented.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, rmSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { drawScenes } from './scenes.mjs';
 import { BOX, diagrams, edgePath, word } from '../src/content/diagrams.ts';
 
 const sceneColor = {
@@ -199,6 +201,9 @@ const save = async (name, svg) => {
 // `node scripts/renderWork.mjs rabisco` draws one project; with no name, all of them.
 const only = process.argv[2];
 for (const [id, svg] of Object.entries(sets)) if (!only || id === only) await save(id, svg);
+for (const [id, film] of Object.entries(drawScenes({ stage, screen, figure, range })))
+  if (!only || id === only)
+    for (const [beat, svg] of Object.entries(film)) await save(`${id}-scene-${beat}`, svg);
 for (const id of Object.keys(diagrams)) {
   if (only && id !== only) continue;
   await save(`${id}-blueprint`, blueprint(id, 'en'));

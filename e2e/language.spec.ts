@@ -37,7 +37,7 @@ test.describe('home in Portuguese', () => {
       /WebTech Network/,
       /Em cena/,
       /Sempre em ensaio/,
-      /Por que me contratar/,
+      /Vale a pena me contratar/,
       /uma linha/,
       /Vamos criar/i,
       /Seu negócio/,
