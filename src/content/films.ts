@@ -529,11 +529,11 @@ export const films: Record<string, Film> = {
       ],
     },
     product: {
-      title: { pt: 'O que já está em código', en: 'What is already in code' },
+      title: { pt: 'Já dá para baixar', en: 'You can download it' },
       text: [
         {
-          pt: 'Esta cena está sendo filmada agora. Ainda não dá para baixar, mas isto já funciona no meu computador:',
-          en: 'This scene is being shot right now. You cannot download it yet, but this already works on my computer:',
+          pt: 'A versão 1.1 é gratuita, para Windows, macOS e Linux. O que ela já faz:',
+          en: 'Version 1.1 is free, for Windows, macOS and Linux. What it already does:',
         },
       ],
       steps: [
@@ -613,14 +613,25 @@ export const films: Record<string, Film> = {
             en: 'A native GPU canvas, a Linux package installed and tested on a clean Debian 12, and accounts and sync on the Java server.',
           },
         },
+        {
+          when: { pt: '25 e 30/12', en: '25 and 30 Dec' },
+          text: {
+            pt: 'Estreia. A versão 1.0 sai no Natal, e a 1.1, cinco dias depois.',
+            en: 'Opening night. Version 1.0 comes out on Christmas Day, and 1.1 five days later.',
+          },
+          tech: {
+            pt: 'Instaladores para Windows, macOS e Linux, com SHA-256 publicado. A 1.1 traz paletas, edição de pontos, texto em caminho e paleta de comandos.',
+            en: 'Installers for Windows, macOS and Linux, with published SHA-256. 1.1 brings palettes, point editing, text on a path and a command palette.',
+          },
+        },
       ],
     },
     next: {
       title: { pt: 'Luz, câmera, código', en: 'Lights, camera, code' },
       text: [
         {
-          pt: 'Ainda não dá para usar. A primeira versão será para o computador e funciona sem internet. Falta terminar, testar em outros computadores e lançar.',
-          en: 'You cannot use it yet. The first version will be for the computer and works offline. It still has to be finished, tested on other computers and released.',
+          pt: 'Agora é testar com mais canetas e computadores, ouvir quem usa e corrigir. Depois vêm a nuvem, o desenho em grupo e as outras telas.',
+          en: 'Now it is time to test with more pens and computers, listen to the people using it and fix things. Then come the cloud, drawing together and other screens.',
         },
       ],
     },

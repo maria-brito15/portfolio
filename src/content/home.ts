@@ -406,6 +406,7 @@ export const contact = {
   copied: { pt: 'Copiado ✓', en: 'Copied ✓' },
   toast: { pt: 'E-mail copiado', en: 'Email copied' },
   resume: { pt: 'Currículo', en: 'Résumé' },
+  support: { pt: 'Me paga um café', en: 'Buy me a coffee' },
   formTitle: {
     pt: 'Ou deixe um *bilhete* no camarim.',
     en: 'Or leave a *note* at the stage door.',

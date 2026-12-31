@@ -83,7 +83,7 @@ export const discovery: Record<string, Discovery> = {
           'Cada traço terminado já está salvo, sem botão. No teste, encerrei o aplicativo à força, e o desenho voltou.',
           'Every finished stroke is already saved, with no button. In testing, I killed the app by force, and the drawing came back.',
         ),
-        state: 'coded',
+        state: 'works',
       },
       {
         pain: x(
@@ -98,7 +98,7 @@ export const discovery: Record<string, Discovery> = {
           'O editor funciona inteiro sem internet e sem conta. A nuvem vem depois, como um extra.',
           'The whole editor works with no internet and no account. The cloud comes later, as an extra.',
         ),
-        state: 'coded',
+        state: 'works',
       },
       {
         pain: x(
@@ -131,7 +131,7 @@ export const discovery: Record<string, Discovery> = {
           'Quando o computador não dá conta, o Rabisco alivia só a prévia na tela e explica o que fez. O arquivo e a imagem exportada continuam iguais.',
           'When the computer cannot keep up, Rabisco lightens only the preview on screen and explains what it did. The file and the exported image stay the same.',
         ),
-        state: 'coded',
+        state: 'works',
       },
       {
         pain: x(
@@ -142,7 +142,7 @@ export const discovery: Record<string, Discovery> = {
           'Pintura, formas e texto no mesmo documento, e tudo continua editável.',
           'Painting, shapes and text in one document, and all of it stays editable.',
         ),
-        state: 'coded',
+        state: 'works',
       },
       {
         pain: x(
@@ -153,7 +153,7 @@ export const discovery: Record<string, Discovery> = {
           'O histórico mora dentro do arquivo. Dá para fechar, voltar no outro dia e continuar desfazendo.',
           'The history lives inside the file. You can close it, come back the next day and keep undoing.',
         ),
-        state: 'coded',
+        state: 'works',
       },
       {
         pain: x(
@@ -164,7 +164,7 @@ export const discovery: Record<string, Discovery> = {
           'Um relatório conta o que foi preservado, o que foi aproximado e o que ficou de fora.',
           'A report tells you what was preserved, what was approximated and what was left out.',
         ),
-        state: 'coded',
+        state: 'works',
       },
       {
         pain: x('“É botão demais para quem começa.”', '“Too many buttons for a beginner.”'),
@@ -172,7 +172,7 @@ export const discovery: Record<string, Discovery> = {
           'Três modos, do simples ao profissional. Eles arrumam a tela, mas nunca trancam uma função.',
           'Three modes, from simple to professional. They tidy the screen, but never lock a feature away.',
         ),
-        state: 'coded',
+        state: 'works',
       },
     ],
     note: x(

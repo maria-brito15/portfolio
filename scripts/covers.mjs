@@ -139,6 +139,14 @@ export function drawCovers(kit) {
         ),
       )}`,
     ),
+    // The record the app spins, and the sound going into it.
+    ouvido: stage(
+      PINK,
+      VIOLET,
+      `<g filter="url(#shadow)"><circle cx="800" cy="470" r="280" fill="#16131a"/><g fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="4"><circle cx="800" cy="470" r="245"/><circle cx="800" cy="470" r="205"/><circle cx="800" cy="470" r="165"/></g><circle cx="800" cy="470" r="110" fill="${PINK}"/><circle cx="800" cy="470" r="20" fill="${PALE}"/></g>
+      <g fill="${PALE}">${range(5, (i) => `<rect x="${270 + i * 46}" y="${470 - [50, 110, 80, 140, 60][i]}" width="22" height="${[100, 220, 160, 280, 120][i]}" rx="11"/><rect x="${1124 + i * 46}" y="${470 - [60, 140, 80, 110, 50][i]}" width="22" height="${[120, 280, 160, 220, 100][i]}" rx="11"/>`)}</g>
+      ${note(1010, 300, 1.1, GOLD)}`,
+    ),
     // An empty orchestra, a searchlight, and the letter that says when.
     'genshin-orchestra-watcher': stage(
       BLUE,

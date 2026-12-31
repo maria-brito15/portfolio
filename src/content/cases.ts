@@ -428,12 +428,12 @@ export const cases: Record<string, CaseStudy> = {
     ],
     status: [
       {
-        pt: 'As 40 especificações estão escritas, e o editor local já está sendo programado: o núcleo em Rust e o aplicativo de desktop existem em código, e o servidor da nuvem começou. Nenhuma versão foi lançada.',
-        en: 'All 40 specifications are written, and the local editor is being coded: the Rust core and the desktop app exist in code, and the cloud server has been started. No version has been released.',
+        pt: 'A versão 1.0 saiu em 25 de dezembro de 2026, e a 1.1, em 30 de dezembro. O editor é gratuito, funciona sem conta e sem internet, e tem instaladores para Windows, macOS e Linux.',
+        en: 'Version 1.0 came out on 25 December 2026, and 1.1 on 30 December. The editor is free, works with no account and no internet, and has installers for Windows, macOS and Linux.',
       },
       {
-        pt: 'O aplicativo só foi compilado e testado no Linux. Em um desenho pesado, de 30 camadas, pintar cumpre a meta de 60 quadros por segundo, mas mover e ampliar a tela ainda não.',
-        en: 'The app has only been built and tested on Linux. In a heavy drawing with 30 layers, painting meets the 60 frames per second target, but moving and zooming the canvas do not yet.',
+        pt: 'Faltam testes com canetas e placas de vídeo variadas. Os instaladores não têm certificado, então o Windows e o macOS mostram um alerta. A nuvem existe em código, mas nenhum servidor está no ar.',
+        en: 'It still needs testing with a range of pens and graphics cards. The installers are not certified, so Windows and macOS show a warning. The cloud exists in code, but no server is live.',
       },
       {
         pt: 'O repositório é privado, com licença proprietária.',

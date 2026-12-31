@@ -249,6 +249,7 @@ export const skillProjects: Record<string, string[]> = {
   'Products API': ['Node.js', 'Express', 'TypeScript', 'JWT', 'BCrypt', 'HTML & CSS'],
   'Binary To-Do': ['Java', 'JavaScript', 'HTML & CSS'],
   ChatApp: ['Java'],
+  Ouvido: ['Python', 'Gemini API', 'GitHub Actions'],
   'Expense Receipt': ['JavaScript', 'HTML & CSS'],
   'File Name Standardizer': ['JavaScript', 'HTML & CSS'],
   'Workout Tracker': ['JavaScript', 'HTML & CSS'],

@@ -81,7 +81,7 @@ test('a cover opens its case study, and back returns to the same place', async (
 
 test('filters combine, live in the address and say so when nothing matches', async ({ page }) => {
   await page.goto('/en/projects');
-  await expect(page.getByRole('status')).toHaveText('35 projects');
+  await expect(page.getByRole('status')).toHaveText('36 projects');
   await page.getByRole('button', { name: 'Websites for businesses' }).click();
   await expect(page.getByRole('status')).toHaveText('3 projects');
   await expect(page).toHaveURL(/type=sites/);
@@ -156,7 +156,7 @@ test('the back button returns to the place left behind, however many projects la
   await expect(page).toHaveURL(/recolhe$/);
   await expect(page.locator('.flying')).toHaveCount(0);
   await page.locator('.next__link').click();
-  await expect(page).toHaveURL(/sites$/);
+  await expect(page).toHaveURL(/ecoshop$/);
   await expect(page.locator('.flying')).toHaveCount(0);
   await page.getByRole('link', { name: 'Back to projects' }).click();
   await expect(page).toHaveURL(/\/projects$/);

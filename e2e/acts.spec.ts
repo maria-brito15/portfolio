@@ -47,7 +47,7 @@ test('every act is there, in order, with no sideways scroll', async ({ page }) =
 test('stats count up to the real numbers', async ({ page }) => {
   await open(page);
   await page.locator('.manifesto__stats').scrollIntoViewIfNeeded();
-  await expect(page.locator('.manifesto__value')).toHaveText(['35', '7', '3']);
+  await expect(page.locator('.manifesto__value')).toHaveText(['36', '7', '3']);
 });
 
 test('a book opens its synopsis', async ({ page }) => {
@@ -87,7 +87,7 @@ test('the audition leads to About', async ({ page }) => {
 
 test('a cover flips to its blueprint', async ({ page }) => {
   await open(page);
-  const cover = page.getByRole('button', { name: /^Juno/ });
+  const cover = page.getByRole('button', { name: /^Reciclaki/ });
   await cover.scrollIntoViewIfNeeded();
   await cover.click();
   await expect(cover).toHaveAttribute('aria-pressed', 'true');
@@ -96,7 +96,7 @@ test('a cover flips to its blueprint', async ({ page }) => {
 test('tabbing through the projects brings each one into view', async ({ page }) => {
   test.skip(isPhone(), 'the track is vertical there');
   await open(page);
-  await page.getByRole('button', { name: /^Juno/ }).focus();
+  await page.getByRole('button', { name: /^Reciclaki/ }).focus();
   for (let i = 0; i < 5; i++) await page.keyboard.press('Tab');
   const card = page.locator('.work__card', { has: page.locator(':focus') });
   await expect
@@ -110,7 +110,7 @@ test('tabbing through the projects brings each one into view', async ({ page }) 
 test('the data structures of the skills answer when asked', async ({ page }) => {
   await open(page);
   const lab = page.locator('.skills');
-  await expect(page.locator('[data-planet]')).toHaveCount(34);
+  await expect(page.locator('[data-planet]')).toHaveCount(35);
   await lab.getByRole('combobox').selectOption('SafeDoor');
   await expect(page.locator('.sun__kin')).toContainText('Memory Game');
   await lab.getByRole('button', { name: 'Arduino', exact: true }).click();
@@ -248,12 +248,10 @@ test('the audition shows both sides at once, and the reasons can be checked', as
   await expect(page).toHaveURL(/projects\/reciclaki$/);
 });
 
-test('phones get the pocket edition, and say so once', async ({ page }) => {
+test('phones get the pocket edition, with no notice in the way', async ({ page }) => {
   test.skip(!isPhone(), 'phones only');
   await open(page);
-  const notice = page.getByRole('complementary', { name: 'Pocket edition' });
-  await expect(notice).toBeVisible();
-  await expect(notice).toContainText('much better on a laptop or a monitor');
+  await expect(page.locator('.pocket-notice')).toHaveCount(0);
   await page.locator('#manifesto').evaluate((el) => {
     el.scrollIntoView();
   });
@@ -262,11 +260,6 @@ test('phones get the pocket edition, and say so once', async ({ page }) => {
   const cards = page.locator('.work__card');
   await page.locator('#work').scrollIntoViewIfNeeded();
   expect(await cards.nth(1).evaluate((el) => el.getBoundingClientRect().left)).toBeGreaterThan(200);
-  await notice.getByRole('button', { name: 'Got it' }).click();
-  await expect(notice).toHaveCount(0);
-  await page.reload();
-  await open(page);
-  await expect(notice).toHaveCount(0);
 });
 
 test('Backstage counts up to the numbers GitHub gave, month by month', async ({ page }) => {

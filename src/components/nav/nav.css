@@ -396,7 +396,7 @@ html.has-cursor .menu :is(a, button, a *, button *) {
 
 /* Pocket edition ------------------------------------------------------------------------------ */
 /* Phones held upright. The acts go to a bar under the thumb, the pills at the top get a backdrop
-   so the text never runs under them, and a one-time note says this is a different cut. */
+   so the text never runs under them. */
 @media (max-width: 699.98px) {
   .nav {
     padding-bottom: 0.75rem;
@@ -464,65 +464,5 @@ html.has-cursor .menu :is(a, button, a *, button *) {
   /* The back-to-top button stands on the bar instead of under it. */
   body:has(.index-rail[data-on]) .top {
     bottom: calc(4rem + env(safe-area-inset-bottom));
-  }
-
-  .pocket-notice {
-    position: fixed;
-    top: calc(max(0.75rem, env(safe-area-inset-top)) + 3.25rem);
-    right: var(--margin);
-    left: var(--margin);
-    z-index: 41;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.875rem;
-    padding: 1rem;
-    border: 1px solid #ffc04566;
-    border-radius: 14px;
-    background: #141418f7;
-    box-shadow: 0 1rem 3rem #000a;
-    font-size: 1rem;
-    line-height: 1.4;
-    animation: notice-in 0.5s cubic-bezier(0.625, 0.05, 0, 1) both;
-  }
-  .pocket-notice .mono {
-    color: #ffc045;
-    font-size: 1rem;
-  }
-  .pocket-notice strong {
-    display: block;
-    margin-block: 0.25rem 0.5rem;
-    font-weight: 600;
-    font-size: 1.375rem;
-    line-height: 1.2;
-    text-wrap: balance;
-  }
-  .pocket-notice button {
-    flex: none;
-    min-height: 2.5rem;
-    padding: 0 0.875rem;
-    border-radius: 99px;
-    background: var(--color-bone);
-    color: var(--color-ink);
-    font-weight: 600;
-  }
-}
-@keyframes notice-in {
-  from {
-    opacity: 0;
-    transform: translateY(-0.75rem);
-  }
-}
-.pocket-notice {
-  display: none;
-}
-@media (max-width: 699.98px) {
-  .pocket-notice {
-    display: flex;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pocket-notice {
-    animation: none;
   }
 }

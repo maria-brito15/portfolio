@@ -110,6 +110,47 @@ export const featured: Project[] = [
     },
   },
   {
+    id: 'rabisco',
+    lead: true,
+    active: true,
+    name: 'Rabisco',
+    title: {
+      pt: 'Pintura e formas no mesmo desenho',
+      en: 'Painting and shapes in one drawing',
+    },
+    kind: {
+      pt: 'Aplicativo de arte digital para computador',
+      en: 'Digital art app for the desktop',
+    },
+    line: {
+      pt: 'Pintura, vetor e texto no mesmo arquivo, sem conta e sem internet. Feito no Brasil, gratuito e já disponível para Windows, macOS e Linux.',
+      en: 'Painting, vectors and text in one file, with no account and no internet. Made in Brazil, free, and out now for Windows, macOS and Linux.',
+    },
+    stack: [
+      'Rust',
+      'wgpu',
+      'Flutter',
+      'SQLite',
+      'Java',
+      'Spring Boot',
+      'PostgreSQL',
+      'Python',
+      'GitHub Actions',
+    ],
+    year: '2026',
+    private: true,
+    links: [{ label: 'Rabisco', href: 'https://rabiscostudio.netlify.app/' }],
+    color: '#35A7FF',
+    alt: {
+      pt: 'Ilustração: uma tela de pintura no palco, metade em pixels e metade em curvas vetoriais',
+      en: 'Illustration: a canvas on stage, half in pixels and half in vector curves',
+    },
+    plan: {
+      pt: 'Arquitetura: o aplicativo em Flutter leva um núcleo em Rust, que desenha na GPU e grava no formato .rbsc. Um servidor em Java cuida de conta e sincronização. A versão web ainda é plano. Contratos e portões de aprovação governam tudo.',
+      en: 'Architecture: the Flutter app carries a Rust core, which draws on the GPU and saves to the .rbsc format. A Java server handles accounts and sync. The web version is still a plan. Contracts and approval gates govern all of it.',
+    },
+  },
+  {
     id: 'juno',
     lead: true,
     active: true,
@@ -163,45 +204,6 @@ export const featured: Project[] = [
     plan: {
       pt: 'Arquitetura: o Sammy coordena agentes especialistas, skills e scripts. O trabalho vai do requisito à especificação, às tarefas e à verificação.',
       en: 'Architecture: Sammy coordinates specialist agents, skills and scripts. Work flows from requirement to specification, tasks and verification.',
-    },
-  },
-  {
-    id: 'rabisco',
-    active: true,
-    name: 'Rabisco',
-    title: {
-      pt: 'Pintura e formas no mesmo desenho',
-      en: 'Painting and shapes in one drawing',
-    },
-    kind: {
-      pt: 'Aplicativo de arte digital, em desenvolvimento',
-      en: 'Digital art app, in development',
-    },
-    line: {
-      pt: 'Um aplicativo de desenho feito no Brasil para competir com os grandes, a partir das queixas de quem já usa os grandes.',
-      en: 'A drawing app made in Brazil to compete with the big ones, starting from the complaints of people who already use them.',
-    },
-    stack: [
-      'Rust',
-      'wgpu',
-      'Flutter',
-      'SQLite',
-      'Java',
-      'Spring Boot',
-      'PostgreSQL',
-      'Python',
-      'GitHub Actions',
-    ],
-    year: '2026',
-    private: true,
-    color: '#35A7FF',
-    alt: {
-      pt: 'Ilustração: uma tela de pintura no palco, metade em pixels e metade em curvas vetoriais',
-      en: 'Illustration: a canvas on stage, half in pixels and half in vector curves',
-    },
-    plan: {
-      pt: 'Arquitetura: o aplicativo em Flutter leva um núcleo em Rust, que desenha na GPU e grava no formato .rbsc. Um servidor em Java cuida de conta e sincronização. A versão web ainda é plano. Contratos e portões de aprovação governam tudo.',
-      en: 'Architecture: the Flutter app carries a Rust core, which draws on the GPU and saves to the .rbsc format. A Java server handles accounts and sync. The web version is still a plan. Contracts and approval gates govern all of it.',
     },
   },
   {

@@ -256,7 +256,6 @@ export const walkthroughs: Record<string, Walkthrough> = {
   },
   rabisco: {
     role: x('Você quer ilustrar um cartaz.', 'You want to illustrate a poster.'),
-    unreleased: true,
     steps: [
       {
         tell: x(

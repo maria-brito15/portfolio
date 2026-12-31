@@ -123,8 +123,8 @@ export const faqs: Record<string, { ask: Text; answer: Text }[]> = {
     qa(
       x('Já posso baixar?', 'Can I download it?'),
       x(
-        'Ainda não. O aplicativo já está sendo programado, mas nenhuma versão foi lançada.',
-        'Not yet. The app is being coded, but no version has been released.',
+        'Sim. A versão 1.1 é gratuita e está em rabiscostudio.netlify.app, para Windows, macOS e Linux.',
+        'Yes. Version 1.1 is free and lives at rabiscostudio.netlify.app, for Windows, macOS and Linux.',
       ),
     ),
     qa(
@@ -135,10 +135,10 @@ export const faqs: Record<string, { ask: Text; answer: Text }[]> = {
       ),
     ),
     qa(
-      x('Vai funcionar sem internet?', 'Will it work offline?'),
+      x('Funciona sem internet?', 'Does it work offline?'),
       x(
-        'Sim, esse é o plano desde a primeira versão, que será para computador.',
-        'Yes, that is the plan from the first version, which will be for the computer.',
+        'Sim, o editor inteiro. Também não precisa de conta.',
+        'Yes, the whole editor. It does not need an account either.',
       ),
     ),
     qa(
@@ -152,7 +152,7 @@ export const faqs: Record<string, { ask: Text; answer: Text }[]> = {
       ),
     ),
     qa(
-      x('O código vai ser aberto?', 'Will it be open source?'),
+      x('O código é aberto?', 'Is it open source?'),
       x(
         'Não. O repositório é privado, e a licença é proprietária.',
         'No. The repository is private, and the licence is proprietary.',

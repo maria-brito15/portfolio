@@ -69,7 +69,7 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   for (const [path, words] of [
     ['/', 'WebTech Network'],
-    ['/en/about', 'system design'],
+    ['/en/about', 'climate change'],
     ['/projetos/juno', 'Ed25519'],
   ] as const)
     test(`${path} can be read`, async ({ page }) => {

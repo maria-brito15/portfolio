@@ -4,6 +4,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/maria-eduarda-p-brito-a18064358/',
   reading: 'https://hardcover.app/@dudapbrt',
   watching: 'https://letterboxd.com/dudapbrt/',
+  support: 'https://ko-fi.com/dudapbrt',
   /** One page each, made by `node scripts/resume.mjs`. */
   resume: { pt: '/curriculo-maria-eduarda-brito.pdf', en: '/resume-maria-eduarda-brito.pdf' },
 };

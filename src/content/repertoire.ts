@@ -169,11 +169,12 @@ export const repertoire: Group[] = [
         caseId: 'rabisco',
         active: true,
         line: {
-          pt: 'Pintura, formas e texto no mesmo desenho. Aplicativo em desenvolvimento, ainda sem lançamento.',
-          en: 'Painting, shapes and text in the same drawing. The app is in development, not released yet.',
+          pt: 'Pintura, formas e texto no mesmo desenho. Gratuito, para Windows, macOS e Linux.',
+          en: 'Painting, shapes and text in the same drawing. Free, for Windows, macOS and Linux.',
         },
         stack: ['Rust', 'Flutter', 'Java', 'Spring Boot', 'PostgreSQL', 'SQLite'],
         year: '2026',
+        live: 'https://rabiscostudio.netlify.app/',
       },
     ],
   },
@@ -303,6 +304,17 @@ export const repertoire: Group[] = [
     title: { pt: 'Ferramentas pequenas', en: 'Small tools' },
     color: '#8A5CFF',
     pieces: [
+      {
+        name: 'Ouvido',
+        line: {
+          pt: 'Descobre a música que está tocando no computador, sem usar o microfone.',
+          en: 'Names the song playing on your computer, without using the microphone.',
+        },
+        stack: ['Python', 'Qt', 'Gemini API'],
+        year: '2026',
+        repo: gh('ouvido'),
+        live: 'https://maria-brito15.github.io/ouvido/',
+      },
       {
         name: 'Expense Receipt',
         line: {

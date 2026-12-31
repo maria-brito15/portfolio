@@ -29,7 +29,7 @@ Duda Brito's portfolio, staged as a musical: the opening, the acts, the cast of 
 - Case studies with the decisions, diagrams and limits of each project
 - Project index with filters that live in the address
 - Side index of the acts, marking the one on screen
-- A pocket edition for upright phones (`src/sections/acts/pocket.css`): an act bar at the bottom, scenes and lists as decks swiped sideways, and a one-time note that the layout is different
+- A pocket edition for upright phones (`src/sections/acts/pocket.css`): an act bar at the bottom and scenes and lists as decks swiped sideways
 - Skill graph linked to the projects, with a list version
 - A shelf of what has been read, what is being read and what comes next
 - Validated contact form, through EmailJS or the visitor's email program
@@ -120,3 +120,5 @@ All rights reserved. The code is public to read, not to reuse. The fonts keep th
 ---
 
 Developed by [Maria Brito](https://dudabrito.netlify.app/)
+
+If this project helped you, [buy me a coffee on Ko-fi](https://ko-fi.com/dudapbrt) ☕

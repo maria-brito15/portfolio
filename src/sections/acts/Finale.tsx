@@ -215,6 +215,9 @@ export function Footer() {
             {t(copy.updated)} <time dateTime={lastUpdate}>{updatedOn(lastUpdate)}</time>
           </span>
         )}
+        <a href={profile.support} target="_blank" rel="noreferrer">
+          {t(copy.support)} ↗
+        </a>
       </p>
     </footer>
   );

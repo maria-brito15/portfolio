@@ -28,7 +28,7 @@ const pages = {
             [
               'Scrum Master, em dupla, de um dos projetos da rede: acompanho prazos, alinho a equipe e removo obstáculos.',
               'Desenvolvo uma metodologia de Spec-Driven Development (SDD) para uma equipe usar.',
-              'Trabalho na Juno, que transforma requisitos aprovados em protótipos clicáveis (Node.js, TypeScript, React, PostgreSQL).',
+              'Trabalho na Juno, que transforma requisitos aprovados em protótipos clicáveis (Node.js, React).',
               'Ministrei o workshop “Spec-Driven Development e Programação Agêntica”.',
             ],
           ],
@@ -46,8 +46,8 @@ const pages = {
             `Reciclaki: liderança técnica e gestão do projeto · ${link('https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app', 'ver no ar')}`,
             '2026',
             [
-              'Organizei e liderei um time de 7 estudantes e programei junto em uma plataforma de coleta seletiva para Belo Horizonte.',
-              'Mapa de pontos de coleta, recompensas, denúncias e painel público, com 4 perfis de acesso e testes automatizados.',
+              'Organizei e liderei um time de 7 estudantes e programei junto em uma plataforma de coleta seletiva para BH.',
+              'Mapa de pontos de coleta, recompensas, denúncias, painel público e 4 perfis de acesso.',
               'Next.js, TypeScript, MongoDB, Playwright. No ar com dados de demonstração.',
             ],
           ],
@@ -65,6 +65,13 @@ const pages = {
             [
               'Identifica materiais por foto com IA. A primeira versão foi finalista entre os melhores trabalhos da PUC Minas.',
               'Reescrevi o projeto em Next.js, TypeScript, PostgreSQL e Redis, com as decisões de arquitetura documentadas.',
+            ],
+          ],
+          [
+            `Rabisco: aplicativo de desenho para computador · ${link('https://rabiscostudio.netlify.app', 'baixar')}`,
+            '2026',
+            [
+              'Criei e lancei, para Windows, macOS e Linux, um editor gratuito que junta pintura, vetor e texto. Rust, Flutter.',
             ],
           ],
           [
@@ -92,7 +99,7 @@ const pages = {
       [
         'Destaques',
         `<ul><li>Duas vezes finalista entre os melhores trabalhos da PUC Minas, com EcoShop e Planoriza (2025–2026).</li>
-         <li>Ciberconsciente: coorganizei e ministrei palestra de segurança digital para 15 mulheres atendidas pelo Instituto Por Elas (2026).</li>
+         <li>Ciberconsciente: palestra de segurança digital para 15 mulheres atendidas pelo Instituto Por Elas (2026).</li>
          <li>Participante da Maratona SBC de Programação, ICPC Brasil (2025).</li></ul>`,
       ],
     ],
@@ -154,6 +161,13 @@ const pages = {
             [
               'Identifies materials from a photo with AI. The first version was a finalist among PUC Minas’ best projects.',
               'Rewrote it in Next.js, TypeScript, PostgreSQL and Redis, with the architecture decisions documented.',
+            ],
+          ],
+          [
+            `Rabisco: desktop drawing app · ${link('https://rabiscostudio.netlify.app/en/', 'download')}`,
+            '2026',
+            [
+              'Created and released, for Windows, macOS and Linux, a free editor joining painting, vectors and text. Rust, Flutter.',
             ],
           ],
           [
