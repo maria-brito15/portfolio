@@ -244,6 +244,7 @@ export const skillProjects: Record<string, string[]> = {
   ],
   Planoriza: ['HTML & CSS', 'JavaScript', 'Bootstrap', 'Figma'],
   XAVi: ['Java', 'JUnit'],
+  'CS Atlas': ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'GitHub Actions'],
   'Genshin Orchestra Watcher': ['Python', 'Beautiful Soup', 'pytest', 'GitHub Actions'],
   'Products API': ['Node.js', 'Express', 'TypeScript', 'JWT', 'BCrypt', 'HTML & CSS'],
   'Binary To-Do': ['Java', 'JavaScript', 'HTML & CSS'],

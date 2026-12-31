@@ -58,8 +58,8 @@ export const hire = {
       {
         title: { pt: 'anos de experiência', en: 'years of experience' },
         text: {
-          pt: 'Sou estudante de Engenharia de Software e procuro estágio. Ainda falta muito para eu ser arquiteta.',
-          en: 'I am a Software Engineering student looking for an internship. I am still far from being an architect.',
+          pt: 'Sou estudante de Engenharia de Software e procuro estágio. Já liderei um time na faculdade, mas ainda não em uma empresa.',
+          en: 'I am a Software Engineering student looking for an internship. I have led a team at university, but not yet at a company.',
         },
       },
       {
@@ -83,8 +83,8 @@ export const hire = {
   },
   want: { pt: 'O que eu procuro', en: 'What I am looking for' },
   terms: {
-    pt: 'Um estágio em Engenharia de Software para aprender a projetar sistemas fazendo isso de verdade. Remoto, ou híbrido e presencial em Belo Horizonte. Posso começar já.',
-    en: 'A Software Engineering internship where I can learn to design systems by actually doing it. Remote, or hybrid and on-site in Belo Horizonte. I can start right away.',
+    pt: 'Um estágio em software, produto ou projetos, para aprender a construir e a conduzir fazendo isso de verdade. Se tiver impacto social ou ambiental, melhor ainda. Remoto, ou híbrido e presencial em Belo Horizonte. Posso começar já.',
+    en: 'An internship in software, product or projects, where I can learn to build and to lead by actually doing it. Even better if it has social or environmental impact. Remote, or hybrid and on-site in Belo Horizonte. I can start right away.',
   },
   more: {
     ask: { pt: 'Quer me conhecer melhor?', en: 'Want to know more about me?' },

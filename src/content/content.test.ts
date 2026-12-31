@@ -40,6 +40,7 @@ const projectSchema = z.strictObject({
   year,
   repo: https.optional(),
   private: z.boolean().optional(),
+  lead: z.boolean().optional(),
   active: z.boolean().optional(),
   links: z.array(z.strictObject({ label: words, href: https })).optional(),
   color,

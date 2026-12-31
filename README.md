@@ -24,7 +24,7 @@ Portfólio da Duda Brito, montado como um musical: a abertura, os atos, o elenco
 
 ## Funcionalidades
 
-- Abertura em partículas, com referências a nove musicais e botão para pular
+- Abertura em partículas, com referências a dois musicais e botão para pular
 - Português e inglês, com endereços próprios em cada idioma
 - Estudos de caso com decisões, diagramas e limites de cada projeto
 - Índice de projetos com filtros que ficam no endereço
@@ -71,14 +71,15 @@ Sem as chaves do EmailJS, o formulário abre o programa de e-mail com a mensagem
 
 ### Scripts
 
-| Comando           | O que faz                                                                  |
-| ----------------- | -------------------------------------------------------------------------- |
-| `npm run verify`  | Tipos, lint, formatação, testes, build e limite de JavaScript              |
-| `npm run e2e`     | Testes no navegador, acessibilidade e comparação visual em quatro larguras |
-| `npm run sync`    | Lê os repositórios e atualiza números, datas e links fora do ar            |
-| `npm run stats`   | Atualiza os números do GitHub mostrados em Bastidores (Ato III)            |
-| `npm run draft`   | O Claude escreve rascunhos para os projetos que mudaram                    |
-| `npm run approve` | Mostra cada rascunho, antes e depois, para aceitar ou descartar            |
+| Comando                   | O que faz                                                                  |
+| ------------------------- | -------------------------------------------------------------------------- |
+| `npm run verify`          | Tipos, lint, formatação, testes, build e limite de JavaScript              |
+| `npm run e2e`             | Testes no navegador, acessibilidade e comparação visual em quatro larguras |
+| `npm run sync`            | Lê os repositórios e atualiza números, datas e links fora do ar            |
+| `npm run stats`           | Atualiza os números do GitHub mostrados em Bastidores (Ato III)            |
+| `npm run draft`           | O Claude escreve rascunhos para os projetos que mudaram                    |
+| `npm run approve`         | Mostra cada rascunho, antes e depois, para aceitar ou descartar            |
+| `node scripts/resume.mjs` | Gera o currículo em PDF, em português e inglês                             |
 
 ## Estrutura do projeto
 

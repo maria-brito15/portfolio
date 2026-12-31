@@ -12,6 +12,8 @@ export interface Project {
   /** Public repository; absent when the project is private. */
   repo?: string;
   private?: boolean;
+  /** Shown on the home page */
+  lead?: boolean;
   /** Being worked on right now */
   active?: boolean;
   /** Live sites */
@@ -25,7 +27,91 @@ export interface Project {
 /** Act III, most relevant first. Facts come from the previous portfolio's content files. `kind` and `line` are condensed from them. */
 export const featured: Project[] = [
   {
+    id: 'reciclaki',
+    lead: true,
+    name: 'Reciclaki',
+    kind: { pt: 'Coleta seletiva com recompensas', en: 'Recycling with rewards' },
+    line: {
+      pt: 'Mapa de pontos de coleta, descarte que vira pontos, denúncias e painel de transparência para Belo Horizonte. Projeto em equipe.',
+      en: 'A map of drop-off points, recycling that earns rewards, citizen reports and a transparency panel for Belo Horizonte. Team project.',
+    },
+    stack: ['Next.js', 'TypeScript', 'MongoDB', 'RESTHeart', 'Zod', 'Playwright'],
+    year: '2026',
+    links: [{ label: 'Reciclaki', href: 'https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app' }],
+    color: '#FF8A1F',
+    alt: {
+      pt: 'Tela do Reciclaki em um palco com luz laranja',
+      en: 'Reciclaki screenshot on a stage in orange light',
+    },
+    plan: {
+      pt: 'Arquitetura: páginas e rotas de API em Next.js, com validação Zod, passam pelos serviços e chegam ao MongoDB por meio do RESTHeart.',
+      en: 'Architecture: Next.js pages and API routes with Zod validation go through services to MongoDB via RESTHeart.',
+    },
+  },
+  {
+    id: 'recolhe',
+    lead: true,
+    name: 'ReColhe',
+    kind: { pt: 'Excedentes de comida viram refeição', en: 'Surplus food becomes a meal' },
+    line: {
+      pt: 'Quando sobra comida boa, avisa até três instituições próximas por vez e mostra o impacto de cada doação.',
+      en: 'When good food is left over, it invites up to three nearby institutions at a time and shows the impact of every donation.',
+    },
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Gemini API', 'Leaflet'],
+    year: '2026',
+    repo: 'https://github.com/maria-brito15/recolhe',
+    color: '#1FE08A',
+    alt: {
+      pt: 'Ilustração: um mapa com rotas que saem de um mercado e chegam a três cozinhas',
+      en: 'Illustration: a map with routes leaving a market and reaching three kitchens',
+    },
+    plan: {
+      pt: 'Arquitetura: o excedente entra, a busca por raio encontra instituições, a fila ponderada envia até três convites de duas horas e a coleta gera o relatório de impacto.',
+      en: 'Architecture: surplus comes in, a radius search finds institutions, a weighted queue sends up to three two-hour invites, and the pickup produces the impact report.',
+    },
+  },
+  {
+    id: 'ecoshop',
+    lead: true,
+    active: true,
+    name: 'EcoShop',
+    title: {
+      pt: 'Catálogo sustentável com scanner de IA',
+      en: 'Sustainable catalog with an AI scanner',
+    },
+    kind: {
+      pt: 'Catálogo sustentável e scanner de materiais com IA',
+      en: 'Sustainable catalog and AI material scanner',
+    },
+    line: {
+      pt: 'Um catálogo de produtos sustentáveis com um scanner: você fotografa um material e descobre o que ele é.',
+      en: 'A catalog of sustainable products with a scanner: photograph a material and find out what it is.',
+    },
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'PostgreSQL',
+      'Prisma',
+      'Redis',
+      'Azure Custom Vision',
+      'Gemini API',
+    ],
+    year: '2025–2026',
+    repo: 'https://github.com/maria-brito15/ecoshop-nextjs',
+    color: '#1FE08A',
+    alt: {
+      pt: 'Tela do EcoShop em um palco com luz verde',
+      en: 'EcoShop screenshot on a stage in green light',
+    },
+    plan: {
+      pt: 'Arquitetura: o cliente fala com o Next.js, que usa Redis, Prisma com PostgreSQL, Azure Custom Vision e Gemini.',
+      en: 'Architecture: the client talks to Next.js, which uses Redis, Prisma with PostgreSQL, Azure Custom Vision and Gemini.',
+    },
+  },
+  {
     id: 'juno',
+    lead: true,
     active: true,
     name: 'Juno',
     kind: {
@@ -47,6 +133,36 @@ export const featured: Project[] = [
     plan: {
       pt: 'Arquitetura: requisitos aprovados e referências travadas entram em um núcleo puro, usado por uma conversa no terminal ou no navegador, com executores local e hospedado, Workspace em PostgreSQL, verificação visual e decisão humana assinada.',
       en: 'Architecture: approved requirements and locked references feed a pure core, used through a conversation in the terminal or the browser, with local and hosted runners, a PostgreSQL workspace, visual checks and a signed human decision.',
+    },
+  },
+  {
+    id: 'sammy',
+    lead: true,
+    active: true,
+    name: 'Sammy',
+    title: {
+      pt: 'Engenharia com specs para o Claude Code',
+      en: 'Spec-driven engineering for Claude Code',
+    },
+    kind: {
+      pt: 'Engenharia orientada a especificação para o Claude Code',
+      en: 'Spec-driven engineering for Claude Code',
+    },
+    line: {
+      pt: 'Você conversa com um agente só, e ele chama os especialistas certos. As decisões importantes esperam pela sua aprovação.',
+      en: 'You talk to a single agent, and it brings in the right specialists. The important decisions wait for your approval.',
+    },
+    stack: ['Claude Code', 'Python', 'Spec-Driven Development', 'GitHub Issues'],
+    year: '2026',
+    private: true,
+    color: '#FFC045',
+    alt: {
+      pt: 'Ilustração: um regente no centro ligado a um arco de agentes especialistas',
+      en: 'Illustration: a conductor at the centre, connected to an arc of specialist agents',
+    },
+    plan: {
+      pt: 'Arquitetura: o Sammy coordena agentes especialistas, skills e scripts. O trabalho vai do requisito à especificação, às tarefas e à verificação.',
+      en: 'Architecture: Sammy coordinates specialist agents, skills and scripts. Work flows from requirement to specification, tasks and verification.',
     },
   },
   {
@@ -86,115 +202,6 @@ export const featured: Project[] = [
     plan: {
       pt: 'Arquitetura: o aplicativo em Flutter leva um núcleo em Rust, que desenha na GPU e grava no formato .rbsc. Um servidor em Java cuida de conta e sincronização. A versão web ainda é plano. Contratos e portões de aprovação governam tudo.',
       en: 'Architecture: the Flutter app carries a Rust core, which draws on the GPU and saves to the .rbsc format. A Java server handles accounts and sync. The web version is still a plan. Contracts and approval gates govern all of it.',
-    },
-  },
-  {
-    id: 'ecoshop',
-    active: true,
-    name: 'EcoShop',
-    title: {
-      pt: 'Catálogo sustentável com scanner de IA',
-      en: 'Sustainable catalog with an AI scanner',
-    },
-    kind: {
-      pt: 'Catálogo sustentável e scanner de materiais com IA',
-      en: 'Sustainable catalog and AI material scanner',
-    },
-    line: {
-      pt: 'Um catálogo de produtos sustentáveis com um scanner: você fotografa um material e descobre o que ele é.',
-      en: 'A catalog of sustainable products with a scanner: photograph a material and find out what it is.',
-    },
-    stack: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'PostgreSQL',
-      'Prisma',
-      'Redis',
-      'Azure Custom Vision',
-      'Gemini API',
-    ],
-    year: '2025–2026',
-    repo: 'https://github.com/maria-brito15/ecoshop-nextjs',
-    color: '#1FE08A',
-    alt: {
-      pt: 'Tela do EcoShop em um palco com luz verde',
-      en: 'EcoShop screenshot on a stage in green light',
-    },
-    plan: {
-      pt: 'Arquitetura: o cliente fala com o Next.js, que usa Redis, Prisma com PostgreSQL, Azure Custom Vision e Gemini.',
-      en: 'Architecture: the client talks to Next.js, which uses Redis, Prisma with PostgreSQL, Azure Custom Vision and Gemini.',
-    },
-  },
-  {
-    id: 'sammy',
-    active: true,
-    name: 'Sammy',
-    title: {
-      pt: 'Engenharia com specs para o Claude Code',
-      en: 'Spec-driven engineering for Claude Code',
-    },
-    kind: {
-      pt: 'Engenharia orientada a especificação para o Claude Code',
-      en: 'Spec-driven engineering for Claude Code',
-    },
-    line: {
-      pt: 'Você conversa com um agente só, e ele chama os especialistas certos. As decisões importantes esperam pela sua aprovação.',
-      en: 'You talk to a single agent, and it brings in the right specialists. The important decisions wait for your approval.',
-    },
-    stack: ['Claude Code', 'Python', 'Spec-Driven Development', 'GitHub Issues'],
-    year: '2026',
-    private: true,
-    color: '#FFC045',
-    alt: {
-      pt: 'Ilustração: um regente no centro ligado a um arco de agentes especialistas',
-      en: 'Illustration: a conductor at the centre, connected to an arc of specialist agents',
-    },
-    plan: {
-      pt: 'Arquitetura: o Sammy coordena agentes especialistas, skills e scripts. O trabalho vai do requisito à especificação, às tarefas e à verificação.',
-      en: 'Architecture: Sammy coordinates specialist agents, skills and scripts. Work flows from requirement to specification, tasks and verification.',
-    },
-  },
-  {
-    id: 'reciclaki',
-    name: 'Reciclaki',
-    kind: { pt: 'Coleta seletiva com recompensas', en: 'Recycling with rewards' },
-    line: {
-      pt: 'Mapa de pontos de coleta, descarte que vira pontos, denúncias e painel de transparência para Belo Horizonte. Projeto em equipe.',
-      en: 'A map of drop-off points, recycling that earns rewards, citizen reports and a transparency panel for Belo Horizonte. Team project.',
-    },
-    stack: ['Next.js', 'TypeScript', 'MongoDB', 'RESTHeart', 'Zod', 'Playwright'],
-    year: '2026',
-    links: [{ label: 'Reciclaki', href: 'https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app' }],
-    color: '#FF8A1F',
-    alt: {
-      pt: 'Tela do Reciclaki em um palco com luz laranja',
-      en: 'Reciclaki screenshot on a stage in orange light',
-    },
-    plan: {
-      pt: 'Arquitetura: páginas e rotas de API em Next.js, com validação Zod, passam pelos serviços e chegam ao MongoDB por meio do RESTHeart.',
-      en: 'Architecture: Next.js pages and API routes with Zod validation go through services to MongoDB via RESTHeart.',
-    },
-  },
-  {
-    id: 'recolhe',
-    name: 'ReColhe',
-    kind: { pt: 'Excedentes de comida viram refeição', en: 'Surplus food becomes a meal' },
-    line: {
-      pt: 'Quando sobra comida boa, avisa até três instituições próximas por vez e mostra o impacto de cada doação.',
-      en: 'When good food is left over, it invites up to three nearby institutions at a time and shows the impact of every donation.',
-    },
-    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Gemini API', 'Leaflet'],
-    year: '2026',
-    repo: 'https://github.com/maria-brito15/recolhe',
-    color: '#1FE08A',
-    alt: {
-      pt: 'Ilustração: um mapa com rotas que saem de um mercado e chegam a três cozinhas',
-      en: 'Illustration: a map with routes leaving a market and reaching three kitchens',
-    },
-    plan: {
-      pt: 'Arquitetura: o excedente entra, a busca por raio encontra instituições, a fila ponderada envia até três convites de duas horas e a coleta gera o relatório de impacto.',
-      en: 'Architecture: surplus comes in, a radius search finds institutions, a weighted queue sends up to three two-hour invites, and the pickup produces the impact report.',
     },
   },
   {

@@ -1,7 +1,6 @@
 import type { Show } from '../canvas/gpgpu/tableaux';
 import type { Text } from '../lib/i18n';
 import { PROJECT_COUNT } from './repertoire';
-import facts from './facts.json';
 
 /** Small print under each act's tableau. Original wording; no lyrics are quoted. */
 export const nods: Record<Show, { title: string; line: Text }> = {
@@ -53,6 +52,33 @@ export const focus = {
   see: { pt: 'Veja em', en: 'See it in' },
   topics: [
     {
+      title: { pt: 'Gestão de projetos e pessoas', en: 'Project & people management' },
+      color: '#1FE08A',
+      text: {
+        pt: 'O que mais me interessa hoje: transformar um objetivo em plano e em um time que sabe qual é o próximo passo.',
+        en: 'What interests me most right now: turning a goal into a plan, and into a team that knows what comes next.',
+      },
+      proof: { id: 'reciclaki', name: 'Reciclaki' },
+    },
+    {
+      title: { pt: 'IA a favor da vida', en: 'AI in favour of life' },
+      color: '#35A7FF',
+      text: {
+        pt: 'IA para cuidar do meio ambiente e das pessoas. Ela deve devolver tempo de vida, não criar mais trabalho.',
+        en: 'AI that looks after the environment and people. It should give us time to live, not more work to do.',
+      },
+      proof: { id: 'recolhe', name: 'ReColhe' },
+    },
+    {
+      title: { pt: 'Engenharia aumentada por IA', en: 'AI-augmented engineering' },
+      color: '#8A5CFF',
+      text: {
+        pt: 'Agentes que partem de uma spec aprovada, com verificações e uma pessoa na decisão.',
+        en: 'Agents that start from an approved spec, with checks along the way and a person making the call.',
+      },
+      proof: { id: 'sammy', name: 'Sammy' },
+    },
+    {
       title: { pt: 'Arquitetura de sistemas', en: 'System architecture' },
       color: '#FF4F9E',
       text: {
@@ -60,33 +86,6 @@ export const focus = {
         en: 'Drawing the boundaries first: a pure core, adapters at the edges, and every trade-off in writing.',
       },
       proof: { id: 'juno', name: 'Juno' },
-    },
-    {
-      title: { pt: 'System design', en: 'System design' },
-      color: '#35A7FF',
-      text: {
-        pt: 'Como as peças se comportam no uso real: cache, filas, limites e o que acontece quando uma delas falha.',
-        en: 'How the pieces behave in real use: caches, queues, limits, and what happens when one of them fails.',
-      },
-      proof: { id: 'ecoshop', name: 'EcoShop' },
-    },
-    {
-      title: { pt: 'Engenharia aumentada por IA', en: 'AI-augmented engineering' },
-      color: '#8A5CFF',
-      text: {
-        pt: 'O assunto que mais me pega: agentes que partem de uma spec aprovada, com verificações e uma pessoa na decisão.',
-        en: 'The one I am most into: agents that start from an approved spec, with checks along the way and a person making the call.',
-      },
-      proof: { id: 'sammy', name: 'Sammy' },
-    },
-    {
-      title: { pt: 'Gestão de pessoas e projetos', en: 'People & project management' },
-      color: '#1FE08A',
-      text: {
-        pt: 'Transformar um objetivo em backlog, plano e um time que sabe qual é o próximo passo.',
-        en: 'Turning a goal into a backlog, a plan and a team that knows what comes next.',
-      },
-      proof: { id: 'reciclaki', name: 'Reciclaki' },
     },
   ],
 };
@@ -154,12 +153,12 @@ export const manifesto = {
   label: { pt: 'Ato I / Manifesto', en: 'Act I / Manifesto' },
   /** `*word*` is set in the italic accent. */
   statement: {
-    pt: 'Eu transformo *especificações* em sistemas que se sustentam no mundo real.',
-    en: 'I turn *specifications* into systems that hold up in the real world.',
+    pt: 'Tecnologia deve servir à *vida*, e não o contrário.',
+    en: 'Technology should serve *life*, not the other way around.',
   },
   body: {
-    pt: 'Curso Engenharia de Software na PUC Minas e o que mais me interessa é arquitetura, system design e engenharia aumentada por IA, além das pessoas e dos projetos em volta. Escrevo a especificação primeiro, para que cada decisão tenha um motivo e cada requisito possa ser seguido até o código.',
-    en: 'I study Software Engineering at PUC Minas and care most about system architecture, system design and AI-augmented engineering, and about the people and projects around them. I write the spec first, so every decision has a reason and every requirement can be followed into the code.',
+    pt: 'Curso Engenharia de Software na PUC Minas e ainda estou descobrindo do que mais gosto. Hoje é gestão de projetos e pessoas, e IA a favor do ser humano e do meio ambiente: trabalhar para viver, não viver para trabalhar. Escrevo a especificação primeiro, a IA ajuda a construir, e as decisões e a responsabilidade são minhas.',
+    en: 'I study Software Engineering at PUC Minas and I am still finding out what I like most. Right now it is managing projects and people, and AI in favour of human beings and the environment: work to live, not live to work. I write the spec first, AI helps me build, and the decisions and the responsibility are mine.',
   },
   // TODO(duda): "years coding" was in the brief, but the old content has no start date for it.
   stats: [
@@ -168,12 +167,12 @@ export const manifesto = {
       label: { pt: 'projetos no repertório', en: 'projects in the repertoire' },
     },
     {
-      value: facts.values.junoEngineTests,
-      label: { pt: 'testes do motor passando na Juno', en: 'engine tests passing on Juno' },
+      value: 7,
+      label: { pt: 'pessoas no time que liderei', en: 'people on the team I led' },
     },
     {
-      value: facts.values.junoApiTests,
-      label: { pt: 'testes de API passando na Juno', en: 'API tests passing on Juno' },
+      value: 3,
+      label: { pt: 'negócios com site meu no ar', en: 'businesses with a live site of mine' },
     },
   ],
 };
@@ -270,8 +269,8 @@ export const work = {
     en: 'The leading *roles*.',
   },
   note: {
-    pt: 'Cada projeto nasceu de um problema de verdade. Os papéis principais são só os projetos em desenvolvimento ativo, aqueles em que estou trabalhando agora. Todos os outros já estão em cartaz, e vale muito a pena dar uma olhada neles.',
-    en: 'Every project started from a real problem. The leading roles are only the projects in active development: the ones I am working on right now. Every other project is already on the bill, and well worth a look.',
+    pt: 'Cada projeto nasceu de um problema de verdade. Os papéis principais começam pelos que cuidam de gente e do meio ambiente, e seguem com os que mudam o jeito de construir software. Todos os outros também estão em cartaz.',
+    en: 'Every project started from a real problem. The leading roles start with the ones that look after people and the environment, followed by the ones that change how software gets built. All the others are on the bill too.',
   },
   others: { pt: 'Ver os outros {n}', en: 'See the other {n}' },
   blueprint: { pt: 'Ver planta', en: 'See blueprint' },

@@ -139,11 +139,9 @@ export function About() {
             <Link to="/#contact" className="about__cta">
               {t(copy.contact)}
             </Link>
-            {profile.resume && (
-              <a href={profile.resume} download className="about__link">
-                {t(copy.resume)} ↓
-              </a>
-            )}
+            <a href={t(profile.resume)} download className="about__link">
+              {t(copy.resume)} ↓
+            </a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="about__link">
               LinkedIn ↗
             </a>

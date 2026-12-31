@@ -19,8 +19,8 @@ import { ActHeading } from './ActHeading';
 
 const src = (id: string) => `/images/work/${id}.webp`;
 
-/** The home page shows the projects in active development; the others are on /projects. */
-const leads = featured.filter(({ active }) => active);
+/** The home page shows the leading projects, purpose first; the others are on /projects. */
+const leads = featured.filter(({ lead }) => lead);
 
 function Card({ project, index }: { project: Project; index: number }) {
   const [plan, setPlan] = useState(false);
@@ -274,8 +274,6 @@ export function Work() {
         <div ref={track} className="work__track">
           <ActHeading id="work-title" label={t(work.label)} title={t(work.title)} show="showman">
             <div className="work__note">
-              {/* The same badge every card below carries, so the two read as one statement. */}
-              <Active />
               <p>{t(work.note)}</p>
               <Link to={routes.projects} className="work__link">
                 {t(work.others).replace('{n}', String(PROJECT_COUNT - leads.length))} →

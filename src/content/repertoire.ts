@@ -29,62 +29,10 @@ const gh = (name: string) => `https://github.com/maria-brito15/${name}`;
  */
 export const repertoire: Group[] = [
   {
-    id: 'ai',
-    title: { pt: 'IA e método de engenharia', en: 'AI & engineering method' },
-    color: '#FF4F9E',
-    pieces: [
-      {
-        name: 'Juno',
-        caseId: 'juno',
-        active: true,
-        line: {
-          pt: 'Framework de prototipação com agentes e fidelidade ao sistema.',
-          en: 'Agentic prototyping framework with system fidelity.',
-        },
-        stack: ['TypeScript', 'Node.js', 'React', 'PostgreSQL', 'Docker'],
-        year: '2026',
-      },
-      {
-        name: 'Sammy',
-        caseId: 'sammy',
-        active: true,
-        line: {
-          pt: 'Framework orientado a especificação para o Claude Code.',
-          en: 'Spec-driven engineering framework for Claude Code.',
-        },
-        stack: ['Claude Code', 'Python'],
-        year: '2026',
-      },
-      {
-        name: 'Rabisco',
-        caseId: 'rabisco',
-        active: true,
-        line: {
-          pt: 'Pintura, formas e texto no mesmo desenho. Aplicativo em desenvolvimento, ainda sem lançamento.',
-          en: 'Painting, shapes and text in the same drawing. The app is in development, not released yet.',
-        },
-        stack: ['Rust', 'Flutter', 'Java', 'Spring Boot', 'PostgreSQL', 'SQLite'],
-        year: '2026',
-      },
-    ],
-  },
-  {
     id: 'platforms',
     title: { pt: 'Plataformas full-stack', en: 'Full-stack platforms' },
     color: '#1FE08A',
     pieces: [
-      {
-        name: 'EcoShop',
-        caseId: 'ecoshop',
-        active: true,
-        line: {
-          pt: 'Catálogo sustentável com identificação de materiais por IA. Finalista na PUC Minas.',
-          en: 'Sustainable catalog with AI material identification. PUC Minas finalist.',
-        },
-        stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis'],
-        year: '2025',
-        repo: gh('ecoshop-nextjs'),
-      },
       {
         name: 'Reciclaki',
         caseId: 'reciclaki',
@@ -106,6 +54,28 @@ export const repertoire: Group[] = [
         stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Gemini API'],
         year: '2026',
         repo: gh('recolhe'),
+      },
+      {
+        name: 'EcoShop',
+        caseId: 'ecoshop',
+        active: true,
+        line: {
+          pt: 'Catálogo sustentável com identificação de materiais por IA. Finalista na PUC Minas.',
+          en: 'Sustainable catalog with AI material identification. PUC Minas finalist.',
+        },
+        stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis'],
+        year: '2025',
+        repo: gh('ecoshop-nextjs'),
+      },
+      {
+        name: 'CS Atlas',
+        line: {
+          pt: 'Partidas, times e rankings do Counter-Strike competitivo. Roda só localmente, até a licença dos dados ser resolvida.',
+          en: 'Matches, teams and rankings of competitive Counter-Strike. Local only, until the data licence is settled.',
+        },
+        stack: ['Next.js', 'TypeScript', 'PostgreSQL'],
+        year: '2026',
+        repo: gh('cs-atlas'),
       },
       {
         name: 'Car Rental',
@@ -164,6 +134,46 @@ export const repertoire: Group[] = [
         },
         stack: ['Java', 'Spring Boot', 'React', 'PostgreSQL'],
         year: '2025',
+      },
+    ],
+  },
+  {
+    id: 'ai',
+    title: { pt: 'IA e método de engenharia', en: 'AI & engineering method' },
+    color: '#FF4F9E',
+    pieces: [
+      {
+        name: 'Juno',
+        caseId: 'juno',
+        active: true,
+        line: {
+          pt: 'Framework de prototipação com agentes e fidelidade ao sistema.',
+          en: 'Agentic prototyping framework with system fidelity.',
+        },
+        stack: ['TypeScript', 'Node.js', 'React', 'PostgreSQL', 'Docker'],
+        year: '2026',
+      },
+      {
+        name: 'Sammy',
+        caseId: 'sammy',
+        active: true,
+        line: {
+          pt: 'Framework orientado a especificação para o Claude Code.',
+          en: 'Spec-driven engineering framework for Claude Code.',
+        },
+        stack: ['Claude Code', 'Python'],
+        year: '2026',
+      },
+      {
+        name: 'Rabisco',
+        caseId: 'rabisco',
+        active: true,
+        line: {
+          pt: 'Pintura, formas e texto no mesmo desenho. Aplicativo em desenvolvimento, ainda sem lançamento.',
+          en: 'Painting, shapes and text in the same drawing. The app is in development, not released yet.',
+        },
+        stack: ['Rust', 'Flutter', 'Java', 'Spring Boot', 'PostgreSQL', 'SQLite'],
+        year: '2026',
       },
     ],
   },

@@ -170,7 +170,7 @@ export function Finale() {
               { label: 'GitHub', href: profile.github },
               { label: 'LinkedIn', href: profile.linkedin },
 
-              ...(profile.resume ? [{ label: t(copy.resume), href: profile.resume }] : []),
+              { label: t(copy.resume), href: t(profile.resume) },
             ].map(({ label, href }) => (
               <li key={label}>
                 <Magnetic>

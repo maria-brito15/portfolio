@@ -9,7 +9,7 @@ export const heroBeats = { count: 1.2, assemble: 0.6, solid: 0.2 } as const;
  * last line comes in, `beat` the tempo of
  * the musical number, both in seconds. The running order lives in number.ts.
  */
-export const opening = { greeting: 5, last: 1.4, beat: 0.45 } as const;
+export const opening = { greeting: 2.4, last: 0.7, beat: 0.45 } as const;
 
 export const ease = { assemble: 'assemble', reveal: 'reveal', snap: 'snap' } as const;
 

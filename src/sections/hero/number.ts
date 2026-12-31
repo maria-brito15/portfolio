@@ -9,18 +9,11 @@ interface Scene {
   beats: number;
 }
 
-/** The running order: one tableau per favourite show, closing on "Wicked". */
+/** The running order: the two favourites only, so the name is on stage within seconds. */
 export const scenes: Scene[] = [
   { id: formation.company, show: 'Hamilton', beats: 2 },
-  { id: formation.heathers, show: 'Heathers', beats: 2 },
-  { id: formation.epic, show: 'EPIC: The Musical', beats: 2 },
-  { id: formation.showman, show: 'The Greatest Showman', beats: 2 },
-  { id: formation.mamma, show: 'Mamma Mia!', beats: 2 },
-  { id: formation.lalaland, show: 'La La Land', beats: 2 },
-  { id: formation.woods, show: 'Into the Woods', beats: 2 },
-  { id: formation.blonde, show: 'Legally Blonde', beats: 2 },
   { id: formation.clockwork, show: 'Wicked', beats: 2 },
-  { id: formation.ascent, show: 'Wicked', beats: 3 },
+  { id: formation.ascent, show: 'Wicked', beats: 2 },
 ];
 
 /** Plays the scenes back to back, each change starting on the downbeat. Returns the end time. */

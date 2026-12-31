@@ -2,12 +2,12 @@ import { useEffect } from 'react';
 import { t } from './i18n';
 
 const SITE = t({
-  pt: 'Duda Brito · Engenharia de software, sistemas e IA',
-  en: 'Duda Brito · Software engineering, systems and AI',
+  pt: 'Duda Brito · Software, gestão e IA com propósito',
+  en: 'Duda Brito · Software, management and AI for good',
 });
 const ABOUT = t({
-  pt: 'Maria Eduarda Brito, estudante de Engenharia de Software na PUC Minas. Arquitetura de software, sistemas full-stack e engenharia com IA guiada por especificação.',
-  en: 'Maria Eduarda Brito, Software Engineering student at PUC Minas. Software architecture, full-stack systems and AI-augmented, spec-driven engineering.',
+  pt: 'Maria Eduarda Brito, estudante de Engenharia de Software na PUC Minas. Gestão de projetos, sistemas full-stack e IA a favor das pessoas e do meio ambiente.',
+  en: 'Maria Eduarda Brito, Software Engineering student at PUC Minas. Project management, full-stack systems and AI in favour of people and the environment.',
 });
 
 export function useTitle(name?: string, description = ABOUT) {

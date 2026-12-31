@@ -5,9 +5,9 @@ const same = (text: string): Text => ({ pt: text, en: text });
 export const heroCopy = {
   lines: ['Duda', 'Brito'],
   subtitle: [
-    { pt: 'Arquitetura e design de sistemas', en: 'System Architecture & Design' },
-    { pt: 'Engenharia aumentada por IA', en: 'AI-Augmented Engineering' },
-    { pt: 'Gestão de pessoas e projetos', en: 'People & Project Management' },
+    { pt: 'Gestão de projetos e pessoas', en: 'Project & People Management' },
+    { pt: 'IA a favor da vida e do planeta', en: 'AI for People & the Planet' },
+    { pt: 'Engenharia de software', en: 'Software Engineering' },
   ],
   /** `*word*` is set in the italic accent. */
   tagline: { pt: 'Movida a *café* e arte.', en: 'Fueled by *coffee* and art.' },
@@ -23,7 +23,7 @@ export const heroCopy = {
       pt: 'Antes de tudo: eu amo *musicais*, e este site é inspirado neles.',
       en: 'Before anything else: I’m a *musical lover*, and this site is based on that.',
     },
-    { pt: 'Estes são alguns dos meus favoritos.', en: 'These are some of my favourites.' },
+    { pt: 'Estes são os meus favoritos.', en: 'These are my favourites.' },
   ],
   skip: { pt: 'Pular abertura', en: 'Skip intro' },
   hiring: { pt: 'Estou recrutando', en: 'I’m hiring' },

@@ -97,7 +97,7 @@ for (const lang of ['pt', 'en']) {
   const say = (pt, en) => (lang === 'pt' ? pt : en);
   await shot(
     `${lang}-home`,
-    `<h1>Duda<br>Brito</h1><p>${say('Arquitetura de sistemas e engenharia com IA', 'System architecture and AI-augmented engineering')}</p>`,
+    `<h1>Duda<br>Brito</h1><p>${say('Software, gestão e IA com propósito', 'Software, management and AI for good')}</p>`,
   );
   await shot(
     `${lang}-projects`,

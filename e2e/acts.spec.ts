@@ -22,7 +22,7 @@ const isPhone = () => test.info().project.name === 'mobile';
 test('every act is there, in order, with no sideways scroll', async ({ page }) => {
   await open(page);
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-    /I turn specifications/,
+    /Technology should serve life/,
     /Things I love learning about/,
     /From spec to system, and again/,
     /The leading roles/,
@@ -47,7 +47,7 @@ test('every act is there, in order, with no sideways scroll', async ({ page }) =
 test('stats count up to the real numbers', async ({ page }) => {
   await open(page);
   await page.locator('.manifesto__stats').scrollIntoViewIfNeeded();
-  await expect(page.locator('.manifesto__value')).toHaveText(['34', '547', '373']);
+  await expect(page.locator('.manifesto__value')).toHaveText(['35', '7', '3']);
 });
 
 test('a book opens its synopsis', async ({ page }) => {
@@ -110,7 +110,7 @@ test('tabbing through the projects brings each one into view', async ({ page }) 
 test('the data structures of the skills answer when asked', async ({ page }) => {
   await open(page);
   const lab = page.locator('.skills');
-  await expect(page.locator('[data-planet]')).toHaveCount(33);
+  await expect(page.locator('[data-planet]')).toHaveCount(34);
   await lab.getByRole('combobox').selectOption('SafeDoor');
   await expect(page.locator('.sun__kin')).toContainText('Memory Game');
   await lab.getByRole('button', { name: 'Arduino', exact: true }).click();

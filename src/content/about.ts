@@ -7,13 +7,13 @@ export const about = {
     en: 'Duda smiling, wearing glasses, with wavy shoulder-length hair and a black T-shirt with blue details.',
   },
   lead: {
-    pt: 'Estudo Engenharia de Software na PUC Minas e construo minha carreira no encontro entre arquitetura de software, system design, engenharia de produto e IA.',
-    en: 'I’m a Software Engineering student at PUC Minas, building my career where software architecture, system design, product engineering and AI meet.',
+    pt: 'Estudo Engenharia de Software na PUC Minas e ainda estou descobrindo do que mais gosto. Hoje é gestão de projetos e pessoas, e IA a favor da vida.',
+    en: 'I’m a Software Engineering student at PUC Minas, still finding out what I like most. Right now it is managing projects and people, and AI in favour of life.',
   },
   bio: [
     {
-      pt: 'Quero aprender a projetar sistemas com intenção: entender o problema, pesar as decisões de arquitetura e construir o que o produto realmente precisa. Ainda falta muito para chegar lá, mas é exatamente esse destino que me move.',
-      en: 'I want to learn how to design systems with intention: understand the problem, weigh the architectural decisions, and build what the product actually needs. I’m still far from being an architect, but that’s exactly the destination that drives me.',
+      pt: 'Acredito que a IA é uma ferramenta para as pessoas viverem mais, e não para trabalharem mais. O avanço da tecnologia precisa de direção e de regras que o levem aos propósitos certos. O que mais me anima é a IA na preservação do meio ambiente, no combate às mudanças climáticas e em uma convivência melhor com a natureza.',
+      en: 'I believe AI is a tool to help people live more, not work more. Progress needs direction, and rules that take it to the right purposes. What excites me most is AI applied to protecting the environment, fighting climate change and living better alongside nature.',
     },
     {
       pt: 'Faço sistemas full-stack com foco em back-end, em Node.js, Java e TypeScript, e sites com Astro. Também gosto de chegar perto do hardware, com C/C++ e Arduino. Três princípios guiam o que faço: código que escala, documentar o que importa e nunca parar de aprender.',
@@ -26,6 +26,27 @@ export const about = {
     title: { pt: 'O que me *atrai*', en: 'What pulls me *in*' },
     items: [
       {
+        name: { pt: 'Gestão de projetos e processos', en: 'Project and process management' },
+        text: {
+          pt: 'como equipes planejam, decidem e entregam',
+          en: 'how teams plan, decide and deliver',
+        },
+      },
+      {
+        name: { pt: 'IA e meio ambiente', en: 'AI and the environment' },
+        text: {
+          pt: 'preservação, clima e uma convivência melhor com a natureza',
+          en: 'conservation, climate and living better alongside nature',
+        },
+      },
+      {
+        name: { pt: 'Pessoas e liderança técnica', en: 'People and technical leadership' },
+        text: {
+          pt: 'colaborar, ensinar e adaptar a linguagem técnica a cada público',
+          en: 'collaborating, teaching, and adapting technical language to each audience',
+        },
+      },
+      {
         name: { pt: 'IA e agentes', en: 'AI and agents' },
         text: {
           pt: 'como construir, orquestrar e trabalhar bem com eles',
@@ -37,27 +58,6 @@ export const about = {
         text: {
           pt: 'rastreabilidade do requisito à implementação e à validação',
           en: 'traceability from requirements to implementation to validation',
-        },
-      },
-      {
-        name: { pt: 'Sistemas embarcados e automação', en: 'Embedded systems and automation' },
-        text: {
-          pt: 'software que conversa com o mundo físico',
-          en: 'software that talks to the physical world',
-        },
-      },
-      {
-        name: { pt: 'Gestão de projetos e processos', en: 'Project and process management' },
-        text: {
-          pt: 'como equipes planejam, decidem e entregam',
-          en: 'how teams plan, decide and deliver',
-        },
-      },
-      {
-        name: { pt: 'Pessoas e liderança técnica', en: 'People and technical leadership' },
-        text: {
-          pt: 'colaborar, ensinar e adaptar a linguagem técnica a cada público',
-          en: 'collaborating, teaching, and adapting technical language to each audience',
         },
       },
     ],

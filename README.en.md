@@ -24,7 +24,7 @@ Duda Brito's portfolio, staged as a musical: the opening, the acts, the cast of 
 
 ## Features
 
-- Particle opening with references to nine musicals and a skip button
+- Particle opening with references to two musicals and a skip button
 - Portuguese and English, each with its own addresses
 - Case studies with the decisions, diagrams and limits of each project
 - Project index with filters that live in the address
@@ -71,14 +71,15 @@ Without the EmailJS keys, the form opens the visitor's email program with the me
 
 ### Scripts
 
-| Command           | What it does                                                      |
-| ----------------- | ----------------------------------------------------------------- |
-| `npm run verify`  | Types, lint, formatting, tests, build and JavaScript budget       |
-| `npm run e2e`     | Browser tests, accessibility and visual comparison at four widths |
-| `npm run sync`    | Reads the repositories and updates numbers, dates and dead links  |
-| `npm run stats`   | Updates the GitHub numbers shown in Backstage (Act III)           |
-| `npm run draft`   | Claude drafts text for the projects that changed                  |
-| `npm run approve` | Shows each draft, before and after, to accept or drop             |
+| Command                   | What it does                                                      |
+| ------------------------- | ----------------------------------------------------------------- |
+| `npm run verify`          | Types, lint, formatting, tests, build and JavaScript budget       |
+| `npm run e2e`             | Browser tests, accessibility and visual comparison at four widths |
+| `npm run sync`            | Reads the repositories and updates numbers, dates and dead links  |
+| `npm run stats`           | Updates the GitHub numbers shown in Backstage (Act III)           |
+| `npm run draft`           | Claude drafts text for the projects that changed                  |
+| `npm run approve`         | Shows each draft, before and after, to accept or drop             |
+| `node scripts/resume.mjs` | Makes the résumé PDFs, in Portuguese and English                  |
 
 ## Project structure
 

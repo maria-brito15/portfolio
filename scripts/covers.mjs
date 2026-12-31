@@ -119,6 +119,26 @@ export function drawCovers(kit) {
       <g filter="url(#shadow)"><rect x="1040" y="440" width="140" height="70" rx="35" fill="none" stroke="${GOLD}" stroke-width="24"/><rect x="1140" y="454" width="140" height="70" rx="35" fill="none" stroke="#ffe2a0" stroke-width="24"/></g>
       ${bolt(1370, 480, 0.9)}${range(4, (i) => line(`M${1010 + i * 90} ${660 + (i % 2) * 24}l0 60M${1010 + i * 90} ${720 + (i % 2) * 24}l-20-18M${1010 + i * 90} ${720 + (i % 2) * 24}l20-18`, '#9fd2ff', 9))}`,
     ),
+    // A round globe of matches: teams joined by the games they played, and the ranking beside it.
+    'cs-atlas': stage(
+      GREEN,
+      GOLD,
+      `<g filter="url(#shadow)"><circle cx="640" cy="490" r="290" fill="#142a22" stroke="${GREEN}" stroke-width="12"/><g fill="none" stroke="${GREEN}" stroke-width="5" opacity=".5"><ellipse cx="640" cy="490" rx="130" ry="290"/><path d="M350 490h580M392 340h496M392 640h496"/></g></g>
+      ${line('M480 380L700 330L820 520L620 640L480 380M700 330L620 640', GOLD, 7)}
+      <g filter="url(#shadow)"><circle cx="480" cy="380" r="34" fill="${PINK}"/><circle cx="700" cy="330" r="42" fill="${GOLD}"/><circle cx="820" cy="520" r="30" fill="${BLUE}"/><circle cx="620" cy="640" r="38" fill="${PALE}"/></g>
+      ${screen(
+        980,
+        330,
+        380,
+        440,
+        '#25222d',
+        range(
+          5,
+          (i) =>
+            `<g transform="translate(32 ${84 + i * 68})"><rect width="40" height="40" rx="10" fill="${[GOLD, PALE, '#c98a4b', BONE, BONE][i]}"/><rect x="60" y="10" width="${[250, 210, 170, 130, 100][i]}" height="20" rx="10" fill="${i ? PALE : GREEN}" opacity="${i ? 0.6 : 1}"/></g>`,
+        ),
+      )}`,
+    ),
     // An empty orchestra, a searchlight, and the letter that says when.
     'genshin-orchestra-watcher': stage(
       BLUE,

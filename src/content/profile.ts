@@ -4,6 +4,6 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/maria-eduarda-p-brito-a18064358/',
   reading: 'https://hardcover.app/@dudapbrt',
   watching: 'https://letterboxd.com/dudapbrt/',
-  // TODO(duda): a one or two page résumé PDF in PT and EN. The button appears once this is filled in.
-  resume: undefined as string | undefined,
+  /** One page each, made by `node scripts/resume.mjs`. */
+  resume: { pt: '/curriculo-maria-eduarda-brito.pdf', en: '/resume-maria-eduarda-brito.pdf' },
 };
