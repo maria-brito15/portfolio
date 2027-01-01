@@ -28,7 +28,7 @@ const pages = {
             [
               'Scrum Master, em dupla, de um dos projetos da rede: acompanho prazos, alinho a equipe e removo obstáculos.',
               'Desenvolvo uma metodologia de Spec-Driven Development (SDD) para uma equipe usar.',
-              'Trabalho na Juno, que transforma requisitos aprovados em protótipos clicáveis (Node.js, React).',
+              'Criei sozinha a Juno, que transforma requisitos aprovados em protótipos clicáveis (Node.js, React).',
               'Ministrei o workshop “Spec-Driven Development e Programação Agêntica”.',
             ],
           ],
@@ -124,7 +124,7 @@ const pages = {
             [
               'Scrum Master, shared with a colleague, on one of the network’s projects: I track deadlines, align the team and clear obstacles.',
               'Developing a Spec-Driven Development (SDD) methodology for a team to use.',
-              'Working on Juno, which turns approved requirements into clickable prototypes (Node.js, TypeScript, React, PostgreSQL).',
+              'Built Juno on my own: it turns approved requirements into clickable prototypes (Node.js, React).',
               'Taught the workshop “Spec-Driven Development & Agentic Programming”.',
             ],
           ],
