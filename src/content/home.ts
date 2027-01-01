@@ -172,7 +172,7 @@ export const manifesto = {
     },
     {
       value: 3,
-      label: { pt: 'negócios com site meu no ar', en: 'businesses with a live site of mine' },
+      label: { pt: 'negócios com site feito por mim', en: 'businesses with a site I made' },
     },
   ],
 };

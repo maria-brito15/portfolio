@@ -55,8 +55,12 @@ export const films: Record<string, Film> = {
       title: { pt: 'Faltava a parte do meio', en: 'The middle was missing' },
       text: [
         {
-          pt: 'Na WebTech Network eu trabalho com um método em que primeiro se combina o que fazer e só depois se constrói. Entre a lista de pedidos e o produto pronto faltava um momento para todo mundo olhar a mesma coisa e dizer “é isso” ou “não é”.',
-          en: 'At WebTech Network I work with a method where you first agree on what to do and only then build it. Between the list of requests and the finished product, there was no moment for everyone to look at the same thing and say “yes, that” or “no”.',
+          pt: 'Na WebTech Network, primeiro se combina o que fazer e só depois se constrói. Entre a lista de pedidos e o produto pronto, faltava um momento para todo mundo olhar a mesma coisa e dizer “é isso” ou “não é”. Essa parte foi entregue a mim, com prazo.',
+          en: 'At WebTech Network, you first agree on what to do and only then build it. Between the list of requests and the finished product, there was no moment for everyone to look at the same thing and say “yes, that” or “no”. That part was given to me, with a deadline.',
+        },
+        {
+          pt: 'Tenho orgulho de até onde ela foi: o que nasceu de um prazo virou algo que me ajuda de verdade.',
+          en: 'I am proud of how far it went: what started with a deadline became something that truly helps me.',
         },
       ],
     },
@@ -193,8 +197,8 @@ export const films: Record<string, Film> = {
       title: { pt: 'A estreia de verdade', en: 'The real premiere' },
       text: [
         {
-          pt: 'A Juno já funciona e continua crescendo. Falta a prova mais importante: acompanhar um projeto real do começo ao fim.',
-          en: 'Juno works and keeps growing. The most important test is still ahead: following a real project from start to finish.',
+          pt: 'A Juno já funciona, e eu a uso nos meus projetos pessoais. Falta testar a instalação em Windows e Mac de verdade e colocar o espaço da equipe em um servidor público.',
+          en: 'Juno works, and I use it in my personal projects. Still ahead: testing the installation on real Windows and Mac machines and putting the team space on a public server.',
         },
       ],
     },
@@ -510,8 +514,12 @@ export const films: Record<string, Film> = {
       title: { pt: 'Quero os dois no mesmo quadro', en: 'I want both on the same canvas' },
       text: [
         {
-          pt: 'O Rabisco é esse aplicativo, feito no Brasil e pensado para competir com os grandes. É ambicioso de propósito, e é o meu projeto deste verão e do próximo ano.',
-          en: 'Rabisco is that app, made in Brazil and meant to compete with the big ones. It is ambitious on purpose, and it is my project for this summer and the year ahead.',
+          pt: 'O Rabisco nasceu na vida real: pessoas próximas de mim viviam esbarrando nesses problemas. De tanto ouvir, decidi tentar resolver.',
+          en: 'Rabisco was born in real life: people close to me kept running into these problems. After hearing it so often, I decided to try to solve them.',
+        },
+        {
+          pt: 'É o projeto mais próximo do meu coração, e aquele em que mais me dediquei. Um produto de verdade, feito no Brasil para competir com os grandes, e que melhora sempre com o que as pessoas me contam.',
+          en: 'It is the project closest to my heart, and the one I have put the most effort into. A real product, made in Brazil to compete with the big ones, always improving with what people tell me.',
         },
       ],
     },
@@ -1059,8 +1067,8 @@ export const films: Record<string, Film> = {
       title: { pt: 'Em cartaz', en: 'Now showing' },
       text: [
         {
-          pt: 'Os três estão no ar. O do restaurante ainda espera as fotos definitivas.',
-          en: 'All three are live. The restaurant’s is still waiting for its final photos.',
+          pt: 'Os sites da Paula Gabriela e do Studio Portilho estão no ar. O do Prosa Lourdes saiu de cartaz.',
+          en: 'The Paula Gabriela and Studio Portilho sites are live. The Prosa Lourdes one has closed its run.',
         },
       ],
     },

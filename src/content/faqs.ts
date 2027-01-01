@@ -237,8 +237,8 @@ export const faqs: Record<string, { ask: Text; answer: Text }[]> = {
     qa(
       x('São negócios de verdade?', 'Are these real businesses?'),
       x(
-        'São, os três em Belo Horizonte, e os três sites estão no ar.',
-        'Yes, all three in Belo Horizonte, and all three websites are live.',
+        'São, os três em Belo Horizonte. Os sites da Paula Gabriela e do Studio Portilho estão no ar. O do Prosa Lourdes não está mais.',
+        'Yes, all three in Belo Horizonte. The Paula Gabriela and Studio Portilho websites are live. The Prosa Lourdes one no longer is.',
       ),
     ),
     qa(

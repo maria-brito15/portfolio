@@ -34,7 +34,10 @@ export interface CaseStudy {
 export const cases: Record<string, CaseStudy> = {
   juno: {
     role: { pt: 'Arquitetura, specs e desenvolvimento', en: 'Architecture, specs and development' },
-    team: { pt: 'WebTech Network', en: 'WebTech Network' },
+    team: {
+      pt: 'Sozinha, na minha parte do projeto da WebTech Network',
+      en: 'Solo, on my part of the WebTech Network project',
+    },
     summary: {
       pt: 'Transforma requisitos aprovados em protótipos rastreáveis, com referências travadas por SHA-256 e decisões humanas assinadas com Ed25519.',
       en: 'Turns approved requirements into traceable prototypes, with SHA-256 locked references and Ed25519-signed human decisions.',
@@ -671,7 +674,7 @@ export const cases: Record<string, CaseStudy> = {
       snippet: sitesCode,
     },
     results: [
-      { value: '3', label: { pt: 'sites no ar', en: 'sites live' } },
+      { value: '2', label: { pt: 'sites no ar, de 3 feitos', en: 'sites live, out of 3 made' } },
       {
         value: 'AA',
         label: { pt: 'contraste verificado com axe', en: 'contrast checked with axe' },

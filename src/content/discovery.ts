@@ -228,8 +228,8 @@ export const discovery: Record<string, Discovery> = {
       },
     ],
     focus: x(
-      'O v0 e o Figma Make inspiraram o jeito de gerar. O foco da Juno é outro: tudo o que precisa acontecer em volta da tela para um time confiar nela.',
-      'v0 and Figma Make inspired the way it generates. Juno’s focus is different: everything that has to happen around the screen for a team to trust it.',
+      'O v0 e o Figma Make são bons em transformar um pedido em tela. A Juno começa antes e vai além: parte do que foi aprovado e precisa mostrar que a tela respeita isso.',
+      'v0 and Figma Make are good at turning a request into a screen. Juno starts earlier and goes further: it starts from what was approved and has to show that the screen respects it.',
     ),
     edges: [
       {

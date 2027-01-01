@@ -210,12 +210,12 @@ export const featured: Project[] = [
     id: 'sites',
     name: 'Local Business Sites',
     title: {
-      pt: 'Três no ar em BH',
-      en: 'Three live in Brazil',
+      pt: 'Três sites para BH',
+      en: 'Three sites in Brazil',
     },
     kind: {
-      pt: 'Três negócios de Belo Horizonte, no ar',
-      en: 'Three Belo Horizonte businesses, live',
+      pt: 'Três negócios de Belo Horizonte, dois no ar',
+      en: 'Three Belo Horizonte businesses, two live',
     },
     line: {
       pt: 'Uma instrutora de direção, um salão e um restaurante. Rápidos, acessíveis e prontos para o contato pelo WhatsApp.',
@@ -226,7 +226,6 @@ export const featured: Project[] = [
     links: [
       { label: 'Paula Gabriela', href: 'https://paulagabrielainstrutora.netlify.app/' },
       { label: 'Studio Portilho', href: 'https://studioportilho.netlify.app/' },
-      { label: 'Prosa Lourdes', href: 'https://prosalourdesrestaurante.netlify.app/' },
     ],
     color: '#FFC045',
     alt: {

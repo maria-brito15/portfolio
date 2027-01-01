@@ -220,7 +220,6 @@ export const repertoire: Group[] = [
         stack: ['Astro', 'TypeScript', 'Tailwind CSS'],
         year: '2026',
         repo: gh('prosa-lourdes-restaurante'),
-        live: 'https://prosalourdesrestaurante.netlify.app/',
       },
     ],
   },

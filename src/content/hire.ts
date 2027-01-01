@@ -45,8 +45,8 @@ export const hire = {
           en: 'someone who has delivered outside university',
         },
         text: {
-          pt: 'Três negócios de Belo Horizonte têm no ar um site feito por mim.',
-          en: 'Three businesses in Belo Horizonte have a website of mine live right now.',
+          pt: 'Fiz o site de três negócios de Belo Horizonte, e dois estão no ar.',
+          en: 'I made the websites of three businesses in Belo Horizonte, and two are live.',
         },
         project: { id: 'sites', name: 'Local Business Sites' },
       },
@@ -68,8 +68,8 @@ export const hire = {
           en: 'someone who has run a huge system',
         },
         text: {
-          pt: 'Meus projetos ainda são pequenos em uso. O Reciclaki roda com dados de demonstração, e a Juno ainda não acompanhou um projeto real até o fim.',
-          en: 'My projects are still small in use. Reciclaki runs on demo data, and Juno has not followed a real project to the end yet.',
+          pt: 'Meus projetos ainda são pequenos em uso. O Reciclaki roda com dados de demonstração, e a Juno, por enquanto, é usada por mim nos meus projetos pessoais.',
+          en: 'My projects are still small in use. Reciclaki runs on demo data, and for now Juno is used by me, in my personal projects.',
         },
       },
       {
