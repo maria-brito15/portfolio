@@ -64,6 +64,8 @@ test('the walkthrough goes to the end and back, and the questions open', async (
 
 test('a cover opens its case study, and back returns to the same place', async ({ page }) => {
   await page.goto('/en/projects');
+  // The saved page gives way to the live one: a link taken before that is gone a moment later.
+  await expect(page.locator('#still')).toHaveCount(0);
   const link = page.getByRole('link', { name: /case study ?: ReColhe/ });
   await link.scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);
