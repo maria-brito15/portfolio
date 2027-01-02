@@ -18,7 +18,7 @@ const groupOf = new Map(
 );
 const home = (name: string) =>
   groupOf.get(name === 'Algorithms' ? 'Algorithms & Data Structures' : name) ??
-  groupOf.get('Paula Gabriela') ?? { id: 'sites', color: '#FFC045' };
+  groupOf.get('Paula Gabriela') ?? { id: 'sites', color: '#EBB44E' };
 
 /** How far from the sun, by group. What is being worked on now always sits closest. */
 const orbitOf: Record<string, number> = { platforms: 1, sites: 2, systems: 2 };

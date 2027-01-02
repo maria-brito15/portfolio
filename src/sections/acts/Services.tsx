@@ -24,9 +24,9 @@ export function Services() {
   const pocket = usePocket();
   const live = featured.find(({ id }) => id === 'sites')?.links ?? [];
   useLightCue(root, {
-    left: '#FFC045',
-    right: '#1FE08A',
-    follow: '#FF4F9E',
+    left: '#EBB44E',
+    right: '#74BE8F',
+    follow: '#D97F9F',
     level: 0.45,
     boards: 0,
   });

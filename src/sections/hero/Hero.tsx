@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { Accent } from '../../components/ui/Accent';
+import { glideTo } from '../../components/ui/glideTo';
 import { heroTitle } from '../../canvas/heroState';
 import { heroCopy } from '../../content/hero';
 import { t } from '../../lib/i18n';
@@ -18,6 +19,7 @@ const [first, second] = heroCopy.lines;
 
 export function Hero() {
   const mode = renderMode.use();
+  const navigate = useNavigate();
   const root = useRef<HTMLElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
 
@@ -69,9 +71,19 @@ export function Hero() {
           <Drafting title={title} />
           <footer className="hero__bottom mono">
             <div data-reveal>
-              <p className="hero__subtitle">
-                {heroCopy.subtitle.map((item) => (
-                  <span key={item.en}>{t(item)}</span>
+              <p className="hero__subtitle">{t(heroCopy.seeking)}</p>
+              <p className="hero__actions">
+                {heroCopy.actions.map(({ to, name }) => (
+                  <a
+                    key={to}
+                    href={to}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                      if (glideTo(to.slice(1), navigate)) e.preventDefault();
+                    }}
+                  >
+                    {t(name)} <span aria-hidden="true">↓</span>
+                  </a>
                 ))}
               </p>
             </div>

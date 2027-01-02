@@ -84,9 +84,9 @@ export function Skills() {
   );
   const Drawing = view === 'list' ? null : views[view];
   useLightCue(root, {
-    left: '#1FE08A',
-    right: '#FF4F9E',
-    follow: '#35A7FF',
+    left: '#74BE8F',
+    right: '#D97F9F',
+    follow: '#62A9CF',
     level: 0.25,
     boards: 0,
   });

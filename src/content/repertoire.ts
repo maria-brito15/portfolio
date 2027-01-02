@@ -31,7 +31,7 @@ export const repertoire: Group[] = [
   {
     id: 'platforms',
     title: { pt: 'Plataformas full-stack', en: 'Full-stack platforms' },
-    color: '#1FE08A',
+    color: '#74BE8F',
     pieces: [
       {
         name: 'Reciclaki',
@@ -42,6 +42,7 @@ export const repertoire: Group[] = [
         },
         stack: ['Next.js', 'TypeScript', 'MongoDB', 'RESTHeart', 'Leaflet'],
         year: '2026',
+        repo: gh('reciclaki'),
         live: 'https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app',
       },
       {
@@ -140,7 +141,7 @@ export const repertoire: Group[] = [
   {
     id: 'ai',
     title: { pt: 'IA e método de engenharia', en: 'AI & engineering method' },
-    color: '#FF4F9E',
+    color: '#D97F9F',
     pieces: [
       {
         name: 'Juno',
@@ -181,7 +182,7 @@ export const repertoire: Group[] = [
   {
     id: 'sites',
     title: { pt: 'Sites para negócios', en: 'Websites for businesses' },
-    color: '#FFC045',
+    color: '#EBB44E',
     pieces: [
       {
         name: 'Paula Gabriela',
@@ -226,7 +227,7 @@ export const repertoire: Group[] = [
   {
     id: 'systems',
     title: { pt: 'APIs e sistemas', en: 'APIs & systems' },
-    color: '#35A7FF',
+    color: '#62A9CF',
     pieces: [
       {
         name: 'ShortURL',
@@ -301,7 +302,7 @@ export const repertoire: Group[] = [
   {
     id: 'tools',
     title: { pt: 'Ferramentas pequenas', en: 'Small tools' },
-    color: '#8A5CFF',
+    color: '#9289DB',
     pieces: [
       {
         name: 'Ouvido',
@@ -371,7 +372,7 @@ export const repertoire: Group[] = [
   {
     id: 'hardware',
     title: { pt: 'Hardware', en: 'Hardware' },
-    color: '#FF4B1F',
+    color: '#F2683C',
     pieces: [
       {
         name: 'SafeDoor',

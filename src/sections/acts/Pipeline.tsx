@@ -17,9 +17,9 @@ export function Pipeline() {
   // Swiped on phones: a keyboard reaches it too, and moves it with the arrow keys.
   const pocket = usePocket();
   useLightCue(root, {
-    left: '#FFC045',
-    right: '#8A5CFF',
-    follow: '#FFC045',
+    left: '#EBB44E',
+    right: '#9289DB',
+    follow: '#EBB44E',
     level: 0.55,
     boards: 1,
   });

@@ -81,9 +81,9 @@ export function Finale() {
   const mode = renderMode.use();
   const text = egg ? copy.egg : t(copy.title);
   useLightCue(root, {
-    left: '#FF4F9E',
-    right: '#1FE08A',
-    follow: '#FFC045',
+    left: '#D97F9F',
+    right: '#74BE8F',
+    follow: '#EBB44E',
     level: 0.8,
     boards: 1,
   });
@@ -163,6 +163,7 @@ export function Finale() {
         </div>
       </div>
       <div className="finale__contact" id="contact">
+        <p className="finale__invite">{t(copy.invite)}</p>
         <CopyEmail />
         <div>
           <ul className="finale__links">

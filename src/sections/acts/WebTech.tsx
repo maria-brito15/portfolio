@@ -15,9 +15,9 @@ export function WebTech() {
   const root = useRef<HTMLElement>(null);
   const deck = useRef<HTMLUListElement>(null);
   useLightCue(root, {
-    left: '#1FE08A',
-    right: '#FF4F9E',
-    follow: '#FFC045',
+    left: '#74BE8F',
+    right: '#D97F9F',
+    follow: '#EBB44E',
     level: 0.4,
     boards: 0,
   });
@@ -44,7 +44,7 @@ export function WebTech() {
       </ActHeading>
       <div className="now__intro">
         <p>{t(copy.lead)}</p>
-        <div style={{ '--scene': '#FFC045' }}>
+        <div style={{ '--scene': '#EBB44E' }}>
           <Ticket
             top={t(copy.workshop.top)}
             stub={<strong data-year="">{copy.workshop.stub}</strong>}

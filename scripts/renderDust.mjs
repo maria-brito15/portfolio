@@ -21,8 +21,12 @@ for (const [name, viewport, isMobile] of [
   const page = await context.newPage();
   await page.goto(url);
   await page.waitForTimeout(4000);
-  await page.addStyleTag({ content: 'main, .grain, .cursor { visibility: hidden !important }' });
-  await page.waitForTimeout(6000);
+  await page.addStyleTag({
+    content:
+      'body * { visibility: hidden !important } .stage, .stage * { visibility: visible !important }',
+  });
+  // The opening's confetti has to be on the floor: it would sit behind the words.
+  await page.waitForTimeout(20_000);
   const png = `public/images/${name}.png`;
   await page.screenshot({ path: png });
   execFileSync('ffmpeg', [

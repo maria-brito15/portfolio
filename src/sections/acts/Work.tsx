@@ -124,12 +124,17 @@ function Card({ project, index }: { project: Project; index: number }) {
             <span className="mono">{t(work.problem)}</span> {t(problem.solves)}
           </p>
         )}
-        <p className="work__line">{t(project.line)}</p>
-        <ul className="chips">
-          {project.stack.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <div className="work__tell">
+          <p className="work__line">{t(project.line)}</p>
+          <p className="work__part">
+            <strong>{t(work.part)}</strong> {t(project.part)}
+          </p>
+          <ul className="chips">
+            {project.stack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
         <div className="work__links">
           <Link to={to} className="work__link work__link--case" onClick={open}>
             {t(work.open)}
@@ -161,9 +166,9 @@ export function Work() {
   const mode = renderMode.use();
   const onCanvas = planesReady.use();
   useLightCue(root, {
-    left: '#FF4F9E',
-    right: '#35A7FF',
-    follow: '#8A5CFF',
+    left: '#D97F9F',
+    right: '#62A9CF',
+    follow: '#9289DB',
     level: 0.4,
     boards: 0,
   });

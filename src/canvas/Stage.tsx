@@ -128,7 +128,7 @@ export default function Stage({ mode }: { mode: Exclude<RenderMode, 'static'> })
         gl={{ antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }}
         style={{ pointerEvents: 'none' }}
       >
-        <color attach="background" args={['#0A0A0C']} />
+        <color attach="background" args={['#0B0F0F']} />
         <StageLights />
         <HeroParticles side={side} thin={step > 0} />
         {!lite && !handheld && <WorkPlanes />}

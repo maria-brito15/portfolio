@@ -15,6 +15,29 @@ const same = (text: string): Text => ({ pt: text, en: text });
 /** WebTech Network has a section of its own: see webtech.ts. */
 export const experience: Experience[] = [
   {
+    id: 'lideranca',
+    period: { pt: '2º semestre de 2026', en: 'Second half of 2026' },
+    title: {
+      pt: 'Liderança técnica e gestão de projeto',
+      en: 'Tech lead and project manager',
+    },
+    place: { pt: 'Reciclaki, projeto da PUC Minas', en: 'Reciclaki, a PUC Minas project' },
+    points: [
+      {
+        pt: 'Organizei e liderei um time de sete estudantes, e programei junto.',
+        en: 'Organised and led a team of seven students, and coded along.',
+      },
+      {
+        pt: 'Começamos pela base comum e por requisitos numerados, para cada pessoa saber o que era seu e trabalhar em paralelo.',
+        en: 'We started with a shared base and numbered requirements, so everyone knew what was theirs and could work in parallel.',
+      },
+      {
+        pt: 'Com o projeto em andamento, o time trocou a camada de dados, testou com usuários e corrigiu os quatro problemas encontrados.',
+        en: 'With the project under way, the team replaced the data layer, tested with users and fixed the four problems found.',
+      },
+    ],
+  },
+  {
     id: 'ciberconsciente',
     period: same('2026'),
     title: { pt: 'Conscientização em cibersegurança', en: 'Cybersecurity awareness' },

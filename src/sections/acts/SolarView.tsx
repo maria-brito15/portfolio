@@ -283,18 +283,18 @@ export function SolarView() {
       >
         <defs>
           <radialGradient id="sun-glow">
-            <stop offset="0.25" stopColor="#FFC045" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#FF4B1F" stopOpacity="0" />
+            <stop offset="0.25" stopColor="#EBB44E" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#F2683C" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="sun-body" cx="0.38" cy="0.34" r="0.75">
             <stop stopColor="#FFF1CE" />
-            <stop offset="0.45" stopColor="#FFC045" />
+            <stop offset="0.45" stopColor="#EBB44E" />
             <stop offset="1" stopColor="#FF7A1F" />
           </radialGradient>
           <radialGradient id="planet-light" cx="0.32" cy="0.28" r="0.85">
             <stop stopColor="#fff" stopOpacity="0.55" />
             <stop offset="0.4" stopColor="#fff" stopOpacity="0" />
-            <stop offset="1" stopColor="#0a0a0c" stopOpacity="0.6" />
+            <stop offset="1" stopColor="#0B0F0F" stopOpacity="0.6" />
           </radialGradient>
         </defs>
         <g className="sun__stars">

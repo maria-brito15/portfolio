@@ -29,9 +29,9 @@ export function Timeline() {
   const list = useRef<HTMLDivElement>(null);
   const [shape, setShape] = useState({ nodes: [] as number[], height: 0 });
   useLightCue(root, {
-    left: '#8A5CFF',
-    right: '#FFC045',
-    follow: '#FF4F9E',
+    left: '#9289DB',
+    right: '#EBB44E',
+    follow: '#D97F9F',
     level: 0.25,
     boards: 0,
   });

@@ -34,7 +34,7 @@ await page.evaluate(async (src) => {
   paper.addColorStop(1, '#ffd98a');
   ctx.fillStyle = paper;
   ctx.fillRect(0, 0, size, size);
-  ctx.fillStyle = '#0a0a0c';
+  ctx.fillStyle = '#0B0F0F';
   const cell = 9.5;
   const angle = Math.PI / 4;
   for (let i = -160; i < 160; i++)
@@ -75,13 +75,13 @@ const css = `
   @font-face{font-family:Geist;font-weight:100 900;src:url(${font('geist')})}
   *{margin:0;box-sizing:border-box}
   body{width:1200px;height:630px;padding:72px;display:flex;flex-direction:column;justify-content:flex-end;color:#ede8df;overflow:hidden;
-    background:radial-gradient(45% 130% at 12% 0,#ff4f9e88,transparent),radial-gradient(40% 130% at 88% 0,#1fe08a66,transparent),radial-gradient(30% 120% at 50% 0,#ffc04555,transparent),linear-gradient(transparent 80%,#3a2418),#0a0a0c}
-  body::before{content:'';position:absolute;inset:14px;border:7px dotted #ffc045;border-radius:18px}
+    background:radial-gradient(45% 130% at 12% 0,#D97F9F88,transparent),radial-gradient(40% 130% at 88% 0,#74BE8F66,transparent),radial-gradient(30% 120% at 50% 0,#EBB44E55,transparent),linear-gradient(transparent 80%,#3a2418),#0B0F0F}
+  body::before{content:'';position:absolute;inset:14px;border:7px dotted #EBB44E;border-radius:18px}
   h1{font:600 132px/.92 Clash;letter-spacing:-.04em;max-width:1000px}
   p{font:500 34px/1.3 Geist;margin-top:24px;max-width:900px}
   small{position:absolute;top:64px;left:72px;font:600 30px Clash}
   img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-  .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(#0a0a0c99,#0a0a0c33 35%,#0a0a0cee 85%)}
+  .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(#0B0F0F99,#0B0F0F33 35%,#0B0F0Fee 85%)}
   .me{inset:auto;right:80px;top:110px;width:410px;height:410px;border-radius:14px;z-index:0}`;
 const shot = async (name, body) => {
   await page.setContent(`<style>${css}</style>${body}`);
@@ -97,7 +97,7 @@ for (const lang of ['pt', 'en']) {
   const say = (pt, en) => (lang === 'pt' ? pt : en);
   await shot(
     `${lang}-home`,
-    `<h1>Duda<br>Brito</h1><p>${say('Software, gestão e IA com propósito', 'Software, management and AI for good')}</p>`,
+    `<h1>Duda<br>Brito</h1><p>${say('Software, gestão e IA com propósito', 'Software, management and AI with purpose')}</p>`,
   );
   await shot(
     `${lang}-projects`,

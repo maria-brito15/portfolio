@@ -16,9 +16,9 @@ export function Ensemble() {
   const root = useRef<HTMLElement>(null);
   const deck = useRef<HTMLUListElement>(null);
   useLightCue(root, {
-    left: '#35A7FF',
-    right: '#FFC045',
-    follow: '#FF4F9E',
+    left: '#62A9CF',
+    right: '#EBB44E',
+    follow: '#D97F9F',
     level: 0.15,
     boards: 0,
   });

@@ -37,8 +37,8 @@ function Half({ kind, side }: { kind: 'yes' | 'no'; side: Side }) {
 export function Hire() {
   const root = useRef<HTMLElement>(null);
   useLightCue(root, {
-    left: '#FF4F9E',
-    right: '#FFC045',
+    left: '#D97F9F',
+    right: '#EBB44E',
     follow: '#EDE8DF',
     level: 0.4,
     boards: 0,

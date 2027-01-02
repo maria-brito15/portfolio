@@ -18,7 +18,7 @@ test('Portuguese at the root, English under /en, and the switch keeps the page',
   await page.getByRole('link', { name: 'Back to projects' }).click();
   await expect(page).toHaveURL(/\/en\/projects$/);
   await change('Português');
-  await expect(page).toHaveURL(/4173\/projetos$/);
+  await expect(page).toHaveURL(/localhost:\d+\/projetos$/);
 });
 
 test.describe('home in Portuguese', () => {
@@ -27,8 +27,8 @@ test.describe('home in Portuguese', () => {
     await page.goto('/');
     await expect(page.locator('main > .footer')).toBeAttached({ timeout: 20_000 });
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-      /Tecnologia deve servir à vida/,
-      /Coisas que gosto de aprender/,
+      /Tecnologia precisa de propósito/,
+      /Onde quero ir mais fundo/,
       /Da spec ao sistema/,
       /O elenco principal/,
       /companhia inteira/,

@@ -4,13 +4,19 @@ const same = (text: string): Text => ({ pt: text, en: text });
 
 export const heroCopy = {
   lines: ['Duda', 'Brito'],
-  subtitle: [
-    { pt: 'Gestão de projetos e pessoas', en: 'Project & People Management' },
-    { pt: 'IA a favor da vida e do planeta', en: 'AI for People & the Planet' },
-    { pt: 'Engenharia de software', en: 'Software Engineering' },
+  /** Who, what and why, in one breath. `*word*` is set in the italic accent. */
+  tagline: {
+    pt: 'Estudante de Engenharia de Software. Construo sistemas, organizo projetos e exploro como usar IA com *propósito*.',
+    en: 'Software Engineering student. I build systems, organise projects and explore how to use AI with *purpose*.',
+  },
+  seeking: {
+    pt: 'Procuro estágio em software, produto ou projetos',
+    en: 'Looking for an internship in software, product or projects',
+  },
+  actions: [
+    { to: '#work', name: { pt: 'Ver projetos', en: 'See my work' } },
+    { to: '#contact', name: { pt: 'Falar comigo', en: 'Get in touch' } },
   ],
-  /** `*word*` is set in the italic accent. */
-  tagline: { pt: 'Movida a *café* e arte.', en: 'Fueled by *coffee* and art.' },
   compiling: { pt: 'Compilando portfólio…', en: 'Compiling portfolio…' },
   coordinates: 'Lat −19.92 Lon −43.94',
   place: 'Belo Horizonte, BR',
@@ -35,7 +41,10 @@ export const heroCopy = {
     ],
     [{ pt: 'Desenho', en: 'Drawn by' }, same('Duda Brito')],
     [{ pt: 'Escala', en: 'Scale' }, same('1 : 1 px')],
-    [{ pt: 'Folha', en: 'Sheet' }, same('A-01')],
+    [
+      { pt: 'Em favor de', en: 'In favour of' },
+      { pt: 'Gente e planeta', en: 'People & planet' },
+    ],
   ] as [Text, Text][],
   tilt: { pt: 'Ativar inclinação', en: 'Enable tilt' },
 };

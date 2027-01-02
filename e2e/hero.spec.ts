@@ -99,3 +99,16 @@ test('axe finds nothing once the intro is over', async ({ page }) => {
   await page.waitForTimeout(1500);
   expect((await new AxeBuilder({ page }).include('.hero').analyze()).violations).toEqual([]);
 });
+
+test('the opening says who she is and what she looks for, and its links land there', async ({
+  page,
+}) => {
+  await page.goto('/en');
+  await expect.poll(() => opacity(page), { timeout: 20_000 }).toBe('1');
+  await expect(page.locator('.hero__tagline')).toContainText('Software Engineering student');
+  await expect(page.locator('.hero__subtitle')).toContainText('internship');
+  await expect(page.locator('main > .footer')).toBeAttached({ timeout: 20_000 });
+  await page.locator('.hero__actions').getByRole('link', { name: 'Get in touch' }).click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(page.locator('.finale__email')).toBeInViewport({ timeout: 20_000 });
+});

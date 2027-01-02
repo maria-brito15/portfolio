@@ -27,9 +27,9 @@ const number = (n: number) => n.toLocaleString(locale);
 export function Backstage() {
   const root = useRef<HTMLElement>(null);
   useLightCue(root, {
-    left: '#1FE08A',
-    right: '#35A7FF',
-    follow: '#FFC045',
+    left: '#74BE8F',
+    right: '#62A9CF',
+    follow: '#EBB44E',
     level: 0.2,
     boards: 0,
   });

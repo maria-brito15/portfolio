@@ -36,6 +36,7 @@ const projectSchema = z.strictObject({
   kind: text,
   title: text.optional(),
   line: text,
+  part: text,
   stack: z.array(words).min(1),
   year,
   repo: https.optional(),

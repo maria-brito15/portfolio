@@ -2,14 +2,14 @@
 // the same stage as the others, in the colour of its group. No words, so both languages share them.
 import { props } from './scenes.mjs';
 
-const INK = '#0a0a0c';
+const INK = '#0B0F0F';
 const PALE = '#f4efe6';
-const PINK = '#FF4F9E';
-const GREEN = '#1FE08A';
-const GOLD = '#FFC045';
-const BLUE = '#35A7FF';
-const VIOLET = '#8A5CFF';
-const RED = '#FF4B1F';
+const PINK = '#D97F9F';
+const GREEN = '#74BE8F';
+const GOLD = '#EBB44E';
+const BLUE = '#62A9CF';
+const VIOLET = '#9289DB';
+const RED = '#F2683C';
 const BONE = '#B9B4AB';
 
 export function drawCovers(kit) {
@@ -203,7 +203,7 @@ export function drawCovers(kit) {
       `${line('M420 760C420 900 700 880 760 850M1180 760C1180 900 900 880 840 850', '#9fd2ff', 16)}${plug(742, 852, BLUE)}<g filter="url(#shadow)"><rect x="806" y="818" width="80" height="66" rx="14" fill="${PINK}"/></g>
       ${terminal(210, 330, 460, 400, `<g fill="${BLUE}"><rect x="34" y="92" width="250" height="60" rx="26"/><rect x="34" y="250" width="200" height="60" rx="26"/></g><g fill="${PINK}"><rect x="190" y="170" width="236" height="60" rx="26"/></g><rect x="34" y="342" width="26" height="30" fill="${GREEN}"/>`)}
       ${terminal(930, 330, 460, 400, `<g fill="${PINK}"><rect x="34" y="92" width="220" height="60" rx="26"/></g><g fill="${GOLD}"><rect x="34" y="170" width="270" height="60" rx="26"/></g><g fill="${BLUE}"><rect x="206" y="250" width="220" height="60" rx="26"/></g><rect x="34" y="342" width="26" height="30" fill="${GREEN}"/>`)}
-      ${bubble(560, 170, 210, 130, PALE, [30, 180], '<g fill="#35A7FF"><circle cx="60" cy="65" r="14"/><circle cx="105" cy="65" r="14"/><circle cx="150" cy="65" r="14"/></g>')}
+      ${bubble(560, 170, 210, 130, PALE, [30, 180], '<g fill="#62A9CF"><circle cx="60" cy="65" r="14"/><circle cx="105" cy="65" r="14"/><circle cx="150" cy="65" r="14"/></g>')}
       ${bubble(850, 200, 190, 116, GOLD, [150, 165], bars(32, 36, [126, 86], '#7a5310', 15, 30))}`,
     ),
     // The week as one long receipt.

@@ -5,8 +5,8 @@ export const index = {
   label: { pt: 'Programa completo', en: 'Full programme' },
   title: { pt: 'Todos os *números* do espetáculo.', en: 'Every *number* in the show.' },
   intro: {
-    pt: 'De tempos em tempos volto a um projeto para refatorar ou melhorar, então esta lista continua mudando.',
-    en: 'From time to time I go back to a project to refactor or improve it, so this list keeps changing.',
+    pt: 'De produtos lançados a exercícios de faculdade, cada um com o que ele é de verdade. De tempos em tempos volto a um deles para melhorar, então esta lista continua mudando.',
+    en: 'From released products to university exercises, each described as what it really is. From time to time I go back to improve one, so this list keeps changing.',
   },
   grid: { pt: 'Grade', en: 'Grid' },
   list: { pt: 'Lista', en: 'List' },
@@ -49,6 +49,7 @@ export const study = {
   solves: { pt: 'O problema que ele resolve', en: 'The problem it solves' },
   /** For what nobody can use yet. */
   willSolve: { pt: 'O problema que ele quer resolver', en: 'The problem it sets out to solve' },
+  part: { pt: 'Minha parte:', en: 'My part:' },
   because: { pt: 'Existe porque', en: 'It exists because' },
   walkthrough: { pt: 'Experimente, passo a passo', en: 'Try it, step by step' },
   step: { pt: 'Passo', en: 'Step' },

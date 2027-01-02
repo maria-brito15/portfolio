@@ -5,11 +5,11 @@
 type Ctx = CanvasRenderingContext2D;
 export const SHEET = { width: 1200, height: 800 } as const;
 
-const gold = '#FFC045';
-const pink = '#FF4F9E';
-const emerald = '#1FE08A';
-const violet = '#8A5CFF';
-const blue = '#35A7FF';
+const gold = '#EBB44E';
+const pink = '#D97F9F';
+const emerald = '#74BE8F';
+const violet = '#9289DB';
+const blue = '#62A9CF';
 const red = '#FF3B3B';
 const bone = '#EDE8DF';
 

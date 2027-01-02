@@ -84,15 +84,15 @@
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
-  border: 2px solid #ffc045;
+  border: 2px solid #ebb44e;
   border-radius: 50%;
 }
 .reading__mark[data-state='reading'] {
-  background: linear-gradient(90deg, #ffc045 50%, transparent 50%);
+  background: linear-gradient(90deg, #ebb44e 50%, transparent 50%);
 }
 .reading__mark[data-state='read'] {
-  border-color: #1fe08a;
-  background: #1fe08a;
+  border-color: #74be8f;
+  background: #74be8f;
   color: var(--color-ink);
 }
 .reading__mark[data-state='next'] {

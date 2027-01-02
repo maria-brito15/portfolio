@@ -25,8 +25,8 @@ export const reading = {
   },
   shelves: {
     ai: { name: { pt: 'IA', en: 'AI' }, color: '#B79CFF' },
-    architecture: { name: { pt: 'Arquitetura', en: 'Architecture' }, color: '#35A7FF' },
-    craft: { name: { pt: 'Ofício', en: 'Craft' }, color: '#FFC045' },
+    architecture: { name: { pt: 'Arquitetura', en: 'Architecture' }, color: '#62A9CF' },
+    craft: { name: { pt: 'Ofício', en: 'Craft' }, color: '#EBB44E' },
   } satisfies Record<Shelf, { name: Text; color: string }>,
   states: [
     { id: 'reading', name: { pt: 'Lendo agora', en: 'Reading now' } },

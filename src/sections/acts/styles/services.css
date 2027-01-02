@@ -74,7 +74,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem 1.5rem;
-  --scene: #ffc045;
+  --scene: #ebb44e;
 }
 .services__end .mono {
   color: var(--color-bone);

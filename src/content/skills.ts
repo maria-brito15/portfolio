@@ -11,13 +11,13 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'languages',
     title: { pt: 'Linguagens', en: 'Languages' },
-    color: '#FFC045',
+    color: '#EBB44E',
     skills: ['Java', 'JavaScript', 'TypeScript', 'Python', 'C', 'C++', 'PHP', 'Rust', 'Dart'],
   },
   {
     id: 'frontend',
     title: { pt: 'Front-end', en: 'Frontend' },
-    color: '#FF4F9E',
+    color: '#D97F9F',
     skills: [
       'HTML & CSS',
       'React',
@@ -37,7 +37,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'backend',
     title: { pt: 'Back-end e dados', en: 'Backend & data' },
-    color: '#1FE08A',
+    color: '#74BE8F',
     skills: [
       'Node.js',
       'Express',
@@ -63,7 +63,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'quality',
     title: { pt: 'DevOps e qualidade', en: 'DevOps & quality' },
-    color: '#35A7FF',
+    color: '#62A9CF',
     skills: [
       'Docker',
       'GitHub Actions',
@@ -79,13 +79,13 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'ai',
     title: { pt: 'Inteligência artificial', en: 'AI' },
-    color: '#8A5CFF',
+    color: '#9289DB',
     skills: ['Claude Code', 'Gemini API', 'Azure Custom Vision'],
   },
   {
     id: 'embedded',
     title: { pt: 'Sistemas embarcados', en: 'Embedded' },
-    color: '#FF4B1F',
+    color: '#F2683C',
     skills: ['Arduino', 'Bluetooth', 'App Inventor'],
   },
 ];

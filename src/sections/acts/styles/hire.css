@@ -79,7 +79,7 @@
   --scene: var(--color-signal);
 }
 .hire__close h3 {
-  color: #ffc045;
+  color: #ebb44e;
 }
 .hire__terms {
   margin-top: 0.75rem;
@@ -106,11 +106,11 @@
   padding: 1rem;
   border: 1px solid #ede8df40;
   border-radius: 12px;
-  background: #141418e6;
+  background: #141a1ae6;
   transition: border-color 0.3s;
 }
 .hire__more:hover {
-  border-color: #ffc045;
+  border-color: #ebb44e;
 }
 .hire__more img {
   border-radius: 6px;
@@ -144,7 +144,7 @@
 .hire__go {
   display: block;
   margin-top: 0.5rem;
-  color: #ffc045;
+  color: #ebb44e;
   font-weight: 500;
 }
 .hire__close .work__link {

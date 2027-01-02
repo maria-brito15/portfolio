@@ -39,9 +39,9 @@ export function Reading() {
   const pocket = usePocket();
   const [shelf, setShelf] = useState<State>(books[0]?.state ?? 'reading');
   useLightCue(root, {
-    left: '#35A7FF',
-    right: '#8A5CFF',
-    follow: '#FFC045',
+    left: '#62A9CF',
+    right: '#9289DB',
+    follow: '#EBB44E',
     level: 0.35,
     boards: 0,
   });

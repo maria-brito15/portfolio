@@ -340,8 +340,8 @@ export const cases: Record<string, CaseStudy> = {
         en: 'The first version was a finalist among PUC Minas’ best projects.',
       },
       {
-        pt: 'Em refatoração com SDD e fora de produção. Dos 47 testes, 6 marcam defeitos conhecidos e 1 é ignorado. Faltam corrigir a CI e testar a integração real com o Azure.',
-        en: 'Being refactored with SDD, and not in production. Of the 47 tests, 6 mark known defects and 1 is skipped. Fixing CI and testing the real Azure integration are still to do.',
+        pt: 'Em refatoração com SDD e fora de produção: o que está no ar é uma demonstração que roda no navegador. Dos 47 testes, 6 marcam defeitos conhecidos e 1 é ignorado. Faltam corrigir a CI e testar a integração real com o Azure.',
+        en: 'Being refactored with SDD, and not in production: what is online is a demo that runs in the browser. Of the 47 tests, 6 mark known defects and 1 is skipped. Fixing CI and testing the real Azure integration are still to do.',
       },
     ],
   },
@@ -453,8 +453,8 @@ export const cases: Record<string, CaseStudy> = {
     },
     team: { pt: '7 estudantes da PUC Minas', en: '7 PUC Minas students' },
     summary: {
-      pt: 'Mapa de pontos de coleta, descarte que vira pontos, denúncias e painel de transparência para Belo Horizonte. Projeto em equipe.',
-      en: 'A map of drop-off points, recycling that earns rewards, citizen reports and a transparency panel for Belo Horizonte. Team project.',
+      pt: 'Uma plataforma de coleta seletiva que aproxima moradores, catadores e gestores: mapa de pontos, recompensas, denúncias e um painel público de transparência. Next.js com validação Zod, sobre MongoDB por meio do RESTHeart.',
+      en: 'A recycling platform that brings residents, waste pickers and city managers together: a map of points, rewards, citizen reports and a public transparency panel. Next.js with Zod validation, on MongoDB via RESTHeart.',
     },
     constraints: [
       {
@@ -519,16 +519,20 @@ export const cases: Record<string, CaseStudy> = {
     ],
     status: [
       {
-        pt: 'No ar, com testes unitários, de integração e de ponta a ponta. O repositório da disciplina é privado.',
-        en: 'Live, with unit, integration and end-to-end tests. The course repository is private.',
+        pt: 'Projeto acadêmico, no ar com dados de demonstração e com testes unitários, de integração e de ponta a ponta. As recompensas ainda não são reais, e a prefeitura não participa.',
+        en: 'University project, live with demo data and with unit, integration and end-to-end tests. The rewards are not real yet, and the city government is not involved.',
+      },
+      {
+        pt: 'O repositório da disciplina é privado. O código está em uma cópia pública, sem o histórico original.',
+        en: 'The course repository is private. The code is in a public copy, without the original history.',
       },
     ],
   },
   recolhe: {
     role: { pt: 'Full-stack', en: 'Full-stack' },
     summary: {
-      pt: 'Convida até três ONGs próximas por vez, em uma fila com sorteio ponderado pela distância, e mede o impacto de cada doação.',
-      en: 'Invites up to three nearby NGOs at a time from a distance-weighted queue, and measures the impact of every donation.',
+      pt: 'Convida até três ONGs próximas por vez, em uma fila com sorteio ponderado pela distância, e estima o impacto de cada doação. A IA só prevê excedentes: sem ela, uma conta estatística assume.',
+      en: 'Invites up to three nearby NGOs at a time from a distance-weighted queue, and estimates the impact of every donation. AI only forecasts surplus: without it, a statistical calculation takes over.',
     },
     constraints: [
       {
@@ -610,8 +614,12 @@ export const cases: Record<string, CaseStudy> = {
     ],
     status: [
       {
-        pt: 'Projeto acadêmico, com código aberto e documentação da API.',
-        en: 'Academic project, with open code and API documentation.',
+        pt: 'Projeto acadêmico, com código público, documentação da API e uma demonstração que roda no navegador com dados fictícios. Ainda não foi testado com uma feira ou cozinha de verdade.',
+        en: 'University project, with public code, API documentation and a demo that runs in the browser on made-up data. It has not been tested with a real market or kitchen yet.',
+      },
+      {
+        pt: 'Água, CO₂ e área de plantio são estimativas por tipo de alimento, não medições.',
+        en: 'Water, CO₂ and farmland are estimates by type of food, not measurements.',
       },
     ],
   },
@@ -698,8 +706,8 @@ export const cases: Record<string, CaseStudy> = {
     ],
     status: [
       {
-        pt: 'Os três estão publicados no Netlify, com testes de acessibilidade, links e SEO. O do restaurante ainda espera as fotos definitivas.',
-        en: 'All three are published on Netlify, with accessibility, link and SEO tests. The restaurant’s site is still waiting for its final photos.',
+        pt: 'Os sites da Paula Gabriela e do Studio Portilho estão no Netlify, com testes de acessibilidade, links e SEO. O do restaurante saiu do ar.',
+        en: 'The Paula Gabriela and Studio Portilho sites are on Netlify, with accessibility, link and SEO tests. The restaurant’s site is no longer online.',
       },
     ],
   },

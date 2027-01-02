@@ -92,5 +92,13 @@
 }
 .work__line {
   max-width: 38rem;
-  margin: 0.625rem 0 1rem;
+  margin-top: 0.625rem;
+}
+.work__part {
+  max-width: 38rem;
+  margin: 0.5rem 0 1rem;
+}
+.work__part strong {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--scene) 72%, white);
 }

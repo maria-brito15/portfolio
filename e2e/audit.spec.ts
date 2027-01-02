@@ -69,7 +69,7 @@ test.describe('still', () => {
     await expect(page.locator('.acts-still')).toHaveCount(0, { timeout: 20_000 });
     await expect(page.locator('#reading')).toBeInViewport();
     await page.locator('.nav__end > .language').click();
-    await expect(page).toHaveURL(/4173\/#reading$/);
+    await expect(page).toHaveURL(/localhost:\d+\/#reading$/);
     await expect(page.locator('#reading')).toBeInViewport();
   });
 

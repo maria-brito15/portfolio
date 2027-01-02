@@ -6,9 +6,9 @@ export const act = {
   level: 0,
   boards: 0,
   // Plain strings: the page reads this file too, and must not pull in three.js.
-  left: '#FF4F9E',
-  right: '#1FE08A',
-  follow: '#FFC045',
+  left: '#D97F9F',
+  right: '#74BE8F',
+  follow: '#EBB44E',
   /** 0 → 1: grid → loose dust → "Let's build" */
   outro: 0,
 };

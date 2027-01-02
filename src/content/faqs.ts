@@ -98,10 +98,10 @@ export const faqs: Record<string, { ask: Text; answer: Text }[]> = {
       ),
     ),
     qa(
-      x('Por que não está no ar?', 'Why is it offline?'),
+      x('Já dá para usar de verdade?', 'Can I use it for real yet?'),
       x(
-        'Estou refazendo o projeto. Antes de voltar, falta corrigir os defeitos que já anotei e testar o scanner com o serviço real.',
-        'I am reworking it. Before it returns, I need to fix the defects I have written down and test the scanner with the real service.',
+        'Só a demonstração está no ar, e ela roda no seu navegador. Na versão completa, falta corrigir os defeitos que já anotei e testar o scanner com o serviço real.',
+        'Only the demo is online, and it runs in your browser. In the full version, I still need to fix the defects I have written down and test the scanner with the real service.',
       ),
     ),
     qa(
@@ -258,8 +258,8 @@ export const faqs: Record<string, { ask: Text; answer: Text }[]> = {
     qa(
       x('Está tudo pronto?', 'Is everything finished?'),
       x(
-        'Quase. O site do restaurante ainda espera as fotos finais.',
-        'Almost. The restaurant’s website is still waiting for its final photos.',
+        'Dois deles, sim. O site do restaurante saiu do ar ainda esperando as fotos finais.',
+        'Two of them are. The restaurant’s website went offline while still waiting for its final photos.',
       ),
     ),
     qa(

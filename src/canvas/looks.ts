@@ -4,11 +4,11 @@ import { act } from './acts';
 import { formation, hero } from './heroState';
 
 /** Costume colours, and the source of every light on the stage. */
-const gold = new Color('#FFC045');
-const pink = new Color('#FF4F9E');
-const emerald = new Color('#1FE08A');
-const violet = new Color('#8A5CFF');
-const blue = new Color('#35A7FF');
+const gold = new Color('#EBB44E');
+const pink = new Color('#D97F9F');
+const emerald = new Color('#74BE8F');
+const violet = new Color('#9289DB');
+const blue = new Color('#62A9CF');
 export const palette = [gold, pink, emerald, violet, blue];
 
 /** A lighting cue: left beam, right beam, follow-spot, and the key colour for set and footlights. */

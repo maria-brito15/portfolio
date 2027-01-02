@@ -38,9 +38,9 @@
   position: relative;
   height: 80svh;
   background:
-    radial-gradient(60% 60% at 25% 0%, #ff4f9e55, transparent),
-    radial-gradient(60% 60% at 75% 0%, #1fe08a44, transparent),
-    radial-gradient(70% 50% at 50% 100%, #ffc04544, transparent);
+    radial-gradient(60% 60% at 25% 0%, #d97f9f55, transparent),
+    radial-gradient(60% 60% at 75% 0%, #74be8f44, transparent),
+    radial-gradient(70% 50% at 50% 100%, #ebb44e44, transparent);
 }
 .finale__contact {
   position: relative;
@@ -63,6 +63,13 @@
   text-align: left;
   white-space: nowrap;
 }
+.finale__invite {
+  grid-column: 1 / -1;
+  max-width: 44rem;
+  margin-bottom: -2rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  line-height: 1.4;
+}
 .finale__links {
   display: flex;
   flex-wrap: wrap;
@@ -75,7 +82,7 @@
   z-index: 50;
   padding: 0.75rem 1.25rem;
   border-radius: 4px;
-  background: #1fe08a;
+  background: #74be8f;
   color: var(--color-ink);
   opacity: 0;
   transform: translate(-50%, 1rem);
@@ -159,7 +166,7 @@
   padding: 0 3.25rem;
 }
 .form__send:is([data-status='sent'], [data-status='opened']) {
-  background: #1fe08a;
+  background: #74be8f;
 }
 .footer {
   position: relative;
@@ -184,7 +191,7 @@
 }
 .footer .footer__stack dt {
   margin-bottom: 0.75rem;
-  color: #ffc045;
+  color: #ebb44e;
 }
 .footer__stack dd {
   padding-block: 0.125rem;

@@ -275,7 +275,7 @@ export function Projects() {
   };
   useTitle(t(copy.all), t(copy.summary));
   useRefreshOnResize();
-  useInnerStage({ left: '#8A5CFF', right: '#35A7FF', follow: '#FFC045', level: 0.4, boards: 0 });
+  useInnerStage({ left: '#9289DB', right: '#62A9CF', follow: '#EBB44E', level: 0.4, boards: 0 });
 
   const shown = entries.filter(
     (entry) => (!group || entry.group === group) && (!tech || entry.stack.includes(tech)),

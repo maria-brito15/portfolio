@@ -26,13 +26,16 @@ export const hire = {
       {
         title: { pt: 'alguém que pergunta antes de fazer', en: 'someone who asks before building' },
         text: {
-          pt: `Eu gosto de entender o problema primeiro e de deixar escrito o porquê. No EcoShop são ${facts.values.ecoshopDecisions} decisões anotadas.`,
-          en: `I like to understand the problem first and to write down the why. EcoShop has ${facts.values.ecoshopDecisions} decisions on record.`,
+          pt: `Eu gosto de entender o problema, questionar se vale a pena e deixar escrito o porquê. No EcoShop são ${facts.values.ecoshopDecisions} decisões anotadas.`,
+          en: `I like to understand the problem, question whether it is worth solving and write down the why. EcoShop has ${facts.values.ecoshopDecisions} decisions on record.`,
         },
         project: { id: 'ecoshop', name: 'EcoShop' },
       },
       {
-        title: { pt: 'alguém que já trabalhou em equipe', en: 'someone who has worked in a team' },
+        title: {
+          pt: 'alguém que organiza e também programa',
+          en: 'someone who organises and also codes',
+        },
         text: {
           pt: 'No Reciclaki éramos sete. Eu liderei a parte técnica, organizei o projeto e programei junto.',
           en: 'There were seven of us on Reciclaki. I led the technical side, organised the project and coded along.',
@@ -83,8 +86,8 @@ export const hire = {
   },
   want: { pt: 'O que eu procuro', en: 'What I am looking for' },
   terms: {
-    pt: 'Um estágio em software, produto ou projetos, para aprender a construir e a conduzir fazendo isso de verdade. Se tiver impacto social ou ambiental, melhor ainda. Remoto, ou híbrido e presencial em Belo Horizonte. Posso começar já.',
-    en: 'An internship in software, product or projects, where I can learn to build and to lead by actually doing it. Even better if it has social or environmental impact. Remote, or hybrid and on-site in Belo Horizonte. I can start right away.',
+    pt: 'Um estágio em software, produto ou projetos, em qualquer área em que eu possa aprender a construir e a conduzir fazendo isso de verdade. Se envolver IA, sustentabilidade ou impacto social, melhor ainda. Remoto, ou híbrido e presencial em Belo Horizonte. Posso começar já.',
+    en: 'An internship in software, product or projects, in any field where I can learn to build and to lead by actually doing it. Even better if it involves AI, sustainability or social impact. Remote, or hybrid and on-site in Belo Horizonte. I can start right away.',
   },
   more: {
     ask: { pt: 'Quer me conhecer melhor?', en: 'Want to know more about me?' },

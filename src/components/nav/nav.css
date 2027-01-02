@@ -30,7 +30,7 @@
   padding: 0 1.125rem;
   border: 1px solid #ede8df59;
   border-radius: 99px;
-  background: #0a0a0ce6;
+  background: #0b0f0fe6;
   color: var(--color-bone);
   font-size: 1.0625rem;
   font-weight: 500;
@@ -70,7 +70,7 @@
     display: block;
     padding: 0.375rem 1rem;
     border-radius: 99px;
-    background: #0a0a0ce6;
+    background: #0b0f0fe6;
     color: var(--color-bone);
     opacity: 0;
     transform: translateX(-50%);
@@ -253,7 +253,7 @@ html.has-cursor .menu :is(a, button, a *, button *) {
   height: 3rem;
   border: 1px solid #ede8df59;
   border-radius: 50%;
-  background: #0a0a0ce6;
+  background: #0b0f0fe6;
   color: var(--color-bone);
   opacity: 0;
   transform: translateY(1rem);
@@ -400,7 +400,7 @@ html.has-cursor .menu :is(a, button, a *, button *) {
 @media (max-width: 699.98px) {
   .nav {
     padding-bottom: 0.75rem;
-    background: linear-gradient(#0a0a0cf2 55%, #0a0a0c00);
+    background: linear-gradient(#0b0f0ff2 55%, #0b0f0f00);
   }
   .nav__mark,
   .nav__menu,
@@ -418,7 +418,7 @@ html.has-cursor .menu :is(a, button, a *, button *) {
     display: block;
     padding: 0.5rem 0 max(0.5rem, env(safe-area-inset-bottom));
     border-top: 1px solid #ede8df1f;
-    background: #0a0a0cf2;
+    background: #0b0f0ff2;
     backdrop-filter: blur(12px);
     transform: translateY(110%);
     transition: transform 0.4s cubic-bezier(0.625, 0.05, 0, 1);

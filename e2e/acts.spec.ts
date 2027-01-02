@@ -22,8 +22,8 @@ const isPhone = () => test.info().project.name === 'mobile';
 test('every act is there, in order, with no sideways scroll', async ({ page }) => {
   await open(page);
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-    /Technology should serve life/,
-    /Things I love learning about/,
+    /Technology needs a purpose/,
+    /Where I want to go deeper/,
     /From spec to system, and again/,
     /The leading roles/,
     /And the full company/,

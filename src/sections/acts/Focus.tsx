@@ -14,9 +14,9 @@ export function Focus() {
   const root = useRef<HTMLElement>(null);
   const deck = useRef<HTMLUListElement>(null);
   useLightCue(root, {
-    left: '#8A5CFF',
-    right: '#FF4F9E',
-    follow: '#FFC045',
+    left: '#9289DB',
+    right: '#D97F9F',
+    follow: '#EBB44E',
     level: 0.35,
     boards: 0,
   });

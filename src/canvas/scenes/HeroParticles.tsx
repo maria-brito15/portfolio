@@ -108,7 +108,7 @@ function createSystem(gl: WebGLRenderer, side: number) {
     uDistance: { value: 1 },
     uLens: { value: new Vector3() },
     uBone: { value: new Color('#EDE8DF') },
-    uSignal: { value: new Color('#FF4B1F') },
+    uSignal: { value: new Color('#F2683C') },
     uKey: { value: live.key },
     uPalette: { value: palette },
   };

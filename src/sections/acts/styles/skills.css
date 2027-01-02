@@ -55,7 +55,7 @@
   text-wrap: balance;
 }
 .lab__cost {
-  color: #ffc045;
+  color: #ebb44e;
 }
 .lab__drawing {
   min-width: 0;
@@ -373,13 +373,13 @@
   content: '';
   width: 1rem;
   height: 2px;
-  background: #ffc045;
+  background: #ebb44e;
 }
 .trie__root,
 .trie__letter {
   min-width: 2.75rem;
   min-height: 2.75rem;
-  border: 2px solid #ffc045;
+  border: 2px solid #ebb44e;
   border-radius: 99px;
   background: var(--color-ink);
   font-family: var(--font-mono);
@@ -389,13 +389,13 @@
   padding: 0 1rem;
 }
 .trie__path .trie__letter {
-  background: #ffc045;
+  background: #ebb44e;
   color: var(--color-ink);
 }
 .trie__path .trie__letter[data-off] {
   border-style: dashed;
   background: transparent;
-  color: #ffc045;
+  color: #ebb44e;
 }
 .trie__branches {
   columns: 19rem;
@@ -409,7 +409,7 @@
   align-items: flex-start;
   gap: 0.75rem;
   padding: 0.3rem 0 0.3rem 1.25rem;
-  border-left: 2px solid #ffc04566;
+  border-left: 2px solid #ebb44e66;
   break-inside: avoid;
 }
 .trie__branches > li::before {
@@ -419,7 +419,7 @@
   left: 0;
   width: 1.25rem;
   height: 2px;
-  background: #ffc04566;
+  background: #ebb44e66;
 }
 .trie__words {
   display: flex;
@@ -492,8 +492,8 @@
   position: absolute;
   top: 0;
   left: 0;
-  border-color: #ffc045;
-  background: #ffc045;
+  border-color: #ebb44e;
+  background: #ebb44e;
   color: var(--color-ink);
 }
 .hash [aria-pressed='true'] {
@@ -502,13 +502,13 @@
   font-weight: 500;
 }
 .hash :is([aria-pressed='true'], [data-passed])::before {
-  background: #ffc045;
+  background: #ebb44e;
 }
 .hash__sum {
   overflow-wrap: anywhere;
 }
 .hash__sum b {
-  color: #ffc045;
+  color: #ebb44e;
 }
 .skills__table {
   width: 100%;

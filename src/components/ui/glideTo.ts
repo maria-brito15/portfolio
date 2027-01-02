@@ -9,7 +9,9 @@ export function glideTo(id: string, navigate: NavigateFunction) {
   target.tabIndex = -1;
   target.focus({ preventScroll: true });
   const { lenis } = scroller;
-  if (lenis)
+  if (lenis) {
+    // It may still hold the height from before the page finished building, and would stop there.
+    lenis.resize();
     lenis.scrollTo(target, {
       force: true,
       // Scenes that woke up on the way may have moved it a little.
@@ -17,6 +19,6 @@ export function glideTo(id: string, navigate: NavigateFunction) {
         lenis.scrollTo(target, { immediate: true });
       },
     });
-  else target.scrollIntoView();
+  } else target.scrollIntoView();
   return true;
 }

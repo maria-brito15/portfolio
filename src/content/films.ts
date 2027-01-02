@@ -481,8 +481,8 @@ export const films: Record<string, Film> = {
       title: { pt: 'Voltar a cartaz', en: 'Back on the bill' },
       text: [
         {
-          pt: 'Hoje ele está fora do ar, em reforma. Antes de voltar, preciso corrigir os defeitos que já anotei e testar o scanner com o serviço real.',
-          en: 'It is offline today, being reworked. Before it returns, I need to fix the defects I have written down and test the scanner with the real service.',
+          pt: 'Dá para experimentar uma demonstração no navegador. A versão completa ainda está em reforma: preciso corrigir os defeitos que já anotei e testar o scanner com o serviço real.',
+          en: 'There is a demo you can try in the browser. The full version is still being reworked: I need to fix the defects I have written down and test the scanner with the real service.',
         },
       ],
     },

@@ -44,8 +44,8 @@ export const problems: Record<string, { because: Text; solves: Text }> = {
   },
   reciclaki: {
     because: {
-      pt: 'em 2020, menos de 1% do que Belo Horizonte recolheu foi para a reciclagem',
-      en: 'in 2020, less than 1% of what Belo Horizonte collected went to recycling',
+      pt: 'em 2020, menos de 1% do que Belo Horizonte recolheu foi para a reciclagem, e material que volta a circular também é renda para as cooperativas de catadores',
+      en: 'in 2020, less than 1% of what Belo Horizonte collected went to recycling, and material that goes back into use is also income for waste pickers’ cooperatives',
     },
     solves: {
       pt: 'Separar o lixo em casa e não saber onde entregar.',

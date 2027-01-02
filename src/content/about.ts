@@ -7,17 +7,21 @@ export const about = {
     en: 'Duda smiling, wearing glasses, with wavy shoulder-length hair and a black T-shirt with blue details.',
   },
   lead: {
-    pt: 'Estudo Engenharia de Software na PUC Minas e ainda estou descobrindo do que mais gosto. Hoje é gestão de projetos e pessoas, e IA a favor da vida.',
-    en: 'I’m a Software Engineering student at PUC Minas, still finding out what I like most. Right now it is managing projects and people, and AI in favour of life.',
+    pt: 'Estudo Engenharia de Software na PUC Minas. Gosto de construir sistemas, organizar projetos e trabalhar com gente, e quero usar isso em problemas que importam fora da tela.',
+    en: 'I’m a Software Engineering student at PUC Minas. I like building systems, organising projects and working with people, and I want to use that on problems that matter off the screen.',
   },
   bio: [
     {
-      pt: 'Acredito que a IA é uma ferramenta para as pessoas viverem mais, e não para trabalharem mais. O avanço da tecnologia precisa de direção e de regras que o levem aos propósitos certos. O que mais me anima é a IA na preservação do meio ambiente, no combate às mudanças climáticas e em uma convivência melhor com a natureza.',
-      en: 'I believe AI is a tool to help people live more, not work more. Progress needs direction, and rules that take it to the right purposes. What excites me most is AI applied to protecting the environment, fighting climate change and living better alongside nature.',
+      pt: 'Comecei pela Ciência da Computação e, em 2026, passei para a Engenharia de Software. No Reciclaki, liderei a parte técnica e a gestão de um time de sete estudantes. Na WebTech Network, divido o papel de Scrum Master em um dos projetos e desenvolvo um método de trabalho que começa pela especificação. O que mais me interessa é esse encontro: decidir o que construir, organizar quem constrói e continuar perto do código.',
+      en: 'I started in Computer Science and moved to Software Engineering in 2026. On Reciclaki, I was tech lead and project manager of a team of seven students. At WebTech Network, I share the Scrum Master role on one of the projects and am developing a way of working that starts from the specification. What interests me most is where these meet: deciding what to build, organising who builds it, and staying close to the code.',
     },
     {
-      pt: 'Faço sistemas full-stack com foco em back-end, em Node.js, Java e TypeScript, e sites com Astro. Também gosto de chegar perto do hardware, com C/C++ e Arduino. Três princípios guiam o que faço: código que escala, documentar o que importa e nunca parar de aprender.',
-      en: 'I build full-stack systems with a back-end focus, in Node.js, Java and TypeScript, and websites with Astro. I also like getting close to the hardware, with C/C++ and Arduino. Three principles guide my work: write code that scales, document what matters, and never stop learning.',
+      pt: 'Acredito que a IA é uma ferramenta para as pessoas viverem mais, e não para trabalharem mais. Ela precisa de direção, de regras e de atenção ao que custa para a sociedade e para o ambiente. O que mais me anima é vê-la a serviço da preservação, do combate às mudanças climáticas e de uma convivência melhor com a natureza.',
+      en: 'I believe AI is a tool to help people live more, not work more. It needs direction, rules, and attention to what it costs society and the environment. What excites me most is seeing it serve conservation, the fight against climate change and a better life alongside nature.',
+    },
+    {
+      pt: 'Não sou especialista em clima nem pesquisadora de IA. Quero contribuir pelo lado que estou aprendendo a fazer bem: desenvolver, organizar e dar direção a soluções de tecnologia. Hoje faço sistemas full-stack com foco em back-end, em Node.js, Java e TypeScript, e sites com Astro. Também gosto de chegar perto do hardware, com C/C++ e Arduino.',
+      en: 'I am not a climate expert or an AI researcher. I want to contribute from the side I am learning to do well: developing, organising and giving direction to technology. Today I build full-stack systems with a back-end focus, in Node.js, Java and TypeScript, and websites with Astro. I also like getting close to the hardware, with C/C++ and Arduino.',
     },
   ],
   resume: { pt: 'Baixar currículo', en: 'Download résumé' },
@@ -26,17 +30,10 @@ export const about = {
     title: { pt: 'O que me *atrai*', en: 'What pulls me *in*' },
     items: [
       {
-        name: { pt: 'Gestão de projetos e processos', en: 'Project and process management' },
+        name: { pt: 'Gestão de projetos e produto', en: 'Project and product management' },
         text: {
-          pt: 'como equipes planejam, decidem e entregam',
-          en: 'how teams plan, decide and deliver',
-        },
-      },
-      {
-        name: { pt: 'IA e meio ambiente', en: 'AI and the environment' },
-        text: {
-          pt: 'preservação, clima e uma convivência melhor com a natureza',
-          en: 'conservation, climate and living better alongside nature',
+          pt: 'como equipes escolhem o que fazer, planejam, decidem e entregam',
+          en: 'how teams choose what to do, plan, decide and deliver',
         },
       },
       {
@@ -47,17 +44,24 @@ export const about = {
         },
       },
       {
-        name: { pt: 'IA e agentes', en: 'AI and agents' },
+        name: { pt: 'IA e meio ambiente', en: 'AI and the environment' },
         text: {
-          pt: 'como construir, orquestrar e trabalhar bem com eles',
-          en: 'how to build them, orchestrate them and work with them effectively',
+          pt: 'clima, biodiversidade, menos desperdício e melhor uso do que já temos',
+          en: 'climate, biodiversity, less waste and better use of what we already have',
         },
       },
       {
-        name: { pt: 'SDD e arquitetura', en: 'SDD and architecture' },
+        name: { pt: 'IA com gente no comando', en: 'AI with people in charge' },
         text: {
-          pt: 'rastreabilidade do requisito à implementação e à validação',
-          en: 'traceability from requirements to implementation to validation',
+          pt: 'como construir e orquestrar agentes, e onde uma pessoa precisa decidir',
+          en: 'how to build and orchestrate agents, and where a person has to decide',
+        },
+      },
+      {
+        name: { pt: 'Requisitos e arquitetura', en: 'Requirements and architecture' },
+        text: {
+          pt: 'rastreabilidade do requisito à implementação e à validação (SDD)',
+          en: 'traceability from requirements to implementation to validation (SDD)',
         },
       },
     ],
@@ -82,8 +86,8 @@ export const about = {
       {
         name: { pt: 'Prova antes de promessa', en: 'Proof before promises' },
         text: {
-          pt: 'Se funciona, existe um teste que mostra.',
-          en: 'If it works, there is a test that shows it.',
+          pt: 'Se funciona, existe um teste que mostra. Se é demonstração ou ainda falta, está escrito.',
+          en: 'If it works, there is a test that shows it. If it is a demo or unfinished, it says so.',
         },
       },
       {
@@ -104,14 +108,14 @@ export const about = {
         period: { pt: '02/2026 até hoje', en: '02/2026 to now' },
         stub: '2029',
         stubNote: { pt: 'previsão', en: 'expected' },
-        color: '#FFC045',
+        color: '#EBB44E',
       },
       {
         name: { pt: 'Ciência da Computação', en: 'Computer Science' },
         period: { pt: '01/2025 a 01/2026', en: '01/2025 to 01/2026' },
         stub: '3',
         stubNote: { pt: 'semestres', en: 'semesters' },
-        color: '#35A7FF',
+        color: '#62A9CF',
       },
     ],
     languages: [

@@ -13,7 +13,7 @@
 }
 .time__rope {
   fill: none;
-  stroke: #ffc045;
+  stroke: #ebb44e;
   stroke-width: 2.5;
 }
 .time__node {
@@ -29,7 +29,7 @@
   padding: 0 0 4rem 3.5rem;
 }
 .time__entry .mono {
-  color: #ffc045;
+  color: #ebb44e;
   font-size: 1.0625rem;
   line-height: 28px;
 }

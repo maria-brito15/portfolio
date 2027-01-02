@@ -20,7 +20,7 @@ export const webtech = {
         pt: 'Em dupla, cuido do ritmo de um dos projetos da rede: equipe alinhada, prazos à vista e obstáculos fora do caminho.',
         en: 'Sharing the role with a colleague, I look after the rhythm of one of the network’s projects: team aligned, deadlines in sight, obstacles out of the way.',
       },
-      color: '#FFC045',
+      color: '#EBB44E',
     },
     {
       name: { pt: 'Metodologia', en: 'Methodology' },
@@ -28,7 +28,7 @@ export const webtech = {
         pt: 'Desenvolvo uma metodologia de Spec-Driven Development para uma equipe usar, com práticas e diretrizes que levam a especificação para dentro do processo.',
         en: 'I am developing a Spec-Driven Development methodology for a team to use, with practices and guidelines that bring specifications into the process.',
       },
-      color: '#1FE08A',
+      color: '#74BE8F',
     },
     {
       name: { pt: 'Frameworks de agentes', en: 'Agent frameworks' },
@@ -36,7 +36,7 @@ export const webtech = {
         pt: 'Trabalho na Juno e no Sammy, separando as responsabilidades de requisitos, prototipação interativa e engenharia.',
         en: 'I work on Juno and Sammy, separating the responsibilities of product requirements, interactive prototyping and engineering.',
       },
-      color: '#FF4F9E',
+      color: '#D97F9F',
       projects: [
         { id: 'juno', name: 'Juno' },
         { id: 'sammy', name: 'Sammy' },
@@ -48,7 +48,7 @@ export const webtech = {
         pt: 'Aplico SDD e desenvolvimento agêntico ao lado de colegas e lideranças técnicas.',
         en: 'I apply SDD and agentic development alongside peers and technical leads.',
       },
-      color: '#35A7FF',
+      color: '#62A9CF',
     },
   ] as { name: Text; text: Text; color: string; projects?: { id: string; name: string }[] }[],
   workshop: {

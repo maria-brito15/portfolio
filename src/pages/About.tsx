@@ -99,7 +99,7 @@ export function About() {
   const root = useRef<HTMLDivElement>(null);
   useTitle(t({ pt: 'Sobre', en: 'About' }), t(copy.lead));
   useRefreshOnResize();
-  useInnerStage({ left: '#FF4F9E', right: '#FFC045', follow: '#8A5CFF', level: 0.5, boards: 0 });
+  useInnerStage({ left: '#D97F9F', right: '#EBB44E', follow: '#9289DB', level: 0.5, boards: 0 });
   useGSAP(
     () => {
       gsap.matchMedia().add(media.motion, () => {

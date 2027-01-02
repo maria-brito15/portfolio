@@ -45,47 +45,47 @@ export const nods: Record<Show, { title: string; line: Text }> = {
   },
 };
 
-/** "people & project management" is an interest here, not a job title. */
+/** Interests, each with the project that backs it. Not job titles. */
 export const focus = {
   label: { pt: 'Ato I / O que me move', en: 'Act I / What moves me' },
-  title: { pt: 'Coisas que gosto de *aprender*.', en: 'Things I love *learning* about.' },
+  title: { pt: 'Onde quero ir mais *fundo*.', en: 'Where I want to go *deeper*.' },
   see: { pt: 'Veja em', en: 'See it in' },
   topics: [
     {
-      title: { pt: 'Gestão de projetos e pessoas', en: 'Project & people management' },
-      color: '#1FE08A',
+      title: { pt: 'Conduzir projetos e pessoas', en: 'Leading projects and people' },
+      color: '#EBB44E',
       text: {
-        pt: 'O que mais me interessa hoje: transformar um objetivo em plano e em um time que sabe qual é o próximo passo.',
-        en: 'What interests me most right now: turning a goal into a plan, and into a team that knows what comes next.',
+        pt: 'Entender o problema, combinar o que vai ser feito e cuidar para que cada pessoa saiba qual é o próximo passo.',
+        en: 'Understanding the problem, agreeing on what gets built, and making sure everyone knows what comes next.',
       },
       proof: { id: 'reciclaki', name: 'Reciclaki' },
     },
     {
-      title: { pt: 'IA a favor da vida', en: 'AI in favour of life' },
-      color: '#35A7FF',
+      title: { pt: 'Tecnologia para gente e planeta', en: 'Technology for people and planet' },
+      color: '#74BE8F',
       text: {
-        pt: 'IA para cuidar do meio ambiente e das pessoas. Ela deve devolver tempo de vida, não criar mais trabalho.',
-        en: 'AI that looks after the environment and people. It should give us time to live, not more work to do.',
+        pt: 'Desperdício, clima, biodiversidade, bem-estar: problemas em que um bom sistema pode ajudar quem já está trabalhando neles.',
+        en: 'Waste, climate, biodiversity, well-being: problems where a good system can help the people already working on them.',
       },
       proof: { id: 'recolhe', name: 'ReColhe' },
     },
     {
-      title: { pt: 'Engenharia aumentada por IA', en: 'AI-augmented engineering' },
-      color: '#8A5CFF',
+      title: { pt: 'IA com responsabilidade', en: 'AI with responsibility' },
+      color: '#9289DB',
       text: {
-        pt: 'Agentes que partem de uma spec aprovada, com verificações e uma pessoa na decisão.',
-        en: 'Agents that start from an approved spec, with checks along the way and a person making the call.',
-      },
-      proof: { id: 'sammy', name: 'Sammy' },
-    },
-    {
-      title: { pt: 'Arquitetura de sistemas', en: 'System architecture' },
-      color: '#FF4F9E',
-      text: {
-        pt: 'Traçar os limites primeiro: um núcleo puro, adaptadores nas bordas e cada troca por escrito.',
-        en: 'Drawing the boundaries first: a pure core, adapters at the edges, and every trade-off in writing.',
+        pt: 'Agentes que partem de uma especificação aprovada, passam por verificações e deixam a decisão com uma pessoa.',
+        en: 'Agents that start from an approved spec, go through checks and leave the decision to a person.',
       },
       proof: { id: 'juno', name: 'Juno' },
+    },
+    {
+      title: { pt: 'Software feito para durar', en: 'Software made to last' },
+      color: '#62A9CF',
+      text: {
+        pt: 'Definir os limites antes do código, escrever o porquê de cada escolha e continuar cuidando depois do lançamento.',
+        en: 'Setting the boundaries before the code, writing down the why of each choice, and looking after it once it is out.',
+      },
+      proof: { id: 'rabisco', name: 'Rabisco' },
     },
   ],
 };
@@ -100,7 +100,7 @@ export const services = {
   tiers: [
     {
       id: 'page',
-      color: '#FFC045',
+      color: '#EBB44E',
       kind: { pt: 'SPA simples', en: 'Simple SPA' },
       title: { pt: 'Site de uma página', en: 'One-page site' },
       points: [
@@ -114,7 +114,7 @@ export const services = {
     },
     {
       id: 'site',
-      color: '#FF4F9E',
+      color: '#D97F9F',
       kind: { pt: 'Várias páginas', en: 'Multi-page' },
       title: { pt: 'Site completo', en: 'Full website' },
       points: [
@@ -128,7 +128,7 @@ export const services = {
     },
     {
       id: 'shop',
-      color: '#1FE08A',
+      color: '#74BE8F',
       kind: { pt: 'Plataforma full-stack', en: 'Full-stack platform' },
       title: { pt: 'E-commerce completo', en: 'Complete e-commerce' },
       points: [
@@ -148,17 +148,17 @@ export const services = {
   cta: { pt: 'Conte sobre o seu negócio', en: 'Tell me about your business' },
 };
 
-/** Section copy. TODO(duda): the manifesto and the pipeline texts are a first draft in your voice. */
+/** Section copy. TODO(duda): read the manifesto out loud and make it yours. */
 export const manifesto = {
   label: { pt: 'Ato I / Manifesto', en: 'Act I / Manifesto' },
   /** `*word*` is set in the italic accent. */
   statement: {
-    pt: 'Tecnologia deve servir à *vida*, e não o contrário.',
-    en: 'Technology should serve *life*, not the other way around.',
+    pt: 'Tecnologia precisa de *propósito*. A IA deve trabalhar a favor das pessoas e do planeta.',
+    en: 'Technology needs a *purpose*. AI should work in favour of people and the planet.',
   },
   body: {
-    pt: 'Curso Engenharia de Software na PUC Minas e ainda estou descobrindo do que mais gosto. Hoje é gestão de projetos e pessoas, e IA a favor do ser humano e do meio ambiente: trabalhar para viver, não viver para trabalhar. Escrevo a especificação primeiro, a IA ajuda a construir, e as decisões e a responsabilidade são minhas.',
-    en: 'I study Software Engineering at PUC Minas and I am still finding out what I like most. Right now it is managing projects and people, and AI in favour of human beings and the environment: work to live, not live to work. I write the spec first, AI helps me build, and the decisions and the responsibility are mine.',
+    pt: 'Para mim, a IA é uma ferramenta, não um fim. Precisa de direção, de regras e de alguém que responda por ela, e deveria devolver tempo de vida às pessoas, não criar mais trabalho. Estudo Engenharia de Software na PUC Minas e gosto de construir, mas também de ajudar a decidir o que vale a pena ser construído. Ainda estou aprendendo, e os projetos abaixo mostram até onde cheguei.',
+    en: 'To me, AI is a tool, not an end in itself. It needs direction, rules and someone who answers for it, and it should give people time to live, not more work to do. I study Software Engineering at PUC Minas and I like building, but also helping decide what is worth building. I am still learning, and the projects below show how far I have got.',
   },
   // TODO(duda): "years coding" was in the brief, but the old content has no start date for it.
   stats: [
@@ -191,10 +191,10 @@ export const pipeline = {
     {
       id: 'spec',
       name: { pt: 'Spec', en: 'Spec' },
-      color: '#FFC045',
+      color: '#EBB44E',
       text: {
-        pt: 'O requisito vira uma especificação versionada antes de existir uma linha de código.',
-        en: 'The requirement becomes a versioned spec before a line of code exists.',
+        pt: 'Primeiro, a pergunta: que problema é esse, de quem ele é e vale a pena resolver? A resposta vira uma especificação versionada, antes do código.',
+        en: 'First, the question: what is the problem, whose is it, and is it worth solving? The answer becomes a versioned spec, before any code.',
       },
       tools: ['Spec-Driven Development', 'Sammy'],
     },
@@ -202,7 +202,7 @@ export const pipeline = {
       id: 'architecture',
       name: { pt: 'Arquitetura de sistemas', en: 'Systems Architecture' },
       short: { pt: 'Arquitetura', en: 'Architecture' },
-      color: '#FF4F9E',
+      color: '#D97F9F',
       text: {
         pt: 'A estrutura fundamental: quais são os componentes, como se relacionam e que princípios os guiam. Cada decisão fica por escrito, com suas trocas.',
         en: 'The fundamental structure: which components exist, how they relate and which principles guide them. Every decision is written down, with its trade-offs.',
@@ -212,7 +212,7 @@ export const pipeline = {
     {
       id: 'design',
       name: { pt: 'System Design', en: 'System Design' },
-      color: '#FF7A3D',
+      color: '#E58452',
       text: {
         pt: 'Como o sistema funciona por dentro: por onde os dados passam, como os componentes conversam e o que acontece quando um deles falha.',
         en: 'How the system works inside: where data travels, how components interact, and what happens when one of them fails.',
@@ -222,7 +222,7 @@ export const pipeline = {
     {
       id: 'code',
       name: { pt: 'Código', en: 'Code' },
-      color: '#8A5CFF',
+      color: '#9289DB',
       text: {
         pt: 'Agentes implementam o que a spec aprovada diz. As decisões continuam humanas.',
         en: 'Agents implement what the approved spec says. The decisions stay human.',
@@ -232,7 +232,7 @@ export const pipeline = {
     {
       id: 'tests',
       name: { pt: 'Testes', en: 'Tests' },
-      color: '#35A7FF',
+      color: '#62A9CF',
       text: {
         pt: 'As verificações falham de forma segura: sem evidência, não passa.',
         en: 'Checks fail closed: no evidence, no pass.',
@@ -242,7 +242,7 @@ export const pipeline = {
     {
       id: 'ship',
       name: { pt: 'Entrega', en: 'Ship' },
-      color: '#1FE08A',
+      color: '#74BE8F',
       text: {
         pt: 'Contêiner, pipeline, produção. O mesmo caminho todas as vezes.',
         en: 'Container, pipeline, production. The same path every time.',
@@ -252,7 +252,7 @@ export const pipeline = {
     {
       id: 'improve',
       name: { pt: 'Melhorar', en: 'Improve' },
-      color: '#FF5C5C',
+      color: '#E27464',
       text: {
         pt: 'Melhoria contínua: o que o uso, os testes e o feedback ensinam vira a próxima spec. E o ciclo recomeça.',
         en: 'Continuous improvement: what usage, tests and feedback teach becomes the next spec. And the cycle starts again.',
@@ -269,8 +269,8 @@ export const work = {
     en: 'The leading *roles*.',
   },
   note: {
-    pt: 'Cada projeto nasceu de um problema de verdade. Os papéis principais começam pelos que cuidam de gente e do meio ambiente, e seguem com os que mudam o jeito de construir software. Todos os outros também estão em cartaz.',
-    en: 'Every project started from a real problem. The leading roles start with the ones that look after people and the environment, followed by the ones that change how software gets built. All the others are on the bill too.',
+    pt: 'Cada projeto começou em um problema concreto: lixo sem destino, comida que sobra, um aplicativo que atrapalha quem desenha. Em todos eu digo qual foi a minha parte e até onde o projeto chegou.',
+    en: 'Every project started from a concrete problem: waste with nowhere to go, food left over, an app that gets in the way of drawing. In each one I say what my part was and how far the project got.',
   },
   others: { pt: 'Ver os outros {n}', en: 'See the other {n}' },
   blueprint: { pt: 'Ver planta', en: 'See blueprint' },
@@ -280,6 +280,7 @@ export const work = {
   code: { pt: 'Código no GitHub', en: 'Code on GitHub' },
   private: { pt: 'Repositório privado', en: 'Private repository' },
   problem: { pt: 'O problema:', en: 'The problem:' },
+  part: { pt: 'Minha parte:', en: 'My part:' },
 };
 
 export const ensemble = {
@@ -305,8 +306,8 @@ export const skills = {
   label: { pt: 'Ato IV / Competências', en: 'Act IV / Capabilities' },
   title: { pt: 'Cada habilidade, com *prova*.', en: 'Every skill, with *proof*.' },
   body: {
-    pt: 'Primeiro, tudo o que já fiz, em órbita. Depois, as mesmas habilidades dentro de estruturas de dados que funcionam de verdade: pode mexer.',
-    en: 'First, everything I have made, in orbit. Then the same skills inside data structures that really work: go ahead and play.',
+    pt: 'Nada aqui é nota de domínio: cada habilidade aponta para os projetos em que eu a usei. Primeiro, tudo em órbita. Depois, dentro de estruturas de dados que funcionam de verdade: pode mexer.',
+    en: 'None of this is a mastery score: each skill points to the projects where I used it. First, everything in orbit. Then, inside data structures that really work: go ahead and play.',
   },
   views: { pt: 'Como ver', en: 'View as' },
   list: { pt: 'Lista', en: 'List' },
@@ -402,6 +403,10 @@ export const contact = {
   label: { pt: 'Final / Contato', en: 'Finale / Contact' },
   title: { pt: 'Vamos criar', en: 'Let’s build' },
   egg: 'Spec OK',
+  invite: {
+    pt: 'Procuro estágio, e também gosto de conversar sobre colaborações e projetos. Se envolver software bem feito, IA usada com cuidado ou sustentabilidade, melhor ainda.',
+    en: 'I am looking for an internship, and I am also happy to talk about collaborations and projects. If it involves well-made software, AI used with care or sustainability, even better.',
+  },
   copy: { pt: 'Copiar e-mail', en: 'Copy email' },
   copied: { pt: 'Copiado ✓', en: 'Copied ✓' },
   toast: { pt: 'E-mail copiado', en: 'Email copied' },
@@ -459,8 +464,8 @@ export const encore = {
     en: 'I didn’t touch *one line* of code in this website.',
   },
   body: {
-    pt: 'Ele foi feito inteiramente por IA, a partir de especificação. Código virou commodity. O que vale é saber o que pedir, entender o que volta e ter uma pessoa que decide quando está certo.',
-    en: 'It was made entirely by AI, from specification. Code has become a commodity. What counts is knowing what to ask for, understanding what comes back, and a person deciding when it is right.',
+    pt: 'Ele foi feito inteiramente por IA, a partir de especificação. Produzir código ficou mais barato. Responder por ele, não: alguém ainda precisa saber o que pedir, entender o que volta e decidir quando está certo.',
+    en: 'It was made entirely by AI, from specification. Producing code got cheaper. Answering for it did not: someone still has to know what to ask for, understand what comes back and decide when it is right.',
   },
   credits: [
     { what: { pt: 'Especificação', en: 'Specification' }, who: { pt: 'Duda', en: 'Duda' } },

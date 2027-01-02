@@ -154,7 +154,7 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
   useRefreshOnResize();
   useInnerStage({
     left: project.color,
-    right: '#8A5CFF',
+    right: '#9289DB',
     follow: project.color,
     level: 0.25,
     boards: 0,
@@ -171,6 +171,9 @@ function Page({ project, study, next }: { project: Project; study: Study; next: 
             <p className="why__problem">{t(problem.solves)}</p>
             <p className="case__text">
               {t(copy.because)} {t(problem.because)}.
+            </p>
+            <p className="case__text why__part">
+              <strong>{t(copy.part)}</strong> {t(project.part)}
             </p>
           </section>
         )}
